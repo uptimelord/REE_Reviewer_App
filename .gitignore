@@ -1,0 +1,10 @@
+.wrangler/
+node_modules/
+.dev.vars
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.DS_Store
+Thumbs.db

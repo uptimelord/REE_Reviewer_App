@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = savedScheme ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>REE Mastery Studio</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261208d">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span class="brand-title">REE Mastery Studio</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a class="top-nav-link" href="#/" data-nav="study" aria-current="page">Practice</a>
+          <a class="top-nav-link" href="#/guides" data-nav="guides">Study Guides</a>
+        </nav>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm sync-pill" id="btn-sync-status" hidden>
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-pill-label">Cloud Sync</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-pdf">Print</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-open-settings">Settings</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== STUDY (Subject → Topic → Subtopic) ==================== -->
+      <section class="view is-active" id="view-study" aria-labelledby="study-heading">
+        <nav class="breadcrumb" id="study-crumbs" aria-label="Breadcrumbs" hidden><ol></ol></nav>
+
+        <header class="study-head">
+          <div class="study-head-text">
+            <p class="eyebrow" id="study-eyebrow"></p>
+            <h1 id="study-heading">Study</h1>
+            <p class="study-meta" id="study-meta"></p>
+          </div>
+          <div class="study-actions" id="study-actions"></div>
+        </header>
+
+        <div class="study-body" id="study-body"></div>
+      </section>
+
+      <!-- ==================== STUDY GUIDES (Rendered Paper) ==================== -->
+      <section class="view" id="view-guides" aria-labelledby="guides-heading">
+        <div id="guides-index">
+          <header class="study-head">
+            <div class="study-head-text">
+              <p class="eyebrow">Rendered Study Papers</p>
+              <h1 id="guides-heading">Study Guides</h1>
+              <p class="study-meta" id="guides-meta">Full syllabus papers formatted for calm reading and printing.</p>
+            </div>
+          </header>
+          <div id="guides-list-body"></div>
+        </div>
+
+        <div id="guides-reader" hidden>
+          <nav class="breadcrumb" id="guide-crumbs" aria-label="Breadcrumbs"><ol></ol></nav>
+
+          <div class="guide-toolbar">
+            <a class="link-back" href="#/guides">← All guides</a>
+            <div class="guide-toolbar-actions">
+              <div class="view-switch" role="group" aria-label="Reading text size">
+                <button type="button" class="view-switch-btn" data-guide-size="normal" aria-pressed="true">Normal</button>
+                <button type="button" class="view-switch-btn" data-guide-size="large" aria-pressed="false">Large</button>
+              </div>
+              <a class="btn btn-secondary btn-sm" id="btn-guide-practice" href="#/" hidden>Practice topic</a>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-guide-print">Print / PDF</button>
+            </div>
+          </div>
+
+          <details class="guide-toc-mobile" id="guide-toc-mobile">
+            <summary>Jump to section</summary>
+            <nav aria-label="Sections on this page"><ol id="guide-toc-mobile-list"></ol></nav>
+          </details>
+
+          <div class="guide-shell">
+            <aside class="guide-toc" aria-label="On this page">
+              <p class="guide-toc-title">On this page</p>
+              <nav><ol id="guide-toc-list"></ol></nav>
+            </aside>
+            <article class="guide-paper" id="guide-paper"></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PRACTICE ==================== -->
+      <section class="view" id="view-practice" aria-labelledby="arena-pack-title">
+        <div id="practice-active">
+          <div class="arena-bar">
+            <div class="arena-meta">
+              <button type="button" class="link-back" id="btn-arena-back">← Back</button>
+              <h1 class="arena-title" id="arena-pack-title">Drill</h1>
+              <span class="arena-mode" id="arena-mode-badge">Tutor</span>
+            </div>
+            <div class="arena-controls">
+              <div class="view-switch" role="group" aria-label="Layout">
+                <button type="button" class="view-switch-btn" data-arena-view="paper" aria-pressed="true">Paper</button>
+                <button type="button" class="view-switch-btn" data-arena-view="card" aria-pressed="false">Cards</button>
+              </div>
+              <div class="timer-pill" id="arena-timer" aria-live="off">00:00</div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-timer">Pause</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam" hidden>Submit</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-view-results" hidden>Results</button>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="arena-progress-fill"></div>
+          </div>
+
+          <!-- Paper Test Booklet + OMR Answer Sheet -->
+          <div class="paper-layout" id="paper-layout" hidden>
+            <div class="exam-paper" id="exam-paper"></div>
+
+            <aside class="answer-sheet" id="answer-sheet" aria-labelledby="as-title">
+              <div class="as-timing" aria-hidden="true"></div>
+              <div class="as-head">
+                <button type="button" class="as-close" id="btn-sheet-close" aria-label="Close answer sheet">×</button>
+                <h2 class="as-title" id="as-title">Answer Sheet</h2>
+                <div class="as-sub" id="as-sub">Drill</div>
+              </div>
+              <div class="as-legend" aria-hidden="true">
+                <span>Mark like this <i class="as-legend-mark"></i></span>
+                <span>Lead pencil no. 2</span>
+              </div>
+              <div class="as-grid-wrap" id="as-grid-wrap">
+                <div class="as-grid" id="as-grid"></div>
+              </div>
+              <div class="as-footer">
+                <div class="as-count" id="as-count" aria-live="polite">0 / 0 shaded</div>
+                <button type="button" class="btn btn-primary" id="btn-sheet-submit">Submit Answer Sheet</button>
+                <details class="as-help">
+                  <summary>How to mark</summary>
+                  <p>Shade a box or click a letter on the paper. Click again to erase. Right-click (or <kbd>Alt</kbd>+click) a choice to cross it out. Click a question number to circle it for review.</p>
+                </details>
+              </div>
+            </aside>
+
+            <button type="button" class="sheet-fab" id="btn-sheet-toggle" aria-controls="answer-sheet" aria-expanded="false">Answer Sheet</button>
+          </div>
+
+          <!-- Card view -->
+          <div class="arena-layout" id="card-layout">
+            <div class="question-pane">
+              <article class="question-card" id="question-card">
+                <div class="q-header">
+                  <div class="q-num-group">
+                    <span class="q-number" id="q-number">Question 1 of 20</span>
+                    <div class="q-badges" id="q-badges"></div>
+                  </div>
+                  <button type="button" class="btn-flag" id="btn-flag-q" aria-pressed="false">Flag</button>
+                </div>
+
+                <div class="q-prompt" id="q-prompt"></div>
+
+                <fieldset class="choices-group" id="choices-fieldset">
+                  <legend class="sr-only">Answer choices</legend>
+                  <div class="choices-list" id="choices-list"></div>
+                </fieldset>
+
+                <div class="q-actions">
+                  <div class="q-nav-btns">
+                    <button type="button" class="btn btn-ghost" id="btn-prev-q">Previous</button>
+                    <button type="button" class="btn btn-ghost" id="btn-next-q">Next</button>
+                  </div>
+                  <div class="q-primary-action">
+                    <button type="button" class="btn btn-primary" id="btn-check-answer">Check Answer</button>
+                  </div>
+                </div>
+
+                <div class="feedback-panel" id="feedback-panel" hidden>
+                  <div class="feedback-banner" id="feedback-banner"></div>
+                  <div class="feedback-section">
+                    <h3>Solution</h3>
+                    <div class="feedback-body" id="feedback-solution"></div>
+                  </div>
+                  <div class="feedback-grid">
+                    <div class="callout callout-calc">
+                      <strong>Calculator tip</strong>
+                      <div id="feedback-calc"></div>
+                    </div>
+                    <div class="callout callout-trap">
+                      <strong>Board-exam trap</strong>
+                      <div id="feedback-trap"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <aside class="nav-pane" aria-label="Question navigator">
+              <div class="nav-card">
+                <div class="nav-card-head">
+                  <h2>Questions</h2>
+                  <span class="muted small" id="nav-answered-count">0 / 20</span>
+                </div>
+                <div class="q-map-grid" id="q-map-grid"></div>
+                <p class="kbd-hint muted small">
+                  <kbd>A</kbd>–<kbd>D</kbd> pick · <kbd>Enter</kbd> check · <kbd>←</kbd><kbd>→</kbd> move · <kbd>F</kbd> flag
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div id="practice-summary" hidden>
+          <div class="summary-hero">
+            <div>
+              <span class="eyebrow" id="summary-badge">Results</span>
+              <h1 id="summary-title">Results</h1>
+              <p class="muted" id="summary-subtitle"></p>
+            </div>
+            <div class="summary-score-ring">
+              <div class="summary-score-pct" id="summary-pct">0%</div>
+              <div class="summary-score-frac" id="summary-frac">0 / 20</div>
+            </div>
+          </div>
+
+          <div class="summary-breakdown" id="summary-breakdown"></div>
+
+          <div class="summary-actions">
+            <button type="button" class="btn btn-primary" id="btn-retry-session-missed">Retry missed</button>
+            <button type="button" class="btn btn-secondary" id="btn-back-to-paper">Back to graded paper</button>
+            <button type="button" class="btn btn-ghost" id="btn-summary-copy-report">Copy weak-spot report</button>
+            <button type="button" class="btn btn-ghost" id="btn-summary-pdf-missed">Print missed</button>
+            <button type="button" class="btn btn-ghost" id="btn-summary-home">Done</button>
+          </div>
+
+          <div class="section-head">
+            <h2>Review</h2>
+            <div class="filter-pills" role="group" aria-label="Filter review items">
+              <button type="button" class="pill is-active" data-review-filter="all">All</button>
+              <button type="button" class="pill" data-review-filter="missed">Missed</button>
+              <button type="button" class="pill" data-review-filter="flagged">Flagged</button>
+            </div>
+          </div>
+          <div class="review-list" id="summary-review-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT QUESTION SET ==================== -->
+  <dialog id="dialog-import" closedby="any" aria-labelledby="import-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="import-dialog-title">Upload question set</h1>
+        <form method="dialog"><button type="submit" class="icon-close" aria-label="Close">×</button></form>
+      </div>
+      <p class="muted small">Choose a <code>.json</code> question set or paste it below. Uploaded sets are saved in this browser and appear under their subject automatically.</p>
+
+      <label class="dropzone" id="import-dropzone" for="import-file-input">
+        <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+        <strong>Choose a .json file</strong>
+        <span class="muted small">or drop it here</span>
+      </label>
+
+      <div class="field-group">
+        <label for="import-json-text">Or paste JSON</label>
+        <textarea id="import-json-text" rows="5" placeholder='{"id":"my_set","title":"My Set","questions":[...]}'></textarea>
+      </div>
+
+      <p class="error-msg" id="import-error" role="alert" hidden></p>
+
+      <div class="dialog-footer">
+        <form method="dialog"><button type="submit" class="btn btn-ghost" value="cancel">Cancel</button></form>
+        <button type="button" class="btn btn-primary" id="btn-confirm-import" autofocus>Load set</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: PRINT / PDF ==================== -->
+  <dialog id="dialog-pdf" closedby="any" aria-labelledby="pdf-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="pdf-dialog-title">Print or save as PDF</h1>
+        <form method="dialog"><button type="submit" class="icon-close" aria-label="Close">×</button></form>
+      </div>
+
+      <div class="field-group">
+        <label for="pdf-pack-select">What to print</label>
+        <select id="pdf-pack-select"></select>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="pdf-content-mode">Include</label>
+          <select id="pdf-content-mode">
+            <option value="questions-only">Questions only</option>
+            <option value="with-key">Questions + answer key</option>
+            <option value="with-solutions">Questions + full solutions</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="pdf-columns">Layout</label>
+          <select id="pdf-columns">
+            <option value="two-col">2 columns (exam style)</option>
+            <option value="one-col">1 column (study sheet)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="pdf-name-input">Name (optional)</label>
+          <input type="text" id="pdf-name-input" placeholder="Leave blank for a line">
+        </div>
+        <div class="field-group">
+          <label for="pdf-time-input">Time limit</label>
+          <input type="text" id="pdf-time-input" value="35 minutes">
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <form method="dialog"><button type="submit" class="btn btn-ghost" value="cancel">Cancel</button></form>
+        <button type="button" class="btn btn-primary" id="btn-trigger-print" autofocus>Print</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: SETTINGS ==================== -->
+  <dialog id="dialog-settings" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="settings-dialog-title">Settings</h1>
+        <form method="dialog"><button type="submit" class="icon-close" aria-label="Close">×</button></form>
+      </div>
+
+      <fieldset class="settings-section">
+        <legend>Appearance</legend>
+        <div class="theme-options" role="radiogroup" aria-label="Color scheme">
+          <label class="theme-opt">
+            <input type="radio" name="theme-scheme" value="system">
+            <span id="theme-system-label">System</span>
+          </label>
+          <label class="theme-opt">
+            <input type="radio" name="theme-scheme" value="light">
+            <span>Light</span>
+          </label>
+          <label class="theme-opt">
+            <input type="radio" name="theme-scheme" value="dark">
+            <span>Dark</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="settings-section">
+        <h2>Question sets</h2>
+        <ul class="set-list" id="set-list"></ul>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-settings-upload">Upload set</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-download-template">Download template</button>
+        </div>
+      </div>
+
+      <div class="settings-section" id="cloud-sync-section">
+        <h2 id="cloud-sync-heading">Cloud Sync (SQLite)</h2>
+        <p class="sync-status-line muted small" id="sync-status-text" role="status" aria-live="polite">Offline mode — progress is saved in this browser.</p>
+        <form id="cloud-sync-form" aria-labelledby="cloud-sync-heading" novalidate>
+          <div class="field-group">
+            <label for="sync-key-input">Personal sync passphrase</label>
+            <div class="sync-input-row">
+              <input
+                type="password"
+                id="sync-key-input"
+                name="sync_key"
+                autocomplete="current-password"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                minlength="6"
+                maxlength="128"
+                enterkeyhint="done"
+                aria-describedby="sync-key-help"
+                placeholder="6+ characters (same on phone &amp; PC)"
+                required
+              >
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-sync-key" aria-pressed="false" aria-label="Show sync passphrase">Show</button>
+            </div>
+            <span class="muted small" id="sync-key-help">Use the same passphrase on every device to sync scores, exam history, and uploaded sets through Cloudflare D1 SQLite.</span>
+            <p class="error-msg" id="sync-error-msg" role="alert" hidden></p>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary btn-sm" id="btn-sync-connect">Connect &amp; sync</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-now" hidden>Sync now</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-sync-disconnect" hidden>Disconnect</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="settings-section">
+        <h2>Progress backup</h2>
+        <p class="muted small">Progress saves automatically in this browser. Export a backup if you switch browsers or computers.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-progress">Export</button>
+          <label class="btn btn-secondary btn-sm" for="progress-import-input">
+            Import
+            <input type="file" id="progress-import-input" accept=".json,application/json" hidden>
+          </label>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-reset-progress">Reset progress</button>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <form method="dialog"><button type="submit" class="btn btn-primary">Done</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dedicated print sheet -->
+  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+
+  <!-- Offline KaTeX + built-in verified sets + study guides + app logic -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="question_sets/we5_01_esas09_comp_logic.js"></script>
+  <script src="question_sets/we5_02_esas06_07_econ.js"></script>
+  <script src="question_sets/we5_03_esas01_03_chem_phys.js"></script>
+  <script src="question_sets/drill_01_eda1.js"></script>
+  <script src="question_sets/deepcut_01_trivia_concepts.js"></script>
+  <script src="question_sets/board_apr2025_math.js"></script>
+  <script src="question_sets/board_apr2025_esas.js"></script>
+  <script src="question_sets/board_apr2025_ee.js"></script>
+  <script src="question_sets/top1_ee02_05_circuits.js"></script>
+  <script src="question_sets/top1_ee06_07_machines.js"></script>
+  <script src="question_sets/top1_ee08_09_power_prot.js"></script>
+  <script src="question_sets/top1_ee10_illum_pec.js"></script>
+  <script src="question_sets/top1_esas03_08_thermo_fluids.js"></script>
+  <script src="question_sets/top1_esas04_05_mech_str.js"></script>
+  <script src="question_sets/top1_esas09_10_laws_mat.js"></script>
+  <script src="question_sets/top1_math01_05_alg_trig_geom.js"></script>
+  <script src="question_sets/top1_math06_07_calculus.js"></script>
+  <script src="question_sets/top1_math08_10_de_adv_disc.js"></script>
+  <script src="question_sets/tg_anki_ee_terms.js"></script>
+  <script src="question_sets/tg_anki_esas_terms.js"></script>
+  <script src="question_sets/tg_anki_math_pec.js"></script>
+  <script src="question_sets/tg_board_2025_2026.js"></script>
+  <script src="question_sets/tg_board_2024_ee_esas.js"></script>
+  <script src="question_sets/tg_math_preboards.js"></script>
+  <script src="question_sets/tg_alien_looksfam_drive.js"></script>
+  <script src="question_sets/followup_esas09_weakspots_01.js"></script>
+  <script src="study_guides/guide_esas09_comp_logic.js"></script>
+  <script src="study_guides/guide_esas06_07_econ.js"></script>
+  <script src="study_guides/guide_esas01_03_chem_phys.js"></script>
+  <script src="study_guides/guide_math_eda.js"></script>
+  <script src="study_guides/guide_math_numerical.js"></script>
+  <script src="study_guides/guide_ee01_emag.js"></script>
+  <script src="study_guides/guide_ee02_05_circuits.js"></script>
+  <script src="study_guides/guide_ee06_07_machines.js"></script>
+  <script src="study_guides/guide_ee08_09_power_prot.js"></script>
+  <script src="study_guides/guide_ee10_illum_pec.js"></script>
+  <script src="study_guides/guide_esas03_08_thermo_fluids.js"></script>
+  <script src="study_guides/guide_esas04_05_mech_str.js"></script>
+  <script src="study_guides/guide_esas09_10_laws_mat.js"></script>
+  <script src="study_guides/guide_math01_05_alg_trig_geom.js"></script>
+  <script src="study_guides/guide_math06_07_calculus.js"></script>
+  <script src="study_guides/guide_math08_10_de_adv_disc.js"></script>
+  <script src="app.js?v=20261208d"></script>
+</body>
+</html>

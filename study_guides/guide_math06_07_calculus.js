@@ -1,0 +1,987 @@
+window.REE_STUDY_GUIDES = window.REE_STUDY_GUIDES || [];
+window.REE_STUDY_GUIDES.push({
+  "id": "math-06-07",
+  "subject": "Mathematics",
+  "code": "Math 06–07",
+  "title": "Differential & Integral Calculus",
+  "subtitle": "Limits, derivatives, optimization, related rates, integration techniques, Wallis's formula, volumes of revolution, Pappus's theorems, centroids, and moments of inertia—explained cleanly from zero.",
+  "examTag": "Mathematics Reference",
+  "readMinutes": 25,
+  "practiceHash": "#/Mathematics/Differential%20%26%20Integral%20Calculus",
+  "intro": "Calculus answers two everyday engineering questions: **Differential Calculus** measures how fast something is changing at one exact instant (slopes, speeds, peaks, and valleys), while **Integral Calculus** adds up infinitely many tiny slices to measure totals (areas, volumes, lengths, centroids, and moments of inertia). Every single formula below has its own compact zero-scroll card, plain-English steps, exam variations, and Python-verified worked example.",
+  "sections": [
+    {
+      "id": "calc-limits-deriv",
+      "heading": "1. Limits, L'Hôpital's Rule & Differentiation Rules",
+      "lead": "A limit asks what value a function approaches as $x$ closes in on a target—even if plugging in directly creates $0/0$. Derivatives are limits of slopes.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Fundamental Limits & L'Hôpital's Rule",
+          "body": "Always try **direct substitution** first! Only when direct substitution blows up into an indeterminate form ($0/0$ or $\\infty/\\infty$) do you simplify algebraically or deploy **L'Hôpital's Rule**.",
+          "formulas": [
+            {
+              "label": "Special Trig & Exponential Limits",
+              "eq": "\\begin{aligned} \\lim_{x \\to 0} \\frac{\\sin(ax)}{bx} &= \\frac{a}{b}, \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x} = 0 \\\\ \\lim_{x \\to \\infty} \\left(1 + \\frac{k}{x}\\right)^x &= e^k, \\quad \\lim_{x \\to \\infty} x^{1/x} = 1 \\end{aligned}",
+              "vars": [
+                [
+                  "$a, b, k$",
+                  "nonzero constants inside the trig or exponential limit"
+                ],
+                [
+                  "$e$",
+                  "Euler's number ($e \\approx 2.7183$)"
+                ],
+                [
+                  "$x$",
+                  "angle in **radians** (NEVER degrees!) for all calculus trig limits"
+                ]
+              ],
+              "steps": [
+                "Try plugging $x = c$ straight into the expression first—if you get a finite number, you are DONE!",
+                "For rational functions as $x \\to \\infty$, divide top and bottom by the highest power of $x$ (or just compare leading terms!).",
+                "Match $\\sin(ax)/(bx)$ or $(1 + k/x)^x$ directly to the standard patterns above."
+              ],
+              "variations": [
+                "**Tangent twin:** $\\lim_{x \\to 0} \\frac{\\tan(ax)}{bx} = \\frac{a}{b}$ works identically to sine.",
+                "**Quadratic cosine limit:** $\\lim_{x \\to 0} \\frac{1 - \\cos(ax)}{x^2} = \\frac{a^2}{2}$ (instant board shortcut!).",
+                "**Exponential dominance:** For $x \\to \\infty$, $(e^x + e^{-x}) / (2 - 3e^x) \\to -1/3$ because $e^{-x} \\to 0$ and $e^x$ dominates!"
+              ],
+              "example": "Evaluate $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x} = \\frac{5}{2} = 2.5$. Also $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^x = e^2 = 7.389$.",
+              "trap": "Calculus trig limits ONLY work in **radians**! And if $x \\to \\infty$, $\\lim \\frac{\\sin x}{x} = 0$ (NOT $1$), because $|\\sin x| \\le 1$ while $x$ grows huge!"
+            },
+            {
+              "label": "L'Hôpital's Rule (0/0 and ∞/∞ Forms)",
+              "eq": "\\begin{aligned} \\lim_{x \\to c} \\frac{f(x)}{g(x)} &= \\lim_{x \\to c} \\frac{f'(x)}{g'(x)} \\\\ &\\text{(ONLY for } \\frac{0}{0} \\text{ or } \\frac{\\infty}{\\infty}\\text{)} \\end{aligned}",
+              "vars": [
+                [
+                  "$f'(x), g'(x)$",
+                  "separate derivatives of the numerator and denominator (NOT the quotient rule!)"
+                ],
+                [
+                  "$c$",
+                  "target value (finite number or $\\pm\\infty$)"
+                ]
+              ],
+              "steps": [
+                "Plug in $x = c$ first and **verify** you truly get $0/0$ or $\\infty/\\infty$.",
+                "Differentiate the top by itself and the bottom by itself.",
+                "Plug $x = c$ back in; if it is STILL $0/0$ or $\\infty/\\infty$, apply L'Hôpital one more time!"
+              ],
+              "variations": [
+                "**Product form $0 \\cdot \\infty$:** Rewrite $f \\cdot g$ as $\\frac{f}{1/g}$ to create $0/0$ or $\\infty/\\infty$.",
+                "**Power forms $1^\\infty, 0^0, \\infty^0$:** Take $\\ln L = \\lim [g(x) \\ln f(x)]$, solve for $\\ln L$, then exponentiate $L = e^{\\ln L}$!",
+                "**Calculator verification:** Plug $x = c + 0.0001$ into the original expression (in RAD mode!) to confirm your exact limit."
+              ],
+              "example": "For $\\lim_{x \\to 0} \\frac{1 - \\cos(4x)}{x^2}$ ($0/0$): 1st pass gives $\\lim \\frac{4\\sin(4x)}{2x}$ (still $0/0$); 2nd pass gives $\\lim \\frac{16\\cos(4x)}{2} = \\frac{16(1)}{2} = 8$.",
+              "trap": "NEVER use L'Hôpital's Rule unless you confirm $0/0$ or $\\infty/\\infty$—differentiating a non-indeterminate fraction like $\\frac{2}{3}$ gives the WRONG answer! Also, do NOT use the Quotient Rule!"
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Core Differentiation Rules, Implicit & Logarithmic Differentiation",
+          "body": "Every derivative boils down to four mechanical combination rules (**Power, Product, Quotient, Chain**) applied to basic building blocks ($x^n, e^x, \\ln x, \\sin x, \\cos x$). When $y$ is tangled inside an equation—or appears in a variable exponent like $x^x$—switch to **Implicit** or **Logarithmic** differentiation.",
+          "formulas": [
+            {
+              "label": "Power, Product, Quotient & Chain Rules",
+              "eq": "\\begin{aligned} (u^n)' &= n u^{n-1} u', \\quad (uv)' = u v' + v u' \\\\ \\left(\\frac{u}{v}\\right)' &= \\frac{v u' - u v'}{v^2} \\\\ \\frac{dy}{dx} &= \\frac{dy}{du} \\cdot \\frac{du}{dx} \\end{aligned}",
+              "vars": [
+                [
+                  "$u, v$",
+                  "differentiable functions of $x$, with derivatives $u' = du/dx$ and $v' = dv/dx$"
+                ],
+                [
+                  "$n$",
+                  "any real constant exponent"
+                ],
+                [
+                  "$\\frac{dy}{du}\\cdot\\frac{du}{dx}$",
+                  "Chain Rule: differentiate the **outer** shell, keep the inner intact, then multiply by the **inner** derivative"
+                ]
+              ],
+              "steps": [
+                "Spot the outermost operation first (sum, product, quotient, or nested composite function).",
+                "Apply the matching rule cleanly without rushing—keep `v u' - u v'` in exact order for quotients!",
+                "Always tack on the inner derivative $u'$ whenever the argument is anything other than plain $x$."
+              ],
+              "variations": [
+                "**Square-root shortcut:** $\\frac{d}{dx}(\\sqrt{u}) = \\frac{u'}{2\\sqrt{u}}$.",
+                "**Constant-over-function shortcut:** $\\frac{d}{dx}\\left(\\frac{c}{u}\\right) = -\\frac{c\\,u'}{u^2}$ (faster than full quotient rule!).",
+                "**Parametric curves $x(t), y(t)$:** $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$, and $\\frac{d^2y}{dx^2} = \\frac{d(y')/dt}{dx/dt}$."
+              ],
+              "example": "Differentiate $f(x) = x^2 e^{3x}$: Product + Chain Rules give $f'(x) = x^2(3e^{3x}) + e^{3x}(2x) = (2x + 3x^2)e^{3x}$. At $x = 1$: $f'(1) = 5e^3 = 100.43$.",
+              "trap": "In the Quotient Rule, swapping the subtraction order ($u v' - v u'$) flips the sign of your entire derivative! Memory hook: '**low d-high minus high d-low, over low squared**'."
+            },
+            {
+              "label": "Exponential, Log, Trig & Inverse-Trig Derivatives",
+              "eq": "\\begin{aligned} (e^u)' &= e^u u', \\quad (\\ln u)' = \\frac{u'}{u}, \\quad (a^u)' = a^u (\\ln a) u' \\\\ (\\arcsin u)' &= \\frac{u'}{\\sqrt{1-u^2}}, \\quad (\\arctan u)' = \\frac{u'}{1+u^2} \\end{aligned}",
+              "vars": [
+                [
+                  "$u$",
+                  "any differentiable inner function of $x$"
+                ],
+                [
+                  "$a$",
+                  "positive constant base ($a > 0, a \\ne 1$)"
+                ],
+                [
+                  "$\\arcsin, \\arctan$",
+                  "inverse sine and inverse tangent (note: $(\\arccos u)' = -(\\arcsin u)'$)"
+                ]
+              ],
+              "steps": [
+                "Identify the function family (exponential, log, trig, or inverse trig).",
+                "Write the standard outer derivative with $u$ untouched inside.",
+                "Multiply the result by the inner derivative $u' = du/dx$."
+              ],
+              "variations": [
+                "**Six trig derivatives:** $(\\sin u)' = \\cos u\\,u'$, $(\\cos u)' = -\\sin u\\,u'$, $(\\tan u)' = \\sec^2 u\\,u'$, $(\\cot u)' = -\\csc^2 u\\,u'$, $(\\sec u)' = \\sec u\\tan u\\,u'$, $(\\csc u)' = -\\csc u\\cot u\\,u'$.",
+                "**Co-function minus rule:** Every **co**-function derivative (`cos`, `cot`, `csc`, `arccos`, `arccot`, `arccsc`) starts with a **minus sign**!",
+                "**Base-$a$ log:** $(\\log_a u)' = \\frac{u'}{u\\ln a}$."
+              ],
+              "example": "Differentiate $y = \\ln(\\sin 2x)$: $y' = \\frac{\\cos(2x) \\cdot 2}{\\sin(2x)} = 2\\cot(2x)$. At $x = \\pi/8$: $y'(\\pi/8) = 2\\cot(\\pi/4) = 2.0$.",
+              "trap": "Forgetting $\\ln a$ on $(a^u)'$ (like treating $(2^x)'$ as $2^x$) or forgetting the minus sign on $(\\cos u)' = -\\sin u\\,u'$ are classic slip-ups!"
+            },
+            {
+              "label": "Implicit & Logarithmic Differentiation",
+              "eq": "\\begin{aligned} \\frac{d}{dx}[f(y)] &= f'(y)\\frac{dy}{dx} \\\\ y = u^v \\implies \\ln y &= v\\ln u \\\\ \\frac{y'}{y} &= v'\\ln u + v\\frac{u'}{u} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\frac{dy}{dx}$ (or $y'$)",
+                  "unknown slope attached EVERY time you differentiate a $y$-term with respect to $x$"
+                ],
+                [
+                  "$u(x)^{v(x)}$",
+                  "variable raised to a variable power (neither Power Rule nor Exponential Rule works alone!)"
+                ]
+              ],
+              "steps": [
+                "For **implicit** equations (like $x^2 + y^2 = 25$), differentiate both sides w.r.t. $x$, attaching $y'$ to every $y$-term, then solve for $y'$.",
+                "For **variable-base, variable-exponent** forms $y = u^v$, take $\\ln$ of both sides FIRST to pull $v$ down in front.",
+                "Differentiate both sides ($y'/y = \\dots$) and multiply by $y = u^v$ at the end."
+              ],
+              "variations": [
+                "**Instant partial-derivative shortcut for $F(x, y) = 0$:** $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ (super fast on board exams!).",
+                "**Messy products/quotients:** Taking $\\ln$ turns ugly products/roots into easy sums before differentiating."
+              ],
+              "example": "For circle $x^2 + y^2 = 25$: $2x + 2y y' = 0 \\implies y' = -x/y$; at $(3, 4)$, $y' = -3/4 = -0.75$. For $y = x^x$: $\\ln y = x\\ln x \\implies y' = x^x(1 + \\ln x)$; at $x = 2$, $y'(2) = 4(1 + \\ln 2) = 6.773$.",
+              "trap": "For $y = x^x$, NEVER use the Power Rule ($x \\cdot x^{x-1}$) or the Exponential Rule ($x^x \\ln x$) alone—you MUST take $\\ln$ first so you get BOTH pieces!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc-diff-apps",
+      "heading": "2. Curve Geometry, Optimization & Related Rates",
+      "lead": "These three applications make up the bulk of Differential Calculus problems on the PRC REE Board Exam.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Tangents, Normals & Curvature",
+          "body": "The first derivative $y'$ gives the slope of the **tangent** line; its negative reciprocal gives the perpendicular **normal** line. Adding $y''$ measures how tightly the curve bends (**curvature $\\kappa$**) and the radius of the best-fitting circle (**radius of curvature $\\rho$**).",
+          "formulas": [
+            {
+              "label": "Tangent Line & Normal Line Equations",
+              "eq": "\\begin{aligned} y - y_0 &= m_T (x - x_0), \\quad m_T = y'(x_0) \\\\ y - y_0 &= m_N (x - x_0), \\quad m_N = -\\frac{1}{m_T} \\end{aligned}",
+              "vars": [
+                [
+                  "$(x_0, y_0)$",
+                  "point of tangency sitting directly on the curve"
+                ],
+                [
+                  "$m_T$",
+                  "slope of the tangent line ($dy/dx$ evaluated at $x_0$)"
+                ],
+                [
+                  "$m_N$",
+                  "slope of the normal line (perpendicular to the tangent at $(x_0, y_0)$)"
+                ]
+              ],
+              "steps": [
+                "Find $y_0$ by plugging $x_0$ into the ORIGINAL curve (if only $x_0$ was given).",
+                "Differentiate and plug in $(x_0, y_0)$ to get tangent slope $m_T$.",
+                "Use $m_T$ for the tangent line, or flip and negate ($-1/m_T$) for the normal line."
+              ],
+              "variations": [
+                "**Horizontal tangent ($m_T = 0$):** Tangent is $y = y_0$ and normal is vertical line $x = x_0$.",
+                "**Angle of intersection of two curves:** Find slopes $m_1, m_2$ at the crossing point and plug into $\\tan\\theta = \\left|\\frac{m_2 - m_1}{1 + m_1 m_2}\\right|$.",
+                "**Subtangent & subnormal:** $\\text{Subtangent} = |y_0 / m_T|$, $\\text{Subnormal} = |y_0 m_T|$."
+              ],
+              "example": "For $y = x^2 + 1$ at $x_0 = 2$ ($y_0 = 5$): $y' = 2x \\implies m_T = 4$ and $m_N = -1/4 = -0.25$. Tangent: $y - 5 = 4(x - 2) \\implies y = 4x - 3$. Normal: $y - 5 = -\\frac{1}{4}(x - 2) \\implies x + 4y = 22$.",
+              "trap": "Double-check whether the prompt asks for the **tangent** or the **normal**—the tangent equation is almost always planted as a distractor when the prompt asks for the normal!"
+            },
+            {
+              "label": "Curvature (κ) & Radius of Curvature (ρ)",
+              "eq": "\\begin{aligned} \\kappa &= \\frac{|y''|}{\\left[1 + (y')^2\\right]^{3/2}} \\\\ \\rho &= \\frac{1}{\\kappa} = \\frac{\\left[1 + (y')^2\\right]^{3/2}}{|y''|} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\kappa$",
+                  "curvature (how sharply a curve bends per unit length; `0` for a straight line)"
+                ],
+                [
+                  "$\\rho$ (or $R$)",
+                  "radius of curvature (radius of the best-fitting circle touching the curve at that point)"
+                ],
+                [
+                  "$y', y''$",
+                  "first and second derivatives evaluated at the target point"
+                ]
+              ],
+              "steps": [
+                "Compute both $y'$ and $y''$ and evaluate them at the given point $(x_0, y_0)$.",
+                "Plug into $[1 + (y')^2]^{3/2}$ (remember the **3/2** power—NOT 1/2 or 2!).",
+                "Divide $|y''|$ by that bracket for $\\kappa$, or flip it upside down for $\\rho$."
+              ],
+              "variations": [
+                "**At a horizontal vertex ($y' = 0$):** Simplifies instantly to $\\kappa = |y''|$ and $\\rho = 1 / |y''|$!",
+                "**Center of curvature $(h, k)$:** $h = x - \\frac{y'[1+(y')^2]}{y''}$ and $k = y + \\frac{1+(y')^2}{y''}$.",
+                "**Parametric form:** $\\kappa = \\frac{|x' y'' - y' x''|}{[(x')^2 + (y')^2]^{3/2}}$."
+              ],
+              "example": "For $y = x^2$ at $(1, 1)$: $y' = 2x = 2$ and $y'' = 2$. Curvature $\\kappa = \\frac{2}{(1 + 4)^{3/2}} = \\frac{2}{5\\sqrt{5}} = 0.1789$, and radius of curvature $\\rho = \\frac{5\\sqrt{5}}{2} = 5.590$.",
+              "trap": "Check the question carefully: **curvature $\\kappa$** has $|y''|$ on TOP, while **radius of curvature $\\rho$** has $|y''|$ on the BOTTOM!"
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Maxima, Minima, Classic Optimization & Related Rates",
+          "body": "Optimization asks for the **biggest** area/volume or **smallest** cost/surface area. Related rates links two changing quantities over time $t$ via the Chain Rule—and obeys one unbreakable rule: **differentiate BEFORE substituting instant numbers!**",
+          "formulas": [
+            {
+              "label": "Derivative Tests for Maxima, Minima & Inflection Points",
+              "eq": "\\begin{aligned} f'(c) = 0, \\; f''(c) < 0 &\\implies \\text{Local Maximum} \\\\ f'(c) = 0, \\; f''(c) > 0 &\\implies \\text{Local Minimum} \\end{aligned}",
+              "vars": [
+                [
+                  "$c$",
+                  "critical number where $f'(c) = 0$ (or $f'(c)$ is undefined)"
+                ],
+                [
+                  "$f''(c)$",
+                  "concavity test: `< 0` concave down (frown = peak/max), `> 0` concave up (smile = valley/min)"
+                ],
+                [
+                  "Inflection point",
+                  "point where $f''(x)$ actually **changes sign** (concave up $\\leftrightarrow$ concave down)"
+                ]
+              ],
+              "steps": [
+                "Write the target quantity as a function of a **single** variable using any constraint equation.",
+                "Differentiate and set $f'(x) = 0$ to find critical points.",
+                "Check $f''(c)$ (or sign change of $f'$) to confirm maximum vs. minimum, and check endpoints on closed intervals."
+              ],
+              "variations": [
+                "**First Derivative Test:** If $f'$ goes `+` to `-`, it is a **max**; `-` to `+`, it is a **min**; no sign change $\\implies$ neither!",
+                "**Inconclusive $f''(c) = 0$:** Does NOT automatically mean an inflection point—test $f''$ on both sides (e.g., $y = x^4$ has a minimum at $0$, not an inflection point!)."
+              ],
+              "example": "For $f(x) = x^3 - 3x$: $f'(x) = 3x^2 - 3 = 0 \\implies x = \\pm 1$; $f''(x) = 6x$. At $x = -1$, $f'' = -6 < 0 \\implies$ local max $(-1, 2)$; at $x = 1$, $f'' = +6 > 0 \\implies$ local min $(1, -2)$; at $x = 0$, $f''$ flips sign $\\implies$ inflection point $(0, 0)$.",
+              "trap": "Setting $f''(x) = 0$ ONLY gives a **candidate** inflection point—it is a real inflection point ONLY if $f''$ **changes sign** across it!"
+            },
+            {
+              "label": "Optimization Shortcut: Closed vs. Open-Top Cylinders",
+              "eq": "\\begin{aligned} \\text{Closed cylinder (min } S\\text{):} &\\quad h = 2r = D \\\\ \\text{Open-top cylinder (min } S\\text{):} &\\quad h = r \\end{aligned}",
+              "vars": [
+                [
+                  "$r, h, D$",
+                  "base radius, height, and diameter ($D = 2r$) of the cylindrical tank"
+                ],
+                [
+                  "$S, V$",
+                  "total surface area ($2\\pi r^2 + 2\\pi rh$ closed; $\\pi r^2 + 2\\pi rh$ open-top) for fixed volume $V = \\pi r^2 h$"
+                ]
+              ],
+              "steps": [
+                "Read carefully whether the tank has a **lid** (closed: 2 circular ends) or is **open at the top** (1 circular bottom).",
+                "For a **closed** tank of minimum surface area at fixed $V$: height equals diameter ($h = 2r$), so $r = (V / (2\\pi))^{1/3}$.",
+                "For an **open-top** tank of minimum surface area at fixed $V$: height equals radius ($h = r$), so $r = (V / \\pi)^{1/3}$!"
+              ],
+              "variations": [
+                "**Different material costs:** If bottom/top costs $c_b$ per $\\text{m}^2$ and wall costs $c_w$, total base cost equals half of wall cost at optimum (closed: $h/r = 2 c_b / c_w$; open: $h/r = c_b / c_w$).",
+                "**Max cylinder inside a cone (radius $R$, height $H$):** Optimal cylinder has $r = \\frac{2}{3}R$ and $h = \\frac{1}{3}H$ ($V_{\\text{cyl}} = \\frac{4}{9}V_{\\text{cone}}$).",
+                "**Max cylinder inside a sphere (radius $R$):** Optimal cylinder has $h = \\frac{2R}{\\sqrt{3}}$ and $r = R\\sqrt{2/3}$."
+              ],
+              "example": "For fixed volume $V = 16\\pi\\text{ m}^3$: a **closed** tank with minimum surface area has $h = 2r \\implies 2\\pi r^3 = 16\\pi \\implies r = 2\\text{ m}, h = 4\\text{ m}$ ($S = 24\\pi = 75.40\\text{ m}^2$). An **open-top** tank of the same volume has $h = r = 16^{1/3} = 2.52\\text{ m}$.",
+              "trap": "April 2025 Board Exam favorite! Do NOT confuse **open-top ($h = r$)** with **closed-top ($h = 2r$)**—the missing lid cuts the optimal height-to-radius ratio in half!"
+            },
+            {
+              "label": "Optimization Shortcuts: Economical Boat Speed & Inscribed Shapes",
+              "eq": "\\begin{aligned} \\text{Cost/hr} \\propto v^n &\\implies v_{\\text{opt}} = \\frac{n}{n - 1}\\,c \\\\ n = 3 &\\implies v_{\\text{opt}} = 1.5c \\\\ \\text{Max rect. in } \\triangle &\\implies A_{\\max} = \\frac{1}{2}A_{\\triangle} \\end{aligned}",
+              "vars": [
+                [
+                  "$v$",
+                  "boat's economical speed **in still water** moving upstream against current $c$"
+                ],
+                [
+                  "$c$",
+                  "river current speed (net upstream ground speed is $v - c$)"
+                ],
+                [
+                  "$n$",
+                  "power law of hourly fuel cost (standard REE problem uses cube law $n = 3$, giving $v = 1.5c$!)"
+                ]
+              ],
+              "steps": [
+                "For the upstream boat problem: total trip cost $= (\\text{cost/hr}) \\times \\frac{D}{v - c} = k D \\frac{v^n}{v - c}$.",
+                "Differentiate $\\frac{v^n}{v - c}$ and set to zero $\\implies n v^{n-1}(v - c) - v^n = 0 \\implies v = \\frac{n}{n-1}c$.",
+                "For an inscribed rectangle under a symmetric parabola $y = H - kx^2$, set width $= 2x$, maximize $A = 2x(H - kx^2)$."
+              ],
+              "variations": [
+                "**Strongest vs. Stiffest beam from a circular log (diameter $D$):** Strongest ($\\propto bh^2$) gives $h = \\sqrt{2}\\,b$; **Stiffest** ($\\propto bh^3$) gives $h = \\sqrt{3}\\,b$!",
+                "**Max rectangle in a circle/ellipse:** In a circle of radius $R$, it is a **square** ($s = R\\sqrt{2}$, $A = 2R^2$); in ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$, $A_{\\max} = 2ab$.",
+                "**Fixed perimeter rectangle:** Maximum area is always a **square** (or $L = 2W$ if one side is an existing wall/river!)."
+              ],
+              "example": "If a river flows at $c = 4\\text{ km/h}$ and hourly fuel cost is proportional to $v^3$, most economical still-water speed upstream is $v = 1.5(4) = 6.0\\text{ km/h}$ (net upstream speed $= 2\\text{ km/h}$). For a rectangle under $y = 12 - x^2$: $A = 2x(12 - x^2) \\implies A' = 24 - 6x^2 = 0 \\implies x = 2$, $A_{\\max} = 4(8) = 32$.",
+              "trap": "In the boat problem, check whether the prompt asks for speed **relative to still water** ($v = 1.5c$) or speed **relative to the shore** ($v - c = 0.5c$)! And for symmetric curves, don't forget the full rectangle width is **$2x$**, not $x$!"
+            },
+            {
+              "label": "Related Rates (Time-Rates Chain Rule)",
+              "eq": "\\begin{aligned} \\frac{dQ}{dt} &= \\frac{dQ}{dx}\\cdot\\frac{dx}{dt} \\\\ V_{\\text{cone}} &= \\frac{1}{3}\\pi r^2 h \\end{aligned}",
+              "vars": [
+                [
+                  "$dQ/dt$",
+                  "rate at which a quantity (volume, area, shadow, distance) changes over time $t$"
+                ],
+                [
+                  "$dx/dt$",
+                  "known rate of change of the driving variable (positive if growing, **negative** if shrinking!)"
+                ],
+                [
+                  "$r, h$",
+                  "radius and height—eliminate one using the given ratio BEFORE differentiating!"
+                ]
+              ],
+              "steps": [
+                "Draw a quick sketch and write ONE geometry equation linking the variables.",
+                "If a fixed proportion is given (like conical sand pile $h = r/3$ or similar triangles), substitute it FIRST to drop down to 1 variable.",
+                "**Differentiate both sides with respect to time $t$**, and ONLY THEN plug in the instant snapshot numbers!"
+              ],
+              "variations": [
+                "**Moving shadow (lamppost height $H$, person height $h$):** By similar triangles $\\frac{H}{x + s} = \\frac{h}{s} \\implies s = \\frac{h}{H - h}x$; tip of shadow moves at $\\frac{d(x+s)}{dt} = \\frac{H}{H - h}\\frac{dx}{dt}$!",
+                "**Sliding ladder (length $L$):** $x^2 + y^2 = L^2 \\implies x\\frac{dx}{dt} + y\\frac{dy}{dt} = 0$ (watch the negative sign on the falling end!).",
+                "**Expanding sphere/balloon:** $\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$ (notice $\\frac{dV}{dr}$ is literally the surface area $4\\pi r^2$!)."
+              ],
+              "example": "Sand pours at $18\\pi\\text{ cm}^3/\\text{s}$ into a conical pile where height is always $1/3$ of radius ($r = 3h$). Then $V = \\frac{1}{3}\\pi(3h)^2 h = 3\\pi h^3 \\implies \\frac{dV}{dt} = 9\\pi h^2 \\frac{dh}{dt}$. At $h = 2\\text{ cm}$: $\\frac{dh}{dt} = \\frac{18\\pi}{9\\pi(4)} = 0.5\\text{ cm/s}$.",
+              "trap": "NEVER plug the snapshot number (like $h = 2$) into the equation BEFORE differentiating—if you do, the derivative turns into zero!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc-int-tech",
+      "heading": "3. Integration Techniques & Wallis's Formula",
+      "lead": "Integration reverses differentiation. Recognizing the right technique in the first 10 seconds—substitution, parts, trig sub, partial fractions, or Wallis's shortcut—saves minutes per exam item.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Basic Integrals, u-Substitution & Integration by Parts",
+          "body": "Always check **basic forms** and **$u$-substitution** first before reaching for heavier tools. When integrating a product of two unrelated types (like $x e^x$ or $x \\ln x$), switch straight to **Integration by Parts** using the **LIATE** priority order.",
+          "formulas": [
+            {
+              "label": "Fundamental Theorem & Core Antiderivatives",
+              "eq": "\\begin{aligned} \\int_a^b f(x)\\,dx &= F(b) - F(a) \\\\ \\int u^n\\,du &= \\frac{u^{n+1}}{n+1} + C \\;\\; (n \\ne -1) \\\\ \\int \\frac{du}{u} &= \\ln|u| + C \\end{aligned}",
+              "vars": [
+                [
+                  "$F(x)$",
+                  "any antiderivative of $f(x)$ (meaning $F'(x) = f(x)$)"
+                ],
+                [
+                  "$a, b$",
+                  "lower and upper limits of a definite integral (no $+C$ needed)"
+                ],
+                [
+                  "$C$",
+                  "constant of integration (REQUIRED on indefinite integrals!)"
+                ]
+              ],
+              "steps": [
+                "Rewrite roots and bottom powers as fractional/negative exponents ($1/x^2 = x^{-2}$, $\\sqrt{x} = x^{1/2}$).",
+                "Integrate term by term using Power Rule (except $u^{-1} \\to \\ln|u|$!).",
+                "For definite integrals, plug in the **top** limit $b$ minus the **bottom** limit $a$."
+              ],
+              "variations": [
+                "**Exponential & log favorites:** $\\int e^u du = e^u + C$; $\\int a^u du = \\frac{a^u}{\\ln a} + C$; $\\int \\ln u\\,du = u\\ln u - u + C$.",
+                "**Trig favorites:** $\\int \\sin u\\,du = -\\cos u + C$; $\\int \\cos u\\,du = \\sin u + C$; $\\int \\tan u\\,du = \\ln|\\sec u| + C$; $\\int \\sec u\\,du = \\ln|\\sec u + \\tan u| + C$.",
+                "**Flipping limits:** $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$."
+              ],
+              "example": "Evaluate $\\int_1^3 \\left(3x^2 + \\frac{2}{x}\\right)dx = \\left[x^3 + 2\\ln|x|\\right]_1^3 = (27 + 2\\ln 3) - (1 + 0) = 26 + 2\\ln 3 = 28.197$.",
+              "trap": "Watch the sign of trig integrals! $\\int \\sin x\\,dx = -\\cos x$ (MINUS!) and $\\int \\cos x\\,dx = +\\sin x$ (PLUS!)—exact opposite signs from differentiation!"
+            },
+            {
+              "label": "u-Substitution & Inverse-Trig Integrals",
+              "eq": "\\begin{aligned} \\int \\frac{du}{\\sqrt{a^2 - u^2}} &= \\arcsin\\frac{u}{a} + C \\\\ \\int \\frac{du}{a^2 + u^2} &= \\frac{1}{a}\\arctan\\frac{u}{a} + C \\end{aligned}",
+              "vars": [
+                [
+                  "$u$",
+                  "chosen inner expression whose derivative $du$ already sits (up to a constant) inside the integral"
+                ],
+                [
+                  "$a$",
+                  "positive constant ($a > 0$, take the square root of the constant term $a^2$!)"
+                ]
+              ],
+              "steps": [
+                "Pick $u$ as the 'inside' piece (inside a power, root, exponent, or denominator) and compute $du = u'(x)\\,dx$.",
+                "Balance any missing constant multiplier (e.g., if $du = 2e^x dx$, pull out $1/2$).",
+                "For definite integrals, either **convert the limits** to $u$-values right away OR substitute $x$ back before plugging in $a$ and $b$."
+              ],
+              "variations": [
+                "**Inverse secant form:** $\\int \\frac{du}{u\\sqrt{u^2 - a^2}} = \\frac{1}{a}\\operatorname{arcsec}\\frac{|u|}{a} + C$.",
+                "**Excel classic pattern:** $\\int \\frac{e^x\\,dx}{\\sqrt{1 - 4e^{2x}}}$ sets $u = 2e^x, du = 2e^x dx \\implies \\frac{1}{2}\\arcsin(2e^x) + C$!",
+                "**Complete the square:** Turn $x^2 + 4x + 13$ into $(x + 2)^2 + 3^2$ to unlock $\\frac{1}{a}\\arctan(u/a)$."
+              ],
+              "example": "Evaluate $\\int_0^2 \\frac{dx}{4 + x^2}$: here $a = 2, u = x$, so $\\left[\\frac{1}{2}\\arctan\\frac{x}{2}\\right]_0^2 = \\frac{1}{2}(\\arctan 1 - \\arctan 0) = \\frac{1}{2}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{8} = 0.3927$.",
+              "trap": "Notice $\\arcsin(u/a)$ has **NO** $1/a$ factor out front, while $\\arctan(u/a)$ DOES have **$1/a$** out front!"
+            },
+            {
+              "label": "Integration by Parts (LIATE Priority Rule)",
+              "eq": "\\int u\\,dv = u v - \\int v\\,du",
+              "vars": [
+                [
+                  "$u$",
+                  "factor you **differentiate** (pick first in **LIATE**: Logs, Inverse trig, Algebraic, Trig, Exponential)"
+                ],
+                [
+                  "$dv$",
+                  "remaining factor you **integrate** (easy to integrate, like $e^x dx$ or $\\cos x\\,dx$)"
+                ]
+              ],
+              "steps": [
+                "Use **LIATE** to choose $u$ (the higher type on the list) and assign the rest to $dv$.",
+                "Differentiate $u$ to get $du$, and integrate $dv$ to get $v$.",
+                "Plug into $uv - \\int v\\,du$ (repeat—or use the Tabular Method—if a polynomial power remains)."
+              ],
+              "variations": [
+                "**Tabular (DI) shortcut:** When $u = x^n$ and $dv = e^{ax}$ or $\\sin(ax)$, differentiate $u$ down to $0$, integrate $dv$ alongside it, and multiply diagonally with alternating `+ - + -` signs!",
+                "**Boomerang (cyclic) trick:** For $\\int e^{ax}\\sin(bx)\\,dx$, apply parts twice until the original integral reappears on the right, then move it over and divide.",
+                "**Solo log/inverse trig:** For $\\int \\ln x\\,dx$, choose $u = \\ln x$ and $dv = 1\\,dx$!"
+              ],
+              "example": "Evaluate $\\int_0^1 x e^x\\,dx$: pick $u = x$ (Algebraic), $dv = e^x dx$ (Exponential), so $du = dx, v = e^x$. Result: $[x e^x - e^x]_0^1 = (e - e) - (0 - 1) = 1.0$.",
+              "trap": "Don't forget the minus sign in $uv - \\int v\\,du$—and when evaluating definite integrals, evaluate BOTH $uv$ and $\\int v\\,du$ between the limits $[a, b]$!"
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Trig Substitution, Partial Fractions & Wallis's Formula",
+          "body": "Three specialized engines clear the toughest board-exam integrals: **Trig Substitution** removes $\\sqrt{a^2 \\pm u^2}$ radicals, **Partial Fractions** splits rational fractions into simple logs, and **Wallis's Formula** evaluates $\\int_0^{\\pi/2}\\sin^m x\\cos^n x\\,dx$ in 5 seconds flat!",
+          "formulas": [
+            {
+              "label": "Trigonometric Substitution",
+              "eq": "\\begin{aligned} \\sqrt{a^2 - u^2} &\\to u = a\\sin\\theta \\quad (du = a\\cos\\theta\\,d\\theta) \\\\ \\sqrt{a^2 + u^2} &\\to u = a\\tan\\theta, \\quad \\sqrt{u^2 - a^2} \\to u = a\\sec\\theta \\end{aligned}",
+              "vars": [
+                [
+                  "$a$",
+                  "positive constant inside the radical (square root of $a^2$)"
+                ],
+                [
+                  "$\\theta$",
+                  "auxiliary triangle angle used to convert the radical into $a\\cos\\theta$, $a\\sec\\theta$, or $a\\tan\\theta$"
+                ]
+              ],
+              "steps": [
+                "Match the radical pattern to the right substitution (`a^2 - u^2` $\\to \\sin$, `a^2 + u^2` $\\to \\tan$, `u^2 - a^2` $\\to \\sec$).",
+                "Replace BOTH the radical AND **$du$** (never forget $du$!).",
+                "Integrate in $\\theta$, then either use transformed $\\theta$-limits (definite) or draw the right triangle to return to $u$ (indefinite)."
+              ],
+              "variations": [
+                "**Quarter-circle shortcut:** $\\int_0^a \\sqrt{a^2 - x^2}\\,dx$ is literally a quarter-circle of radius $a$, so its exact value is immediately $\\frac{\\pi a^2}{4}$!",
+                "**Pythagorean identities used:** $1 - \\sin^2\\theta = \\cos^2\\theta$, $1 + \\tan^2\\theta = \\sec^2\\theta$, $\\sec^2\\theta - 1 = \\tan^2\\theta$."
+              ],
+              "example": "Evaluate $\\int_0^3 \\sqrt{9 - x^2}\\,dx$: set $x = 3\\sin\\theta, dx = 3\\cos\\theta\\,d\\theta$, limits $\\theta = 0$ to $\\pi/2$. That becomes $\\int_0^{\\pi/2} 9\\cos^2\\theta\\,d\\theta = \\frac{9\\pi}{4} = 7.069$ (matching $\\frac{1}{4}\\pi(3^2)$!).",
+              "trap": "Forgetting to replace $dx$ with $a\\cos\\theta\\,d\\theta$ (or forgetting to update limits when switching from $x$ to $\\theta$) wrecks the answer!"
+            },
+            {
+              "label": "Partial Fractions Decomposition",
+              "eq": "\\frac{P(x)}{(x - r_1)(x - r_2)} = \\frac{A}{x - r_1} + \\frac{B}{x - r_2}",
+              "vars": [
+                [
+                  "$P(x)$",
+                  "numerator polynomial (degree MUST be strictly LESS than denominator degree first!)"
+                ],
+                [
+                  "$A, B$",
+                  "constants solved fastest by the **Heaviside cover-up trick** (plug in $x = r_1$ and $x = r_2$)"
+                ]
+              ],
+              "steps": [
+                "Check degrees: if top degree $\\ge$ bottom degree, do **long division** first!",
+                "Factor the denominator completely and write one fraction per factor.",
+                "Solve for $A, B, \\dots$ by plugging in roots (cover-up), then integrate each piece into $\\ln$ or $\\arctan$."
+              ],
+              "variations": [
+                "**Repeated linear factor $(x - r)^2$:** Needs BOTH $\\frac{A}{x - r} + \\frac{B}{(x - r)^2}$.",
+                "**Irreducible quadratic $(x^2 + k)$:** Numerator must be linear: $\\frac{Ax + B}{x^2 + k}$ (splits into $\\ln$ + $\\arctan$).",
+                "**Log-quotient shortcut:** $\\int \\frac{du}{u^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{u - a}{u + a}\\right| + C$."
+              ],
+              "example": "Evaluate $\\int_2^3 \\frac{2\\,dx}{x^2 - 1}$: split $\\frac{2}{(x-1)(x+1)} = \\frac{1}{x-1} - \\frac{1}{x+1}$. Integrating gives $\\left[\\ln\\frac{x-1}{x+1}\\right]_2^3 = \\ln\\frac{2}{4} - \\ln\\frac{1}{3} = \\ln\\frac{3}{2} = 0.4055$.",
+              "trap": "If top degree $\\ge$ bottom degree (improper fraction like $\\frac{x^2}{x^2 - 1}$), jumping straight to partial fractions without dividing first ALWAYS fails!"
+            },
+            {
+              "label": "Wallis's Formula (Exact Integral on [0, π/2])",
+              "eq": "\\begin{aligned} \\int_0^{\\pi/2} &\\sin^m x \\cos^n x\\,dx \\\\ &= \\frac{[(m-1)(m-3)\\cdots][(n-1)(n-3)\\cdots]}{(m+n)(m+n-2)\\cdots}\\cdot\\alpha \\end{aligned}",
+              "vars": [
+                [
+                  "$m, n$",
+                  "non-negative integer powers of $\\sin x$ and $\\cos x$ (stop each descending chain at `1` or `2`!)"
+                ],
+                [
+                  "$\\alpha$",
+                  "**$\\pi/2$** ONLY when **BOTH $m$ and $n$ are even** (including `0`); otherwise **$\\alpha = 1$**!"
+                ]
+              ],
+              "steps": [
+                "Confirm the limits are exact **$0$ to $\\pi/2$** (rescale or use symmetry first if limits are $0$ to $\\pi$ or $0$ to $2\\pi$!).",
+                "Build the top from $(m-1)(m-3)\\cdots$ and $(n-1)(n-3)\\cdots$ stepping down by `2` until hitting `1` or `2` (use `1` if power is `0` or `1`).",
+                "Build the bottom from $(m+n)(m+n-2)\\cdots$ stepping down by `2`, then multiply by $\\alpha = \\pi/2$ (both even) or $\\alpha = 1$ (at least one odd)."
+              ],
+              "variations": [
+                "**Single trig power ($n = 0$):** $\\int_0^{\\pi/2} \\sin^m x\\,dx$ uses just $[(m-1)(m-3)\\cdots]/[m(m-2)\\cdots] \\cdot \\alpha$ ($\\alpha = \\pi/2$ if $m$ even, `1` if $m$ odd).",
+                "**Interval $[0, \\pi]$:** For $\\sin^m x$, symmetric so multiply $[0, \\pi/2]$ by **`2`**; for $\\cos^n x$ with **odd** $n$, positive & negative halves cancel to **`0`**!",
+                "**Substitution $\\theta = kx$:** If integrating $\\sin^m(2x)$ from $0$ to $\\pi/4$, let $u = 2x$ so limits become $[0, \\pi/2]$ with factor $1/2$!"
+              ],
+              "example": "Both even: $\\int_0^{\\pi/2}\\sin^4 x\\cos^2 x\\,dx = \\frac{(3\\cdot 1)(1)}{6\\cdot 4\\cdot 2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{32} = 0.0982$. One odd: $\\int_0^{\\pi/2}\\sin^3 x\\cos^2 x\\,dx = \\frac{(2)(1)}{5\\cdot 3\\cdot 1}\\cdot 1 = \\frac{2}{15} = 0.1333$.",
+              "trap": "The #1 Wallis error: multiplying by $\\pi/2$ when one exponent is **odd** (only even-even gets $\\pi/2$!), OR forgetting that $0$ counts as an **even** integer!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc-int-apps",
+      "heading": "4. Areas, Volumes of Revolution & Pappus's Theorems",
+      "lead": "Slicing a 2D shape into thin rectangles and spinning it around an axis builds 3D volumes—or skip integrals completely using Pappus's two centroid theorems!",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Area Between Curves, Disk/Washer & Cylindrical Shells",
+          "body": "Always pick the strip direction that keeps a single top/bottom (or right/left) boundary from start to finish. When revolving that strip: **perpendicular to axis $\\to$ Disk/Washer**; **parallel to axis $\\to$ Cylindrical Shell**.",
+          "formulas": [
+            {
+              "label": "Area Between Two Curves",
+              "eq": "\\begin{aligned} A &= \\int_a^b \\left(y_{\\text{top}} - y_{\\text{bot}}\\right)dx \\\\ &= \\int_c^d \\left(x_{\\text{right}} - x_{\\text{left}}\\right)dy \\end{aligned}",
+              "vars": [
+                [
+                  "$y_{\\text{top}}, y_{\\text{bot}}$",
+                  "upper and lower curve heights for vertical strips ($dx$)"
+                ],
+                [
+                  "$x_{\\text{right}}, x_{\\text{left}}$",
+                  "rightmost and leftmost curve edges for horizontal strips ($dy$)"
+                ],
+                [
+                  "$a, b$ (or $c, d$)",
+                  "intersection coordinates found by setting the two curves equal"
+                ]
+              ],
+              "steps": [
+                "Set the two curve equations equal to locate the crossing limits $a$ and $b$.",
+                "Test one midpoint $x$ between $a$ and $b$ to verify which curve is strictly on TOP (or RIGHT).",
+                "Integrate `(top - bottom) dx` or `(right - left) dy`—area MUST come out positive!"
+              ],
+              "variations": [
+                "**Parabola-line shortcut (Archimedes):** Area enclosed between $y = ax^2 + bx + c$ and a line crossing at $x_1, x_2$ is ALWAYS $\\frac{|a|}{6}(x_2 - x_1)^3$!",
+                "**Power-curve spandrel $y = kx^n$ on $[0, b]$ (height $h$):** Area $= \\frac{bh}{n + 1}$ (e.g., under $y = x^2$ is $\\frac{1}{3}bh$!)."
+              ],
+              "example": "Area between $y = 4x - x^2$ and $y = x$: intersections at $4x - x^2 = x \\implies x = 0, 3$. Since $4x - x^2 \\ge x$ on $[0, 3]$, $A = \\int_0^3 (3x - x^2)\\,dx = \\left[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\right]_0^3 = 13.5 - 9 = 4.5$.",
+              "trap": "If two curves cross in the middle of $[a, b]$, split the integral at the crossing point—otherwise negative and positive areas cancel each other out!"
+            },
+            {
+              "label": "Volume of Revolution: Disk & Washer (Ring) Methods",
+              "eq": "V = \\pi \\int_a^b \\left([R(x)]^2 - [r(x)]^2\\right)dx",
+              "vars": [
+                [
+                  "$R(x)$",
+                  "outer radius: perpendicular distance from the **axis of rotation** to the FAR edge"
+                ],
+                [
+                  "$r(x)$",
+                  "inner radius: distance from the axis to the NEAR edge (`0` for a solid Disk with no hole!)"
+                ],
+                [
+                  "$dx$",
+                  "strip thickness (strip is **perpendicular** to the axis of rotation)"
+                ]
+              ],
+              "steps": [
+                "Draw a strip **perpendicular** to the rotation axis (vertical $dx$ for horizontal axes like $x$-axis or $y = k$).",
+                "Measure outer radius $R$ and inner radius $r$ straight from the **axis of rotation** (e.g., from $y = k$, radius is $|y - k|$!).",
+                "Square EACH radius separately (`R^2 - r^2`), integrate, and multiply by $\\pi$."
+              ],
+              "variations": [
+                "**Vertical axis of rotation ($y$-axis or $x = c$):** Use horizontal strips ($dy$) with $R(y)$ and $r(y)$ measured horizontally from $x = c$.",
+                "**Solid Disk ($r = 0$):** Collapses to $V = \\pi \\int_a^b [R(x)]^2\\,dx$."
+              ],
+              "example": "Revolve the region between $y = \\sqrt{x}$ (top) and $y = x$ (bottom) on $[0, 1]$ about the $x$-axis: $V = \\pi \\int_0^1 [(\\sqrt{x})^2 - x^2]\\,dx = \\pi\\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{\\pi}{6} = 0.5236$.",
+              "trap": "NEVER write $\\pi \\int (R - r)^2\\,dx$! A washer's area is outer disk minus inner hole: **$\\pi(R^2 - r^2)$**, NOT $\\pi(R - r)^2$!"
+            },
+            {
+              "label": "Volume of Revolution: Cylindrical Shell Method",
+              "eq": "V = 2\\pi \\int_a^b r_{\\text{shell}} \\, h_{\\text{shell}}\\,dx",
+              "vars": [
+                [
+                  "$r_{\\text{shell}}$",
+                  "perpendicular distance from the strip to the axis of rotation (for $y$-axis, $r = x$; for $x = c$, $r = |x - c|$)"
+                ],
+                [
+                  "$h_{\\text{shell}}$",
+                  "length (height) of the strip parallel to the axis ($y_{\\text{top}} - y_{\\text{bot}}$)"
+                ],
+                [
+                  "$2\\pi r h\\,dx$",
+                  "volume of one thin hollow tin-can wall (circumference $\\times$ height $\\times$ thickness)"
+                ]
+              ],
+              "steps": [
+                "Draw a strip **parallel** to the rotation axis (vertical $dx$ for vertical axes like $y$-axis or $x = c$).",
+                "Write shell radius $r$ (distance from axis to strip) and shell height $h$ (length of strip).",
+                "Integrate $2\\pi \\int r\\,h\\,dx$ across the strip's range."
+              ],
+              "variations": [
+                "**Horizontal axis ($x$-axis or $y = k$):** Use horizontal strips ($dy$): $V = 2\\pi \\int_c^d r(y)\\,h(y)\\,dy$.",
+                "**Why Shell beats Washer:** Revolving $y = 2x - x^2$ around the $y$-axis is trivial in Shells (1 line!) without having to invert the quadratic for $x(y)$!"
+              ],
+              "example": "Revolve $y = 2x - x^2$ ($0 \\le x \\le 2$) about the $y$-axis: shell radius $r = x$, height $h = 2x - x^2$. $V = 2\\pi \\int_0^2 x(2x - x^2)\\,dx = 2\\pi\\left[\\frac{2}{3}x^3 - \\frac{1}{4}x^4\\right]_0^2 = \\frac{8\\pi}{3} = 8.378$.",
+              "trap": "Shell method carries **$2\\pi$** (circumference of a cylinder) with $r$ to the FIRST power—Disk/Washer carries **$\\pi$** with $R^2$!"
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Pappus's First & Second Theorems (Board-Exam Super-Shortcuts)",
+          "body": "Whenever you already know a curve's length $L$ or a region's area $A$ and its centroid location (like circles, triangles, rectangles, or semicircles), **Pappus's Theorems** give exact revolved surface areas and volumes in ONE multiplication—zero integration!",
+          "formulas": [
+            {
+              "label": "Pappus's First Theorem (Surface Area of Revolution)",
+              "eq": "S = 2\\pi \\bar{r}\\, L",
+              "vars": [
+                [
+                  "$S$",
+                  "surface area generated by revolving a plane curve about a non-intersecting external axis"
+                ],
+                [
+                  "$\\bar{r}$",
+                  "perpendicular distance traveled by the **centroid of the curve** from the rotation axis ($2\\pi\\bar{r}$ = centroid path!)"
+                ],
+                [
+                  "$L$",
+                  "total arc length of the generating curve"
+                ]
+              ],
+              "steps": [
+                "Confirm the rotation axis does **NOT** cut through the curve (touching at an endpoint is fine).",
+                "Find the curve's length $L$ and the perpendicular distance $\\bar{r}$ from its centroid to the axis.",
+                "Multiply $2\\pi \\bar{r} L$."
+              ],
+              "variations": [
+                "**Torus (donut) surface area:** Revolving a circle of radius $a$ centered distance $R$ from an axis ($R \\ge a$) gives $S = (2\\pi R)(2\\pi a) = 4\\pi^2 R a$!",
+                "**Semicircular arc centroid:** Lies $\\frac{2r}{\\pi}$ from the diameter (check: revolving it around the diameter gives sphere area $2\\pi(\\frac{2r}{\\pi})(\\pi r) = 4\\pi r^2$!)."
+              ],
+              "example": "Revolve the slanted edge of a right triangle (radius $r = 3$, height $h = 4$, slant length $L = 5$) about the vertical axis to form a cone. Its midpoint sits at $\\bar{r} = 3/2 = 1.5$, so $S = 2\\pi(1.5)(5) = 15\\pi = 47.12$ (matching $\\pi r \\ell$!).",
+              "trap": "Pappus's First Theorem uses the centroid of the **WIRE/ARC** ($L$), NOT the filled 2D area—e.g., for a semicircle, wire centroid is $\\frac{2r}{\\pi}$ while filled-area centroid is $\\frac{4r}{3\\pi}$!"
+            },
+            {
+              "label": "Pappus's Second Theorem (Volume of Revolution)",
+              "eq": "V = 2\\pi \\bar{r}\\, A",
+              "vars": [
+                [
+                  "$V$",
+                  "solid volume generated by revolving a flat 2D area about a non-crossing axis in its plane"
+                ],
+                [
+                  "$\\bar{r}$",
+                  "perpendicular distance from the **area's centroid** to the rotation axis"
+                ],
+                [
+                  "$A$",
+                  "area of the flat 2D region being revolved"
+                ]
+              ],
+              "steps": [
+                "Confirm the rotation axis does **NOT** slice through the interior of the 2D region.",
+                "Compute area $A$ and centroid distance $\\bar{r}$ (use point-to-line distance $\\frac{|Ax_c+By_c+C|}{\\sqrt{A^2+B^2}}$ for slanted axes!).",
+                "Multiply $V = 2\\pi \\bar{r} A$."
+              ],
+              "variations": [
+                "**Torus volume (April 2025 Board Q11!):** Circle of radius $a$ centered at distance $d$ from a line ($d \\ge a$): $V = (2\\pi d)(\\pi a^2) = 2\\pi^2 a^2 d$!",
+                "**Reverse-solving centroid $\\bar{r}$:** If you already know $V$ and $A$, Pappus immediately yields $\\bar{r} = \\frac{V}{2\\pi A}$ (e.g., semicircle rotated gives sphere $\\frac{4}{3}\\pi r^3 \\implies \\bar{r} = \\frac{4r}{3\\pi}$!)."
+              ],
+              "example": "Revolve the circle $(x - 5)^2 + (y - 2)^2 = 4$ (center $(5, 2)$, radius $a = 2$, area $A = 4\\pi$) about the $y$-axis ($x = 0$). Centroid distance $\\bar{r} = 5$, so $V = 2\\pi(5)(4\\pi) = 40\\pi^2 = 394.78\\text{ cu. units}$.",
+              "trap": "If the axis cuts right THROUGH the region, Pappus double-counts overlapping halves—never apply Pappus to an axis passing inside the shape!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc-arc-cent-moi",
+      "heading": "5. Arc Length, Surface Area, Centroids & Moments of Inertia",
+      "lead": "These final four integral applications tie Calculus directly to Statics, Mechanics of Materials, and Dynamics.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Arc Length & Direct Surface Area of Revolution",
+          "body": "Think of a curved wire as thousands of tiny right-triangle hypotenuses $ds = \\sqrt{dx^2 + dy^2} = \\sqrt{1 + (y')^2}\\,dx$. Adding them up gives **arc length $L$**; spinning each tiny $ds$ around an axis gives **surface area $S$**.",
+          "formulas": [
+            {
+              "label": "Arc Length of a Plane Curve",
+              "eq": "\\begin{aligned} L &= \\int_a^b \\sqrt{1 + \\left(\\frac{dy}{dx}\\right)^2}\\,dx \\\\ &= \\int_c^d \\sqrt{1 + \\left(\\frac{dx}{dy}\\right)^2}\\,dy \\end{aligned}",
+              "vars": [
+                [
+                  "$L$",
+                  "exact length of the curve between $x = a$ and $x = b$"
+                ],
+                [
+                  "$dy/dx$",
+                  "first derivative of $y$ with respect to $x$ (compute carefully and simplify $1 + (y')^2$ before integrating!)"
+                ]
+              ],
+              "steps": [
+                "Differentiate $y(x)$ to find $y'$.",
+                "Square $y'$, add `1`, and simplify inside the square root (board problems often turn $1 + (y')^2$ into a clean perfect square!).",
+                "Integrate $\\sqrt{1 + (y')^2}$ from $a$ to $b$."
+              ],
+              "variations": [
+                "**Parametric arc length:** $L = \\int_{t_1}^{t_2} \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\,dt$.",
+                "**Polar arc length:** $L = \\int_{\\theta_1}^{\\theta_2} \\sqrt{r^2 + (dr/d\\theta)^2}\\,d\\theta$.",
+                "**Calculator check:** Type `∫(√(1 + (y')^2), a, b)` directly on your scientific calculator!"
+              ],
+              "example": "Find the arc length of $y = \\frac{2}{3}x^{3/2}$ from $x = 0$ to $x = 3$: $y' = x^{1/2} \\implies 1 + (y')^2 = 1 + x$. Then $L = \\int_0^3 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_0^3 = \\frac{2}{3}(8 - 1) = \\frac{14}{3} = 4.667$.",
+              "trap": "Don't forget the **`1 +`** inside the square root—integrating $\\sqrt{(y')^2} = y'$ only measures vertical rise $\\Delta y$, NOT arc length!"
+            },
+            {
+              "label": "Surface Area of Revolution (Direct Integral)",
+              "eq": "S = 2\\pi \\int_a^b r(x)\\sqrt{1 + \\left(\\frac{dy}{dx}\\right)^2}\\,dx",
+              "vars": [
+                [
+                  "$S$",
+                  "curved lateral surface area swept out when the curve spins $360^\\circ$"
+                ],
+                [
+                  "$r(x)$",
+                  "perpendicular radius from the curve point to the axis ($r = y$ around $x$-axis; $r = x$ around $y$-axis)"
+                ],
+                [
+                  "$\\sqrt{1 + (y')^2}\\,dx$",
+                  "tiny arc-length element $ds$"
+                ]
+              ],
+              "steps": [
+                "Compute $ds = \\sqrt{1 + (y')^2}\\,dx$ (same square root as arc length!).",
+                "Identify the rotation radius $r$: around $x$-axis use $r = y(x)$; around $y$-axis use $r = x$.",
+                "Evaluate $2\\pi \\int_a^b r\\,ds$."
+              ],
+              "variations": [
+                "**About $x$-axis:** $S = 2\\pi \\int_a^b y\\sqrt{1 + (y')^2}\\,dx$.",
+                "**About $y$-axis:** $S = 2\\pi \\int_a^b x\\sqrt{1 + (y')^2}\\,dx$ (or switch to $dy$ if easier)."
+              ],
+              "example": "Revolve line $y = 2x$ from $x = 0$ to $x = 2$ about the $x$-axis: $y' = 2 \\implies ds = \\sqrt{5}\\,dx$. Surface area $S = 2\\pi \\int_0^2 (2x)\\sqrt{5}\\,dx = 2\\pi\\sqrt{5}\\,[x^2]_0^2 = 8\\sqrt{5}\\,\\pi = 56.20$.",
+              "trap": "Never replace $ds = \\sqrt{1 + (y')^2}\\,dx$ with plain $dx$—that ignores the slope of the wall and underestimates slanted surfaces!"
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Centroids (x̄, ȳ) & Moments of Inertia (Ix, Iy)",
+          "body": "The **centroid $(\\bar{x}, \\bar{y})$** is the exact geometric balance point of a flat cutout (first moment divided by area). The **moment of inertia ($I_x, I_y$)** weights every tiny area slice by the **square** of its distance from the axis—measuring resistance to bending or twisting.",
+          "formulas": [
+            {
+              "label": "Centroid of a Plane Area (First Moments)",
+              "eq": "\\begin{aligned} \\bar{x} &= \\frac{M_y}{A} = \\frac{1}{A}\\int_a^b x\\,dA \\\\ \\bar{y} &= \\frac{M_x}{A} = \\frac{1}{A}\\int_a^b y_c\\,dA \\end{aligned}",
+              "vars": [
+                [
+                  "$(\\bar{x}, \\bar{y})$",
+                  "balance-point coordinates of the 2D area $A$"
+                ],
+                [
+                  "$dA$",
+                  "area of one vertical strip: $(y_{\\text{top}} - y_{\\text{bot}})\\,dx$"
+                ],
+                [
+                  "$y_c$",
+                  "vertical **midpoint** of the strip: $\\frac{1}{2}(y_{\\text{top}} + y_{\\text{bot}})$ (equals $y/2$ when bottom is $x$-axis!)"
+                ]
+              ],
+              "steps": [
+                "First compute total area $A = \\int_a^b (y_{\\text{top}} - y_{\\text{bot}})\\,dx$.",
+                "Compute moment about $y$-axis $M_y = \\int x\\,dA$ and divide by $A$ for $\\bar{x}$.",
+                "Compute moment about $x$-axis $M_x = \\int \\frac{1}{2}(y_{\\text{top}}^2 - y_{\\text{bot}}^2)\\,dx$ and divide by $A$ for $\\bar{y}$."
+              ],
+              "variations": [
+                "**Moment about a shifted line $x = c$:** Use lever arm $|x - c|$ inside $\\int |x - c|\\,dA$!",
+                "**Parabolic spandrel shortcut ($y = kx^n$ on $[0, b]$, height $h$):** $\\bar{x} = \\frac{n+1}{n+2}b$ and $\\bar{y} = \\frac{n+1}{4n+2}h$!",
+                "**Symmetry shortcut:** If a region is symmetric across a line, the centroid MUST lie directly on that symmetry line!"
+              ],
+              "example": "Area under $y = x^2$ on $[0, 3]$: $A = \\int_0^3 x^2\\,dx = 9$. Then $\\bar{x} = \\frac{1}{9}\\int_0^3 x(x^2)\\,dx = \\frac{81/4}{9} = 2.25$, and $\\bar{y} = \\frac{1}{9}\\int_0^3 \\frac{1}{2}(x^2)^2\\,dx = \\frac{243/10}{9} = 2.70$.",
+              "trap": "Notice the classic swap: **$M_y$** (distance $x$ from the $y$-axis) gives **$\\bar{x}$**, while **$M_x$** (distance $y$ from the $x$-axis) gives **$\\bar{y}$**! And for vertical strips, the strip's center height is **$y/2$**, NOT $y$!"
+            },
+            {
+              "label": "Moments of Inertia (Ix, Iy) & Radius of Gyration",
+              "eq": "\\begin{aligned} I_x &= \\frac{1}{3}\\int_a^b \\left(y_{\\text{top}}^3 - y_{\\text{bot}}^3\\right)dx \\\\ I_y &= \\int_a^b x^2\\,dA, \\quad k = \\sqrt{\\frac{I}{A}} \\end{aligned}",
+              "vars": [
+                [
+                  "$I_x, I_y$",
+                  "second moments of area (units $\\text{m}^4$ or $\\text{cm}^4$) about the $x$- and $y$-axes"
+                ],
+                [
+                  "$k_x, k_y$",
+                  "radius of gyration: distance where the entire area could be concentrated to give the exact same $I$"
+                ],
+                [
+                  "$dA$",
+                  "vertical strip $(y_{\\text{top}} - y_{\\text{bot}})\\,dx$ (note the $\\frac{1}{3}y^3$ comes from a rectangle's base inertia $\\frac{1}{3}bh^3$!)"
+                ]
+              ],
+              "steps": [
+                "For **$I_y$** with vertical strips ($dx$), every point on the strip sits at distance $x$ from the $y$-axis, so simply integrate $\\int x^2(y_{\\text{top}} - y_{\\text{bot}})\\,dx$.",
+                "For **$I_x$** with vertical strips ($dx$), each thin rectangle has height $y$ and width $dx$, giving $dI_x = \\frac{1}{3}y^3\\,dx$ (or switch to horizontal strips $\\int y^2\\,dA$!).",
+                "Divide by total area $A$ and take the square root to get radius of gyration $k = \\sqrt{I/A}$."
+              ],
+              "variations": [
+                "**Polar moment of inertia:** $J_O = I_x + I_y$ (perpendicular-axis theorem!).",
+                "**Parallel-axis theorem:** $I = \\bar{I} + A d^2$ shifts inertia from the centroidal axis by distance $d$ (centroidal $\\bar{I}$ is ALWAYS the minimum!).",
+                "**Standard shapes:** Rectangle about base $\\frac{1}{3}bh^3$ (centroid $\\frac{1}{12}bh^3$); circle about diameter $\\frac{\\pi}{4}r^4$."
+              ],
+              "example": "First-quadrant area under $y = 4 - x^2$ ($0 \\le x \\le 2$): $A = \\frac{16}{3}$. About the $y$-axis: $I_y = \\int_0^2 x^2(4 - x^2)\\,dx = \\left[\\frac{4}{3}x^3 - \\frac{1}{5}x^5\\right]_0^2 = \\frac{64}{15} = 4.267$, and $k_y = \\sqrt{\\frac{64/15}{16/3}} = \\sqrt{0.8} = 0.894$.",
+              "trap": "With vertical strips ($dx$), $dI_x$ is **$\\frac{1}{3}y^3\\,dx$** (from $\\frac{1}{3}bh^3$), NOT $y^2(y\\,dx) = y^3\\,dx$—missing the $\\frac{1}{3}$ triples the true answer!"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Quick Strategy Picker: Choosing the Fastest Calculus Tool",
+          "headers": [
+            "Problem Clue",
+            "Best Method / Formula",
+            "Why It Wins"
+          ],
+          "rows": [
+            [
+              "Limit gives $0/0$ or $\\infty/\\infty$",
+              "**L'Hôpital's Rule** ($f'/g'$)",
+              "Eliminates messy factoring or trig identities in 1–2 quick derivatives."
+            ],
+            [
+              "$\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx$",
+              "**Wallis's Formula**",
+              "10-second arithmetic product; remember $\\alpha = \\pi/2$ ONLY if both $m, n$ are even."
+            ],
+            [
+              "Revolve a circle/triangle about a line",
+              "**Pappus's Theorems** ($2\\pi\\bar{r}A$ or $2\\pi\\bar{r}L$)",
+              "Zero integration—just multiply centroid travel circumference by area or length."
+            ],
+            [
+              "Revolve $y = f(x)$ around $y$-axis (or $x=c$)",
+              "**Cylindrical Shells** ($2\\pi\\int r\\,h\\,dx$)",
+              "Keeps everything in $dx$ without inverting $y = f(x)$ into $x = g(y)$."
+            ],
+            [
+              "Variable to variable power ($x^x, x^{\\sin x}$)",
+              "**Logarithmic Differentiation** ($\\ln y$)",
+              "Brings the exponent down so Product Rule finishes the derivative cleanly."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep-cuts",
+      "heading": "6. Deep-Cut Terms, Shortcuts & April 2025 Board Traps",
+      "lead": "These 12 high-yield Calculus insights explain the exact traps from Excel Review handouts and recent PRC REE Math Board Exams.",
+      "blocks": [
+        {
+          "type": "deepcuts",
+          "title": "12 High-Yield Math 06–07 Concepts & Board-Exam Traps",
+          "items": [
+            {
+              "term": "Open-Top Cylinder (h = r) vs. Closed Cylinder (h = 2r)",
+              "tag": "Apr 2025 Board",
+              "meaning": "To minimize total sheet metal for a fixed cylindrical volume $V = \\pi r^2 h$: a **closed** can (two lids: $S = 2\\pi r^2 + 2\\pi rh$) is optimal when **$h = 2r = D$** (square side profile), whereas an **open-top** tank (only one bottom: $S = \\pi r^2 + 2\\pi rh$) is optimal when **$h = r$** (height equals radius!).",
+              "application": "Featured directly on the April 2025 REE Math Board Exam (Q10): open-top storage tanks, cooling-tower basins, and open drums waste less steel when built wider and shallower ($h = r$) than sealed pressurized drums ($h = 2r$).",
+              "twist": "Never auto-pilot $h = D$! Always underline the words **open at the top** ($h = r$) versus **closed** ($h = 2r$) before writing your equation."
+            },
+            {
+              "term": "Economical Boat Speed Upstream (v = 1.5c)",
+              "tag": "Apr 2025 Board ×2",
+              "meaning": "When hourly fuel cost is proportional to the **cube** of still-water speed ($k v^3$) and a boat heads upstream against a steady current $c$ (net progress $v - c$), minimizing total trip cost $C \\propto \\frac{v^3}{v - c}$ ALWAYS yields **$v = \\frac{3}{2}c = 1.5c$**—completely independent of the trip distance $D$ or fuel price $k$!",
+              "application": "Appeared **twice** on the April 2025 REE Math Board Exam (Q14 & Q15) with different current speeds—and generalizes to $v = \\frac{n}{n-1}c$ for any $v^n$ drag/fuel power law.",
+              "twist": "Watch what the question asks: speed **in still water** is $1.5c$, while actual ground speed **relative to the riverbank** is $v - c = 0.5c$!"
+            },
+            {
+              "term": "Related Rates Golden Rule: Differentiate First, Plug In After",
+              "tag": "Apr 2025 Board",
+              "meaning": "In every time-rates problem (like sand pouring into a cone with $h = r/3$, featured in April 2025 Q28), fixed geometric ratios stay constant throughout motion so you substitute them BEFORE differentiating—while instantaneous measurements (like 'when $h = 4\\text{ m}$') change over time and MUST be plugged in ONLY AFTER differentiating with respect to $t$.",
+              "application": "Tracks how fast a transformer oil tank level rises, how fast a shadow tip sweeps across a yard, or how fast current changes in an inductor.",
+              "twist": "Read the proportion direction carefully! '$h = \\frac{1}{3}r$' means $r = 3h$ (so $V = 3\\pi h^3$), whereas '$r = \\frac{1}{3}h$' means $V = \\frac{1}{27}\\pi h^3$—swapping them puts your answer off by **$81\\times$**!"
+            },
+            {
+              "term": "L'Hôpital's Rule Trap: Indeterminate Forms Only",
+              "tag": "Limit Trap",
+              "meaning": "L'Hôpital's Rule ($\\lim f/g = \\lim f'/g'$) is mathematically valid **ONLY** when direct substitution produces **$0/0$** or **$\\infty/\\infty$**. It differentiates numerator and denominator **independently**—never using the Quotient Rule.",
+              "application": "Saves huge time evaluating transfer-function DC gains and damped-oscillation limits as $t \\to \\infty$ or $s \\to 0$.",
+              "twist": "If you blindly apply L'Hôpital to a normal limit like $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1}$ (which is simply $2/2 = 1$), differentiating top and bottom gives $2x/1 = 2$—completely WRONG!"
+            },
+            {
+              "term": "Curvature (κ) vs. Radius of Curvature (ρ = 1/κ)",
+              "tag": "Curve Geometry",
+              "meaning": "**Curvature $\\kappa$** measures tightness of turning: a straight line never bends ($\\kappa = 0$, infinite radius $\\rho = \\infty$), while a tight circle of small radius $R$ bends sharply ($\\kappa = 1/R$, constant $\\rho = R$). At any **inflection point**, $y'' = 0$, so curvature momentarily drops to **$\\kappa = 0$**!",
+              "application": "Highway transition curves (spirals) and railway tracks gradually ramp curvature $\\kappa$ from $0$ to $1/R$ so passengers do not feel a sudden sideways jerk ($a_n = v^2 / \\rho = \\kappa v^2$).",
+              "twist": "Notice the exponent in the denominator is **$3/2$** ($[1 + (y')^2]^{3/2}$), NOT $1/2$—and always verify whether the question asks for $\\kappa$ or its reciprocal $\\rho$!"
+            },
+            {
+              "term": "Critical Point vs. Inflection Point (f'' = 0 Is Not Enough!)",
+              "tag": "Derivative Trap",
+              "meaning": "A **local extremum** occurs where $f'$ changes sign; an **inflection point** occurs ONLY where **$f''$ actually changes sign** (concavity flips from up to down or vice versa). Merely having $f''(c) = 0$ does NOT guarantee an inflection point!",
+              "application": "Analyzing power-transfer curves or thermal-runaway points where the slope stops accelerating and begins slowing down.",
+              "twist": "Classic counterexample: for $f(x) = x^4$, $f'(0) = 0$ AND $f''(0) = 0$, yet $f''(x) = 12x^2 > 0$ on BOTH sides of $0$—so $(0, 0)$ is a **local minimum**, NOT an inflection point!"
+            },
+            {
+              "term": "Wallis's Formula: The Even-Even α = π/2 Rule",
+              "tag": "Integration Shortcut",
+              "meaning": "John Wallis's formula evaluates $\\int_0^{\\pi/2}\\sin^m x\\cos^n x\\,dx$ using descending double factorials times a final factor $\\alpha$. That factor is **$\\alpha = \\pi/2$ ONLY when BOTH $m$ and $n$ are even** (remember `0` is even!); if EITHER exponent is odd, **$\\alpha = 1$**.",
+              "application": "Instantly computes RMS values, AC average power integrals, and Fourier harmonics of sine/cosine powers without slogging through repeated half-angle identities.",
+              "twist": "Always check the integration limits FIRST! Wallis requires exact **$[0, \\pi/2]$**. On $[0, \\pi]$, even powers double ($2\\times$), while odd powers of $\\cos x$ cancel cleanly to **$0$**!"
+            },
+            {
+              "term": "Disk/Washer vs. Cylindrical Shell: Strip Orientation Rule",
+              "tag": "Volume Choice",
+              "meaning": "Match your rectangular strip to the axis of revolution: a strip **perpendicular** to the axis sweeps out a flat **Disk/Washer** ($\\pi\\int(R^2 - r^2)$), while a strip **parallel** to the axis sweeps out a hollow **Cylindrical Shell** ($2\\pi\\int r\\,h$).",
+              "application": "Both methods always give the exact same volume for the same solid, so picking the orientation that keeps one clean function avoids splitting integrals or solving messy roots.",
+              "twist": "Never use $(R - r)^2$ for a washer (always $R^2 - r^2$!), and remember when revolving around a shifted line like $x = 3$ (April 2025 Q12), radius is distance to $x = 3$ (i.e., $3 - x$), NOT $x$!"
+            },
+            {
+              "term": "Pappus's Theorems & the Non-Crossing Axis Condition",
+              "tag": "Apr 2025 Board",
+              "meaning": "**Pappus's First Theorem** ($S = 2\\pi\\bar{r}L$) and **Second Theorem** ($V = 2\\pi\\bar{r}A$) turn revolved surface areas and volumes into single multiplications using the distance $\\bar{r}$ from the centroid to the axis—provided the axis lies completely **outside** (or just tangent to) the curve or region.",
+              "application": "Solves April 2025 Q11 (revolving $x^2 + y^2 + 6x + 4y + 12 = 0$ about a line) in under 15 seconds: complete the square for center $(-3, -2)$ and $r = 1$, find point-to-line distance $\\bar{r}$, and multiply $2\\pi\\bar{r}(\\pi r^2)$!",
+              "twist": "Two classic slips: (1) applying Pappus when the axis cuts **through** the shape's interior (invalid!), and (2) using the **diameter** instead of radius when computing $A = \\pi r^2$."
+            },
+            {
+              "term": "Strongest Beam (y = √2 x) vs. Stiffest Beam (y = √3 x)",
+              "tag": "Excel Diff Calc 04",
+              "meaning": "When cutting a rectangular timber beam of width $x$ and depth $y$ from a circular log of diameter $D$ ($x^2 + y^2 = D^2$): **bending strength** is proportional to $x y^2$, maximized at **$y = \\sqrt{2}\\,x$**; **stiffness** (resistance to sagging) is proportional to $x y^3$, maximized at **$y = \\sqrt{3}\\,x$**; and **cross-sectional area** ($xy$) is maximized by a **square** ($y = x$).",
+              "application": "Directly featured in Excel's `Notes - Differential Calculus 04` and structural timber/mechanical design.",
+              "twist": "Keep the three powers straight: Area $xy^1 \\to y = \\sqrt{1}\\,x$; Strength $xy^2 \\to y = \\sqrt{2}\\,x$; Stiffness $xy^3 \\to y = \\sqrt{3}\\,x$! Notice the exponent literally sits inside the square root!"
+            },
+            {
+              "term": "Improper Integrals & the p-Integral Convergence Test",
+              "tag": "Convergence Trap",
+              "meaning": "An integral is **improper** if either a limit is $\\pm\\infty$ OR the integrand blows up to $\\infty$ at a vertical asymptote inside $[a, b]$. For the tail $\\int_1^\\infty \\frac{dx}{x^p}$, it **converges** (finite area) iff **$p > 1$** and diverges for $p \\le 1$. Near zero, $\\int_0^1 \\frac{dx}{x^p}$ flips: it converges iff **$p < 1$**!",
+              "application": "Decides whether total energy of a decaying electrical pulse ($\\int_0^\\infty v^2(t)\\,dt$) or a Laplace transform integral stays finite.",
+              "twist": "Watch hidden vertical asymptotes inside finite limits! For example, $\\int_{-1}^{1} \\frac{dx}{x^2}$ looks finite at first glance, yet blows up at $x = 0$ and **diverges** to $+\\infty$—blindly plugging $[-1/x]_{-1}^1 = -2$ gives a nonsensical negative area!"
+            },
+            {
+              "term": "Parabolic Spandrel Shortcut (Area & Centroid of y = kxⁿ)",
+              "tag": "Centroid Speedhack",
+              "meaning": "For the region beneath $y = kx^n$ from $x = 0$ to $x = b$ (height $h = kb^n$): Area $= \\frac{bh}{n + 1}$, horizontal centroid **$\\bar{x} = \\frac{n + 1}{n + 2}b$**, and vertical centroid **$\\bar{y} = \\frac{n + 1}{4n + 2}h$**. For a standard parabola ($n = 2$): $A = \\frac{1}{3}bh$, $\\bar{x} = \\frac{3}{4}b$, $\\bar{y} = \\frac{3}{10}h$!",
+              "application": "Checks any Calculus centroid or Statics distributed-load problem (triangle $n=1$: $A=\\frac{1}{2}bh, \\bar{x}=\\frac{2}{3}b, \\bar{y}=\\frac{1}{3}h$; parabola $n=2$: $\\bar{x}=\\frac{3}{4}b, \\bar{y}=\\frac{3}{10}h$) in 5 seconds flat!",
+              "twist": "Make sure the vertex sits at the **origin** $(0, 0)$ and you are measuring the **spandrel** (curved tail under $y = kx^n$), NOT the complementary upper parabolic segment (whose area is $\\frac{2}{3}bh$ and $\\bar{x} = \\frac{3}{8}b$ from the vertex)!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+});

@@ -1,0 +1,16 @@
+# Optional Wrangler configuration for CLI deployments & local `wrangler pages dev`.
+#
+# IMPORTANT FOR CLOUDFLARE DASHBOARD GIT INTEGRATION:
+# Leave this file named `wrangler.example.toml` if you bind D1 through the
+# Cloudflare Pages Dashboard UI (Settings -> Bindings -> Add -> D1 Database -> DB).
+# Only copy this file to `wrangler.toml` after filling in your real `database_id`
+# from `npx wrangler d1 create ree-mastery-db`.
+
+name = "ree-mastery-studio"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ree-mastery-db"
+database_id = "PASTE-YOUR-D1-DATABASE-ID-HERE"
