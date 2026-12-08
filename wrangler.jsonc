@@ -1,0 +1,23 @@
+{
+  "name": "ree-studio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ree-mastery-db",
+      "database_id": "785cd221-2966-481e-98ba-2ae79cf9c531"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

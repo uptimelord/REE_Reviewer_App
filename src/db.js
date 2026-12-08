@@ -1,5 +1,4 @@
-// Shared Cloudflare D1 (SQLite) helpers for REE Mastery Studio Pages Functions.
-// Placed in functions/_shared/ so Cloudflare Pages bundles it without exposing it as a route.
+// Shared Cloudflare D1 (SQLite) helpers for REE Mastery Studio Worker.
 
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS profiles (

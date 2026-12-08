@@ -1,11 +1,12 @@
 {
   "name": "ree-mastery-studio",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Offline-first & Cloudflare Pages + D1 (SQLite) synced REE Board Exam Reviewer",
+  "description": "Offline-first & Cloudflare Workers Static Assets + D1 (SQLite) synced REE Board Exam Reviewer",
   "scripts": {
-    "dev": "npx wrangler pages dev . --d1=DB=ree-mastery-db",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
     "db:init:local": "npx wrangler d1 execute ree-mastery-db --local --file=migrations/0001_init.sql",
     "db:init:remote": "npx wrangler d1 execute ree-mastery-db --remote --file=migrations/0001_init.sql"
   }

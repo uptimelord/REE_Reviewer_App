@@ -1,0 +1,17 @@
+# Exclude server source, migrations, git metadata, and config from public static assets
+.git/
+.gitignore
+.assetsignore
+.wrangler/
+.dev.vars
+node_modules/
+src/
+migrations/
+package.json
+package-lock.json
+wrangler.jsonc
+wrangler.toml
+README.md
+*.sqlite
+*.sqlite3
+*.db

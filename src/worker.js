@@ -6,10 +6,48 @@ import {
   mergeQuestionMaps,
   mergeSessions,
   runChunkedBatch,
-} from "../_shared/db.js";
+} from "./db.js";
 
-const MAX_BODY_BYTES = 1_500_000; // 1.5 MB safety cap
+const MAX_BODY_BYTES = 1_500_000;
 const MAX_CUSTOM_PACKS = 20;
+
+async function handleHealth(env) {
+  const dbBound = Boolean(env && env.DB && typeof env.DB.prepare === "function");
+  const accessCodeRequired = Boolean(env && env.ACCESS_CODE);
+
+  if (!dbBound) {
+    return jsonResponse({
+      ok: true,
+      mode: "cloudflare-workers-static",
+      dbBound: false,
+      accessCodeRequired,
+      message: "Attach a D1 SQLite database binding named DB to enable cross-device sync.",
+    });
+  }
+
+  try {
+    await ensureSchema(env.DB);
+    await env.DB.prepare("SELECT 1 AS alive").first();
+    return jsonResponse({
+      ok: true,
+      mode: "cloudflare-d1-sqlite",
+      dbBound: true,
+      accessCodeRequired,
+    });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "d1_health_error", message: String(err?.message || err) }));
+    return jsonResponse(
+      {
+        ok: false,
+        mode: "cloudflare-d1-sqlite",
+        dbBound: true,
+        accessCodeRequired,
+        error: "Could not reach the D1 SQLite database.",
+      },
+      503
+    );
+  }
+}
 
 async function readProfileState(db, profileId) {
   const [qRes, sRes, pRes] = await Promise.all([
@@ -74,9 +112,7 @@ async function readProfileState(db, profileId) {
   return { progress: { questions, sessions }, customPacks };
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+async function handleSync(request, env) {
   if (!env || !env.DB) {
     return jsonResponse(
       { ok: false, error: "Cloudflare D1 database binding 'DB' is not configured yet." },
@@ -84,7 +120,6 @@ export async function onRequestPost(context) {
     );
   }
 
-  // Optional single-user gate if ACCESS_CODE is set as a Cloudflare Pages Secret
   const requiredCode = env.ACCESS_CODE ? String(env.ACCESS_CODE) : "";
   const providedKey = String(request.headers.get("X-Sync-Key") || "").trim();
   const providedAccess = String(request.headers.get("X-Access-Code") || "").trim();
@@ -161,7 +196,6 @@ export async function onRequestPost(context) {
     const mergedQuestions = mergeQuestionMaps(serverState.progress.questions, clientQuestions);
     const mergedSessions = mergeSessions(serverState.progress.sessions, clientSessions, 100);
 
-    // Determine only rows that actually changed so D1 writes stay tiny & free-tier friendly
     const writeStmts = [];
 
     for (const [qId, rec] of Object.entries(mergedQuestions)) {
@@ -229,7 +263,6 @@ export async function onRequestPost(context) {
       }
     }
 
-    // Merge custom uploaded packs
     const mergedPackMap = new Map();
     for (const p of serverState.customPacks) {
       if (p && p.id) mergedPackMap.set(String(p.id), p);
@@ -272,10 +305,32 @@ export async function onRequestPost(context) {
       syncedAt: now,
     });
   } catch (err) {
-    console.error("D1 sync error:", err);
+    console.error(JSON.stringify({ event: "d1_sync_error", message: String(err?.message || err) }));
     return jsonResponse(
       { ok: false, error: "Cloud sync failed on the server. Your local progress is still safe." },
       500
     );
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/health") {
+      if (request.method === "GET") return handleHealth(env);
+      return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname === "/api/sync") {
+      if (request.method === "POST") return handleSync(request, env);
+      return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Not found", { status: 404 });
+  },
+};

@@ -3965,7 +3965,7 @@
       pill.classList.add("is-warn");
       pillLbl.textContent = "Setup DB";
       statusEl.textContent =
-        "Cloudflare Pages is live, but no D1 SQLite database is attached yet. In Cloudflare Pages Settings -> Bindings, add a D1 database with variable name DB.";
+        "Cloudflare Worker is live, but no D1 SQLite database is attached yet. Add your D1 database binding named DB in wrangler.jsonc and push.";
       connectBtn.disabled = true;
       nowBtn.hidden = true;
       discBtn.hidden = true;
