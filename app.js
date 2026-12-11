@@ -567,6 +567,30 @@
     return node.code ? `${node.code}: ${node.label}` : node.label;
   }
 
+  function getUnseenQuestions(questions) {
+    const seen = new Set();
+    const out = [];
+    for (const q of questions || []) {
+      if (seen.has(q.id)) continue;
+      seen.add(q.id);
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) out.push(q);
+    }
+    return out;
+  }
+
+  function unseenNodePack(node, unseenQs) {
+    const subject = node.path.length > 1
+      ? node.path.slice(0, -1).join(" › ")
+      : (SUBJECT_FULL[node.label] || node.label);
+    return scopePack(
+      `${nodeKey(node)}::unseen`,
+      `${nodeTitle(node)} — Unseen`,
+      subject,
+      unseenQs
+    );
+  }
+
   function nodePack(node) {
     const subject = node.path.length > 1
       ? node.path.slice(0, -1).join(" › ")
@@ -729,10 +753,21 @@
     const actions = document.getElementById("study-actions");
     actions.replaceChildren();
     if (!isRoot && st.total > 0) {
-      actions.append(
-        makeButton("Practice", "btn btn-primary", () => startSession(nodePack(node), "tutor")),
-        makeButton("Timed exam", "btn btn-secondary", () => startSession(nodePack(node), "exam"))
-      );
+      const unseen = getUnseenQuestions(node.questions);
+      if (unseen.length > 0 && unseen.length < st.total) {
+        actions.append(
+          makeButton(`Practice unseen (${unseen.length})`, "btn btn-primary", () =>
+            startSession(unseenNodePack(node, unseen), "tutor")
+          ),
+          makeButton("Practice all", "btn btn-secondary", () => startSession(nodePack(node), "tutor")),
+          makeButton("Timed exam", "btn btn-secondary", () => startSession(nodePack(node), "exam"))
+        );
+      } else {
+        actions.append(
+          makeButton("Practice", "btn btn-primary", () => startSession(nodePack(node), "tutor")),
+          makeButton("Timed exam", "btn btn-secondary", () => startSession(nodePack(node), "exam"))
+        );
+      }
       const matchingGuideId = TOPIC_GUIDE_MAP[node.label];
       if (matchingGuideId && state.guides.some((g) => g.id === matchingGuideId)) {
         const readLink = document.createElement("a");
@@ -1059,22 +1094,134 @@
     );
   }
 
+  const DAY_MS = 86_400_000;
+
+  function spacedIntervalDays(rec) {
+    const wins = Math.max(1, Number(rec?.correct) || 1);
+    if (wins >= 4) return 14;
+    if (wins === 3) return 7;
+    if (wins === 2) return 3;
+    return 1;
+  }
+
+  function getDueReviewSummary(root, nowMs = Date.now()) {
+    const all = root.questions || [];
+    const seen = new Set();
+    const dueMissed = [];
+    const dueMastered = [];
+    let nextDueAtMs = Infinity;
+    let attemptedCount = 0;
+
+    for (const q of all) {
+      if (seen.has(q.id)) continue;
+      seen.add(q.id);
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) continue;
+      attemptedCount++;
+
+      if (rec.lastCorrect === false) {
+        const acc = rec.correct / Math.max(1, rec.attempts);
+        const lastMs = Date.parse(rec.lastSeen) || 0;
+        dueMissed.push({ q, acc, lastMs });
+      } else {
+        const lastMs = Date.parse(rec.lastSeen) || 0;
+        const intervalMs = spacedIntervalDays(rec) * DAY_MS;
+        const dueAtMs = lastMs + intervalMs;
+        if (nowMs >= dueAtMs) {
+          dueMastered.push({ q, overdueMs: nowMs - dueAtMs });
+        } else if (dueAtMs < nextDueAtMs) {
+          nextDueAtMs = dueAtMs;
+        }
+      }
+    }
+
+    dueMissed.sort((a, b) => (a.acc !== b.acc ? a.acc - b.acc : a.lastMs - b.lastMs));
+    dueMastered.sort((a, b) => b.overdueMs - a.overdueMs);
+
+    const ordered = [
+      ...dueMissed.map((x) => x.q),
+      ...dueMastered.map((x) => x.q)
+    ];
+
+    return {
+      totalDue: ordered.length,
+      missedDueCount: dueMissed.length,
+      masteredDueCount: dueMastered.length,
+      attemptedCount,
+      nextDueAtMs: Number.isFinite(nextDueAtMs) ? nextDueAtMs : null,
+      questions: ordered
+    };
+  }
+
+  function formatUntilDue(nextDueAtMs, nowMs = Date.now()) {
+    if (!nextDueAtMs) return "";
+    const diffMs = Math.max(60_000, nextDueAtMs - nowMs);
+    const hours = Math.round(diffMs / 3_600_000);
+    if (hours < 24) return `${Math.max(1, hours)}h`;
+    const days = Math.round(diffMs / DAY_MS);
+    return `${days}d`;
+  }
+
+  function dueReviewPack(root, maxItems = 25) {
+    const summary = getDueReviewSummary(root);
+    const selected = summary.questions.slice(0, maxItems);
+    const note =
+      summary.totalDue > selected.length
+        ? `Spaced repetition (1d → 3d → 7d → 14d) · ${selected.length} most urgent of ${summary.totalDue} due`
+        : "Spaced repetition (1d → 3d → 7d → 14d)";
+    return scopePack(
+      "spaced_due_review",
+      `Due for Review (${selected.length})`,
+      note,
+      selected,
+      Math.max(10, Math.round(selected.length * 1.75))
+    );
+  }
+
   function timedMockPack(root, subjectKey, shortLabel, maxItems = 100) {
     const subjNode = root.children.get(subjectKey);
     const pool = subjNode ? subjNode.questions : [];
     const seen = new Set();
-    const unique = [];
+    const unseen = [];
+    const missed = [];
+    const mastered = [];
+
     for (const q of pool) {
       if (seen.has(q.id)) continue;
       seen.add(q.id);
-      unique.push(q);
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) {
+        unseen.push(q);
+      } else if (rec.lastCorrect === false) {
+        missed.push(q);
+      } else {
+        mastered.push({ q, lastMs: Date.parse(rec.lastSeen) || 0, rand: Math.random() });
+      }
     }
-    const count = Math.min(maxItems, unique.length);
-    const sampled = shuffleArray(unique).slice(0, count);
+
+    const totalUnique = unseen.length + missed.length + mastered.length;
+    const count = Math.min(maxItems, totalUnique);
+
+    mastered.sort((a, b) => (a.lastMs !== b.lastMs ? a.lastMs - b.lastMs : a.rand - b.rand));
+
+    const picked = [
+      ...shuffleArray(unseen),
+      ...shuffleArray(missed),
+      ...mastered.map((x) => x.q)
+    ].slice(0, count);
+
+    const unseenUsed = Math.min(unseen.length, count);
+    const sampled = shuffleArray(picked);
+    const subjLabel = SUBJECT_FULL[subjectKey] || subjectKey;
+    const subtitle =
+      unseenUsed === count
+        ? `${subjLabel} · All ${count} unseen`
+        : `${subjLabel} · ${unseenUsed} unseen, ${count - unseenUsed} review`;
+
     return scopePack(
       `top1_mock_${shortLabel.toLowerCase()}_${count}`,
       `Mock: ${shortLabel} ${count} (PRC Timed Board)`,
-      SUBJECT_FULL[subjectKey] || subjectKey,
+      subtitle,
       sampled,
       240
     );
@@ -1083,6 +1230,7 @@
   function buildBoardReadinessCard(root) {
     const data = computeBoardReadiness(root);
     const missed = getMissedQuestions();
+    const dueSummary = getDueReviewSummary(root);
 
     const card = document.createElement("article");
     card.className = "readiness-card";
@@ -1253,6 +1401,19 @@
     });
     weakBtn.disabled = root.questions.length === 0;
 
+    const dueLabel =
+      dueSummary.totalDue > 0
+        ? `Due for Review (${dueSummary.totalDue})`
+        : dueSummary.nextDueAtMs
+          ? `0 due · next in ${formatUntilDue(dueSummary.nextDueAtMs)}`
+          : "Due for Review (0)";
+    const dueBtn = makeButton(dueLabel, "btn btn-secondary btn-sm", () => {
+      if (dueSummary.totalDue === 0) return;
+      startSession(dueReviewPack(root, 25), "tutor", { forceView: "paper" });
+    });
+    dueBtn.disabled = dueSummary.totalDue === 0;
+    dueBtn.title = "Spaced repetition (1d → 3d → 7d → 14d): missed items + mastered items ready to refresh";
+
     const missedBtn = makeButton(
       missed.length > 0 ? `Drill Missed (${missed.length})` : "No missed items yet",
       "btn btn-secondary btn-sm",
@@ -1263,7 +1424,7 @@
     );
     missedBtn.disabled = missed.length === 0;
 
-    drillsRow.append(weakBtn, missedBtn);
+    drillsRow.append(weakBtn, dueBtn, missedBtn);
     if (missed.length > 0) {
       drillsRow.appendChild(makeButton("Copy report", "btn btn-ghost btn-sm", () => copyWeakSpotReport()));
     }
@@ -1275,18 +1436,20 @@
 
     const mocksLabel = document.createElement("span");
     mocksLabel.className = "readiness-mocks-label";
-    mocksLabel.textContent = "100-Item Timed Mock · 240 min";
+    mocksLabel.textContent = "100-Item Timed Mock · 240 min · Unseen first";
 
     const mockBtns = document.createElement("div");
     mockBtns.className = "readiness-mock-btns";
     for (const s of data.subjects) {
       const capCount = Math.min(100, s.total);
+      const unseenCount = s.node ? getUnseenQuestions(s.node.questions).length : 0;
       const label = capCount > 0 ? `Mock: ${s.short} ${capCount}` : `Mock: ${s.short} 100`;
       const btn = makeButton(label, "btn btn-secondary btn-sm", () => {
         if (s.total === 0) return;
         startSession(timedMockPack(root, s.key, s.short, 100), "exam", { forceView: "paper" });
       });
       btn.disabled = s.total === 0;
+      btn.title = `Unseen first: ${unseenCount} fresh ${s.short} question${unseenCount === 1 ? "" : "s"} remaining`;
       mockBtns.appendChild(btn);
     }
     mocksWrap.append(mocksLabel, mockBtns);
@@ -1573,7 +1736,15 @@
     if (inlineSections) {
       for (const section of kids) {
         const st = nodeStats(section.questions);
-        const practiceBtn = makeButton("Practice section", "btn btn-ghost btn-sm", () => startSession(nodePack(section), "tutor"));
+        const secUnseen = getUnseenQuestions(section.questions);
+        const practiceBtn =
+          secUnseen.length > 0 && secUnseen.length < st.total
+            ? makeButton(`Practice unseen (${secUnseen.length})`, "btn btn-ghost btn-sm", () =>
+                startSession(unseenNodePack(section, secUnseen), "tutor")
+              )
+            : makeButton("Practice section", "btn btn-ghost btn-sm", () =>
+                startSession(nodePack(section), "tutor")
+              );
         body.appendChild(listLabel(section.label, `${plural(st.total, "question")} · ${st.mastered}/${st.total}`, practiceBtn));
         const list = rowList();
         for (const leaf of sortedChildren(section)) list.appendChild(buildLeafRow(leaf));
