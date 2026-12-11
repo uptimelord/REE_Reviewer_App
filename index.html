@@ -12,7 +12,7 @@
   </script>
   <title>REE Mastery Studio</title>
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261208d">
+  <link rel="stylesheet" href="styles.css?v=20261211b">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -112,7 +112,8 @@
                 <button type="button" class="view-switch-btn" data-arena-view="card" aria-pressed="false">Cards</button>
               </div>
               <div class="timer-pill" id="arena-timer" aria-live="off">00:00</div>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-timer">Pause</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-timer" aria-pressed="false">Pause</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-timer" title="Reset timer without clearing your answers">Reset</button>
               <button type="button" class="btn btn-primary btn-sm" id="btn-submit-exam" hidden>Submit</button>
               <button type="button" class="btn btn-primary btn-sm" id="btn-view-results" hidden>Results</button>
             </div>
@@ -471,6 +472,6 @@
   <script src="study_guides/guide_math01_05_alg_trig_geom.js"></script>
   <script src="study_guides/guide_math06_07_calculus.js"></script>
   <script src="study_guides/guide_math08_10_de_adv_disc.js"></script>
-  <script src="app.js?v=20261211a"></script>
+  <script src="app.js?v=20261211b"></script>
 </body>
 </html>

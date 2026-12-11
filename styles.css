@@ -2931,6 +2931,12 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   font-size: 0.88rem;
 }
 
+.timer-pill.is-paused {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 38%, transparent);
+}
+
 .progress-track {
   height: 3px;
 }

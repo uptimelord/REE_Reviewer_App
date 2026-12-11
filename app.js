@@ -1598,6 +1598,7 @@
           elapsedSec: Number(sess.durationSec) || 0,
           timerId: null,
           paused: true,
+          autoPaused: false,
           submitted: true,
           paperBuilt: false,
           paperPage: 0,
@@ -1610,7 +1611,8 @@
         document.getElementById("arena-pack-title").textContent = packObj.title;
         document.getElementById("btn-submit-exam").hidden = true;
         document.getElementById("btn-view-results").hidden = false;
-        document.getElementById("btn-toggle-timer").textContent = "Pause";
+        document.getElementById("btn-toggle-timer").hidden = true;
+        document.getElementById("btn-reset-timer").hidden = true;
         updateTimerDisplay();
 
         resetPaper();
@@ -2432,6 +2434,7 @@
       elapsedSec: 0,
       limitSec: mode === "exam" ? (pack.recommendedMinutes || 35) * 60 : null,
       paused: false,
+      autoPaused: false,
       submitted: false,
       timerId: null,
       view: forceView || getPreferredView(mode),
@@ -2447,7 +2450,9 @@
     document.getElementById("arena-pack-title").textContent = pack.title;
     document.getElementById("btn-submit-exam").hidden = mode !== "exam";
     document.getElementById("btn-view-results").hidden = true;
-    document.getElementById("btn-toggle-timer").textContent = "Pause";
+    document.getElementById("btn-toggle-timer").hidden = false;
+    document.getElementById("btn-reset-timer").hidden = false;
+    setSessionPaused(false);
 
     resetPaper();
     startTimer();
@@ -2488,15 +2493,51 @@
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
+  function setSessionPaused(paused, opts) {
+    const s = state.session;
+    if (!s || s.submitted) return;
+    s.paused = Boolean(paused);
+    s.autoPaused = Boolean(paused && opts && opts.auto);
+    const btn = document.getElementById("btn-toggle-timer");
+    if (btn) {
+      btn.textContent = s.paused ? "Resume" : "Pause";
+      btn.setAttribute("aria-pressed", String(s.paused));
+    }
+    updateTimerDisplay();
+  }
+
+  function resetSessionTimer() {
+    const s = state.session;
+    if (!s || s.submitted) return;
+    s.elapsedSec = 0;
+    s.paused = false;
+    s.autoPaused = false;
+    const btn = document.getElementById("btn-toggle-timer");
+    if (btn) {
+      btn.textContent = "Pause";
+      btn.setAttribute("aria-pressed", "false");
+    }
+    updateTimerDisplay();
+    showToast(
+      s.mode === "exam" && s.limitSec
+        ? `Exam timer reset to ${formatTime(s.limitSec)} — your answers are still kept.`
+        : "Timer reset to 00:00 — your answers are still kept."
+    );
+  }
+
   function updateTimerDisplay() {
     if (!state.session) return;
     const el = document.getElementById("arena-timer");
+    const isPaused = Boolean(state.session.paused && !state.session.submitted);
+    let label;
     if (state.session.mode === "exam" && state.session.limitSec) {
       const rem = state.session.limitSec - state.session.elapsedSec;
-      el.textContent = rem >= 0 ? `Left ${formatTime(rem)}` : `Over +${formatTime(-rem)}`;
+      label = rem >= 0 ? `Left ${formatTime(rem)}` : `Over +${formatTime(-rem)}`;
     } else {
-      el.textContent = formatTime(state.session.elapsedSec);
+      label = formatTime(state.session.elapsedSec);
     }
+    el.textContent = isPaused ? `Paused · ${label}` : label;
+    el.classList.toggle("is-paused", isPaused);
   }
 
   function renderCurrentQuestion() {
@@ -2692,9 +2733,14 @@
     }
 
     s.submitted = true;
+    s.paused = true;
+    s.autoPaused = false;
     stopTimer();
     document.getElementById("btn-submit-exam").hidden = true;
     document.getElementById("btn-view-results").hidden = false;
+    document.getElementById("btn-toggle-timer").hidden = true;
+    document.getElementById("btn-reset-timer").hidden = true;
+    updateTimerDisplay();
 
     const correctCount = s.questions.filter((q, i) => s.answers[i] === q.answerIndex).length;
     const total = s.questions.length;
@@ -3817,10 +3863,30 @@
       state.session.flagged[state.session.index] = !state.session.flagged[state.session.index];
       renderCurrentQuestion();
     });
-    document.getElementById("btn-toggle-timer").addEventListener("click", (e) => {
-      if (!state.session) return;
-      state.session.paused = !state.session.paused;
-      e.target.textContent = state.session.paused ? "Resume" : "Pause";
+    document.getElementById("btn-toggle-timer").addEventListener("click", () => {
+      if (!state.session || state.session.submitted) return;
+      setSessionPaused(!state.session.paused, { auto: false });
+    });
+    document.getElementById("btn-reset-timer").addEventListener("click", resetSessionTimer);
+
+    // Auto-pause active exam/drill timer whenever the user leaves the tab or locks screen
+    document.addEventListener("visibilitychange", () => {
+      const s = state.session;
+      if (!s || s.submitted) return;
+      const arenaActive = document.getElementById("view-practice").classList.contains("is-active");
+      if (!arenaActive) return;
+
+      if (document.hidden) {
+        if (!s.paused) setSessionPaused(true, { auto: true });
+      } else if (s.paused && s.autoPaused) {
+        showToast("Timer auto-paused while you were away — click Resume when ready.");
+      }
+    });
+    window.addEventListener("pagehide", () => {
+      const s = state.session;
+      if (s && !s.submitted && !s.paused) {
+        setSessionPaused(true, { auto: true });
+      }
     });
 
     // Summary actions
