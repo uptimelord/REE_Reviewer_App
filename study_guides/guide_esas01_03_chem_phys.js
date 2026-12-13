@@ -3,12 +3,12 @@ window.REE_STUDY_GUIDES.push({
   "id": "esas-01-03",
   "subject": "ESAS",
   "code": "ESAS 01–03",
-  "title": "Chemistry, Physics 1 & Physics 2 Refresher",
-  "subtitle": "Plain-English guide to gases, solutions, electrochemistry, fuels, motion, elasticity, gravity, waves, sound, mirrors, lenses, lighting, and 14 deep-cut exam facts—plus Physics Notes typo fixes.",
-  "examTag": "Weekly Exam 5 · Sat, Dec 12",
-  "readMinutes": 30,
+  "title": "Chemistry, Electrochemistry, Renewable Energy & Physics",
+  "subtitle": "Gas laws, solutions, pH, electrolysis, batteries, solar PV, photosynthesis, dimensional analysis, mechanics, waves, sound, and optics.",
+  "examTag": "PRC BEE Res. 40, s. 2024 · ESAS 01–03",
+  "readMinutes": 26,
   "practiceHash": "#/ESAS/Chemistry",
-  "intro": "Weekly Exam 5 reaches back into Chemistry (ESAS 01), Mechanics (ESAS 02), and Waves & Optics (ESAS 03). Every single formula is presented on its own card with plain-English symbol definitions, general solving steps, common exam twists, and a worked numerical example—starting with the two printed typos you must fix in Excel's Physics Notes.",
+  "intro": "Aligned with **PRC BEE Res. No. 40, s. 2024** (Chemistry 5% + Physics 15% of ESAS): covers gases, solutions, pH, electrochemistry, **batteries, solar cells, energy storage, and photosynthesis**, plus **dimensional/unit analysis**, kinematics, gravity, SHM, waves, sound, and optics.",
   "sections": [
     {
       "id": "phys-errata",
@@ -66,7 +66,10 @@ window.REE_STUDY_GUIDES.push({
                 "**STP (Standard Temperature & Pressure):** Always means $0^\\circ\\text{C}$ ($273.15\\text{ K}$) and $1\\text{ atm}$."
               ],
               "example": "A tank gauge reads $30.0\\text{ psig}$ at $27.0^\\circ\\text{C}$: $P_{\\text{abs}} = 30.0 + 14.7 =$ **`44.7 psia`**, and $T = 27.0 + 273.15 =$ **`300.15 K`**.",
-              "trap": "NEVER plug raw $^\\circ\\text{C}$ or raw `psig` directly into a gas law—doubling $20^\\circ\\text{C}$ to $40^\\circ\\text{C}$ does NOT double the pressure!"
+              "trap": "NEVER plug raw $^\\circ\\text{C}$ or raw `psig` directly into a gas law—doubling $20^\\circ\\text{C}$ to $40^\\circ\\text{C}$ does NOT double the pressure!",
+              "problem": "A compressed-air tank gauge reads **$30.0\\text{ psig}$** at **$27.0^\\circ\\text{C}$**. Convert both to absolute units ($\\text{psia}$ and $\\text{K}$) before using the Ideal Gas Law.",
+              "answer": "**$44.7\\text{ psia}$** and **$300.15\\text{ K}$**.",
+              "walkthrough": "Add atmospheric pressure ($14.7\\text{ psi}$) to gauge pressure: $30.0 + 14.7 = 44.7\\text{ psia}$. Add $273.15$ to Celsius: $27.0 + 273.15 = 300.15\\text{ K}$."
             },
             {
               "label": "Ideal Gas Law",
@@ -103,7 +106,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fast STP shortcut:** At $0^\\circ\\text{C}$ and $1\\text{ atm}$, simply multiply moles by $22.414\\text{ L/mol}$ to get volume instantly.",
                 "**Dalton's Partial Pressures:** For a gas mixture in one tank, total pressure equals the sum of individual pressures ($P_{\\text{tot}} = P_A + P_B + \\dots$)."
               ],
-              "example": "Find the volume of $n = 2.0\\text{ mol}$ of ideal gas at STP ($P = 1.0\\text{ atm}$, $T = 273.15\\text{ K}$): $V = (2.0 \\times 0.08206 \\times 273.15) / 1.0 =$ **`44.83 L`**."
+              "example": "Find the volume of $n = 2.0\\text{ mol}$ of ideal gas at STP ($P = 1.0\\text{ atm}$, $T = 273.15\\text{ K}$): $V = (2.0 \\times 0.08206 \\times 273.15) / 1.0 =$ **`44.83 L`**.",
+              "problem": "Find the volume occupied by **$2.0\\text{ mol}$** of an ideal gas at STP ($P = 1.0\\text{ atm}$, $T = 273.15\\text{ K}$, $R = 0.08206\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$).",
+              "answer": "**$44.83\\text{ L}$**.",
+              "walkthrough": "Solve $V = nRT/P = (2.0)(0.08206)(273.15)/1.0 = 44.83\\text{ L}$ ($22.41\\text{ L/mol}$ at STP)."
             },
             {
               "label": "Combined Gas Law (Sealed Tank, Constant Moles)",
@@ -133,7 +139,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Gay-Lussac's Law (constant $V$, rigid tank):** $P_1 / T_1 = P_2 / T_2$."
               ],
               "example": "A rigid tank at $30.0\\text{ psig}$ and $27^\\circ\\text{C}$ ($300\\text{ K}$) is heated to $127^\\circ\\text{C}$ ($400\\text{ K}$): $P_{1,\\text{abs}} = 30.0 + 14.7 = 44.7\\text{ psia} \\implies P_{2,\\text{abs}} = 44.7(400/300) = 59.6\\text{ psia}$. Subtract $14.7$ back $\\to$ **`44.9 psig`**.",
-              "trap": "Always add $+14.7$ BEFORE multiplying by $T_2/T_1$, and subtract $-14.7$ AFTER!"
+              "trap": "Always add $+14.7$ BEFORE multiplying by $T_2/T_1$, and subtract $-14.7$ AFTER!",
+              "problem": "A sealed rigid tank holds gas at **$30.0\\text{ psig}$** and **$27^\\circ\\text{C}$** ($300\\text{ K}$), then heats to **$127^\\circ\\text{C}$** ($400\\text{ K}$). Find the new **gauge pressure** ($\\text{psig}$).",
+              "answer": "**$44.9\\text{ psig}$**.",
+              "walkthrough": "Convert to absolute first: $P_1 = 30.0 + 14.7 = 44.7\\text{ psia}$. At constant volume, $P_2 = 44.7(400/300) = 59.6\\text{ psia}$, then subtract $14.7$ back: $59.6 - 14.7 = 44.9\\text{ psig}$."
             }
           ]
         },
@@ -177,7 +186,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Comparing two gases at same $P, T$:** Density is directly proportional to molar mass ($\\rho_1 / \\rho_2 = M_1 / M_2$).",
                 "**Heating at constant pressure:** Raising $T$ lowers density (that is why hot air balloons rise!)."
               ],
-              "example": "Find the density of oxygen gas ($\\text{O}_2$, $M = 32.0\\text{ g/mol}$) at STP ($P = 1.0\\text{ atm}, T = 273.15\\text{ K}$): $\\rho = (1.0 \\times 32.0) / (0.08206 \\times 273.15) =$ **`1.43 g/L`**."
+              "example": "Find the density of oxygen gas ($\\text{O}_2$, $M = 32.0\\text{ g/mol}$) at STP ($P = 1.0\\text{ atm}, T = 273.15\\text{ K}$): $\\rho = (1.0 \\times 32.0) / (0.08206 \\times 273.15) =$ **`1.43 g/L`**.",
+              "problem": "Compute the density of oxygen gas ($\\text{O}_2$, $M = 32.0\\text{ g/mol}$) at STP ($P = 1.0\\text{ atm}$, $T = 273.15\\text{ K}$).",
+              "answer": "**$1.43\\text{ g/L}$**.",
+              "walkthrough": "$\\rho = PM/(RT) = (1.0)(32.0)/(0.08206 \\times 273.15) = 1.428\\text{ g/L}$."
             },
             {
               "label": "Graham's Law of Effusion (Leak Speed Ratio)",
@@ -203,7 +215,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Using density instead of molar mass:** Since $\\rho \\propto M$ at the same $P, T$, you can also write $r_1 / r_2 = \\sqrt{\\rho_2 / \\rho_1}$."
               ],
               "example": "Compare Helium ($M_1 = 4\\text{ g/mol}$) vs. sulfur dioxide ($\\text{SO}_2$, $M_2 = 64\\text{ g/mol}$): $r_{\\text{He}} / r_{\\text{SO}_2} = \\sqrt{64 / 4} = \\sqrt{16} =$ **`4` times faster**.",
-              "trap": "Do not put $M_1$ on top for rate! Light gas = **bigger** speed ($r_1/r_2$ is **inversely** proportional to $\\sqrt{M}$)."
+              "trap": "Do not put $M_1$ on top for rate! Light gas = **bigger** speed ($r_1/r_2$ is **inversely** proportional to $\\sqrt{M}$).",
+              "problem": "Through the same pinhole, how many times faster does Helium ($M_1 = 4\\text{ g/mol}$) leak than sulfur dioxide ($\\text{SO}_2$, $M_2 = 64\\text{ g/mol}$)?",
+              "answer": "**$4\\times$ faster**.",
+              "walkthrough": "Effusion rate is inversely proportional to $\\sqrt{M}$: $r_1/r_2 = \\sqrt{M_2/M_1} = \\sqrt{64/4} = 4$."
             }
           ]
         },
@@ -239,7 +254,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Finding grams needed:** $\\text{grams} = M \\times V(\\text{L}) \\times \\text{MW}$.",
                 "**Temperature sensitivity:** Molarity **changes** slightly with temperature because liquid volume expands when heated."
               ],
-              "example": "Dissolving $2.5\\text{ mol}$ of NaCl to make $500\\text{ mL}$ ($0.50\\text{ L}$) of solution gives $M = 2.5 / 0.50 =$ **`5.0 M`**."
+              "example": "Dissolving $2.5\\text{ mol}$ of NaCl to make $500\\text{ mL}$ ($0.50\\text{ L}$) of solution gives $M = 2.5 / 0.50 =$ **`5.0 M`**.",
+              "problem": "Dissolving **$2.5\\text{ mol}$** of NaCl to make **$500\\text{ mL}$** of aqueous solution gives what **Molarity ($M$)**?",
+              "answer": "**$5.0\\text{ M}$**.",
+              "walkthrough": "Convert volume to liters ($0.50\\text{ L}$): $M = 2.5 / 0.50 = 5.0\\text{ mol/L}$."
             },
             {
               "label": "Molality ($m$) — Temperature-Independent",
@@ -269,7 +287,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Given total solution mass:** Subtract solute mass first ($\\text{mass solvent} = \\text{mass solution} - \\text{mass solute}$)."
               ],
               "example": "Dissolving $1.5\\text{ mol}$ of sugar in $500\\text{ g}$ ($0.50\\text{ kg}$) of pure water gives $m = 1.5 / 0.50 =$ **`3.0 m`**.",
-              "trap": "The denominator of molality is **kg of solvent ONLY**—never liters, and never total solution mass!"
+              "trap": "The denominator of molality is **kg of solvent ONLY**—never liters, and never total solution mass!",
+              "problem": "Dissolving **$1.5\\text{ mol}$** of sugar in **$500\\text{ g}$** of pure water gives what **Molality ($m$)**—and why does molality not change with temperature?",
+              "answer": "**$3.0\\text{ m}$**; mass does not expand or contract with temperature (unlike solution volume in Molarity).",
+              "walkthrough": "$m = 1.5\\text{ mol} / 0.50\\text{ kg solvent} = 3.0\\text{ mol/kg}$."
             },
             {
               "label": "Normality ($N$)",
@@ -298,7 +319,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Reverse conversion:** $M = N / (\\text{eq/mol})$ (for example, $6\\text{ N }\\text{H}_2\\text{SO}_4 = 3\\text{ M}$).",
                 "**Monoprotic acids/bases:** When $\\text{eq/mol} = 1$ (like HCl, $\\text{HNO}_3$, NaOH), Normality equals Molarity ($N = M$)."
               ],
-              "example": "A $3.0\\text{ M}$ solution of sulfuric acid ($\\text{H}_2\\text{SO}_4$, which donates $2\\; H^+$ ions per mole) has Normality $N = 3.0 \\times 2 =$ **`6.0 N`**."
+              "example": "A $3.0\\text{ M}$ solution of sulfuric acid ($\\text{H}_2\\text{SO}_4$, which donates $2\\; H^+$ ions per mole) has Normality $N = 3.0 \\times 2 =$ **`6.0 N`**.",
+              "problem": "What is the **Normality ($N$)** of a **$3.0\\text{ M}$** solution of sulfuric acid ($\\text{H}_2\\text{SO}_4$)?",
+              "answer": "**$6.0\\text{ N}$**.",
+              "walkthrough": "Each mole of $\\text{H}_2\\text{SO}_4$ supplies $2$ reactive $\\text{H}^+$ equivalents ($n_{\\text{eq}} = 2$), so $N = M \\cdot n_{\\text{eq}} = 3.0 \\times 2 = 6.0\\text{ N}$."
             },
             {
               "label": "Molarity from Weight Percent & Density (Lab-Bottle Shortcut)",
@@ -332,7 +356,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Reverse solving for $\\%\\text{ wt}$:** $\\%\\text{ wt} = (M \\times \\text{MW}) / (10 \\times \\rho)$."
               ],
               "example": "Lab bottle of $49\\%$ by mass $\\text{H}_2\\text{SO}_4$ ($\\text{MW} = 98\\text{ g/mol}$) with density $\\rho = 1.38\\text{ g/mL}$: $M = (10 \\times 49 \\times 1.38) / 98 =$ **`6.90 M`**.",
-              "trap": "Do NOT enter `0.49` for 49%! The factor `10` in the numerator already accounts for converting percent and mL to liters."
+              "trap": "Do NOT enter `0.49` for 49%! The factor `10` in the numerator already accounts for converting percent and mL to liters.",
+              "problem": "A lab bottle of **$49\\%$ by mass** $\\text{H}_2\\text{SO}_4$ ($\\text{MW} = 98\\text{ g/mol}$) has density $\\rho = 1.38\\text{ g/mL}$. Find its Molarity.",
+              "answer": "**$6.90\\text{ M}$**.",
+              "walkthrough": "Use the shortcut $M = (10 \\times \\%w \\times \\rho)/\\text{MW} = (10 \\times 49 \\times 1.38)/98 = 6.90\\text{ M}$."
             }
           ]
         },
@@ -355,7 +382,10 @@ window.REE_STUDY_GUIDES.push({
               "Gets cut in **HALF** when you take half the sample.",
               "Mass, volume, total energy, number of moles."
             ]
-          ]
+          ],
+          "problem": "**Decision Pair (Intensive vs. Extensive):** Cut a copper cable in half. Which properties stay identical (**intensive**), and which drop in half (**extensive**)?",
+          "answer": "**Intensive** (unchanged): density, resistivity, temperature, boiling point. **Extensive** (halved): mass, volume, electrical resistance of the piece, heat capacity.",
+          "walkthrough": "Mentally divide the sample in two: properties that stay constant are intensive; properties that scale with size are extensive."
         }
       ]
     },
@@ -397,7 +427,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Every 1-step pH change = $10\\times$ acidity:** Dropping pH by $\\Delta$ multiplies $[H^+]$ by $10^\\Delta$."
               ],
               "example": "A strong acid solution has $[H^+] = 1.0 \\times 10^{-3}\\text{ M}$: $\\text{pH} = -\\log_{10}(10^{-3}) =$ **`3.0`** (acidic).",
-              "trap": "Dropping pH from `5` to `3` is a 2-step drop $\\to [H^+]$ increases by $10^2 = 100\\times$ (NOT $2\\times$!)."
+              "trap": "Dropping pH from `5` to `3` is a 2-step drop $\\to [H^+]$ increases by $10^2 = 100\\times$ (NOT $2\\times$!).",
+              "problem": "An acidic solution has hydrogen-ion concentration $[\\text{H}^+] = 1.0 \\times 10^{-3}\\text{ M}$. Find its pH and classify it.",
+              "answer": "**$\\text{pH} = 3.0$** (acidic).",
+              "walkthrough": "$\\text{pH} = -\\log_{10}(10^{-3}) = 3.0 < 7$."
             },
             {
               "label": "Water pH–pOH Balance (at $25^\\circ\\text{C}$)",
@@ -427,7 +460,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Neutral pure water:** $[H^+] = [OH^-] = 10^{-7}\\text{ M}$, so $\\text{pH} = \\text{pOH} = 7$."
               ],
               "example": "Find the pH of $0.01\\text{ M}$ NaOH: $[OH^-] = 10^{-2}\\text{ M} \\implies \\text{pOH} = 2.0 \\implies \\text{pH} = 14 - 2.0 =$ **`12.0`** (strongly basic).",
-              "trap": "The classic base trap: taking $-\\log_{10}(0.01) = 2$ and picking `pH = 2`! For NaOH, `2` is the **pOH**—subtract from 14 to get `pH = 12`."
+              "trap": "The classic base trap: taking $-\\log_{10}(0.01) = 2$ and picking `pH = 2`! For NaOH, `2` is the **pOH**—subtract from 14 to get `pH = 12`.",
+              "problem": "Find the **pH** of a **$0.01\\text{ M}$** strong base solution of $\\text{NaOH}$ at $25^\\circ\\text{C}$.",
+              "answer": "**$\\text{pH} = 12.0$** (strongly basic).",
+              "walkthrough": "$[\\text{OH}^-] = 10^{-2}\\text{ M} \\implies \\text{pOH} = 2.0 \\implies \\text{pH} = 14 - 2.0 = 12.0$."
             }
           ]
         },
@@ -463,7 +499,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Excess reagent leftover:** Subtract the moles consumed by the limiting reagent from the starting excess moles.",
                 "**Matching units:** Works identically whether both amounts are in grams or both are in moles."
               ],
-              "example": "A reaction's limiting reagent predicts a theoretical yield of $40\\text{ g}$ of salt, and the lab recovers $34\\text{ g}$: $\\%\\text{ Yield} = (34 / 40) \\times 100\\% =$ **`85%`**."
+              "example": "A reaction's limiting reagent predicts a theoretical yield of $40\\text{ g}$ of salt, and the lab recovers $34\\text{ g}$: $\\%\\text{ Yield} = (34 / 40) \\times 100\\% =$ **`85%`**.",
+              "problem": "A chemical synthesis predicts a theoretical yield of **$40\\text{ g}$** from the limiting reagent, while the lab collects **$34\\text{ g}$**. Compute percent yield.",
+              "answer": "**$85.0\\%$**.",
+              "walkthrough": "$\\%\\text{Yield} = (\\text{actual}/\\text{theoretical}) \\times 100\\% = (34/40) \\times 100\\% = 85.0\\%$."
             },
             {
               "label": "Faraday's Law of Electrolysis",
@@ -505,7 +544,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Charge given in Coulombs ($Q$):** Replace $I t$ directly with $Q$ ($m = Q M / (n F)$)."
               ],
               "example": "Plating copper from $\\text{Cu}^{2+}$ ($n = 2$, $M = 63.55\\text{ g/mol}$) with $I = 10\\text{ A}$ for $t = 1{,}930\\text{ s}$ ($F = 96{,}500$): $m = (10 \\times 1{,}930 \\times 63.55) / (2 \\times 96{,}500) =$ **`6.355 g`**.",
-              "trap": "Forgetting to convert minutes/hours to **seconds** or forgetting the valence $n$ in the denominator are the #1 and #2 mistakes!"
+              "trap": "Forgetting to convert minutes/hours to **seconds** or forgetting the valence $n$ in the denominator are the #1 and #2 mistakes!",
+              "problem": "A plating bath passes **$I = 10\\text{ A}$** for **$t = 1{,}930\\text{ s}$** through $\\text{Cu}^{2+}$ ($n = 2$, $M = 63.55\\text{ g/mol}$, $F = 96{,}500\\text{ C/mol}$). What mass of copper deposits?",
+              "answer": "**$6.355\\text{ g}$**.",
+              "walkthrough": "$m = (I t M)/(n F) = (10 \\times 1{,}930 \\times 63.55)/(2 \\times 96{,}500) = 6.355\\text{ g}$."
             }
           ],
           "bullets": [
@@ -557,7 +599,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Unit equivalence shortcut:** $\\text{kJ/g}$ and $\\text{MJ/kg}$ are numerically **identical** ($37.66\\text{ kJ/g} = 37.66\\text{ MJ/kg}$)."
               ],
               "example": "Burning $m_{\\text{fuel}} = 1.0\\text{ g}$ of coal warms $m_w = 3{,}000\\text{ g}$ of water ($c_w = 4.184\\text{ J/(g}\\cdot^\\circ\\text{C)}$) by $\\Delta T = 3^\\circ\\text{C}$: $Q = 3{,}000 \\times 4.184 \\times 3 = 37{,}656\\text{ J} \\approx 37.66\\text{ kJ}$, so $\\text{GCV} = 37.66 / 1.0 =$ **`37.66 kJ/g`**.",
-              "trap": "Watch J vs. kJ and g vs. kg! Using $c_w = 4.184\\text{ J/(g}\\cdot^\\circ\\text{C)}$ with $m_w$ in grams gives $Q$ in **Joules**—divide by $1{,}000$ before reporting kJ/g."
+              "trap": "Watch J vs. kJ and g vs. kg! Using $c_w = 4.184\\text{ J/(g}\\cdot^\\circ\\text{C)}$ with $m_w$ in grams gives $Q$ in **Joules**—divide by $1{,}000$ before reporting kJ/g.",
+              "problem": "Burning **$1.0\\text{ g}$** of coal warms **$3{,}000\\text{ g}$** of water ($c_w = 4.184\\text{ J/(g}\\cdot^\\circ\\text{C)}$) by **$\\Delta T = 3.0^\\circ\\text{C}$**. Find the coal's Gross Calorific Value (GCV).",
+              "answer": "**$37.66\\text{ kJ/g}$** ($37.66\\text{ MJ/kg}$).",
+              "walkthrough": "$Q = 3{,}000(4.184)(3.0) = 37{,}656\\text{ J} = 37.66\\text{ kJ}$; divide by $1.0\\text{ g}$ fuel $\\to 37.66\\text{ kJ/g}$."
             },
             {
               "label": "Power Plant Thermal-to-Electrical Output",
@@ -591,7 +636,166 @@ window.REE_STUDY_GUIDES.push({
                 "**Fast unit pairings:** $\\text{kg/s} \\times \\text{kJ/kg} = \\text{kW}$; $\\text{kg/s} \\times \\text{MJ/kg} = \\text{MW}$."
               ],
               "example": "A biomass plant burns $2\\text{ tons/hr}$ ($\\dot{m} = 2{,}000\\text{ kg} / 3{,}600\\text{ s} = 0.5556\\text{ kg/s}$) of fuel with $\\text{CV} = 15\\text{ MJ/kg}$ at $\\eta = 25\\%$: $P_{\\text{out}} = 0.25 \\times 0.5556 \\times 15 =$ **`2.083 MW`** ($\\approx$ **`2.1 MW`**).",
-              "trap": "NEVER plug **tons/hr** straight into the formula! Convert metric tons to kg ($\\times 1{,}000$) and hours to **seconds** ($\\div 3{,}600$) because $1\\text{ W} = 1\\text{ J/s}$."
+              "trap": "NEVER plug **tons/hr** straight into the formula! Convert metric tons to kg ($\\times 1{,}000$) and hours to **seconds** ($\\div 3{,}600$) because $1\\text{ W} = 1\\text{ J/s}$.",
+              "problem": "A biomass plant burns **$2\\text{ metric tons/hr}$** of fuel ($\\text{CV} = 15\\text{ MJ/kg}$) at **$25\\%$** overall efficiency. Find its electrical output power.",
+              "answer": "**$2.08\\text{ MW}$**.",
+              "walkthrough": "Convert mass flow to kg/s: $\\dot{m} = 2{,}000 / 3{,}600 = 0.5556\\text{ kg/s}$. $P_{\\text{out}} = \\eta\\dot{m}(\\text{CV}) = 0.25(0.5556)(15) = 2.083\\text{ MW}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esas01-energy-chem",
+      "heading": "3. Chemistry Energy Topics: Batteries, Solar Cells, Storage & Photosynthesis",
+      "lead": "PRC BEE Res. No. 40, s. 2024 explicitly lists solar cells, batteries, energy storage, photosynthesis, and renewable energy under ESAS Chemistry.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Electrochemical Cells & Energy Storage Technologies (Decision Pairs)",
+          "headers": [
+            "System / Cell",
+            "Core Mechanism",
+            "Key Board Distinction"
+          ],
+          "rows": [
+            [
+              "**Galvanic (Voltaic) Cell** (Discharging Battery)",
+              "Spontaneous redox ($\\Delta G < 0, E_{\\text{cell}} > 0$) generates electrical energy.",
+              "Anode = **oxidation ($-$)**; Cathode = **reduction ($+$)**. Electrons flow Anode $\\to$ Cathode."
+            ],
+            [
+              "**Electrolytic Cell** (Charging / Plating)",
+              "External DC source drives non-spontaneous redox ($\\Delta G > 0$).",
+              "**AN OX, RED CAT still holds!** Only polarity flips: Anode = **oxidation ($+$)**, Cathode = **reduction ($-$)**."
+            ],
+            [
+              "**Secondary Batteries** (Lead-Acid vs. Li-Ion)",
+              "Lead-Acid (~2.0 V/cell, $\\text{H}_2\\text{SO}_4$, ~50% DoD); Li-Ion (~3.6–3.7 V/cell, $\\text{Li}^+$ intercalation; $\\text{LiFePO}_4$ ~3.2 V, ~80% DoD).",
+              "High **energy density (Wh/kg)** for multi-hour storage; primary cells (alkaline ~1.5 V) are non-rechargeable."
+            ],
+            [
+              "**Hydrogen PEM Fuel Cell**",
+              "Electrochemical reaction ($2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O}$) using **continuous external fuel**.",
+              "Runs continuously while fuel flows (no recharge downtime; not capped by Carnot heat-engine limits)."
+            ],
+            [
+              "**Supercapacitor (EDLC)**",
+              "Electrostatic charge stored in an electric double layer (no slow redox).",
+              "Ultra-high **power density (W/kg)** and $10^5\\text{–}10^6$ cycles for fast surges, but lower energy density than batteries."
+            ],
+            [
+              "**Photosynthesis (Biomass Energy)**",
+              "$6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{light} \\to \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$ (chlorophyll).",
+              "**Endothermic** conversion storing solar photons in chemical bonds (reverse of exothermic combustion/respiration)."
+            ]
+          ],
+          "problem": "**Decision Pair (Discharging vs. Charging Battery & Battery vs. Supercapacitor):** When a rechargeable Li-ion battery switches from discharging to charging, does oxidation move from anode to cathode? And why pair a supercapacitor with a battery in a microgrid?",
+          "answer": "**No**—oxidation ALWAYS stays at the anode (**AN OX, RED CAT**), while the electrode +/- polarity and physical plates swap roles. A **supercapacitor** handles rapid high-power surges (high W/kg), while the **battery** supplies long-duration energy (high Wh/kg).",
+          "walkthrough": "Never define the anode as 'always negative'—in an electrolytic (charging) cell the anode is positive, yet oxidation still occurs at the anode."
+        },
+        {
+          "type": "concept",
+          "title": "Nernst Cell Voltage, Battery Bank Sizing & Solar PV Efficiency",
+          "body": "Three practical equations cover electrochemical cell voltage, off-grid battery bank Ah sizing, and solar PV conversion efficiency:",
+          "formulas": [
+            {
+              "label": "Standard Cell Potential & Nernst Equation ($25^\\circ\\text{C}$)",
+              "eq": "\\begin{aligned}E^\\circ_{\\text{cell}} &= E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} \\\\ E_{\\text{cell}} &= E^\\circ_{\\text{cell}} - \\frac{0.0592}{n}\\log_{10} Q\\end{aligned}",
+              "vars": [
+                [
+                  "$E^\\circ_{\\text{cathode}}, E^\\circ_{\\text{anode}}$",
+                  "standard reduction potentials (higher value = cathode)"
+                ],
+                [
+                  "$n$",
+                  "moles of electrons transferred in the balanced redox equation"
+                ],
+                [
+                  "$Q$",
+                  "reaction quotient $[\\text{Products}]/[\\text{Reactants}]$ (omit pure solids/liquids)"
+                ]
+              ],
+              "steps": [
+                "Assign the more positive $E^\\circ$ as cathode and subtract $E^\\circ_{\\text{anode}}$ (keep negative signs carefully!).",
+                "Write $Q = [\\text{aqueous products}]/[\\text{aqueous reactants}]$ using stoichiometric exponents.",
+                "Subtract $(0.0592/n)\\log_{10} Q$ from $E^\\circ_{\\text{cell}}$ (if $Q < 1$, $\\log_{10} Q$ is negative so voltage RISES!)."
+              ],
+              "variations": [
+                "At equilibrium, $E_{\\text{cell}} = 0$ and $Q = K_{\\text{eq}}$, giving $\\log_{10} K_{\\text{eq}} = n E^\\circ / 0.0592$.",
+                "Gibbs free energy link: $\\Delta G^\\circ = -n F E^\\circ_{\\text{cell}}$ ($E^\\circ > 0 \\iff \\Delta G^\\circ < 0$, spontaneous)."
+              ],
+              "example": "For $\\text{Fe}(s) + \\text{Cu}^{2+}(aq) \\to \\text{Fe}^{2+}(aq) + \\text{Cu}(s)$ ($E^\\circ_{\\text{Cu}} = +0.34\\text{ V}$, $E^\\circ_{\\text{Fe}} = -0.44\\text{ V}$, $n=2$) with $[\\text{Fe}^{2+}] = 0.10\\text{ M}$ and $[\\text{Cu}^{2+}] = 1.0\\text{ M}$: $E^\\circ = +0.78\\text{ V}$, $Q = 0.10$, $E = 0.78 - (0.0592/2)(-1) =$ **`+0.81 V`**.",
+              "trap": "Do not multiply standard reduction potentials $E^\\circ$ by stoichiometric coefficients—$E^\\circ$ is an **intensive** property!",
+              "problem": "A galvanic cell runs $\\text{Fe}(s) + \\text{Cu}^{2+}(aq) \\to \\text{Fe}^{2+}(aq) + \\text{Cu}(s)$ ($E^\\circ_{\\text{Fe}} = -0.44\\text{ V}$, $E^\\circ_{\\text{Cu}} = +0.34\\text{ V}$, $n=2$) at $25^\\circ\\text{C}$ with $[\\text{Fe}^{2+}] = 0.10\\text{ M}$ and $[\\text{Cu}^{2+}] = 1.0\\text{ M}$. Find $E^\\circ_{\\text{cell}}$ and $E_{\\text{cell}}$.",
+              "answer": "**$E^\\circ_{\\text{cell}} = +0.78\\text{ V}$** and **$E_{\\text{cell}} = +0.81\\text{ V}$**.",
+              "walkthrough": "$E^\\circ = 0.34 - (-0.44) = +0.78\\text{ V}$. $Q = 0.10 / 1.0 = 0.10 \\implies \\log_{10} Q = -1$. $E = 0.78 - (0.0592/2)(-1) = 0.78 + 0.0296 = +0.81\\text{ V}$."
+            },
+            {
+              "label": "Off-Grid Battery Bank Capacity Sizing ($\\text{Ah}$)",
+              "eq": "C_{\\text{Ah}} = \\frac{E_{\\text{daily}} \\times N_{\\text{days}}}{\\eta_{\\text{inv}} \\times \\text{DoD} \\times V_{\\text{sys}}}",
+              "vars": [
+                [
+                  "$E_{\\text{daily}}$",
+                  "daily AC load energy in **watt-hours ($\\text{Wh/day}$)**"
+                ],
+                [
+                  "$N_{\\text{days}}$",
+                  "days of autonomy (backup days without sun/grid)"
+                ],
+                [
+                  "$\\eta_{\\text{inv}}, \\text{DoD}$",
+                  "inverter efficiency and allowable Depth of Discharge (decimals)"
+                ],
+                [
+                  "$V_{\\text{sys}}$",
+                  "nominal DC battery bus voltage (12 V, 24 V, or 48 V)"
+                ]
+              ],
+              "steps": [
+                "Convert kWh/day to Wh/day ($\\times 1{,}000$) and multiply by autonomy days.",
+                "**Divide** by both inverter efficiency $\\eta_{\\text{inv}}$ and Depth of Discharge DoD (losses and reserve margin increase bank size!).",
+                "Divide total required Wh by DC bus voltage $V_{\\text{sys}}$ to obtain ampere-hours (Ah)."
+              ],
+              "variations": [
+                "Lead-acid banks typically limit DoD to $50\\%$ ($0.50$), while $\\text{LiFePO}_4$ safely reaches $80\\%$ ($0.80$)."
+              ],
+              "example": "A $4.32\\text{ kWh/day}$ load ($4{,}320\\text{ Wh/day}$) needing 2 days autonomy on a $24\\text{ V}$ lead-acid bank ($\\text{DoD} = 0.50$, $\\eta_{\\text{inv}} = 0.90$) requires $C_{\\text{Ah}} = 8{,}640 / (0.90 \\times 0.50 \\times 24) =$ **`800 Ah`**.",
+              "trap": "Never multiply by $\\eta_{\\text{inv}}$ or DoD—dividing makes the battery bank **larger** to absorb losses and prevent deep-discharge damage.",
+              "problem": "An off-grid cabin uses **$4.32\\text{ kWh/day}$** AC through a **$90\\%$** efficient inverter backed by a **$24\\text{ V}$** lead-acid bank (**$50\\%$ max DoD**) for **$2\\text{ days}$** autonomy. Find the minimum bank capacity in **Ah**.",
+              "answer": "**$800\\text{ Ah}$**.",
+              "walkthrough": "$E_{\\text{AC}} = 4{,}320 \\times 2 = 8{,}640\\text{ Wh}$. $C_{\\text{Ah}} = 8{,}640 / (0.90 \\times 0.50 \\times 24) = 8{,}640 / 10.8 = 800\\text{ Ah}$."
+            },
+            {
+              "label": "Solar PV Cell Fill Factor & Conversion Efficiency",
+              "eq": "P_{\\max} = \\text{FF} \\cdot V_{oc} I_{sc}, \\quad \\eta = \\frac{P_{\\max}}{G \\cdot A} \\times 100\\%",
+              "vars": [
+                [
+                  "$V_{oc}, I_{sc}$",
+                  "open-circuit voltage (V) and short-circuit current (A)"
+                ],
+                [
+                  "$\\text{FF}$",
+                  "Fill Factor ($P_{\\max} / (V_{oc} I_{sc})$, typically $0.70\\text{–}0.85$)"
+                ],
+                [
+                  "$G, A$",
+                  "solar irradiance ($\\text{STC} = 1{,}000\\text{ W/m}^2$) and module area ($\\text{m}^2$)"
+                ]
+              ],
+              "steps": [
+                "Multiply $V_{oc} \\times I_{sc} \\times \\text{FF}$ to find maximum electrical output $P_{\\max}$ (W).",
+                "Multiply irradiance $G$ by panel area $A$ to find incident solar power $P_{\\text{in}}$ (W).",
+                "Compute $\\eta = (P_{\\max} / P_{\\text{in}}) \\times 100\\%$."
+              ],
+              "variations": [
+                "**Band-gap limit (Si $E_g \\approx 1.1\\text{ eV}$):** Photons with $h\\nu < E_g$ pass unabsorbed; excess $(h\\nu - E_g)$ turns into waste heat (**Shockley–Queisser limit** $\\approx 33\\%$ single-junction)."
+              ],
+              "example": "A $1.6\\text{ m}^2$ PV panel under $1{,}000\\text{ W/m}^2$ with $V_{oc} = 36\\text{ V}$, $I_{sc} = 10\\text{ A}$, $\\text{FF} = 0.80$ delivers $P_{\\max} = 0.80(36)(10) =$ **`288 W`** at efficiency $\\eta = 288 / 1{,}600 =$ **`18.0%`**.",
+              "trap": "Never use $V_{oc} \\times I_{sc}$ without **Fill Factor**—open circuit has zero current and short circuit has zero voltage!",
+              "problem": "Under $G = 1{,}000\\text{ W/m}^2$, a **$1.6\\text{ m}^2$** silicon PV panel has $V_{oc} = 36\\text{ V}$, $I_{sc} = 10\\text{ A}$, and $\\text{FF} = 0.80$. Compute $P_{\\max}$ and efficiency $\\eta$.",
+              "answer": "**$P_{\\max} = 288\\text{ W}$** and **$\\eta = 18.0\\%$**.",
+              "walkthrough": "$P_{\\max} = 0.80(36)(10) = 288\\text{ W}$; $P_{\\text{in}} = 1{,}000(1.6) = 1{,}600\\text{ W}$; $\\eta = (288/1{,}600) \\times 100\\% = 18.0\\%$."
             }
           ]
         }
@@ -599,9 +803,98 @@ window.REE_STUDY_GUIDES.push({
     },
     {
       "id": "esas02-mechanics",
-      "heading": "3. ESAS 02 Physics 1: Motion, Forces, Gravity, Energy & Springs",
+      "heading": "4. ESAS 02 Physics 1: Dimensional Analysis, Motion, Forces, Gravity & SHM",
       "lead": "Physics 1 describes how everyday objects speed up, fall, orbit, collide, and bounce.",
       "blocks": [
+        {
+          "type": "table",
+          "caption": "Physics Dimensional Analysis: SI Base & Derived Dimensions ($M, L, T, I$)",
+          "headers": [
+            "Physical Quantity",
+            "SI Derived Unit",
+            "Base Dimensions $[M, L, T, I]$"
+          ],
+          "rows": [
+            [
+              "**Force ($F = ma$)**",
+              "$\\text{N} = \\text{kg}\\cdot\\text{m/s}^2$",
+              "$[M L T^{-2}]$"
+            ],
+            [
+              "**Energy / Work / Torque**",
+              "$\\text{J} = \\text{N}\\cdot\\text{m}$",
+              "$[M L^2 T^{-2}]$"
+            ],
+            [
+              "**Power ($P = W/t$)**",
+              "$\\text{W} = \\text{J/s}$",
+              "$[M L^2 T^{-3}]$"
+            ],
+            [
+              "**Pressure / Stress / Modulus**",
+              "$\\text{Pa} = \\text{N/m}^2$",
+              "$[M L^{-1} T^{-2}]$"
+            ],
+            [
+              "**Dynamic Viscosity ($\\mu$)**",
+              "$\\text{Pa}\\cdot\\text{s} = \\text{kg/(m}\\cdot\\text{s)}$",
+              "$[M L^{-1} T^{-1}]$"
+            ],
+            [
+              "**Voltage ($V = P/I$)**",
+              "$\\text{V} = \\text{W/A}$",
+              "$[M L^2 T^{-3} I^{-1}]$"
+            ],
+            [
+              "**Resistance ($R = V/I$)**",
+              "$\\Omega = \\text{V/A}$",
+              "$[M L^2 T^{-3} I^{-2}]$"
+            ],
+            [
+              "**Capacitance ($C = Q/V$)**",
+              "$\\text{F} = \\text{A}\\cdot\\text{s/V}$",
+              "$[M^{-1} L^{-2} T^4 I^2]$"
+            ]
+          ],
+          "problem": "Using SI base dimensions $[M, L, T, I]$, verify the dimensions of **Electrical Resistance ($R$)** and **Dynamic Viscosity ($\\mu = \\tau / (dv/dy)$)**.",
+          "answer": "**Resistance:** $[M L^2 T^{-3} I^{-2}]$; **Dynamic Viscosity:** $[M L^{-1} T^{-1}]$.",
+          "walkthrough": "From $P = I^2 R$, $R = P / I^2 = [M L^2 T^{-3}] / [I^2] = [M L^2 T^{-3} I^{-2}]$. For viscosity, $\\tau$ is $[M L^{-1} T^{-2}]$ and $dv/dy$ is $[T^{-1}]$, giving $[M L^{-1} T^{-1}]$."
+        },
+        {
+          "type": "concept",
+          "title": "Dimensional Homogeneity & Solving Unknown Exponents",
+          "body": "Every physically valid equation must have identical base dimensions on both sides (and arguments of $\\sin, \\ln, e^x$ must be dimensionless). Matching powers of $M, L, T$ lets you deduce formulas or eliminate wrong board-exam choices fast.",
+          "formulas": [
+            {
+              "label": "Dimensional Exponent Matching ($[M]^a [L]^b [T]^c$)",
+              "eq": "[\\text{LHS}] = [\\text{RHS}] \\implies \\text{match exponents of } M,\\; L,\\; T,\\; I",
+              "vars": [
+                [
+                  "$M, L, T, I$",
+                  "fundamental dimensions: mass, length, time, electric current"
+                ],
+                [
+                  "$a, b, c$",
+                  "unknown exponents solved via linear equations"
+                ]
+              ],
+              "steps": [
+                "Replace every physical variable on both sides with its base dimensions ($[M, L, T, I]$).",
+                "Combine powers of $M$, $L$, $T$, and $I$ separately on each side.",
+                "Equate exponents for each base dimension and solve for the unknown powers (or reject choices whose dimensions mismatch!)."
+              ],
+              "variations": [
+                "**Dimensionless constants** (like $1/2$, $\\pi$, $C_D$, radians, Reynolds number $Re$) contribute $[M^0 L^0 T^0] = 1$.",
+                "**Fast MCQ elimination:** Check units of $G M / r$ ($\\text{m}^2/\\text{s}^2 = v^2$) or $RC$ ($\\Omega\\cdot\\text{F} = \\text{s}$, time constant!) to rule out wrong formulas in seconds."
+              ],
+              "example": "Aerodynamic drag follows $F = C \\rho^a v^b A^c$: $[M L T^{-2}] = [M L^{-3}]^a [L T^{-1}]^b [L^2]^c$. Matching $M \\to a=1$, $T \\to b=2$, $L \\to -3(1)+2+2c=1 \\implies c=1$, recovering $F \\propto \\rho v^2 A$!",
+              "trap": "Dimensional analysis checks scaling powers and units, **but** cannot find pure numerical prefactors like $\\frac{1}{2}$ or $2\\pi$.",
+              "problem": "Suppose fluid drag force follows $F = C\\,\\rho^a v^b A^c$, where $C$ is dimensionless, $\\rho$ is density, $v$ is speed, and $A$ is frontal area. Use dimensional analysis to find $(a, b, c)$.",
+              "answer": "**$a = 1$, $b = 2$, $c = 1$** ($F = C\\,\\rho v^2 A$).",
+              "walkthrough": "$[M^1 L^1 T^{-2}] = [M L^{-3}]^a [L T^{-1}]^b [L^2]^c = M^a L^{-3a+b+2c} T^{-b}$. Match exponents: $a = 1$; $-b = -2 \\implies b = 2$; $-3(1) + 2 + 2c = 1 \\implies 2c = 2 \\implies c = 1$."
+            }
+          ]
+        },
         {
           "type": "concept",
           "title": "Constant-Acceleration Kinematics (Straight-Line Motion)",
@@ -638,7 +931,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Ball thrown straight up:** At the highest peak, vertical velocity momentarily hits $v = 0$, so time to peak is $t_{\\text{up}} = v_0 / g$.",
                 "**Unit check:** Convert km/h to m/s first by dividing by `3.6` (e.g., $72\\text{ km/h} = 20\\text{ m/s}$)."
               ],
-              "example": "A car starting at $v_0 = 5\\text{ m/s}$ accelerates at $a = 3\\text{ m/s}^2$ for $t = 6\\text{ s}$: $v = 5 + 3(6) =$ **`23 m/s`**."
+              "example": "A car starting at $v_0 = 5\\text{ m/s}$ accelerates at $a = 3\\text{ m/s}^2$ for $t = 6\\text{ s}$: $v = 5 + 3(6) =$ **`23 m/s`**.",
+              "problem": "A vehicle starts at **$v_0 = 5\\text{ m/s}$** and accelerates uniformly at **$a = 3\\text{ m/s}^2$** for **$t = 6\\text{ s}$**. Find its final velocity.",
+              "answer": "**$23\\text{ m/s}$**.",
+              "walkthrough": "$v = v_0 + at = 5 + 3(6) = 23\\text{ m/s}$."
             },
             {
               "label": "Displacement–Time Equation (No Final Velocity Needed)",
@@ -671,7 +967,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Projectile motion:** Horizontal distance has $a_x = 0$ ($x = v_{0x} t$), while vertical height uses $y = v_{0y} t - \\frac{1}{2} g t^2$.",
                 "**Solving for $t$ when $v_0 \\ne 0$:** Forms a quadratic equation—pick the positive time root $t > 0$."
               ],
-              "example": "A wrench is dropped from rest ($v_0 = 0$) with $a = 9.8\\text{ m/s}^2$ for $t = 3\\text{ s}$: $\\Delta x = 0 + \\frac{1}{2}(9.8)(3^2) =$ **`44.1 m`**."
+              "example": "A wrench is dropped from rest ($v_0 = 0$) with $a = 9.8\\text{ m/s}^2$ for $t = 3\\text{ s}$: $\\Delta x = 0 + \\frac{1}{2}(9.8)(3^2) =$ **`44.1 m`**.",
+              "problem": "A tool drops from rest ($v_0 = 0$) with $g = 9.8\\text{ m/s}^2$ for **$t = 3\\text{ s}$**. How far does it fall?",
+              "answer": "**$44.1\\text{ m}$**.",
+              "walkthrough": "$\\Delta x = 0 + \\tfrac{1}{2}(9.8)(3^2) = 44.1\\text{ m}$."
             },
             {
               "label": "Velocity–Displacement Equation (No Time Needed)",
@@ -705,7 +1004,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Impact speed from drop height $h$:** With $v_0 = 0$, $v = \\sqrt{2 g h}$ (independent of mass!)."
               ],
               "example": "A truck at $v_0 = 20\\text{ m/s}$ brakes at $a = -4\\text{ m/s}^2$ until it stops ($v = 0$): $0 = 20^2 + 2(-4)\\Delta x \\implies \\Delta x = 400 / 8 =$ **`50 m`**.",
-              "trap": "**Average velocity** $= \\text{Displacement} / \\text{Time}$ (equals **$0$** if you return to your starting point!). **Average speed** $= \\text{Total Distance} / \\text{Time}$."
+              "trap": "**Average velocity** $= \\text{Displacement} / \\text{Time}$ (equals **$0$** if you return to your starting point!). **Average speed** $= \\text{Total Distance} / \\text{Time}$.",
+              "problem": "A truck moving at **$20\\text{ m/s}$** brakes uniformly at **$-4\\text{ m/s}^2$** until stopping ($v = 0$). Find its stopping distance.",
+              "answer": "**$50\\text{ m}$**.",
+              "walkthrough": "$0 = 20^2 + 2(-4)\\Delta x \\implies \\Delta x = 400 / 8 = 50\\text{ m}$."
             },
             {
               "label": "Average-Velocity Displacement (No Acceleration Needed)",
@@ -734,7 +1036,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Finding time without $a$:** Rearrange to $t = 2 \\Delta x / (v_0 + v)$.",
                 "**Two-stage motion:** Never average across two different accelerations—apply the formula separately to each stage and add the displacements."
               ],
-              "example": "A train accelerates smoothly from $v_0 = 10\\text{ m/s}$ to $v = 30\\text{ m/s}$ in $t = 8\\text{ s}$: $\\Delta x = \\frac{10 + 30}{2}(8) = 20 \\times 8 =$ **`160 m`**."
+              "example": "A train accelerates smoothly from $v_0 = 10\\text{ m/s}$ to $v = 30\\text{ m/s}$ in $t = 8\\text{ s}$: $\\Delta x = \\frac{10 + 30}{2}(8) = 20 \\times 8 =$ **`160 m`**.",
+              "problem": "A train speeds up smoothly at constant acceleration from **$10\\text{ m/s}$** to **$30\\text{ m/s}$** in **$8\\text{ s}$**. How far does it travel?",
+              "answer": "**$160\\text{ m}$**.",
+              "walkthrough": "$\\Delta x = \\frac{10 + 30}{2}(8) = 20 \\times 8 = 160\\text{ m}$."
             }
           ]
         },
@@ -775,7 +1080,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Cable tension:** Exact same formula gives the elevator cable tension $T = m(g \\pm a)$."
               ],
               "example": "An $80\\text{ kg}$ crate rides in an elevator accelerating upward at $a = 2.2\\text{ m/s}^2$: $N = 80(9.8 + 2.2) = 80(12.0) =$ **`960 N`**.",
-              "trap": "Moving upward at **steady speed** means $a = 0$ ($N = mg$), NOT $m(g+a)$! Only **acceleration** changes apparent weight."
+              "trap": "Moving upward at **steady speed** means $a = 0$ ($N = mg$), NOT $m(g+a)$! Only **acceleration** changes apparent weight.",
+              "problem": "An **$80\\text{ kg}$** crate rests on a floor scale inside an elevator accelerating **upward** at **$2.2\\text{ m/s}^2$** ($g = 9.8\\text{ m/s}^2$). What force does the scale read?",
+              "answer": "**$960\\text{ N}$**.",
+              "walkthrough": "Upward acceleration adds to $g$: $N = m(g + a) = 80(9.8 + 2.2) = 960\\text{ N}$."
             },
             {
               "label": "Work-Energy Theorem",
@@ -808,7 +1116,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Force perpendicular to motion:** Work is **$0\\text{ J}$** ($W = F d \\cos 90^\\circ = 0$, like gravity acting on a flat-rolling cart).",
                 "**Spinning wheel (rotational KE):** Replace $m, v$ with moment of inertia $I$ and angular speed $\\omega$ (rad/s): $KE_{\\text{rot}} = \\frac{1}{2} I \\omega^2$."
               ],
-              "example": "A $4\\text{ kg}$ block speeds up from $v_i = 2\\text{ m/s}$ to $v_f = 6\\text{ m/s}$: $W_{\\text{net}} = \\frac{1}{2}(4)(6^2) - \\frac{1}{2}(4)(2^2) = 72 - 8 =$ **`64 J`**."
+              "example": "A $4\\text{ kg}$ block speeds up from $v_i = 2\\text{ m/s}$ to $v_f = 6\\text{ m/s}$: $W_{\\text{net}} = \\frac{1}{2}(4)(6^2) - \\frac{1}{2}(4)(2^2) = 72 - 8 =$ **`64 J`**.",
+              "problem": "A **$4\\text{ kg}$** block speeds up from **$2\\text{ m/s}$** to **$6\\text{ m/s}$**. How much net work was done on it?",
+              "answer": "**$64\\text{ J}$**.",
+              "walkthrough": "$W_{\\text{net}} = \\Delta KE = \\tfrac{1}{2}(4)(6^2 - 2^2) = 2(32) = 64\\text{ J}$."
             },
             {
               "label": "Conservation of Linear Momentum (Collisions)",
@@ -838,7 +1149,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Elastic collision ($e = 1$):** BOTH momentum AND kinetic energy are conserved; relative approach speed equals relative separation speed."
               ],
               "example": "A $4\\text{ kg}$ cart at $6\\text{ m/s}$ hits and sticks to a stationary $2\\text{ kg}$ cart: $v_f = (4 \\times 6 + 0)/(4 + 2) =$ **`4 m/s`**. Kinetic energy drops from $\\frac{1}{2}(4)(6^2) = 72\\text{ J}$ to $\\frac{1}{2}(6)(4^2) = 48\\text{ J}$, so **`24 J` is lost** to heat and sound.",
-              "trap": "Momentum is conserved in ALL isolated collisions, **but kinetic energy is conserved ONLY in elastic collisions ($e = 1$)**!"
+              "trap": "Momentum is conserved in ALL isolated collisions, **but kinetic energy is conserved ONLY in elastic collisions ($e = 1$)**!",
+              "problem": "A **$4\\text{ kg}$** cart moving at **$6\\text{ m/s}$** hits and sticks to a stationary **$2\\text{ kg}$** cart. Find their common final speed and the kinetic energy lost.",
+              "answer": "**$4.0\\text{ m/s}$**; **$24\\text{ J}$** kinetic energy lost.",
+              "walkthrough": "$v_f = (4\\times 6)/(4+2) = 4.0\\text{ m/s}$. Initial $KE = 72\\text{ J}$, final $KE = \\tfrac{1}{2}(6)(4^2) = 48\\text{ J} \\implies 24\\text{ J}$ lost to heat/sound."
             }
           ]
         },
@@ -878,7 +1192,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Surface-gravity shortcut:** Since $g_0 = G M / R_E^2$, you can write $v_{\\text{orbit}} = \\sqrt{g_0 R_E^2 / r}$.",
                 "**Mass independence:** A 10 kg CubeSat and a 400-ton space station at the same $r$ orbit at the exact same speed!"
               ],
-              "example": "A satellite orbits Earth at center-distance $r = 7.0 \\times 10^6\\text{ m}$ ($G M_E = 3.986 \\times 10^{14}\\text{ m}^3/\\text{s}^2$): $v_{\\text{orbit}} = \\sqrt{3.986 \\times 10^{14} / (7.0 \\times 10^6)} =$ **`7.55 km/s`**."
+              "example": "A satellite orbits Earth at center-distance $r = 7.0 \\times 10^6\\text{ m}$ ($G M_E = 3.986 \\times 10^{14}\\text{ m}^3/\\text{s}^2$): $v_{\\text{orbit}} = \\sqrt{3.986 \\times 10^{14} / (7.0 \\times 10^6)} =$ **`7.55 km/s`**.",
+              "problem": "Compute the circular orbit speed of a satellite at Earth center-distance $r = 7.0 \\times 10^6\\text{ m}$ ($GM_E = 3.986 \\times 10^{14}\\text{ m}^3/\\text{s}^2$).",
+              "answer": "**$7.55\\text{ km/s}$**.",
+              "walkthrough": "$v_{\\text{orbit}} = \\sqrt{GM_E / r} = \\sqrt{3.986\\times 10^{14} / (7.0\\times 10^6)} = 7{,}546\\text{ m/s} = 7.55\\text{ km/s}$."
             },
             {
               "label": "Escape Velocity",
@@ -911,7 +1228,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Comparing two planets:** $v_{e2} / v_{e1} = \\sqrt{(M_2 / M_1)(R_1 / R_2)}$.",
                 "**Direction independence:** Ignoring air drag, escape speed is the same regardless of launch angle (as long as you don't hit the planet)."
               ],
-              "example": "For the satellite already orbiting at $v_{\\text{orbit}} = 7.55\\text{ km/s}$ ($r = 7.0 \\times 10^6\\text{ m}$), the speed needed to escape Earth from that orbit is $v_{\\text{escape}} = \\sqrt{2}(7.546) =$ **`10.67 km/s`**."
+              "example": "For the satellite already orbiting at $v_{\\text{orbit}} = 7.55\\text{ km/s}$ ($r = 7.0 \\times 10^6\\text{ m}$), the speed needed to escape Earth from that orbit is $v_{\\text{escape}} = \\sqrt{2}(7.546) =$ **`10.67 km/s`**.",
+              "problem": "A satellite orbits circularly at **$7.55\\text{ km/s}$**. What total speed must it reach at that same altitude to escape Earth's gravity permanently?",
+              "answer": "**$10.67\\text{ km/s}$**.",
+              "walkthrough": "$v_{\\text{escape}} = \\sqrt{2}\\,v_{\\text{orbit}} = \\sqrt{2}(7.546) = 10.67\\text{ km/s}$."
             },
             {
               "label": "Weight at Altitude (Inverse-Square Gravity)",
@@ -945,7 +1265,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Mass never changes:** Only **weight ($W$)** drops with altitude; **mass ($m$)** in kg stays identical."
               ],
               "example": "A satellite weighs $W_0 = 900\\text{ N}$ on Earth's surface. At altitude $h = 2 R_E$, distance from Earth's center is $r = R_E + 2 R_E = 3 R_E$, so $W = 900(1/3)^2 = 900/9 =$ **`100 N`**.",
-              "trap": "Altitude $h = 2 R_E$ means center-distance $r = 3 R_E$ (NOT $2 R_E$!)—always add $+1 R_E$ first!"
+              "trap": "Altitude $h = 2 R_E$ means center-distance $r = 3 R_E$ (NOT $2 R_E$!)—always add $+1 R_E$ first!",
+              "problem": "A satellite weighs **$900\\text{ N}$** on Earth's surface ($r = R_E$). What does it weigh at an **altitude** of **$h = 2 R_E$** above the surface?",
+              "answer": "**$100\\text{ N}$**.",
+              "walkthrough": "Distance from Earth's center is $r = R_E + 2R_E = 3R_E$, so $W = 900(1/3)^2 = 100\\text{ N}$ (never plug $h = 2R_E$ directly!)."
             },
             {
               "label": "Kepler's 3rd Law (Orbital Period Ratio)",
@@ -970,7 +1293,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Easy unit trick:** For planets orbiting the Sun, if $r$ is in AU and $T$ is in Earth years, simply use $T^2 = r^3$!",
                 "**Geosynchronous orbit:** Period $T = 24\\text{ hr}$ matches Earth's spin so the satellite hovers over one spot."
               ],
-              "example": "Satellite 2 orbits at $4\\times$ the center-distance of Satellite 1 ($r_2 / r_1 = 4$): $T_2 / T_1 = 4^{3/2} = (\\sqrt{4})^3 = 2^3 =$ **`8` times longer period**."
+              "example": "Satellite 2 orbits at $4\\times$ the center-distance of Satellite 1 ($r_2 / r_1 = 4$): $T_2 / T_1 = 4^{3/2} = (\\sqrt{4})^3 = 2^3 =$ **`8` times longer period**.",
+              "problem": "Satellite B orbits at **$4\\times$** the center-distance of Satellite A ($r_2/r_1 = 4$). How many times longer is Satellite B's orbital period?",
+              "answer": "**$8\\times$ longer**.",
+              "walkthrough": "$T_2/T_1 = (r_2/r_1)^{3/2} = 4^{3/2} = 2^3 = 8$."
             },
             {
               "label": "Spring Oscillation Frequency (SHM)",
@@ -999,7 +1325,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Amplitude independence:** Pulling a spring twice as far does **NOT** change its frequency $f$ or period $T$!",
                 "**Simple pendulum contrast:** $T = 2\\pi\\sqrt{L/g}$ depends ONLY on length $L$ and gravity $g$—mass cancels out!"
               ],
-              "example": "A $m = 1\\text{ kg}$ mass bounces on a $k = 100\\text{ N/m}$ spring: $f = \\frac{1}{2\\pi}\\sqrt{100/1} = \\frac{10}{2\\pi} =$ **`1.59 Hz`**."
+              "example": "A $m = 1\\text{ kg}$ mass bounces on a $k = 100\\text{ N/m}$ spring: $f = \\frac{1}{2\\pi}\\sqrt{100/1} = \\frac{10}{2\\pi} =$ **`1.59 Hz`**.",
+              "problem": "A **$1.0\\text{ kg}$** mass oscillates on a **$k = 100\\text{ N/m}$** spring. Find its natural frequency $f$.",
+              "answer": "**$1.59\\text{ Hz}$**.",
+              "walkthrough": "$f = \\frac{1}{2\\pi}\\sqrt{k/m} = \\frac{10}{2\\pi} = 1.592\\text{ Hz}$."
             },
             {
               "label": "Maximum Speed in Simple Harmonic Motion (SHM)",
@@ -1032,7 +1361,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Peak-to-peak distance trap:** If a problem says total travel from far left to far right is $10\\text{ cm}$, the amplitude $A$ is **half** of that ($5\\text{ cm}$!).",
                 "**Half-period timing:** Going from maximum stretch ($+A$) to maximum compression ($-A$) takes **half a period ($T/2$)**."
               ],
-              "example": "A mass oscillates at $f = 2.0\\text{ Hz}$ with amplitude $A = 5\\text{ cm} = 0.05\\text{ m}$: $v_{\\max} = 2\\pi(2.0)(0.05) =$ **`0.628 m/s`**."
+              "example": "A mass oscillates at $f = 2.0\\text{ Hz}$ with amplitude $A = 5\\text{ cm} = 0.05\\text{ m}$: $v_{\\max} = 2\\pi(2.0)(0.05) =$ **`0.628 m/s`**.",
+              "problem": "A spring-mass oscillator vibrates at **$f = 2.0\\text{ Hz}$** with amplitude **$A = 5.0\\text{ cm}$**. Find its maximum speed $v_{\\max}$.",
+              "answer": "**$0.628\\text{ m/s}$**.",
+              "walkthrough": "Convert $A = 0.05\\text{ m}$: $v_{\\max} = 2\\pi f A = 2\\pi(2.0)(0.05) = 0.628\\text{ m/s}$."
             }
           ],
           "bullets": [
@@ -1072,7 +1404,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Finding required pulling force $F$:** Multiply stress by cross-sectional area $A$ in $\\text{m}^2$: $F = \\sigma A$."
               ],
               "example": "A copper rod with Young's modulus $E = 1.1 \\times 10^{11}\\text{ Pa}$ is strained by $0.1\\%$ ($\\varepsilon = 0.001$): required stress is $\\sigma = (1.1 \\times 10^{11})(0.001) =$ **$1.1 \\times 10^8\\text{ Pa}$** (`110 MPa`).",
-              "trap": "Do NOT plug `0.1` for a $0.1\\%$ strain! Percent means divide by $100$, so $0.1\\% = 0.1 / 100 = 0.001$."
+              "trap": "Do NOT plug `0.1` for a $0.1\\%$ strain! Percent means divide by $100$, so $0.1\\% = 0.1 / 100 = 0.001$.",
+              "problem": "A copper rod ($E = 1.1 \\times 10^{11}\\text{ Pa}$) experiences an elastic strain of **$0.1\\%$** ($\\varepsilon = 0.001$). Find the applied tensile stress.",
+              "answer": "**$110\\text{ MPa}$** ($1.1 \\times 10^8\\text{ Pa}$).",
+              "walkthrough": "$\\sigma = E\\varepsilon = (1.1\\times 10^{11})(0.001) = 1.1\\times 10^8\\text{ Pa} = 110\\text{ MPa}$."
             },
             {
               "label": "Poisson's Ratio (Sideways Squeeze)",
@@ -1102,7 +1437,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Physical limits for ordinary isotropic solids:** Lies between $0$ (cork—barely bulges!) and $0.5$ (incompressible rubber—constant volume)."
               ],
               "example": "A steel bar ($\\nu = 0.30$) is stretched axially by $\\varepsilon_{\\text{long}} = 0.002$ ($0.2\\%$ longer): its sideways strain is $\\varepsilon_{\\text{lat}} = -(0.30)(0.002) =$ **`-0.0006`** (it gets **`0.06%`** thinner).",
-              "trap": "Never drop the minus sign in $\\nu = -\\varepsilon_{\\text{lat}} / \\varepsilon_{\\text{long}}$! Pulling makes $\\varepsilon_{\\text{long}} > 0$ and $\\varepsilon_{\\text{lat}} < 0$, so the minus sign keeps $\\nu$ positive."
+              "trap": "Never drop the minus sign in $\\nu = -\\varepsilon_{\\text{lat}} / \\varepsilon_{\\text{long}}$! Pulling makes $\\varepsilon_{\\text{long}} > 0$ and $\\varepsilon_{\\text{lat}} < 0$, so the minus sign keeps $\\nu$ positive.",
+              "problem": "A steel bar ($\\nu = 0.30$) stretches axially by $\\varepsilon_{\\text{long}} = +0.002$. Find its lateral strain.",
+              "answer": "**$-0.0006$** ($0.06\\%$ narrower).",
+              "walkthrough": "$\\varepsilon_{\\text{lat}} = -\\nu\\varepsilon_{\\text{long}} = -(0.30)(0.002) = -0.0006$."
             },
             {
               "label": "Simple Pendulum Period",
@@ -1132,7 +1470,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Moving to the Moon (weaker $g$):** Smaller $g$ makes $T$ **longer**, so a pendulum clock runs **slower** on the Moon! Rearranging gives $g = 4\\pi^2 L / T^2$."
               ],
               "example": "A simple pendulum of length $L = 1.5\\text{ m}$ swings on Earth ($g = 9.8\\text{ m/s}^2$): $T = 2\\pi\\sqrt{1.5 / 9.8} =$ **`2.458 s`** ($\\approx$ **`2.46 s`**).",
-              "trap": "One full period $T$ is **there AND back**—crossing from left to right only takes **half a period ($T/2$)**! Ignore any bob mass given as a distractor."
+              "trap": "One full period $T$ is **there AND back**—crossing from left to right only takes **half a period ($T/2$)**! Ignore any bob mass given as a distractor.",
+              "problem": "Find the oscillation period $T$ of a simple pendulum of length **$L = 1.5\\text{ m}$** ($g = 9.8\\text{ m/s}^2$).",
+              "answer": "**$2.46\\text{ s}$**.",
+              "walkthrough": "$T = 2\\pi\\sqrt{L/g} = 2\\pi\\sqrt{1.5/9.8} = 2.458\\text{ s}$ (independent of bob mass!)."
             }
           ]
         }
@@ -1140,7 +1481,7 @@ window.REE_STUDY_GUIDES.push({
     },
     {
       "id": "esas03-waves-sound-optics",
-      "heading": "4. ESAS 03 Physics 2: Waves, Sound, Mirrors, Lenses & Lighting",
+      "heading": "5. ESAS 03 Physics 2: Waves, Sound, Mirrors, Lenses & Lighting",
       "lead": "How sound gets quieter with distance, how light bends inside glass fiber, how eyeglasses fix vision, and how bright a lamp lights up a workbench.",
       "blocks": [
         {
@@ -1176,7 +1517,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Entering a new material:** $f$ stays fixed, so $v_1 / \\lambda_1 = v_2 / \\lambda_2$."
               ],
               "example": "A sound wave in air ($v = 340\\text{ m/s}$) has frequency $f = 680\\text{ Hz}$: $\\lambda = 340 / 680 =$ **`0.50 m`**.",
-              "trap": "For **echoes**, sound makes a round trip—ALWAYS divide total travel distance by `2`: $d = v t / 2$!"
+              "trap": "For **echoes**, sound makes a round trip—ALWAYS divide total travel distance by `2`: $d = v t / 2$!",
+              "problem": "A sound wave travels in air at **$340\\text{ m/s}$** with frequency **$680\\text{ Hz}$**. Find its wavelength $\\lambda$.",
+              "answer": "**$0.50\\text{ m}$**.",
+              "walkthrough": "$\\lambda = v / f = 340 / 680 = 0.50\\text{ m}$."
             },
             {
               "label": "Refractive Index & Wavelength Shift",
@@ -1209,7 +1553,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Crossing between two materials:** $v_1 / v_2 = \\lambda_1 / \\lambda_2 = n_2 / n_1$.",
                 "**Color dispersion:** In glass, violet/blue has a slightly higher $n$ than red, so violet slows down and bends **MOST** in a prism."
               ],
-              "example": "Orange light with $\\lambda_0 = 600\\text{ nm}$ enters glass ($n = 1.50$): its speed slows to $v = (3.0 \\times 10^8) / 1.50 =$ **$2.0 \\times 10^8\\text{ m/s}$** and its wavelength shrinks to $\\lambda_{\\text{med}} = 600 / 1.50 =$ **`400 nm`** (while frequency stays locked!)."
+              "example": "Orange light with $\\lambda_0 = 600\\text{ nm}$ enters glass ($n = 1.50$): its speed slows to $v = (3.0 \\times 10^8) / 1.50 =$ **$2.0 \\times 10^8\\text{ m/s}$** and its wavelength shrinks to $\\lambda_{\\text{med}} = 600 / 1.50 =$ **`400 nm`** (while frequency stays locked!).",
+              "problem": "Light of vacuum wavelength **$\\lambda_0 = 600\\text{ nm}$** enters glass ($n = 1.50$). Find its speed and wavelength inside glass—and state what happens to its frequency.",
+              "answer": "**$2.0 \\times 10^8\\text{ m/s}$**, **$\\lambda = 400\\text{ nm}$**; **frequency stays unchanged**.",
+              "walkthrough": "$v = c/n = 3\\times 10^8 / 1.50 = 2.0\\times 10^8\\text{ m/s}$; $\\lambda = \\lambda_0/n = 600/1.50 = 400\\text{ nm}$; frequency never changes across media."
             },
             {
               "label": "Sound Intensity (Fixed from Physics Notes Page 04!)",
@@ -1242,7 +1589,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Power from known intensity:** $P = I \\times 4\\pi r^2$.",
                 "**Physics Notes Page 04 fix:** Ignore the printed typo `Power / Time`—intensity is ALWAYS **Power / Area**!"
               ],
-              "example": "A point speaker radiates $P = 4\\pi\\text{ W}$ ($\\approx 12.57\\text{ W}$) uniformly in all directions. At $r = 10\\text{ m}$: $I = (4\\pi) / (4\\pi \\times 10^2) = 1 / 100 =$ **$0.01\\text{ W/m}^2$**."
+              "example": "A point speaker radiates $P = 4\\pi\\text{ W}$ ($\\approx 12.57\\text{ W}$) uniformly in all directions. At $r = 10\\text{ m}$: $I = (4\\pi) / (4\\pi \\times 10^2) = 1 / 100 =$ **$0.01\\text{ W/m}^2$**.",
+              "problem": "A point speaker radiates **$P = 4\\pi\\text{ W}$** uniformly in all directions. Find the sound intensity $I$ at distance **$r = 10\\text{ m}$**.",
+              "answer": "**$0.01\\text{ W/m}^2$**.",
+              "walkthrough": "$I = P / (4\\pi r^2) = 4\\pi / (4\\pi \\times 100) = 0.01\\text{ W/m}^2$."
             },
             {
               "label": "Decibel Sound Level ($\\beta$)",
@@ -1272,7 +1622,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Adding two unequal dB levels:** Convert BOTH to $I$, add $I_{\\text{tot}} = I_1 + I_2$, then convert back to dB—never add dB directly!"
               ],
               "example": "Given $I = 10^{-8}\\text{ W/cm}^2$: first convert to $\\text{W/m}^2$ by multiplying by $10^4 \\to I = 10^{-4}\\text{ W/m}^2$. Then $\\beta = 10\\log_{10}(10^{-4} / 10^{-12}) = 10\\log_{10}(10^8) =$ **`80 dB`**.",
-              "trap": "Never skip converting $\\text{W/cm}^2 \\to \\text{W/m}^2$ (multiply by $10^4$, because $1\\text{ m}^2 = 10{,}000\\text{ cm}^2$)!"
+              "trap": "Never skip converting $\\text{W/cm}^2 \\to \\text{W/m}^2$ (multiply by $10^4$, because $1\\text{ m}^2 = 10{,}000\\text{ cm}^2$)!",
+              "problem": "Convert sound intensity **$I = 10^{-8}\\text{ W/cm}^2$** into decibels ($\\beta$, reference $I_0 = 10^{-12}\\text{ W/m}^2$).",
+              "answer": "**$80\\text{ dB}$**.",
+              "walkthrough": "First convert $\\text{W/cm}^2$ to $\\text{W/m}^2$ ($\\times 10^4 \\implies 10^{-4}\\text{ W/m}^2$). Then $\\beta = 10\\log_{10}(10^{-4}/10^{-12}) = 80\\text{ dB}$."
             },
             {
               "label": "Sound Level Drop with Distance",
@@ -1297,7 +1650,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Solving for safe distance $r_2$:** Rearrange to $r_2 = r_1 \\cdot 10^{(\\beta_1 - \\beta_2)/20}$.",
                 "**Walking closer ($r_2 < r_1$):** Ratio $r_1 / r_2 > 1$, so $\\log$ is positive and dB goes UP."
               ],
-              "example": "A generator reads $\\beta_1 = 95\\text{ dB}$ at $r_1 = 5\\text{ m}$. Walking to $r_2 = 50\\text{ m}$ ($10\\times$ farther): $\\beta_2 = 95 + 20\\log_{10}(5/50) = 95 - 20 =$ **`75 dB`**."
+              "example": "A generator reads $\\beta_1 = 95\\text{ dB}$ at $r_1 = 5\\text{ m}$. Walking to $r_2 = 50\\text{ m}$ ($10\\times$ farther): $\\beta_2 = 95 + 20\\log_{10}(5/50) = 95 - 20 =$ **`75 dB`**.",
+              "problem": "A standby generator measures **$95\\text{ dB}$** at **$5\\text{ m}$**. Assuming free-field spherical spreading, what sound level is measured at **$50\\text{ m}$**?",
+              "answer": "**$75\\text{ dB}$**.",
+              "walkthrough": "Every $10\\times$ increase in distance drops sound level by $20\\text{ dB}$: $95 + 20\\log_{10}(5/50) = 95 - 20 = 75\\text{ dB}$."
             }
           ]
         },
@@ -1338,7 +1694,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fundamental wavelength:** For a closed-open pipe, $\\lambda_1 = 4L$ (for an open-open pipe, $\\lambda_1 = 2L$)."
               ],
               "example": "A pipe closed at one end has length $L = 0.85\\text{ m}$ in air ($v = 340\\text{ m/s}$): $f_1 = 340 / (4 \\times 0.85) = 340 / 3.40 =$ **`100 Hz`** (next resonant pitch is $3 f_1 = 300\\text{ Hz}$). Doubling the pipe length to $L = 1.70\\text{ m}$ halves the fundamental to $f_1 = 340 / (4 \\times 1.70) =$ **`50 Hz`**.",
-              "trap": "Closed-open pipes have **NO even harmonics** ($2 f_1, 4 f_1$ are impossible!). Also never confuse $v/(4L)$ (one end closed) with $v/(2L)$ (both ends open)."
+              "trap": "Closed-open pipes have **NO even harmonics** ($2 f_1, 4 f_1$ are impossible!). Also never confuse $v/(4L)$ (one end closed) with $v/(2L)$ (both ends open).",
+              "problem": "A pipe closed at one end and open at the other has length **$L = 0.85\\text{ m}$** ($v = 340\\text{ m/s}$). Find its fundamental frequency $f_1$ and its next resonant harmonic.",
+              "answer": "**$f_1 = 100\\text{ Hz}$**; next harmonic is **$300\\text{ Hz}$** (odd harmonics only).",
+              "walkthrough": "$f_1 = v/(4L) = 340/(4\\times 0.85) = 100\\text{ Hz}$; closed-open pipes support only odd multiples ($f_3 = 3f_1 = 300\\text{ Hz}$)."
             },
             {
               "label": "Single-Slit Diffraction Central Maximum (Full Angular Width)",
@@ -1372,7 +1731,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Narrower slit = WIDER spread:** Shrinking slit width $a$ spreads the central bright band **wider** ($2\\theta \\propto 1/a$)."
               ],
               "example": "Light with $\\lambda = 600\\text{ nm}$ ($6.0 \\times 10^{-7}\\text{ m}$) passes through a single slit of width $a = 0.1\\text{ mm}$ ($1.0 \\times 10^{-4}\\text{ m}$): full angular width of the central bright maximum is $2\\theta = 2(6.0 \\times 10^{-7}) / (1.0 \\times 10^{-4}) =$ **`0.012 rad`**.",
-              "trap": "Watch the half-width trap! $\\theta = \\lambda / a = 0.006\\text{ rad}$ is ONLY the **HALF-width** (from center to one dark edge)—you MUST multiply by $2$ to get the **full angular width** ($2\\theta = 0.012\\text{ rad}$)!"
+              "trap": "Watch the half-width trap! $\\theta = \\lambda / a = 0.006\\text{ rad}$ is ONLY the **HALF-width** (from center to one dark edge)—you MUST multiply by $2$ to get the **full angular width** ($2\\theta = 0.012\\text{ rad}$)!",
+              "problem": "Light of **$\\lambda = 600\\text{ nm}$** passes through a single slit of width **$a = 0.10\\text{ mm}$**. Find the full angular width ($2\\theta$) of the central bright maximum.",
+              "answer": "**$0.012\\text{ rad}$**.",
+              "walkthrough": "Convert both to meters: $2\\theta = 2\\lambda/a = 2(6.0\\times 10^{-7})/(1.0\\times 10^{-4}) = 0.012\\text{ rad}$."
             }
           ]
         },
@@ -1409,7 +1771,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fiber-optic Numerical Aperture (NA):** $\\text{NA} = \\sqrt{n_1^2 - n_2^2}$ measures how wide a light cone the fiber can accept."
               ],
               "example": "Fiber-optic core has $n_1 = 1.60$ and cladding has $n_2 = 1.20$: $\\sin\\theta_c = 1.20 / 1.60 = 0.75 \\implies \\theta_c = \\arcsin(0.75) =$ **`48.59°`**.",
-              "trap": "If your calculator gives a Math Error on $\\arcsin$, you flipped $n_1$ and $n_2$—the smaller index ALWAYS goes on top!"
+              "trap": "If your calculator gives a Math Error on $\\arcsin$, you flipped $n_1$ and $n_2$—the smaller index ALWAYS goes on top!",
+              "problem": "An optical fiber has core index **$n_1 = 1.60$** and cladding index **$n_2 = 1.20$**. Compute the critical angle $\\theta_c$ for total internal reflection.",
+              "answer": "**$48.59^\\circ$**.",
+              "walkthrough": "$\\sin\\theta_c = n_2 / n_1 = 1.20 / 1.60 = 0.75 \\implies \\theta_c = \\arcsin(0.75) = 48.59^\\circ$."
             },
             {
               "label": "Photon Energy (Light Packets)",
@@ -1446,7 +1811,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Photoelectric effect:** A photon knocks an electron off metal only if $E_{\\text{photon}}$ exceeds the metal's work function $\\phi$ ($KE_{\\max} = hf - \\phi$).",
                 "**Fast eV shortcut:** $E(\\text{eV}) \\approx 1240 / \\lambda(\\text{nm})$."
               ],
-              "example": "Find the energy of one green photon with $\\lambda = 500\\text{ nm} = 5.0 \\times 10^{-7}\\text{ m}$: $E = (6.626 \\times 10^{-34})(3.0 \\times 10^8) / (5.0 \\times 10^{-7}) =$ **$3.98 \\times 10^{-19}\\text{ J}$**."
+              "example": "Find the energy of one green photon with $\\lambda = 500\\text{ nm} = 5.0 \\times 10^{-7}\\text{ m}$: $E = (6.626 \\times 10^{-34})(3.0 \\times 10^8) / (5.0 \\times 10^{-7}) =$ **$3.98 \\times 10^{-19}\\text{ J}$**.",
+              "problem": "Compute the energy of a single green photon with wavelength **$\\lambda = 500\\text{ nm}$** ($h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$).",
+              "answer": "**$3.98 \\times 10^{-19}\\text{ J}$**.",
+              "walkthrough": "$E = hc/\\lambda = (6.626\\times 10^{-34})(3.0\\times 10^8)/(5.0\\times 10^{-7}) = 3.98 \\times 10^{-19}\\text{ J}$."
             },
             {
               "label": "Horizontal Surface Illuminance (Fixed from Physics Notes Page 05!)",
@@ -1484,7 +1852,10 @@ window.REE_STUDY_GUIDES.push({
                 "**English units (foot-candles):** If distances are in feet instead of meters, the same formula gives illuminance in **foot-candles (fc)**."
               ],
               "example": "A lamp of $I = 400\\text{ cd}$ hangs at vertical height $h = 2\\text{ m}$ and lights a point at angle $\\theta = 60^\\circ$ (slant distance $s = 2 / \\cos 60^\\circ = 4\\text{ m}$): $E = (400 / 4^2)\\cos 60^\\circ = 25 \\times 0.5 =$ **`12.5 lx`** (matching $(400 / 2^2)(0.5^3) = 12.5\\text{ lx}$).",
-              "trap": "Physics Notes Page 05 accidentally printed `1` instead of capital **$I$**—always put luminous intensity $I$ (cd) in the numerator!"
+              "trap": "Physics Notes Page 05 accidentally printed `1` instead of capital **$I$**—always put luminous intensity $I$ (cd) in the numerator!",
+              "problem": "A **$400\\text{ cd}$** point lamp hangs **$h = 2.0\\text{ m}$** above a bench and illuminates a point at $\\theta = 60^\\circ$ off vertical. Compute horizontal illuminance $E$.",
+              "answer": "**$12.5\\text{ lx}$**.",
+              "walkthrough": "Using the corrected cosine-cubed law: $E = (I / h^2)\\cos^3\\theta = (400 / 2^2)(0.5^3) = 100(0.125) = 12.5\\text{ lx}$."
             }
           ]
         },
@@ -1521,7 +1892,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Object at infinity ($p \\to \\infty$):** $1/p = 0$, so image forms right at the focal point ($q = f$)."
               ],
               "example": "A converging (convex) lens has $f = +10\\text{ cm}$ and an object sits at $p = 30\\text{ cm}$: $\\frac{1}{q} = \\frac{1}{10} - \\frac{1}{30} = \\frac{2}{30} \\implies q =$ **`+15 cm`** (positive $q$ means a **real** image on the far side of the lens).",
-              "trap": "Do NOT stop after computing $1/f - 1/p$—remember to press $x^{-1}$ (take the reciprocal) to get $q$!"
+              "trap": "Do NOT stop after computing $1/f - 1/p$—remember to press $x^{-1}$ (take the reciprocal) to get $q$!",
+              "problem": "An object sits **$p = 30\\text{ cm}$** in front of a converging convex lens ($f = +10\\text{ cm}$). Find image distance $q$ and state whether it is real or virtual.",
+              "answer": "**$q = +15\\text{ cm}$** (**real** image on the far side).",
+              "walkthrough": "$1/q = 1/10 - 1/30 = 2/30 \\implies q = +15\\text{ cm}$ (positive $q$ = real image)."
             },
             {
               "label": "Lateral Magnification",
@@ -1550,7 +1924,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Given magnification in word problems:** 'Upright and $3\\times$ larger' means $M = +3 \\implies q = -3p$; 'inverted and $3\\times$ larger' means $M = -3 \\implies q = +3p$.",
                 "**Plane (flat) mirror:** Always gives $q = -p$ and $M = +1$ (virtual, upright, exact same size)."
               ],
-              "example": "Continuing the convex lens example ($p = 30\\text{ cm}, q = +15\\text{ cm}$): $M = -15 / 30 =$ **`-0.50`** (image is **half-size** and **upside-down**)."
+              "example": "Continuing the convex lens example ($p = 30\\text{ cm}, q = +15\\text{ cm}$): $M = -15 / 30 =$ **`-0.50`** (image is **half-size** and **upside-down**).",
+              "problem": "For the convex lens above ($p = 30\\text{ cm}$, $q = +15\\text{ cm}$), compute lateral magnification $M$ and describe image orientation.",
+              "answer": "**$M = -0.50$** (half-size and **inverted**).",
+              "walkthrough": "$M = -q/p = -15/30 = -0.50$; negative sign always means an inverted image."
             },
             {
               "label": "Eyeglass Lens Power (Diopters)",
@@ -1584,7 +1961,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Two thin lenses touching:** Their powers simply add: $P_{\\text{total}} = P_1 + P_2$."
               ],
               "example": "A far-sighted person's near point is $100\\text{ cm}$ ($1.00\\text{ m}$) and they want to read at $p = 25\\text{ cm}$ ($0.25\\text{ m}$). Set virtual image $q = -1.00\\text{ m}$: $P_{\\text{lens}} = 1/0.25 + 1/(-1.00) = 4 - 1 =$ **`+3.0 D`**.",
-              "trap": "Always convert cm to **meters** before calculating diopters, and ALWAYS keep $q$ **negative** for corrective eyeglass virtual images!"
+              "trap": "Always convert cm to **meters** before calculating diopters, and ALWAYS keep $q$ **negative** for corrective eyeglass virtual images!",
+              "problem": "A farsighted reader has a near point of **$100\\text{ cm}$** and needs to read at **$25\\text{ cm}$**. What eyeglass lens power (in Diopters) is required?",
+              "answer": "**$+3.0\\text{ D}$** (converging convex lens).",
+              "walkthrough": "Convert to meters ($p = 0.25\\text{ m}$, virtual image $q = -1.00\\text{ m}$): $P = 1/0.25 + 1/(-1.00) = +3.0\\text{ D}$."
             },
             {
               "label": "Moving Plane Mirror Image Speed",
@@ -1610,7 +1990,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Mirror sliding sideways (parallel to its own face):** Distance $d$ never changes, so the image does **NOT** move ($v_{\\text{image}} = 0$)."
               ],
               "example": "A flat plane mirror moves straight toward a stationary object at $v_{\\text{mirror}} = 1.5\\text{ m/s}$: the reflected image approaches the stationary object at $v_{\\text{image}} = 2(1.5) =$ **`3.0 m/s`**.",
-              "trap": "Check what the speed is measured relative to! Relative to the **moving mirror itself**, the image approaches at $v_{\\text{mirror}}$ ($1.5\\text{ m/s}$); relative to the **stationary object / room**, the image moves at **$2 v_{\\text{mirror}}$** ($3.0\\text{ m/s}$)!"
+              "trap": "Check what the speed is measured relative to! Relative to the **moving mirror itself**, the image approaches at $v_{\\text{mirror}}$ ($1.5\\text{ m/s}$); relative to the **stationary object / room**, the image moves at **$2 v_{\\text{mirror}}$** ($3.0\\text{ m/s}$)!",
+              "problem": "A flat plane mirror moves straight toward a stationary lamp at **$1.5\\text{ m/s}$**. At what speed does the reflected image approach the stationary lamp?",
+              "answer": "**$3.0\\text{ m/s}$**.",
+              "walkthrough": "Image distance shrinks twice as fast as mirror distance: $v_{\\text{image}} = 2 v_{\\text{mirror}} = 3.0\\text{ m/s}$."
             }
           ],
           "bullets": [
@@ -1621,12 +2004,12 @@ window.REE_STUDY_GUIDES.push({
     },
     {
       "id": "deep-cuts",
-      "heading": "5. Deep-Cut Terms, Quirky Facts & Real-World Applications",
+      "heading": "6. Glossary & High-Frequency Exam Contrasts",
       "lead": "High-yield conceptual traps, quirky unit comparisons, and everyday engineering facts that show up on Chemistry and Physics exams without needing a calculator.",
       "blocks": [
         {
           "type": "deepcuts",
-          "title": "14 Must-Know Chemistry & Physics Deep Cuts",
+          "title": "Chemistry & Physics Glossary",
           "intro": "Each card strips a tricky exam concept down to plain everyday English, shows where engineers actually use it, and flags the exact twist that catches unprepared test-takers.",
           "items": [
             {
@@ -1634,102 +2017,131 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Nuclear Units",
               "meaning": "**Becquerel (Bq)** and **Curie (Ci)** measure **radioactivity**—how many unstable atoms decay per second ($1\\text{ Bq} = 1\\text{ decay/s}$; $1\\text{ Ci} = 3.7 \\times 10^{10}\\text{ Bq}$). **Gray (Gy)** measures raw **absorbed energy** per kilogram of tissue ($1\\text{ Gy} = 1\\text{ J/kg}$). **Sievert (Sv)** measures **biological harm** by weighting the Gray for how damaging each ray type is.",
               "application": "Hospital radiologists track patient X-ray safety in millisieverts (mSv), cancer therapy machines deliver exact Grays to tumors, and nuclear plants monitor radioactive leak activity in Becquerels.",
-              "twist": "Don't mix up **activity** vs. **dose**! **Bq** is the SI unit of radioactivity ($1\\text{ decay/s}$), **Gy** is absorbed energy ($\\text{J/kg}$), and **Sv** is health-risk dose—an exam favorite asks which SI unit equals $1\\text{ decay/s}$ (**Becquerel**)."
+              "twist": "Don't mix up **activity** vs. **dose**! **Bq** is the SI unit of radioactivity ($1\\text{ decay/s}$), **Gy** is absorbed energy ($\\text{J/kg}$), and **Sv** is health-risk dose—an exam favorite asks which SI unit equals $1\\text{ decay/s}$ (**Becquerel**).",
+              "problem": "Distinguish Becquerel (Bq), Gray (Gy), and Sievert (Sv) in nuclear radiation measurement.",
+              "answer": "**Bq** (and Ci) measures source **activity** (decays/s); **Gy** measures raw **absorbed energy** (J/kg); **Sv** measures **biological damage** (Gy × weighting factor)."
             },
             {
               "term": "Radioactive Penetration & Shielding: Alpha, Beta & Gamma Rays",
               "tag": "Nuclear",
               "meaning": "**Alpha ($\\alpha$)** particles are heavy helium nuclei ($^4_2\\text{He}$, $+2$ charge)—slow and easily blocked by a **sheet of paper** or human skin. **Beta ($\\beta$)** particles are fast electrons ($-1$ charge)—stopped by **thin aluminum** or plastic. **Gamma ($\\gamma$)** rays are pure high-energy light photons (no mass, no charge)—deepest penetration, needing **thick lead or concrete**.",
               "application": "Household smoke detectors safely use a tiny alpha emitter whose beam breaks when smoke enters, while nuclear reactors and hospital X-ray rooms line walls with lead and thick concrete to block gamma rays.",
-              "twist": "Penetration power goes **$\\alpha < \\beta < \\gamma$**, while **ionizing (local tissue-damage) power** runs the exact opposite way: **$\\alpha > \\beta > \\gamma$**! Alpha is harmless outside your skin, yet the most dangerous if swallowed or inhaled."
+              "twist": "Penetration power goes **$\\alpha < \\beta < \\gamma$**, while **ionizing (local tissue-damage) power** runs the exact opposite way: **$\\alpha > \\beta > \\gamma$**! Alpha is harmless outside your skin, yet the most dangerous if swallowed or inhaled.",
+              "problem": "Rank alpha, beta, and gamma radiation from easiest to hardest to shield.",
+              "answer": "**Alpha** (stopped by paper/skin) < **Beta** (aluminum/plastic) < **Gamma** (thick lead or concrete)."
             },
             {
               "term": "Anode = Oxidation in EVERY Electrochemical Cell (AN OX / RED CAT)",
               "tag": "Electrochemistry",
               "meaning": "**Oxidation** (losing electrons—**OIL**: Oxidation Is Loss) ALWAYS happens at the **Anode** (**AN OX**). **Reduction** (gaining electrons—**RIG**: Reduction Is Gain) ALWAYS happens at the **Cathode** (**RED CAT**). That rule NEVER changes, whether a cell is discharging power or being recharged.",
               "application": "Used to trace electron flow in car batteries, lithium-ion phone cells, copper electroplating of electrical busbars, and sacrificial zinc anodes that stop underground steel pipes from rusting.",
-              "twist": "The **`+` and `-` polarity signs FLIP**, which tricks everyone! In a **galvanic (discharging) battery**, the anode is **negative (`-`)**; in an **electrolytic (charging/plating) cell**, the anode is **positive (`+`)**—yet **oxidation ALWAYS stays at the anode**!"
+              "twist": "The **`+` and `-` polarity signs FLIP**, which tricks everyone! In a **galvanic (discharging) battery**, the anode is **negative (`-`)**; in an **electrolytic (charging/plating) cell**, the anode is **positive (`+`)**—yet **oxidation ALWAYS stays at the anode**!",
+              "problem": "In an electrolytic cell versus a galvanic cell, where do oxidation and reduction occur?",
+              "answer": "**Oxidation ALWAYS occurs at the anode** and **reduction at the cathode** (**AN OX, RED CAT**)—only electrode +/- polarity flips."
             },
             {
               "term": "Primary vs. Secondary Batteries (Dry Cell vs. Rechargeable)",
               "tag": "Batteries",
               "meaning": "A **primary battery** uses a one-way chemical reaction—once its chemicals run out, you discard it (alkaline AA/AAA, zinc-carbon dry cells). A **secondary battery** uses a reversible chemical reaction—pushing electric current backward recharges it hundreds of times (lead-acid, lithium-ion, NiMH).",
               "application": "Primary dry cells power low-drain remotes, flashlights, and wall clocks; secondary batteries run smartphones, electric vehicles, solar storage banks, and substation DC backup systems.",
-              "twist": "Board questions often name a **zinc-carbon dry cell** or **alkaline cell** and ask its class—it is a **primary** (non-rechargeable) battery, whereas **lead-acid** and **Li-ion** are **secondary** (rechargeable) batteries."
+              "twist": "Board questions often name a **zinc-carbon dry cell** or **alkaline cell** and ask its class—it is a **primary** (non-rechargeable) battery, whereas **lead-acid** and **Li-ion** are **secondary** (rechargeable) batteries.",
+              "problem": "How does a primary battery differ chemically from a secondary battery?",
+              "answer": "A **primary** cell uses irreversible reactions (disposable); a **secondary** cell uses reversible redox reactions that recharge cleanly with external DC."
             },
             {
               "term": "Natural Gas (Methane) vs. LPG (Propane & Butane)",
               "tag": "Fuels",
               "meaning": "**Natural gas** is mostly **methane ($\\text{CH}_4$)**—lighter than air (rises if leaked) and piped straight into homes and power plants. **LPG (Liquefied Petroleum Gas)** is a pressurized mix of **propane ($\\text{C}_3\\text{H}_8$) and butane ($\\text{C}_4\\text{H}_{10}$)**—heavier than air, easily squished into liquid inside steel kitchen cylinders.",
               "application": "Natural gas drives clean combined-cycle gas-turbine power plants (like Batangas plants fed by Malampaya gas); LPG fuels household cooking stoves, portable torches, and warehouse forklifts.",
-              "twist": "Pure methane and LPG are naturally **odorless**—suppliers inject tiny traces of foul-smelling sulfur compounds (**mercaptans**) purely so people smell leaks early. Also memorize: **Natural gas = Methane**; **LPG = Propane + Butane**!"
+              "twist": "Pure methane and LPG are naturally **odorless**—suppliers inject tiny traces of foul-smelling sulfur compounds (**mercaptans**) purely so people smell leaks early. Also memorize: **Natural gas = Methane**; **LPG = Propane + Butane**!",
+              "problem": "What main hydrocarbon fuels compose Natural Gas versus LPG?",
+              "answer": "**Natural gas** is primarily **methane ($\\text{CH}_4$)**; **LPG** is mainly **propane ($\\text{C}_3\\text{H}_8$) and butane ($\\text{C}_4\\text{H}_{10}$)**."
             },
             {
               "term": "Crystal Unit Cells & Atoms per Cell (SC = 1, BCC = 2, FCC = 4, HCP = 6)",
               "tag": "Crystals",
               "meaning": "Solid metals stack atoms in repeating 3D boxes called **unit cells**. Because corner, face, and edge atoms are shared with neighboring boxes, each cell's true net atom count is: **Simple Cubic (SC) = `1`**, **Body-Centered Cubic (BCC) = `2`**, **Face-Centered Cubic (FCC) = `4`**, and **Hexagonal Close-Packed (HCP) = `6`**.",
               "application": "Atomic packing directly sets how bendable a metal is: **FCC** metals (copper, aluminum, gold, silver) pack tightly (`74%`) and draw easily into electrical wires; **BCC** (room-temp iron) is strong; **HCP** (magnesium, zinc, titanium) is harder to bend cold.",
-              "twist": "Don't count cube corners as `1` whole atom each! Each of the 8 corners contributes only **$1/8$** ($8 \\times 1/8 = 1$): SC $= 1$, BCC $= 1 + 1_{\\text{center}} = 2$, FCC $= 1 + 6(1/2)_{\\text{faces}} = 4$. Both **FCC and HCP** tie for highest packing efficiency (**`74%`**) and coordination number (**`12`**)."
+              "twist": "Don't count cube corners as `1` whole atom each! Each of the 8 corners contributes only **$1/8$** ($8 \\times 1/8 = 1$): SC $= 1$, BCC $= 1 + 1_{\\text{center}} = 2$, FCC $= 1 + 6(1/2)_{\\text{faces}} = 4$. Both **FCC and HCP** tie for highest packing efficiency (**`74%`**) and coordination number (**`12`**).",
+              "problem": "State the number of atoms per unit cell for SC, BCC, FCC, and HCP crystals.",
+              "answer": "**SC = 1**, **BCC = 2**, **FCC = 4**, **HCP = 6**."
             },
             {
               "term": "Why Copper & Aluminum Resistivity Rises with Heat and Impurities (Phonons & Impurity Scattering)",
               "tag": "EE Materials",
               "meaning": "Electric current in a metal wire is a stream of free electrons gliding through neat rows of metal atoms. Heating the wire makes those atoms shake harder (**thermal vibrations / phonons**), and mixing in foreign atoms (**impurities** or alloys) breaks up the neat rows—both act like obstacles that **scatter** electrons and raise electrical resistance.",
               "application": "Electrical cables use ultra-pure `99.9%+` copper or EC-grade aluminum, and wiring ampacity tables derate (lower) safe current limits in hot weather because hotter conductors suffer higher $I^2 R$ heat loss.",
-              "twist": "Metals and semiconductors behave **oppositely** when heated! In **metals** (Cu, Al), heat **INCREASES** resistivity (positive temperature coefficient) due to phonon scattering; in **semiconductors** (Si, Ge) and carbon, heat frees many more charge carriers so resistivity **DROPS** (negative temperature coefficient)!"
+              "twist": "Metals and semiconductors behave **oppositely** when heated! In **metals** (Cu, Al), heat **INCREASES** resistivity (positive temperature coefficient) due to phonon scattering; in **semiconductors** (Si, Ge) and carbon, heat frees many more charge carriers so resistivity **DROPS** (negative temperature coefficient)!",
+              "problem": "Why does copper resistivity rise when temperature increases or impurities are added?",
+              "answer": "Higher temperature increases lattice vibrations (**phonons**) and impurities disturb lattice regularity—both scatter conducting electrons more often."
             },
             {
               "term": "Electron Affinity vs. Electronegativity vs. Ionization Energy + Electron Mass ($5.4858 \\times 10^{-4}\\text{ amu}$), Isotopes & Periodic Groups",
               "tag": "Atomic Trivia",
               "meaning": "**Ionization energy** is the energy needed to **rip** an electron off a gas atom; **electron affinity** is the energy change when an isolated gas atom **grabs** an extra electron; **electronegativity** is how strongly an atom tugs shared electrons inside a **chemical bond** (Fluorine is #1!). An electron's mass is just **$5.4858 \\times 10^{-4}\\text{ amu}$** ($\\approx 1/1836$ of a proton). **Isotopes** share the **same protons** (same element) but have **different neutrons** (different mass).",
               "application": "Electronegativity predicts whether atoms form an ionic salt or a covalent molecule, while periodic groups let engineers pick materials fast: Group 1 = reactive alkali metals, Group 17 = halogens (F, Cl), Group 18 = inert noble gases (He, Ne, Ar) used to shield welding arcs and fill lamps.",
-              "twist": "Keep these quick trivia pairs straight: **Electron Affinity** = isolated atom gaining an $e^-$ vs. **Electronegativity** = tugging shared $e^-$ in a bond; **Group (column)** = same valence electrons & similar behavior vs. **Period (row)** = same number of electron shells; **Isotopes** differ ONLY in **neutrons** (NEVER protons!)."
+              "twist": "Keep these quick trivia pairs straight: **Electron Affinity** = isolated atom gaining an $e^-$ vs. **Electronegativity** = tugging shared $e^-$ in a bond; **Group (column)** = same valence electrons & similar behavior vs. **Period (row)** = same number of electron shells; **Isotopes** differ ONLY in **neutrons** (NEVER protons!).",
+              "problem": "Distinguish ionization energy from electron affinity, and define isotopes.",
+              "answer": "**Ionization energy** is energy needed to **remove** an electron; **electron affinity** is energy change when **adding** an electron. **Isotopes** share the same proton count ($Z$) but differ in neutron count."
             },
             {
               "term": "Natural Convection in Oil-Immersed Power Transformers",
               "tag": "EE Application",
               "meaning": "**Natural convection** moves heat automatically without any pump or fan: warm fluid expands, becomes **less dense**, and **rises**, while cooler, denser fluid sinks to replace it—creating a self-driven cooling loop.",
               "application": "In an ONAN (Oil Natural Air Natural) power transformer, hot copper windings heat the surrounding mineral oil; the hot oil floats up into external radiator fins, dumps heat to outside air, cools down, and sinks back to the bottom of the tank.",
-              "twist": "Know all three heat-transfer modes on sight: **Conduction** = direct touch through solids (heat inside copper windings), **Convection** = moving liquid/gas currents (circulating transformer oil or rising warm air), **Radiation** = electromagnetic waves traveling even through empty vacuum (sunlight warming Earth)."
+              "twist": "Know all three heat-transfer modes on sight: **Conduction** = direct touch through solids (heat inside copper windings), **Convection** = moving liquid/gas currents (circulating transformer oil or rising warm air), **Radiation** = electromagnetic waves traveling even through empty vacuum (sunlight warming Earth).",
+              "problem": "How does natural convection cool oil-immersed power transformers without a pump?",
+              "answer": "Hot winding oil becomes less dense and rises through radiator fins, cools and becomes denser, and sinks back to the tank bottom."
             },
             {
               "term": "Airbags & Impulse–Momentum (Longer Stopping Time Cuts Force)",
               "tag": "Mechanics",
               "meaning": "**Impulse** equals average force times impact time ($J = F_{\\text{avg}} \\Delta t$), and it ALWAYS equals the total change in momentum ($\\Delta p = m \\Delta v$). In a car crash, stopping your body to zero requires the **exact same total impulse $\\Delta p$**—so stretching out the stopping time $\\Delta t$ slashes the peak impact force $F_{\\text{avg}} = \\Delta p / \\Delta t$.",
               "application": "Car airbags, crumple zones, cushioned running shoes, and bending your knees when landing from a jump all prevent injury by multiplying collision time $\\Delta t$, shrinking peak impact force by the same factor.",
-              "twist": "An airbag does **NOT** reduce the impulse or change in momentum—both stay **identical** whether you hit a steel dashboard or an airbag! It ONLY increases **stopping time $\\Delta t$** to cut the **average force $F$**."
+              "twist": "An airbag does **NOT** reduce the impulse or change in momentum—both stay **identical** whether you hit a steel dashboard or an airbag! It ONLY increases **stopping time $\\Delta t$** to cut the **average force $F$**.",
+              "problem": "In terms of impulse–momentum, why does an airbag lower the peak force on a driver?",
+              "answer": "Total momentum change $\\Delta p = F_{\\text{avg}} \\Delta t$ is fixed; stretching collision duration **$\\Delta t$** cuts average force $F_{\\text{avg}}$ proportionally."
             },
             {
               "term": "Conservative vs. Non-Conservative Forces (Spring/Gravity vs. Friction/Drag)",
               "tag": "Mechanics",
               "meaning": "A **conservative force** stores mechanical energy cleanly and gives 100% of it back—its work depends **ONLY on start and end positions**, never the path taken, and work around any closed loop is **$0$** (**gravity, ideal springs, electrostatic force**). A **non-conservative force** bleeds energy irreversibly into heat or sound—longer path means more energy lost (**friction, air drag, fluid viscosity**).",
               "application": "Because gravity is conservative, a hydroelectric dam's potential energy depends purely on elevation drop $h$ (not the penstock pipe's twists), whereas pipe friction is non-conservative and forces engineers to minimize bends and wall roughness.",
-              "twist": "If you slide a box up a ramp and bring it back to its exact starting spot, net work by **gravity is $0\\text{ J}$**, whereas net work by **friction is negative** (non-zero!) because friction opposes motion on EVERY meter of the round trip."
+              "twist": "If you slide a box up a ramp and bring it back to its exact starting spot, net work by **gravity is $0\\text{ J}$**, whereas net work by **friction is negative** (non-zero!) because friction opposes motion on EVERY meter of the round trip.",
+              "problem": "Contrast a conservative force (gravity, ideal spring) with a non-conservative force (friction).",
+              "answer": "**Conservative** work is **path-independent** (zero around a closed loop); **non-conservative** work depends on path length and dissipates energy as heat."
             },
             {
               "term": "Conservation of Angular Momentum (Spinning Skater Pulling Arms In)",
               "tag": "Rotation",
               "meaning": "**Angular momentum** ($L = I \\omega$) equals rotational inertia ($I$, how far mass sits from the spin axis) times spin speed ($\\omega$). With zero outside twisting force (**zero net external torque**), $I_1 \\omega_1 = I_2 \\omega_2$: pulling mass closer to the center cuts $I$, forcing spin speed $\\omega$ to shoot **UP** automatically.",
               "application": "Figure skaters spin faster by tucking their arms in, divers flip faster in a tight tuck, satellites stay pointed in orbit, and heavy generator flywheels use large $I$ to steady AC grid frequency during sudden load changes.",
-              "twist": "Watch the kinetic energy trap! When a skater pulls her arms inward, **angular momentum $L$ stays constant**, her **moment of inertia $I$ drops**, her **spin speed $\\omega$ rises**, AND her **rotational kinetic energy ($KE = \\frac{1}{2} L \\omega$) INCREASES**—because her muscles did positive work pulling her arms inward!"
+              "twist": "Watch the kinetic energy trap! When a skater pulls her arms inward, **angular momentum $L$ stays constant**, her **moment of inertia $I$ drops**, her **spin speed $\\omega$ rises**, AND her **rotational kinetic energy ($KE = \\frac{1}{2} L \\omega$) INCREASES**—because her muscles did positive work pulling her arms inward!",
+              "problem": "Why does a spinning ice skater speed up when pulling their arms inward?",
+              "answer": "With zero external torque, angular momentum $L = I\\omega$ stays constant—shrinking moment of inertia $I$ forces angular speed $\\omega$ to increase."
             },
             {
               "term": "Transverse vs. Longitudinal Waves & Velocity–Time Graph Area",
               "tag": "Waves & Motion",
               "meaning": "In a **transverse wave**, the wiggle is **perpendicular** (`90°`) to travel direction (light, radio waves, guitar strings, water ripples). In a **longitudinal wave**, particles push back-and-forth **parallel** to travel direction in compressions and rarefactions (**sound in air**, ultrasound). On a **velocity-vs.-time ($v$–$t$) graph**, the **slope** equals **acceleration ($a$)** and the **area under the curve** equals **displacement ($\\Delta x$)**.",
               "application": "Only transverse waves (like light) can be **polarized** (used in anti-glare sunglasses and LCD screens), while longitudinal sound waves cannot be polarized. Engineers find the area under $v$–$t$ curves to compute elevator travel distance and vehicle braking distance.",
-              "twist": "Two classic 1-second exam questions: (1) **Sound in air** is **longitudinal** (NOT transverse, so it cannot be polarized!), while **all electromagnetic waves** (radio, light, X-rays) are **transverse**. (2) Area under a **$v$–$t$ graph** = **displacement**; slope of a **$v$–$t$ graph** = **acceleration**; slope of an **$x$–$t$ graph** = **velocity**."
+              "twist": "Two classic 1-second exam questions: (1) **Sound in air** is **longitudinal** (NOT transverse, so it cannot be polarized!), while **all electromagnetic waves** (radio, light, X-rays) are **transverse**. (2) Area under a **$v$–$t$ graph** = **displacement**; slope of a **$v$–$t$ graph** = **acceleration**; slope of an **$x$–$t$ graph** = **velocity**.",
+              "problem": "Distinguish transverse from longitudinal waves, and state what the area under a velocity–time graph represents.",
+              "answer": "**Transverse** vibrates perpendicular to travel (light, string); **longitudinal** vibrates parallel (sound in air). Area under $v$–$t$ equals **displacement**."
             },
             {
               "term": "Optics Deep Cuts (Focal Point $\\to$ Image at Infinity, Moving Mirror $2v$, Myopia vs. Hyperopia vs. Astigmatism)",
               "tag": "Optics",
               "meaning": "Put a bulb right at a converging mirror or lens's **focal point ($p = f$)** and the outgoing rays exit perfectly parallel—forming **no finite image (image at infinity)**, just like a car headlight! Move a flat mirror at speed $v$ toward a still object and the image approaches the object at **$2v$**. Vision errors: **Myopia** (near-sighted, focuses **in front** of retina $\\to$ **concave / diverging** `-D` lens), **Hyperopia** (far-sighted, focuses **behind** retina $\\to$ **convex / converging** `+D` lens), and **Astigmatism** (unevenly curved cornea $\\to$ **cylindrical** lens).",
               "application": "Flashlights and car headlights place the LED at the concave reflector's focal point to cast a straight long-range beam; optometrists match concave, convex, or cylindrical lenses to reshape where light lands on the retina.",
-              "twist": "Memorize the 3-way vision chart cold: **Myopia = Concave (diverging, `-D`)**, **Hyperopia = Convex (converging, `+D`)**, **Astigmatism = Cylindrical lens**—and remember **object at $p = f$ gives parallel rays (image at $\\infty$)**, NEVER a real image at $2f$!"
+              "twist": "Memorize the 3-way vision chart cold: **Myopia = Concave (diverging, `-D`)**, **Hyperopia = Convex (converging, `+D`)**, **Astigmatism = Cylindrical lens**—and remember **object at $p = f$ gives parallel rays (image at $\\infty$)**, NEVER a real image at $2f$!",
+              "problem": "What lens corrects myopia (nearsightedness) versus hyperopia (farsightedness), and where does an image form if an object sits right at the focal point?",
+              "answer": "**Myopia** uses a **diverging (concave, $-$ D)** lens; **hyperopia** uses a **converging (convex, $+$ D)** lens. An object at $p = f$ forms its image at **infinity**."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

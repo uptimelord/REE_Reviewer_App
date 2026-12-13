@@ -64,10 +64,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "A substation lead-acid battery bank switches back and forth between discharging as a **galvanic cell** during power outages and recharging as an **electrolytic cell** from a rectifier. Across **both** operating modes, what ALWAYS takes place at the **anode**?",
       "choices": [
-        "Reduction, and the anode stays permanently negative ($-$).",
-        "Reduction, and the anode stays permanently positive ($+$).",
-        "Oxidation, and the anode stays permanently negative ($-$).",
-        "Oxidation, regardless of whether the anode terminal is negative or positive."
+        "Reduction, and its terminal polarity stays permanently negative ($-$) in both modes.",
+        "Reduction, regardless of whether its terminal polarity is negative or positive.",
+        "Oxidation, and its terminal polarity stays permanently negative ($-$) in both modes.",
+        "Oxidation, regardless of whether its terminal polarity is negative or positive."
       ],
       "answerIndex": 3,
       "solution": "By universal chemical definition, **oxidation** (loss of electrons) ALWAYS happens at the **anode**, and **reduction** (gain of electrons) ALWAYS happens at the **cathode**—in every electrochemical cell ever built. What trips engineers up is that the electrical polarity sign **flips** between modes: during spontaneous discharge (galvanic cell), the anode is negative ($-$); during forced recharging or electroplating (electrolytic cell), the external charger drives the reaction backward so the positive ($+$) terminal acts as the anode!",
@@ -160,10 +160,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Overhead copper and aluminum transmission lines grow more resistive on hot afternoons, and adding even small alloying impurities raises their resistivity further. Microscopically, what causes the electrical resistivity of a **pure metal** to rise with higher temperature and added impurities?",
       "choices": [
-        "Stronger thermal lattice vibrations (phonons) and impurity-induced crystal distortions scatter conduction electrons more frequently.",
-        "Higher temperatures destroy free electrons in the metal, locking them back into tightly bound inner shells.",
-        "Impurity atoms and heat freeze the metal's atomic nuclei in place so electrons cannot pass between them.",
-        "Higher temperatures widen the metal's band gap so electrons can no longer jump into the conduction band."
+        "Stronger thermal lattice vibrations (phonons) and crystal impurities scatter conduction electrons more often.",
+        "Higher temperatures re-trap free conduction electrons back into tightly bound inner atomic valence shells.",
+        "Foreign impurity atoms and heating lock positive metal ions rigidly in place so electrons cannot drift past.",
+        "Higher temperatures widen the metal's forbidden energy band gap so fewer electrons reach the conduction band."
       ],
       "answerIndex": 0,
       "solution": "Pure metals already have an enormous sea of free conduction electrons at all ordinary temperatures—resistance rises NOT because electrons disappear, but because moving electrons bump into more obstacles (**scattering**). Heating makes the positive metal ions vibrate harder around their lattice sites (**phonons**), turning an orderly corridor into a jostling crowd. Foreign alloying atoms distort the regular crystal spacing even when cold, adding permanent extra scattering sites (Matthiessen's rule: $\\rho_{\\text{total}} = \\rho_{\\text{thermal}}(T) + \\rho_{\\text{impurity}}$).",
@@ -184,10 +184,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "In periodic-table chemistry, both **electron affinity** and **electronegativity** generally increase moving right and upward toward the halogens. How do these two properties actually differ?",
       "choices": [
-        "Electron affinity is the energy needed to remove an electron from a neutral atom, whereas electronegativity is the energy released during nuclear fusion.",
-        "Electron affinity measures the energy change when an isolated gaseous atom gains an extra electron, whereas electronegativity measures an atom's pull on shared electrons inside a chemical bond.",
-        "Electron affinity applies only to alkali metals, whereas electronegativity applies only to noble gases.",
-        "They are identical physical quantities measured in different units, both describing how tightly a nucleus holds its innermost core electrons."
+        "Electron affinity is the energy required to remove an electron from a neutral gaseous atom, whereas electronegativity is the energy released by nuclear bonding.",
+        "Electron affinity is the energy change when a gaseous atom gains an electron, whereas electronegativity measures an atom's pull on shared bond electrons.",
+        "Electron affinity applies strictly to valence electrons in isolated alkali metals, whereas electronegativity applies strictly to closed-shell noble gases.",
+        "Both quantities measure the exact same electrostatic attraction on inner core electrons, differing only in whether joules or Pauling units are reported."
       ],
       "answerIndex": 1,
       "solution": "Keep the three periodic-table electron terms cleanly separated by physical situation: (1) **Ionization energy** is the energy required to **pull an electron off** an isolated gaseous atom ($X \\to X^+ + e^-$); (2) **Electron affinity** is the energy change when an **isolated gaseous atom captures an extra electron** ($X + e^- \\to X^-$, where chlorine has the largest magnitude); and (3) **Electronegativity** is a dimensionless index (Pauling scale, topped by fluorine at $4.0$) measuring how strongly an atom pulls **shared electrons inside a chemical bond** with another atom.",
@@ -256,10 +256,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "When a service van brakes into a sudden collision from $60\\text{ km/h}$ to $0\\text{ km/h}$, how does an inflating **airbag** protect the driver according to the **impulse–momentum theorem**?",
       "choices": [
-        "It lengthens the stopping time $\\Delta t$, reducing the average impact force $F_{\\text{avg}}$ for the exact same total change in momentum.",
-        "It greatly reduces the total impulse $J$ required to bring the driver's body to a stop.",
-        "It shrinks the driver's initial momentum just before the crash happens.",
-        "It absorbs kinetic energy while exerting zero opposing force on the driver."
+        "It extends the stopping time $\\Delta t$, lowering the average impact force $F_{\\text{avg}}$ for the same momentum change.",
+        "It sharply reduces the total impulse $J = \\Delta p$ required to bring the driver's body from $60\\text{ km/h}$ to complete rest.",
+        "It lowers the driver's initial linear momentum $m v_i$ during the final fraction of a second just before vehicle contact.",
+        "It dissipates all of the driver's translational kinetic energy while exerting zero opposing normal force during deceleration."
       ],
       "answerIndex": 0,
       "solution": "Whether the driver stops against a rigid steering wheel or a cushioned airbag, their body starts at $60\\text{ km/h}$ and ends at $0\\text{ km/h}$—so the total change in momentum $\\Delta p = m(0 - v_i)$ and the required **impulse** $J = F_{\\text{avg}}\\,\\Delta t = \\Delta p$ are **identical**! Solving for average force gives $$F_{\\text{avg}} = \\frac{\\Delta p}{\\Delta t}$$ Stretching the stopping time $\\Delta t$ with a deflating airbag cuts the peak and average impact force dramatically (and distributes that smaller force over a broader contact area).",
@@ -304,10 +304,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "A figure skater spinning on nearly frictionless ice pulls both outstretched arms tightly against her chest and immediately spins much faster. Which physical law directly explains this sudden speedup?",
       "choices": [
-        "Conservation of rotational kinetic energy, because her kinetic energy remains unchanged as her arms pull in.",
-        "Conservation of angular momentum ($I\\omega = \\text{const}$), because pulling mass closer to the spin axis lowers her moment of inertia $I$ under negligible external torque.",
-        "Conservation of linear momentum, because ice friction pushes her sideways in the direction of rotation.",
-        "Newton's First Law, because tucking her arms decreases her mass and weight."
+        "Conservation of rotational kinetic energy ($\\frac{1}{2}I\\omega^2 = \\text{const}$), because her total mechanical energy stays strictly fixed as her arms pull in.",
+        "Conservation of angular momentum ($I\\omega = \\text{const}$), because pulling mass inward lowers her moment of inertia $I$ under negligible external torque.",
+        "Conservation of linear momentum ($mv = \\text{const}$), because sliding ice friction pushes her skates tangentially in the same direction of spin.",
+        "Newton's First Law of translational inertia, because tucking her outstretched arms tightly against her chest reduces both her total mass and weight."
       ],
       "answerIndex": 1,
       "solution": "With negligible friction from the ice, there is **zero net external torque** ($\\tau_{\\text{ext}} = 0$), so the skater's **angular momentum** $L = I\\omega$ stays constant. Pulling her arms inward moves mass closer to the rotation axis, cutting her **moment of inertia** $I = \\sum m r^2$. To keep the product $I\\omega$ unchanged, her angular speed $\\omega$ must rise sharply! Bonus deep cut: her rotational kinetic energy $K = \\frac{1}{2}I\\omega^2 = \\frac{L^2}{2I}$ actually **increases**—paid for by the internal muscle work her arms do pulling inward!",
@@ -352,10 +352,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "Plucking a taut overhead guy wire sends a **transverse wave** horizontally along the wire. How do individual particles of the wire oscillate compared to the wave's travel direction, and which everyday wave is **NOT** transverse?",
       "choices": [
-        "Particles oscillate parallel to wave travel; visible light is not transverse.",
-        "Particles move only in closed circles; radio waves are not transverse.",
-        "Particles oscillate perpendicular to wave travel; sound waves in air are longitudinal, not transverse.",
-        "Particles migrate permanently down the wire with the pulse; X-rays are not transverse."
+        "Particles oscillate parallel to wave travel; visible light waves are longitudinal, not transverse.",
+        "Particles orbit strictly in closed circles; radio frequency waves are longitudinal, not transverse.",
+        "Particles vibrate perpendicular to wave travel; sound in air is longitudinal, not transverse.",
+        "Particles migrate permanently down the wire with the pulse; X-ray waves are not transverse."
       ],
       "answerIndex": 2,
       "solution": "In a **transverse wave** (such as vibrations on a plucked string or ALL electromagnetic waves—radio, microwaves, visible light, X-rays), each oscillation is **perpendicular ($90^\\circ$)** to the direction the wave advances. In a **longitudinal wave** (such as **sound in air** or compression pulses in a coil spring), medium particles vibrate **parallel** (back and forth along the same line) to the direction of travel, creating compressions and rarefactions. In both cases, only **energy** travels across the medium—the wire or air molecules simply oscillate around their home spots.",
@@ -376,10 +376,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "A cylindrical resonance pipe is **closed at one end and open at the other**. If you **double the pipe's length $L$** while keeping the air temperature unchanged, what happens to its **fundamental frequency $f_1$**, and which harmonics can this pipe produce?",
       "choices": [
-        "$f_1$ doubles; both even and odd harmonics exist.",
-        "$f_1$ is halved; both even and odd harmonics exist.",
-        "$f_1$ drops to one-fourth; only odd harmonics exist.",
-        "$f_1$ is halved; only odd harmonics ($1\\text{st}, 3\\text{rd}, 5\\text{th}, \\dots$) exist."
+        "$f_1$ doubles; both even and odd integer harmonics ($n = 1, 2, 3, \\dots$) resonate.",
+        "$f_1$ is halved; both even and odd integer harmonics ($n = 1, 2, 3, \\dots$) resonate.",
+        "$f_1$ drops to one-fourth; only odd harmonics ($n = 1, 3, 5, \\dots$) resonate.",
+        "$f_1$ is halved; only odd harmonics ($n = 1, 3, 5, \\dots$) resonate."
       ],
       "answerIndex": 3,
       "solution": "A pipe closed at one end (displacement **node**) and open at the other (displacement **antinode**) fits one-quarter of a wavelength at its lowest tone ($L = \\lambda_1 / 4$), so its fundamental frequency is: $$f_1 = \\frac{v}{4L}$$ Doubling $L$ ($L \\to 2L$) cuts $f_1$ cleanly in **half** ($f_1' = \\frac{v}{8L} = \\frac{1}{2}f_1$). Furthermore, to keep a node at the closed bottom and an antinode at the open top simultaneously, only **odd** quarter-wavelengths fit ($L = \\frac{1}{4}\\lambda, \\frac{3}{4}\\lambda, \\frac{5}{4}\\lambda, \\dots$), meaning only **odd harmonics** ($f_n = n f_1$ for $n = 1, 3, 5, \\dots$) can resonate!",
@@ -448,10 +448,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "In a searchlight or optical collimator, a compact LED light source is mounted **exactly at the focal point ($d_o = f$)** of a converging (convex) lens. Where does the lens form the image, and how do the refracted rays exit the lens?",
       "choices": [
-        "A real, inverted, same-size image forms at $2f$ on the far side of the lens.",
-        "A real, pinpoint image forms at the opposite focal point $f$.",
-        "A virtual, upright, shrunken image forms halfway between the lens and the focal point.",
-        "The image is formed at infinity, because the refracted rays emerge parallel to one another."
+        "A real, inverted, same-size image forms at $2f$ on the far side of the converging lens.",
+        "A real, sharply focused pinpoint image forms directly at the opposite focal point $f$.",
+        "A virtual, upright, reduced image forms halfway between the lens center and the focal point.",
+        "The image lies at infinity because refracted rays exit parallel to one another."
       ],
       "answerIndex": 3,
       "solution": "Substituting $d_o = f$ straight into the thin-lens equation gives: $$\\frac{1}{d_i} = \\frac{1}{f} - \\frac{1}{d_o} = \\frac{1}{f} - \\frac{1}{f} = 0 \\implies d_i = \\infty$$ Every light ray spreading out from the focal point bends through the converging lens into a bundle of **parallel rays**. Because parallel rays never meet at any finite screen, no finite image forms—the image is said to lie **at infinity**, producing a tight long-range spotlight beam (the exact operating principle of flashlights, lighthouses, and laser collimators!).",
@@ -496,10 +496,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "Five years ago, a manufacturing plant bought a backup diesel generator (the **Defender**) for ₱2,000,000. Today its accounting **book value** is ₱900,000, while an equipment buyer offers ₱650,000 cash for it right now. In a before-tax replacement study against a new Challenger, what first cost must be assigned to the Defender, and what is the past ₱2,000,000 purchase price called?",
       "choices": [
-        "₱2,000,000; opportunity cost",
-        "₱900,000; salvage value",
-        "₱650,000 (current market value); the past ₱2,000,000 outlay is a sunk cost and must be ignored.",
-        "₱250,000 (book value minus market value); fixed cost"
+        "₱2,000,000 (original purchase cost); past outlay is an opportunity cost.",
+        "₱900,000 (current accounting book value); past outlay is a salvage value.",
+        "₱650,000 (current market value); past outlay is a sunk cost to ignore.",
+        "₱250,000 (book value minus market offer); past outlay is a fixed cost."
       ],
       "answerIndex": 2,
       "solution": "Replacement studies use the **outsider viewpoint**: if you keep the existing Defender, you give up the **₱650,000** you could collect by selling it today—so the Defender's present investment cost is its **current market (trade-in/realizable) value (₱650,000)**. The ₱2,000,000 paid five years ago is gone regardless of today's decision; it is a **sunk cost** and must NEVER enter future economic comparisons. (Accounting **book value** ₱900,000 is only relevant when explicitly computing capital-loss tax effects—never as the Defender's market price!)",
@@ -568,10 +568,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Industrial servo motors and rotary shaft encoders read angular positions using **Gray code** instead of ordinary straight binary (`000`, `001`, `010`, `011`, `100`, ...). Why do hardware engineers prefer Gray code on mechanical position sensors?",
       "choices": [
-        "Gray code packs twice as many distinct angles into the same number of bits as straight binary.",
-        "Gray code lets microcontrollers add and multiply angles directly without converting to binary.",
-        "Only a single bit changes between any two consecutive positions, eliminating false multi-bit transition glitches.",
-        "Gray code automatically corrects any two simultaneous broken encoder wires."
+        "Gray code packs twice as many distinct angular positions into the same bit width as straight binary.",
+        "Gray code allows microcontrollers to add and multiply angular counts directly without binary conversion.",
+        "Only one bit changes between adjacent positions, preventing false multi-bit transition glitches.",
+        "Gray code automatically detects and corrects any two simultaneously broken optical encoder tracks."
       ],
       "answerIndex": 2,
       "solution": "Look at ordinary binary when a rotating disk crosses from `3` (`011`) to `4` (`100`): **all three bits must switch at the exact same instant**. Because physical optical sensors can never align with infinite precision, one bit flips slightly ahead of the others, briefly reporting wild garbage positions like `111` ($7$) or `000` ($0$)! **Gray code** is a **unit-distance code** where every pair of adjacent steps (including wraparound from `100` back to `000`) differs in **only ONE bit** (`010` $\\to$ `110`), so even on an exact boundary edge the sensor can only ever read the previous angle or the next angle—never a crazy jump!",
@@ -592,10 +592,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "Nearly all modern CPUs and microcontrollers represent signed integers in **2's complement** instead of **signed-magnitude** or **1's complement**. What are the two decisive hardware advantages of 2's complement?",
       "choices": [
-        "It has only a single representation of zero (no `+0` / `-0` duplicate) and lets one standard binary adder perform both addition and subtraction cleanly.",
-        "It doubles the largest positive integer an $8$-bit register can store compared to unsigned binary.",
-        "It represents real decimal numbers like $\\pi$ with zero rounding error.",
-        "Negating any number requires flipping only the single leftmost sign bit, leaving every other bit untouched."
+        "It gives a single zero representation and lets one standard binary adder handle both addition and subtraction.",
+        "It doubles the largest positive signed integer an $8$-bit register can hold compared with unsigned binary code.",
+        "It represents arbitrary non-terminating real decimal constants such as $\\pi$ with zero rounding truncation error.",
+        "Negating any stored integer requires toggling only the single leftmost sign bit while leaving all magnitude bits unchanged."
       ],
       "answerIndex": 0,
       "solution": "Both **signed-magnitude** (`0000` vs. `1000`) and **1's complement** (`0000` vs. `1111`) waste a code on two separate zeros (`+0` and `-0`), complicating equality checks, and 1's complement subtraction requires an awkward 'end-around carry' circuit. **2's complement** (invert all bits and add $1$) has **strictly ONE zero** (`0000`), gives an asymmetric $8$-bit range of $-128$ to $+127$, and reduces $A - B$ to ordinary addition $A + (\\text{2's comp of } B)$ while simply ignoring carry-out—so one adder circuit handles both signed addition and subtraction!",
@@ -616,10 +616,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Inside a computer, ultra-fast L1/L2 CPU cache is built from **SRAM (Static RAM)** while large main system memory is built from **DRAM (Dynamic RAM)**. What is the fundamental hardware difference between SRAM and DRAM cells?",
       "choices": [
-        "SRAM is non-volatile and keeps its data when power is switched off, whereas DRAM loses data when unpowered.",
-        "SRAM stores each bit in a bistable flip-flop latch (fast, no refresh required), whereas DRAM stores charge on a tiny capacitor that leaks and requires periodic refreshing.",
-        "DRAM uses six transistors per bit and runs faster than SRAM, which uses one capacitor per bit.",
-        "SRAM is read-only memory that cannot be modified during program execution, whereas DRAM is read/write."
+        "SRAM is non-volatile and retains stored bits permanently after power loss, whereas DRAM loses every bit once unpowered.",
+        "SRAM stores bits in flip-flop latches (no refresh), whereas DRAM stores charge on leaking capacitors needing refresh.",
+        "DRAM uses six transistors per cell to run faster as CPU cache, whereas SRAM uses one capacitor per cell for main memory.",
+        "SRAM is factory-programmed read-only memory that programs cannot overwrite, whereas DRAM supports dynamic read/write access."
       ],
       "answerIndex": 1,
       "solution": "Both SRAM and DRAM are **volatile**—both lose their contents the moment power is cut! Their real difference is the bit-storage circuit: **SRAM ('Static')** uses a **6-transistor flip-flop latch** per bit, holding `0` or `1` steadily as long as power is supplied with zero refresh pauses—making it super fast, though bulkier and costlier per gigabyte (perfect for CPU cache). **DRAM ('Dynamic')** packs just **1 transistor + 1 microscopic capacitor** per bit for high density and low cost, but capacitor charge leaks away in milliseconds, forcing the memory controller to periodically read and recharge ('refresh') every row.",
@@ -640,10 +640,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Digital engineers model sequential controllers (such as elevator logic or breaker interlocks) as either a **Moore** or a **Mealy** finite state machine (FSM). How do these two models fundamentally differ?",
       "choices": [
-        "A Moore machine uses no flip-flops and is purely combinational, whereas a Mealy machine uses flip-flops.",
-        "A Moore machine has no clock signal, whereas a Mealy machine must always be clocked.",
+        "A Moore machine uses no flip-flops and is purely combinational, whereas a Mealy machine uses clocked flip-flops.",
+        "A Moore machine operates asynchronously without a clock signal, whereas a Mealy machine must always be clocked.",
         "A Moore machine's outputs depend on both the current state and the current input, whereas a Mealy machine's outputs depend only on the current state.",
-        "A Moore machine's outputs depend ONLY on the current state, whereas a Mealy machine's outputs depend on BOTH the current state and the current input."
+        "A Moore machine's outputs depend ONLY on the current state, whereas a Mealy machine's depend on current state and input."
       ],
       "answerIndex": 3,
       "solution": "Both Moore and Mealy machines are sequential circuits with memory flip-flops, and in both models the **next state** depends on current state plus current input. The defining difference is strictly **what drives the output logic**: in a **Moore machine**, outputs depend **ONLY on the current state** (written inside state bubbles; cleaner and glitch-free, syncing strictly to clock edges); in a **Mealy machine**, outputs depend on **BOTH the current state AND the current input** (written along transition arrows; reacts immediately and often uses fewer states, though input glitches can pass straight to the output).",
@@ -664,10 +664,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "During bench testing of a new power-supply amplifier, an engineer plots $50$ paired measurements of `(input voltage, output current)` on a **scatter plot**. What is the primary analytical insight a scatter plot reveals?",
       "choices": [
-        "The percentage share of categorical defect types summing to $100\\%$.",
+        "The percentage share of each categorical failure mode summing cleanly to $100\\%$ of total defects.",
         "The correlation, trend, or functional relationship between the two paired continuous variables.",
-        "The binned frequency distribution of a single variable by itself.",
-        "A descending priority ranking of the most frequent failure modes."
+        "The grouped frequency histogram shape of a single continuous variable divided into equal bins.",
+        "A descending priority bar ranking isolating the vital few most frequent equipment failure modes."
       ],
       "answerIndex": 1,
       "solution": "A **scatter plot** maps one continuous variable onto the horizontal $x$-axis (input voltage) and its paired continuous measurement onto the vertical $y$-axis (output current), immediately revealing **whether a positive, negative, linear, nonlinear, or zero correlation exists** between them—as well as spotting saturation bends or stray outliers. Compare the other three classic EDA tools: **Pie chart** (Choice A) shows categorical parts of $100\\%$; **Histogram** (Choice C) shows the distribution shape of **one** continuous variable across bins; **Pareto chart** (Choice D) ranks defect counts in descending bars to isolate the 'vital few' causes.",
@@ -688,10 +688,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "A substation relay tracks two non-impossible events on Feeder 1: Event $A$ ('live phase-to-ground fault', $P(A) = 0.20$) and Event $B$ ('manual maintenance lockout preventing energization', $P(B) = 0.10$). Because $A$ and $B$ can **never happen simultaneously**, they are **mutually exclusive**. Can $A$ and $B$ ALSO be **independent**?",
       "choices": [
-        "Yes, because mutually exclusive events never overlap and therefore cannot influence each other.",
-        "Yes, as long as $P(A) + P(B) \\le 1$.",
-        "Yes, but only when $P(A) = P(B)$.",
-        "No — two mutually exclusive events with nonzero probabilities can NEVER be independent, because $P(A \\cap B) = 0 \\ne P(A)P(B) = 0.02$."
+        "Yes — mutually exclusive events never overlap in outcome space and therefore cannot influence each other.",
+        "Yes — they remain statistically independent whenever their sum satisfies $P(A) + P(B) \\le 1$.",
+        "Yes — they are simultaneously mutually exclusive and independent whenever $P(A) = P(B)$ holds.",
+        "No — since $P(A \\cap B) = 0 \\ne P(A)P(B) = 0.02$, nonzero disjoint events are never independent."
       ],
       "answerIndex": 3,
       "solution": "Statistical **independence** means knowing Event $B$ occurred gives you **zero new information** about whether $A$ occurred ($P(A \\mid B) = P(A)$). Yet if $A$ and $B$ are **mutually exclusive**, the instant you know $B$ occurred (feeder locked out), you know with $100\\%$ certainty that $A$ did **NOT** occur ($P(A \\mid B) = 0 \\ne 0.20$)! The algebra confirms the clash: mutually exclusive forces $P(A \\cap B) = 0$, while independence forces $P(A \\cap B) = P(A)P(B) = (0.20)(0.10) = 0.02 \\ne 0$. Therefore, nonzero mutually exclusive events are ALWAYS strongly **dependent**!",
@@ -712,10 +712,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "A quality engineer tests whether a batch of LED drivers exceeds its rated watt loss ($H_0$: true mean loss meets spec) and obtains a **$p$-value of $0.03$** at significance level $\\alpha = 0.05$. What does **$p = 0.03$** actually mean?",
       "choices": [
-        "Assuming the null hypothesis $H_0$ is true, there is a $3\\%$ probability of obtaining sample data at least as extreme as what was observed purely by random chance.",
-        "There is a $3\\%$ probability that the null hypothesis $H_0$ itself is true.",
-        "There is a $97\\%$ probability that the entire production line is permanently out of spec.",
-        "The probability of committing a Type II error ($\\beta$) in this test is exactly $3\\%$."
+        "Assuming $H_0$ is true, there is a $3\\%$ chance of observing data at least this extreme by random sampling.",
+        "Given the collected test measurements, there is a $3\\%$ probability that the null hypothesis $H_0$ itself is true.",
+        "Given the collected test measurements, there is a $97\\%$ probability that the production line is permanently out of spec.",
+        "At significance level $\\alpha = 0.05$, the probability of committing a Type II false-negative error ($\\beta$) is $3\\%$."
       ],
       "answerIndex": 0,
       "solution": "A **$p$-value** is ALWAYS calculated **assuming $H_0$ is true**: it asks, 'If the drivers truly met spec ($H_0$ true), how often would random sample luck alone produce a test result this extreme or worse?' Here, only $3\\%$ of the time. Because $p = 0.03 < \\alpha = 0.05$, we reject $H_0$ (where $\\alpha = 0.05$ is our pre-set maximum tolerated risk of a **Type I error**—a false alarm rejecting a true $H_0$).",
@@ -736,10 +736,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "When estimating population spread from a small test batch of $n$ resistors, the **sample variance** formula divides by **$n - 1$** instead of **$n$** ($s^2 = \\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}$, called **Bessel's correction**). Why is $n - 1$ used?",
       "choices": [
-        "To make hand calculations simpler whenever $n$ is an odd integer.",
-        "Because the largest outlier in every sample is automatically dropped before averaging.",
-        "Because estimating with the sample mean $\\bar{x}$ uses up one degree of freedom and makes deviations around $\\bar{x}$ slightly smaller than around the true mean $\\mu$, so dividing by $n$ systematically underestimates $\\sigma^2$.",
-        "Because sample variance must mathematically exceed the population mean $\\mu$ for every dataset."
+        "Dividing by $n - 1$ makes manual arithmetic simpler and avoids repeating decimals whenever sample size $n$ is odd.",
+        "The single largest outlier measurement in every laboratory sample is automatically excluded before averaging squares.",
+        "Using $\\bar{x}$ costs one degree of freedom, so dividing by $n$ systematically underestimates $\\sigma^2$.",
+        "Sample variance must mathematically exceed the true population mean $\\mu$ for every finite engineering test batch."
       ],
       "answerIndex": 2,
       "solution": "The sample mean $\\bar{x}$ is chosen right in the center of your specific sample, so sample points always sit slightly closer to $\\bar{x}$ than to the unknown true population mean $\\mu$. Equivalently, once $\\bar{x}$ and any $n - 1$ deviations are fixed, the final deviation is forced because $\\sum (x_i - \\bar{x}) = 0$—leaving only **$n - 1$ independent degrees of freedom**. Dividing by $n$ therefore **systematically underestimates** the true population variance $\\sigma^2$ (on average yielding $\\frac{n-1}{n}\\sigma^2$); dividing by $n - 1$ removes that downward bias so $E[s^2] = \\sigma^2$ exactly!",
@@ -760,14 +760,14 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Power-flow simulators and large mesh-circuit solvers frequently solve linear systems $Ax = b$ iteratively with either the **Jacobi** method or the **Gauss–Seidel** method. What is the essential difference between these two iterative algorithms?",
       "choices": [
-        "Gauss–Seidel immediately plugs each newly updated variable value into the remaining equations of the same iteration pass, whereas Jacobi waits and uses only the previous iteration's values until the whole pass finishes.",
-        "Gauss–Seidel is an exact direct elimination method that finishes in one pass, whereas Jacobi is iterative.",
-        "Jacobi works only for nonlinear equations, whereas Gauss–Seidel works only for differential equations.",
-        "Gauss–Seidel updates all variables backward from $x_n$ to $x_1$ without ever checking diagonal dominance."
+        "Gauss–Seidel plugs each new update straight into the same pass, whereas Jacobi reuses only prior-pass values.",
+        "Gauss–Seidel is an exact direct elimination algorithm finishing in one sweep, whereas Jacobi iterates repeatedly.",
+        "Jacobi applies strictly to scalar nonlinear root equations, whereas Gauss–Seidel solves only differential systems.",
+        "Gauss–Seidel sweeps backward from $x_n$ down to $x_1$ and always converges without requiring any spectral condition."
       ],
       "answerIndex": 0,
-      "solution": "Suppose you are updating $(x_1, x_2, x_3)$ on pass $k + 1$. In **Jacobi's method**, you calculate all three new values using **only** the old snapshot $(x_1^{(k)}, x_2^{(k)}, x_3^{(k)})$, swapping them in together at the end of the round. In **Gauss–Seidel**, the instant you compute the fresher $x_1^{(k+1)}$, you **immediately plug it into** the equation for $x_2^{(k+1)}$, and use both $x_1^{(k+1)}$ and $x_2^{(k+1)}$ when solving for $x_3^{(k+1)}$! Reusing fresh numbers immediately usually cuts iterations roughly in **half** (when the matrix is diagonally dominant) and saves memory.",
-      "calculatorTip": "Name hook: **G**auss–**S**eidel = **G**rab **S**traightaway (instant reuse inside the same pass); **J**acobi = **J**ust wait until the whole round ends. Sufficient convergence test for both: **strict diagonal dominance** $|a_{ii}| > \\sum_{j \\ne i}|a_{ij}|$.",
+      "solution": "Suppose you are updating $(x_1, x_2, x_3)$ on pass $k + 1$. In **Jacobi's method**, you calculate all three new values using **only** the old snapshot $(x_1^{(k)}, x_2^{(k)}, x_3^{(k)})$, swapping them in together at the end of the round. In **Gauss–Seidel**, the instant you compute the fresher $x_1^{(k+1)}$, you **immediately plug it into** the equation for $x_2^{(k+1)}$, and use both $x_1^{(k+1)}$ and $x_2^{(k+1)}$ when solving for $x_3^{(k+1)}$. Reusing updated values in place saves memory and often converges in fewer iterations (roughly half as many for common symmetric positive-definite or consistently ordered 2-cyclic systems with nonnegative iteration matrices by the Stein–Rosenberg theorem, though not universally faster for every matrix).",
+      "calculatorTip": "Name hook: **G**auss–**S**eidel = **G**rab **S**traightaway (instant reuse inside the same pass); **J**acobi = **J**ust wait until the whole round ends. Exact convergence test: spectral radius $\\rho(T) < 1$; sufficient guarantees: strict diagonal dominance $|a_{ii}| > \\sum_{j \\ne i}|a_{ij}|$ (both) or symmetric positive definite (Gauss–Seidel, Ostrowski–Reich theorem).",
       "trap": "Choice B confuses **Gauss–Seidel** (iterative!) with **Gaussian elimination** (direct exact solver!). Always read the second word: **Elimination** = direct, **Seidel** = iterative!",
       "path": [
         "Mathematics",
@@ -790,7 +790,7 @@
         "Secant method"
       ],
       "answerIndex": 2,
-      "solution": "**Gaussian elimination** is a **direct solver for linear matrix systems $Ax = b$** (using elementary row operations to reach upper-triangular form followed by back-substitution)—it does NOT hunt for roots of a general scalar nonlinear equation $f(x) = 0$. The other three are all genuine **root-finding algorithms**: **Bisection** repeatedly halves a sign-changing bracket $[a, b]$ (guaranteed convergence), **Newton–Raphson** follows tangent lines $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$ (fast quadratic convergence), and **Secant** mimics Newton–Raphson using a two-point finite slope so no analytical derivative $f'(x)$ is needed.",
+      "solution": "**Gaussian elimination** is a **direct solver for linear matrix systems $Ax = b$** (using elementary row operations to reach upper-triangular form followed by back-substitution)—it does NOT hunt for roots of a general scalar nonlinear equation $f(x) = 0$. The other three are all genuine **root-finding algorithms**: **Bisection** repeatedly halves a continuous sign-changing bracket $[a, b]$ (guaranteed linear convergence), **Newton–Raphson** follows tangent lines $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$ (quadratic convergence near a simple root $f'(r) \\ne 0$ given a close starting guess, though it can stall or diverge if $f'(x) \\approx 0$), and **Secant** replaces $f'(x_n)$ with a two-point finite slope so no analytical derivative is needed (superlinear order $\\approx 1.618$ near a simple root).",
       "calculatorTip": "Method map: **Root-finders ($f(x)=0$)** = Bisection, False Position (Regula Falsi), Fixed-Point, Newton–Raphson, Secant. **Linear systems ($Ax=b$)** = Gaussian elimination, LU decomposition, Jacobi, Gauss–Seidel.",
       "trap": "Choice D (**Secant method**) often fools examinees who only recognize Bisection and Newton–Raphson—remember Secant is simply 'derivative-free Newton–Raphson' for finding roots!",
       "path": [
@@ -808,13 +808,13 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "An automated substation sensor array produces **$20$ noisy linear equations** for only **$4$ unknown circuit parameters**—forming a strictly **overdetermined** linear system $Ax = b$ with more equations than unknowns and no exact intersection. Which standard numerical technique produces the optimal approximate solution?",
       "choices": [
-        "Cramer's rule",
-        "Simpson's $1/3$ rule",
-        "Forward Euler integration",
-        "The Method of Least Squares (solving the normal equations $A^T A x = A^T b$)"
+        "Cramer's rule (computing determinant ratios $\\det(A_i)/\\det(A)$)",
+        "Simpson's $1/3$ rule (fitting parabolic arcs across even subintervals)",
+        "Forward Euler integration (stepping along initial tangent slopes)",
+        "Method of Least Squares (solving normal equations $A^T A x = A^T b$)"
       ],
       "answerIndex": 3,
-      "solution": "When an engineering system has more equations than unknowns ($m > n$, here $20 > 4$) plus sensor noise, no single vector $x$ can satisfy every equation with zero error simultaneously. The **Method of Least Squares** finds the unique best-fit vector $x$ that minimizes the **sum of squared residuals** $\\|Ax - b\\|^2 = \\sum (r_i)^2$. Setting the gradient to zero yields the square **normal equations**: $$A^T A x = A^T b$$ Notice $A^T A$ shrinks the tall $20 \\times 4$ matrix into a tidy solvable $4 \\times 4$ square matrix! By contrast, **Cramer's rule** requires a square $n \\times n$ matrix, **Simpson's $1/3$ rule** approximates definite integrals, and **Forward Euler** integrates ODEs.",
+      "solution": "When an engineering system has more equations than unknowns ($m > n$, here $20 > 4$) plus sensor noise, no single vector $x$ can satisfy every equation with zero error simultaneously. The **Method of Least Squares** minimizes the **sum of squared residuals** $\\|Ax - b\\|^2 = \\sum r_i^2$. Setting the gradient to zero yields the square **normal equations**: $$A^T A x = A^T b$$ Whenever $A$ has full column rank, $A^T A$ is invertible (shrinking the tall $20 \\times 4$ matrix into a solvable $4 \\times 4$ square system) and gives a unique best-fit solution $x$. By contrast, **Cramer's rule** requires a square $n \\times n$ matrix, **Simpson's $1/3$ rule** approximates definite integrals, and **Forward Euler** integrates ODEs.",
       "calculatorTip": "Overdetermined ($m > n$ rows vs. columns) $\\implies$ multiply both sides on the left by $A^T$ to make it square: **`A^T A x = A^T b`** = Least Squares!",
       "trap": "Choice A (**Cramer's rule**) crashes immediately because a non-square $20 \\times 4$ matrix has no determinant at all!",
       "path": [
@@ -832,10 +832,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "To simulate transient RL/RC circuit currents from a differential equation $\\dfrac{dy}{dt} = f(t, y)$, engineers widely favor the **4th-order Runge–Kutta (RK4)** method over basic Euler's method. What is the core mathematical concept behind each step of RK4?",
       "choices": [
-        "It analytically differentiates $f(t, y)$ four times at every step to build a 4th-degree Taylor polynomial.",
-        "It computes a weighted average of four slope estimates ($k_1, k_2, k_3, k_4$) across the step interval—$\\frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)$—achieving $O(h^4)$ accuracy without evaluating higher derivatives.",
-        "It converts the differential equation into four linear algebraic equations solved by Gaussian elimination.",
-        "It extrapolates straight across the entire step $h$ using only the initial slope $f(t_n, y_n)$."
+        "It analytically computes four higher derivatives of $f(t, y)$ at every time step to assemble a 4th-degree Taylor polynomial.",
+        "It averages four step slopes $\\frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)$ for $O(h^4)$ accuracy without higher derivatives.",
+        "It discretizes the differential equation into four coupled linear algebraic equations solved by Gaussian elimination.",
+        "It extrapolates linearly across the full step $h$ using only the initial tangent slope evaluated at $f(t_n, y_n)$."
       ],
       "answerIndex": 1,
       "solution": "Basic **Euler's method** (Choice D) blindly marches across a full step $h$ using only the starting slope $k_1$, piling up drift fast. **RK4** samples **four slopes** inside $[t_n, t_n + h]$: $k_1$ at the start, two refined slopes $k_2, k_3$ at the **midpoint** $t_n + \\frac{h}{2}$, and $k_4$ at the **endpoint** $t_n + h$. It then advances with the weighted average: $$y_{n+1} = y_n + \\frac{h}{6}\\left(k_1 + 2k_2 + 2k_3 + k_4\\right)$$ Giving double weight to the accurate midpoint slopes matches a 4th-order Taylor expansion ($O(h^4)$ global accuracy) **without ever taking messy analytical derivatives of $f(t, y)$**!",
@@ -857,9 +857,9 @@
       "prompt": "A hollow metal instrumentation enclosure (a **Faraday cage**) carries a net static charge and sits in an external static electric field, with **no charges placed inside the hollow cavity**. In electrostatic equilibrium, what is true about the electric field inside the cavity and the location of excess static charge?",
       "choices": [
         "The electric field inside the cavity equals the external field, and excess charge spreads uniformly through the metal wall thickness.",
-        "The electric field inside the cavity is zero, while all excess charge collects on the inner cavity wall.",
-        "The electric field inside the cavity is strictly zero, and all net excess static charge resides on the outer surface of the conducting shell.",
-        "The electric potential inside the cavity is always strictly $0\\text{ V}$, no matter how much charge is on the shell."
+        "The electric field inside the cavity is zero, while all excess static charge collects strictly on the inner cavity surface.",
+        "The cavity electric field is zero, and all net excess static charge sits on the shell's outer surface.",
+        "The electric potential inside the cavity is always strictly $0\\text{ V}$, no matter how much charge sits on the shell."
       ],
       "answerIndex": 2,
       "solution": "In **electrostatic equilibrium**, mobile electrons inside a conductor instantly rearrange until the internal electric field vanishes everywhere inside the metal AND inside a charge-free hollow cavity ($\\mathbf{E} = 0$). Applying Gauss's Law ($\\oint \\mathbf{E}\\cdot d\\mathbf{A} = Q_{\\text{enc}}/\\varepsilon_0 = 0$) to a surface inside the solid metal proves **zero net charge** can live in the bulk metal or on the inner cavity wall—pushing $100\\%$ of any net static charge strictly onto the **outer surface**. That is why metal chassis boxes and car bodies shield sensitive electronics from static fields!",
@@ -881,9 +881,9 @@
       "prompt": "One of Maxwell's four fundamental equations is **Gauss's Law for Magnetism**, written as $\\nabla \\cdot \\mathbf{B} = 0$ (or $\\oint_S \\mathbf{B} \\cdot d\\mathbf{A} = 0$). What direct physical truth about magnetism does this equation express?",
       "choices": [
         "Stationary electric charges generate closed circular magnetic field lines around themselves.",
-        "Isolated magnetic monopoles do not exist, so magnetic flux lines always form continuous closed loops.",
+        "No isolated magnetic monopoles exist, so magnetic flux lines form closed loops.",
         "A time-varying magnetic field cannot induce a voltage in a closed conducting loop.",
-        "Magnetic fields cannot pass through conducting or ferromagnetic metals."
+        "Magnetic fields cannot penetrate conducting enclosures or ferromagnetic metals."
       ],
       "answerIndex": 1,
       "solution": "Divergence ($\\nabla \\cdot \\mathbf{B}$) checks whether field lines sprout out of an isolated source or vanish into an isolated sink. While electric field lines start on $+$ charges and end on $-$ charges ($\\nabla \\cdot \\mathbf{E} = \\rho/\\varepsilon_0$), **$\\nabla \\cdot \\mathbf{B} = 0$** everywhere—meaning whatever magnetic flux exits any closed 3D surface must loop right back into it! Physically, this states that **isolated magnetic monopoles (standalone North or South poles) do not exist**: every magnet is at least a North–South dipole, and every magnetic flux line forms an unbroken closed loop.",
@@ -904,10 +904,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "Power transformer cores are built from stacks of **thin, varnish-insulated sheets of soft silicon steel** rather than a single solid block of hard steel. What are the exact physical purposes of (1) the **thin insulated laminations** and (2) the **soft silicon-steel alloy**?",
       "choices": [
-        "Thin laminations raise magnetic reluctance to stop flux saturation, while silicon steel widens the $B$–$H$ loop.",
-        "Thin laminations eliminate copper $I^2 R$ winding losses, while silicon steel eliminates leakage reactance.",
-        "Thin laminations minimize hysteresis loss, while soft silicon steel minimizes winding skin effect.",
-        "Thin insulated laminations break up circulating eddy-current loops (cutting eddy-current loss), while soft silicon steel shrinks the $B$–$H$ hysteresis loop (cutting hysteresis loss) and raises core resistivity."
+        "Thin laminations raise core reluctance to prevent saturation, while silicon steel widens the $B$–$H$ loop area.",
+        "Thin laminations cut copper $I^2 R$ winding heat, while silicon steel eliminates primary-to-secondary leakage flux.",
+        "Thin laminations shrink hysteresis loop losses, while soft silicon steel suppresses high-frequency winding skin effect.",
+        "Insulated laminations curb eddy currents, while silicon steel narrows the $B$–$H$ loop and raises core resistivity."
       ],
       "answerIndex": 3,
       "solution": "An AC transformer core suffers two **iron (core) losses**: (1) **Eddy-current loss ($P_e \\propto t^2 f^2 B_{\\max}^2 / \\rho$)**—changing flux induces swirling currents inside the steel itself. Slicing the core into **thin insulated laminations** of thickness $t$ breaks those swirling paths into tiny high-resistance strips (halving sheet thickness cuts eddy-current loss to one-quarter!). (2) **Hysteresis loss ($P_h \\propto f B_{\\max}^{1.6}$)**—reversing magnetic domains $60$ times per second wastes heat proportional to the area inside the $B$–$H$ loop. **Soft silicon steel** magnetizes and demagnetizes effortlessly (giving a **narrow $B$–$H$ loop** for tiny hysteresis loss) while silicon also boosts electrical resistivity $\\rho$ to curb eddy currents even further!",
@@ -928,10 +928,10 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "When high-frequency alternating current (AC) travels down a solid cylindrical copper conductor, the current crowds toward the outer surface—a phenomenon called the **skin effect**. How does increasing the AC frequency $f$ change the **skin depth $\\delta$** and the wire's **effective AC resistance $R_{\\text{AC}}$**?",
       "choices": [
-        "Skin depth $\\delta$ decreases ($\\delta \\propto 1/\\sqrt{f}$), squeezing current into a thinner outer shell and increasing effective AC resistance $R_{\\text{AC}}$.",
-        "Skin depth $\\delta$ increases ($\\delta \\propto \\sqrt{f}$), letting current spread deeper into the core and lowering $R_{\\text{AC}}$.",
-        "Skin depth $\\delta$ depends only on wire diameter, so $R_{\\text{AC}}$ always equals $R_{\\text{DC}}$ at every frequency.",
-        "Skin depth $\\delta$ becomes zero for direct current (DC, $f = 0$), forcing DC strictly onto the outer skin."
+        "Skin depth shrinks ($\\delta \\propto 1/\\sqrt{f}$), crowding current near the outer surface and raising $R_{\\text{AC}}$.",
+        "Skin depth grows ($\\delta \\propto \\sqrt{f}$), spreading current deeper into the conductor core and lowering $R_{\\text{AC}}$.",
+        "Skin depth depends strictly on wire diameter alone, so $R_{\\text{AC}}$ always equals $R_{\\text{DC}}$ at every frequency.",
+        "Skin depth drops to zero for direct current (DC, $f = 0$), forcing DC strictly onto the outer conducting skin."
       ],
       "answerIndex": 0,
       "solution": "Alternating current induces stronger internal magnetic flux linkages near a wire's center than near its edge, giving the center higher internal inductance and pushing AC current outward. The characteristic penetration depth is the **skin depth**: $$\\delta = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}}$$ Raising frequency $f$ **shrinks $\\delta$ as $1/\\sqrt{f}$** (in copper, $\\delta \\approx 8.5\\text{ mm}$ at $60\\text{ Hz}$, plunging to just $0.066\\text{ mm}$ at $1\\text{ MHz}$!). Because less cross-sectional area carries the current, **effective AC resistance rises** ($R_{\\text{AC}} > R_{\\text{DC}}$)—which is why RF transmitters use hollow copper pipes and high-frequency inductors use multi-strand **Litz wire**. (Bonus EM deep cut: electromagnetic power flow density itself is given by the **Poynting vector** $\\mathbf{S} = \\mathbf{E} \\times \\mathbf{H}$ in $\\text{W/m}^2$, showing that energy actually travels in the fields around the wire and enters inward into its conducting skin!)",
@@ -952,10 +952,10 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "When solving Maxwell's wave equation inside a circular **cylindrical waveguide**, the cutoff frequencies of transverse magnetic ($\\text{TM}_{nm}$) modes are fixed by the positive roots of the **Bessel function of the first kind**, $J_n(x) = 0$ (for integer order $n \\ge 0$). Which statement accurately describes the roots of $J_n(x) = 0$?",
       "choices": [
-        "$J_n(x) = 0$ has at most $n$ real roots, matching the order $n$ like a degree-$n$ polynomial.",
-        "$J_n(x) = 0$ has no real roots at all; all circular waveguide cutoff roots are purely imaginary.",
-        "For every integer order $n \\ge 0$, $J_n(x) = 0$ has infinitely many strictly real roots, producing an infinite discrete ladder of circular waveguide modes.",
-        "$J_n(x) = 0$ has exactly one positive real root, so a circular waveguide can carry only a single mode."
+        "$J_n(x) = 0$ has at most $n$ distinct real roots, matching integer order $n$ like a degree-$n$ polynomial.",
+        "$J_n(x) = 0$ has no real roots at all, so every circular waveguide cutoff value is strictly imaginary.",
+        "For every integer $n \\ge 0$, $J_n(x) = 0$ has infinitely many real roots, giving an infinite mode ladder.",
+        "$J_n(x) = 0$ has only one positive real root, limiting a circular waveguide to a single propagating mode."
       ],
       "answerIndex": 2,
       "solution": "Think of the Bessel function $J_n(x)$ as the cylindrical version of a gently decaying sine/cosine wave: as $x$ grows, $J_n(x)$ oscillates across zero forever (asymptotically $\\sim \\sqrt{\\frac{2}{\\pi x}}\\cos\\left(x - \\frac{n\\pi}{2} - \\frac{\\pi}{4}\\right)$). Consequently, for every integer order $n \\ge 0$, **$J_n(x) = 0$ has infinitely many strictly real roots** (and zero complex roots!). Each positive root $x_{nm}$ (starting with $x_{01} \\approx 2.405$ for the $\\text{TM}_{01}$ mode) sets a distinct cutoff frequency $f_{c,nm} = \\dfrac{x_{nm}}{2\\pi a\\sqrt{\\mu\\varepsilon}}$ for a cylindrical guide of radius $a$. (Related EM math deep cut: while circular/cylindrical wave problems rely on **Bessel functions**, 2D electrostatic conformal mapping relies on analytic complex functions obeying the **Cauchy–Riemann equations** $\\frac{\\partial u}{\\partial x} = \\frac{\\partial v}{\\partial y}$ and $\\frac{\\partial u}{\\partial y} = -\\frac{\\partial v}{\\partial x}$!)",

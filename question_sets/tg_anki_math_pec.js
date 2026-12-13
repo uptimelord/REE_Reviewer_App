@@ -23,13 +23,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the primary purpose of regression analysis?",
       "choices": [
-        "To sort data values",
-        "To calculate probabilities",
-        "To predict or estimate one variable based on another",
-        "To test for independence between variables"
+        "To sort raw observations into rank order",
+        "To compute event probabilities from counts",
+        "To model or predict one variable from another",
+        "To test independence in a two-way contingency table"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **To predict or estimate one variable based on another** (Choice C). **Regression analysis** fits a mathematical model (such as least-squares linear regression $\\hat{y} = a + bx$) to **predict or estimate** a dependent variable from one or more independent variables.",
+      "solution": "The correct answer is **To model or predict one variable from another** (Choice C). **Regression analysis** fits a mathematical model (such as least-squares linear regression $\\hat{y} = a + bx$) to **predict or estimate** a dependent variable from one or more independent variables.",
       "calculatorTip": "Regression = **predict/estimate** $y$ from $x$; Correlation = measure strength of linear association ($r$).",
       "trap": "Chi-square tests check independence between categorical variables (Choice D); regression builds predictive equations!"
     },
@@ -47,15 +47,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the primary purpose of a histogram?",
       "choices": [
-        "To display data trends over time",
-        "To show the relationship between two variables",
-        "To represent the frequency distribution of data",
-        "To compare categories of data"
+        "To display time-series trends across equal periods",
+        "To show pairwise correlation between two variables",
+        "To compare totals across discrete categories",
+        "To display a variable's frequency distribution"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **To represent the frequency distribution of data** (Choice C). A **histogram** groups continuous numerical measurements into contiguous class intervals (bins) whose bar areas/heights display the **frequency distribution** of the dataset.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **To display a variable's frequency distribution** (Choice D). A **histogram** groups continuous numerical measurements into contiguous class intervals (bins) whose bar areas/heights display the **frequency distribution** of the dataset.",
       "calculatorTip": "Histogram = touching bars over bins showing **frequency distribution** of continuous data!",
-      "trap": "Line graphs show trends over time (Choice A), scatter plots show two-variable relationships (Choice B), and bar charts compare discrete categories (Choice D)."
+      "trap": "Line graphs show trends over time (Choice A), scatter plots show two-variable relationships (Choice B), and bar charts compare discrete categories (Choice C)."
     },
     {
       "id": "tgma-003",
@@ -95,13 +95,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the key requirement for the bisection method to work in finding a root of a function f(x)?",
       "choices": [
-        "The function must be linear",
-        "The function must be differentiable",
-        "The function must change sign over the interval",
-        "The function must have a maximum or minimum in the interval"
+        "The function is continuous and changes sign on $[a, b]$",
+        "The function must be differentiable on $[a, b]$",
+        "The function must be strictly linear on $[a, b]$",
+        "The function must have a local extremum inside $[a, b]$"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **The function must change sign over the interval** (Choice C). The **Bisection method** relies on the Intermediate Value Theorem: $f(x)$ must be continuous and **change sign** across the bracket $[a, b]$ (i.e., $f(a)\\cdot f(b) < 0$) to guarantee a root sits inside.",
+      "answerIndex": 0,
+      "solution": "The correct answer is **The function is continuous and changes sign on $[a, b]$** (Choice A). By the Intermediate Value Theorem, continuity plus opposite endpoint signs ($f(a)\\cdot f(b) < 0$) guarantees at least one root inside $[a, b]$. A discontinuous function like $1/x$ can change sign across $[-1, 1]$ without ever crossing zero.",
       "calculatorTip": "Bisection condition: continuous + **$f(a)\\,f(b) < 0$** (opposite signs bracket the root!).",
       "trap": "Bisection does NOT need derivatives (Choice B)—that is its main advantage over Newton-Raphson!"
     },
@@ -117,17 +117,17 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "For the Gauss-Seidel method to converge when solving a system of linear equations, what condition must the coefficient matrix satisfy?",
+      "prompt": "Which condition is **necessary and sufficient** for the Gauss-Seidel iterative method to converge from any initial guess when solving a linear system $A\\mathbf{x} = \\mathbf{b}$?",
       "choices": [
-        "Symmetric",
-        "Positive definite",
-        "Diagonally dominant",
-        "Sparse"
+        "The coefficient matrix $A$ is strictly diagonally dominant in every row",
+        "The coefficient matrix $A$ is symmetric and positive definite (SPD)",
+        "The iteration matrix $T_{\\text{GS}}$ has spectral radius $\\rho(T_{\\text{GS}}) < 1$",
+        "The coefficient matrix $A$ is sparse with a nonzero determinant"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **Diagonally dominant** (Choice C). A sufficient guarantee that the **Gauss-Seidel** (and Jacobi) iterative method converges from any initial guess is that the coefficient matrix is **strictly diagonally dominant** ($|a_{ii}| > \\sum_{j \\ne i} |a_{ij}|$ in every row).",
-      "calculatorTip": "Always reorder linear equations before Gauss-Seidel so the largest coefficients sit on the **main diagonal**!",
-      "trap": "Symmetric or sparse matrices can still diverge if their diagonal entries are smaller than off-diagonal sums."
+      "solution": "The exact **necessary and sufficient** condition for the Gauss-Seidel iteration $\\mathbf{x}^{(k+1)} = T_{\\text{GS}}\\mathbf{x}^{(k)} + \\mathbf{c}$ (where $T_{\\text{GS}} = -(D + L)^{-1}U$) to converge from any initial guess is that its spectral radius satisfies **$\\rho(T_{\\text{GS}}) < 1$** (Choice C). Both strict diagonal dominance (Choice A) and being symmetric positive definite (Choice B, by the Ostrowski–Reich theorem) are **sufficient guarantees**—either guarantees convergence, yet neither is strictly necessary because a system can fail both and still converge whenever $\\rho(T_{\\text{GS}}) < 1$. Sparsity with $\\det(A) \\ne 0$ (Choice D) does not guarantee $\\rho(T_{\\text{GS}}) < 1$.",
+      "calculatorTip": "No calculator needed. Separate sufficient guarantees (strict diagonal dominance or SPD) from the exact necessary-and-sufficient criterion ($\\rho(T_{\\text{GS}}) < 1$).",
+      "trap": "Choice A (strict diagonal dominance) and Choice B (symmetric positive definite) are both **sufficient** conditions, NOT necessary requirements—picking either confuses a guarantee with a requirement."
     },
     {
       "id": "tgma-006",
@@ -215,13 +215,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the fundamental requirement for the Newton-Raphson Method to successfully find a root of a function?",
       "choices": [
-        "The function must be linear",
-        "The derivative of the function must exist at the root",
-        "The function must be continuous and differentiable near the root",
-        "The initial guess must be far from the root"
+        "The function must be strictly linear across the search range",
+        "Two initial endpoints must produce opposite function signs",
+        "The function is differentiable with $f'(x) \\ne 0$ near the root",
+        "The starting guess must lie far away from any inflection point"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **The function must be continuous and differentiable near the root** (Choice C). **Newton-Raphson** draws tangent lines using $x_{n+1} = x_n - f(x_n)/f'(x_n)$, which fundamentally requires $f(x)$ to be **continuous and differentiable** near the root (with $f'(x) \\ne 0$).",
+      "solution": "The correct answer is **The function is differentiable with $f'(x) \\ne 0$ near the root** (Choice C). Newton-Raphson projects tangent lines via $x_{n+1} = x_n - f(x_n)/f'(x_n)$, which requires $f(x)$ to be differentiable with a nonzero derivative near the root so the update stays defined and converges.",
       "calculatorTip": "Newton-Raphson needs: continuous + **differentiable** ($f'(x) \\ne 0$) + reasonably close starting guess!",
       "trap": "A far initial guess (Choice D) actually makes Newton-Raphson **more** likely to diverge!"
     },
@@ -263,13 +263,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the primary purpose of a scatter plot in electrical engineering data analysis?",
       "choices": [
-        "To display voltage versus time in a signal",
-        "To show frequency domain representations",
-        "To observe the relationship between two variables, such as current and voltage",
-        "To solve complex circuit equations"
+        "To display a voltage waveform plotted against elapsed time",
+        "To show harmonic amplitudes in the frequency domain",
+        "To solve coupled simultaneous linear circuit equations",
+        "To reveal the relationship between two paired variables"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **To observe the relationship between two variables, such as current and voltage** (Choice C). A **scatter plot** pairs two measured variables $(x_i, y_i)$ as individual dots on Cartesian axes to reveal correlation, linearity, or clusters—such as plotting measured circuit current against applied voltage.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **To reveal the relationship between two paired variables** (Choice D). A **scatter plot** pairs two measured variables $(x_i, y_i)$ as individual dots on Cartesian axes to reveal correlation, linearity, or clusters—such as plotting measured circuit current against applied voltage.",
       "calculatorTip": "2-variable paired measurements ($V$ vs. $I$, height vs. weight) = **Scatter plot**!",
       "trap": "Time-domain signals ($V$ vs. $t$) use a line/oscilloscope waveform plot, and frequency spectra use an FFT bar/line plot."
     },
@@ -335,13 +335,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In electrical engineering, what is the main purpose of Fourier Analysis?",
       "choices": [
-        "To solve linear systems of equations",
-        "To approximate a function using a series of sine and cosine terms",
-        "To find the shortest path in a network",
-        "To minimize electrical losses in transmission lines"
+        "To solve simultaneous linear algebraic equations directly",
+        "To represent a waveform as a sum of sine and cosine terms",
+        "To find the shortest path across a switching network",
+        "To minimize copper losses along high-voltage transmission lines"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **To approximate a function using a series of sine and cosine terms** (Choice B). **Fourier analysis** decomposes any periodic waveform (like rectifier voltages or distorted AC currents) into a sum (series) of harmonically related **sine and cosine terms** (plus a DC average).",
+      "solution": "The correct answer is **To represent a waveform as a sum of sine and cosine terms** (Choice B). **Fourier analysis** decomposes any periodic waveform (like rectifier voltages or distorted AC currents) into a sum (series) of harmonically related **sine and cosine terms** (plus a DC average).",
       "calculatorTip": "Fourier series = DC offset + sum of **sines and cosines** at $f_0, 2f_0, 3f_0, \\dots$!",
       "trap": "Solving linear systems uses Gauss/LU, and shortest paths use Dijkstra—Fourier expands waveforms in sinusoids."
     },
@@ -361,11 +361,11 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Time domain",
         "Laplace domain",
-        "Frequency domain",
-        "Spatial domain"
+        "Spatial domain",
+        "Frequency domain"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **Frequency domain** (Choice C). Fourier analysis transforms a signal from the **time domain** ($f(t)$) into the **frequency domain** ($F(\\omega)$), exposing its harmonic amplitude and phase spectrum.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Frequency domain** (Choice D). Fourier analysis transforms a signal from the **time domain** ($f(t)$) into the **frequency domain** ($F(\\omega)$), exposing its harmonic amplitude and phase spectrum.",
       "calculatorTip": "Fourier Transform: Time domain $t$ $\\longrightarrow$ **Frequency domain** $f$ (or $\\omega$)! Laplace goes to complex $s$-domain.",
       "trap": "Choice B (Laplace domain) is the target of the **Laplace** transform ($s = \\sigma + j\\omega$), whereas Fourier maps purely to the **frequency domain**."
     },
@@ -405,15 +405,15 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "In Fourier Analysis, a square wave is represented by:",
+      "prompt": "In Fourier Analysis, a symmetric zero-mean square wave with odd symmetry is represented by:",
       "choices": [
-        "Infinite odd harmonics",
-        "Even harmonics only",
-        "A single sine wave",
-        "Cosine terms only"
+        "An infinite series of odd sine harmonics",
+        "A finite sum of even cosine harmonics",
+        "A single fundamental sine wave component",
+        "Even harmonics combined with a DC offset"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **Infinite odd harmonics** (Choice A). A symmetric zero-mean **square wave** has odd half-wave symmetry ($f(t + T/2) = -f(t)$), so all even harmonics vanish and its Fourier series consists exclusively of **infinite odd harmonics** ($f_0, 3f_0, 5f_0, \\dots$ with amplitudes $1/n$).",
+      "solution": "The correct answer is **An infinite series of odd sine harmonics** (Choice A). A symmetric zero-mean **square wave** has odd half-wave symmetry ($f(t + T/2) = -f(t)$), so all even harmonics vanish and its Fourier series consists exclusively of **infinite odd harmonics** ($f_0, 3f_0, 5f_0, \\dots$ with amplitudes $1/n$).",
       "calculatorTip": "Symmetric square wave = **Odd harmonics ONLY** ($1, 3, 5, 7, \\dots$ with amplitude $\\propto 1/n$)!",
       "trap": "Even harmonics (Choice B) cancel out identically whenever a waveform has half-wave symmetry."
     },
@@ -429,7 +429,7 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "Fourier Analysis is useful for analyzing:",
+      "prompt": "Classical Fourier Series analysis is specifically built for decomposing:",
       "choices": [
         "Random signals",
         "Periodic signals",
@@ -503,15 +503,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What does a Pearson correlation coefficient value of 0 indicate?",
       "choices": [
-        "Perfect positive linear relationship",
-        "Perfect negative linear relationship",
-        "No linear relationship between the variables",
-        "Strong nonlinear relationship"
+        "A perfect positive linear relationship between $x$ and $y$",
+        "A perfect negative linear relationship between $x$ and $y$",
+        "A guaranteed absence of any curved relationship",
+        "No linear relationship between the two variables"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **No linear relationship between the variables** (Choice C). A Pearson correlation coefficient of **$r = 0$** indicates **no linear relationship** between the two variables (note that a curved nonlinear pattern like $y = x^2$ symmetric around 0 can still yield $r = 0$!).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **No linear relationship between the two variables** (Choice D). A Pearson correlation coefficient of **$r = 0$** indicates **no linear relationship** between the two variables (note that a curved nonlinear pattern like $y = x^2$ symmetric around 0 can still yield $r = 0$!).",
       "calculatorTip": "$r = 0$ = **zero linear trend** (always check a scatter plot too in case a nonlinear curve exists!).",
-      "trap": "Do not confuse $r = 0$ (no **linear** relationship) with proving two variables are completely unrelated nonlinearly—Choice C states this with exact precision!"
+      "trap": "Do not confuse $r = 0$ (no **linear** relationship) with proving two variables are completely unrelated nonlinearly—Choice D states this with exact precision!"
     },
     {
       "id": "tgma-022",
@@ -597,15 +597,15 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "Compared to the Newton-Raphson method, the Secant Method:",
+      "prompt": "Per iteration near a simple root, compared to the Newton-Raphson method, the Secant Method:",
       "choices": [
-        "Converges faster",
-        "Converges slower",
-        "Always fails",
-        "Does not converge"
+        "Converges faster (cubic order $p = 3$)",
+        "Converges slower (order $\\phi \\approx 1.618$)",
+        "Always stalls whenever $f'(x) \\ne 0$",
+        "Requires opposite-sign bracket endpoints"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **Converges slower** (Choice B). The **Secant method** converges superlinearly with order $\\phi \\approx 1.618$ (the golden ratio), which is **slower** per iteration than Newton-Raphson's quadratic order ($2.0$)—though faster than Bisection's linear order ($1.0$).",
+      "solution": "The correct answer is **Converges slower (order $\\phi \\approx 1.618$)** (Choice B). Near a simple root, the Secant method converges superlinearly with order equal to the golden ratio $\\phi \\approx 1.618$, which is slower per iteration than Newton-Raphson's quadratic order ($p = 2$), though it avoids evaluating $f'(x)$.",
       "calculatorTip": "Root-finding speed ladder: **Newton-Raphson ($2.0$)** $>$ **Secant ($1.618$)** $>$ **Bisection ($1.0$)**!",
       "trap": "Secant avoids computing $f'(x)$, so its **cost per iteration** is smaller, but its **order of convergence** is slower than Newton-Raphson."
     },
@@ -623,13 +623,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In a bar graph, bars should:",
       "choices": [
-        "Overlap to save space",
-        "Touch each other",
-        "Be separated by spaces",
-        "Have random heights"
+        "Overlap partially to conserve space",
+        "Touch edge-to-edge with zero spacing",
+        "Be separated by gaps",
+        "Vary width randomly across bars"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **Be separated by spaces** (Choice C). In a **bar graph** of discrete categories, bars are **separated by visible spaces (gaps)** to emphasize that the categories are distinct—unlike a histogram where adjacent bars touch to represent continuous intervals.",
+      "solution": "The correct answer is **Be separated by gaps** (Choice C). In a **bar graph** of discrete categories, bars are **separated by visible spaces (gaps)** to emphasize that the categories are distinct—unlike a histogram where adjacent bars touch to represent continuous intervals.",
       "calculatorTip": "**Bar graph** = **gaps** between bars (discrete); **Histogram** = **touching** bars (continuous bins)!",
       "trap": "Touching bars (Choice B) is the hallmark of a **histogram**, not a bar graph!"
     },
@@ -649,11 +649,11 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Bar graph",
         "Line graph",
-        "Histogram",
-        "Pie chart"
+        "Pie chart",
+        "Histogram"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **Histogram** (Choice C). A **histogram** partitions continuous numerical values into contiguous intervals called **bins** (or classes) and counts how many observations fall into each bin.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Histogram** (Choice D). A **histogram** partitions continuous numerical values into contiguous intervals called **bins** (or classes) and counts how many observations fall into each bin.",
       "calculatorTip": "**Bins** / class intervals = **Histogram**!",
       "trap": "Bar graphs use named discrete categories rather than numerical interval bins."
     },
@@ -743,13 +743,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In Newton-Raphson Method, what happens if the derivative is zero at some iteration?",
       "choices": [
-        "The method speeds up",
-        "The method stalls or fails",
-        "The method resets to a new point",
-        "The iteration doubles"
+        "The convergence rate accelerates",
+        "The update divides by zero and fails",
+        "The algorithm switches to bisection",
+        "The step size doubles automatically"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **The method stalls or fails** (Choice B). Because Newton-Raphson divides by $f'(x_n)$ in $x_{n+1} = x_n - f(x_n)/f'(x_n)$, hitting a stationary point where **$f'(x_n) = 0$ causes division by zero** (horizontal tangent never crosses the $x$-axis), so the method stalls or fails immediately.",
+      "solution": "The correct answer is **The update divides by zero and fails** (Choice B). Because Newton-Raphson divides by $f'(x_n)$ in $x_{n+1} = x_n - f(x_n)/f'(x_n)$, hitting a stationary point where **$f'(x_n) = 0$ causes division by zero** (horizontal tangent never crosses the $x$-axis), so the method stalls or fails immediately.",
       "calculatorTip": "Horizontal tangent ($f'(x) = 0$) $\\implies$ divide by $0$ $\\implies$ **Newton-Raphson fails**!",
       "trap": "Always check that your starting guess isn't sitting right on a local peak or valley where $f'(x) = 0$!"
     },
@@ -769,11 +769,11 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Linear",
         "Quadratic",
-        "Superlinear",
-        "Cubic"
+        "Cubic",
+        "Superlinear"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **Superlinear** (Choice C). The **Secant method** has a convergence order equal to the golden ratio $\\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$, which lies strictly between linear ($1$) and quadratic ($2$)—called **superlinear** convergence.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Superlinear** (Choice D). The **Secant method** has a convergence order equal to the golden ratio $\\phi = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$, which lies strictly between linear ($1$) and quadratic ($2$)—called **superlinear** convergence.",
       "calculatorTip": "Convergence names: Bisection = Linear ($1$); **Secant = Superlinear ($1.618$)**; Newton-Raphson = Quadratic ($2$)!",
       "trap": "Do not lump Secant into Quadratic (Choice B)—only Newton-Raphson reaches full order 2!"
     },
@@ -789,7 +789,7 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "Which method is guaranteed to converge under correct starting conditions?",
+      "prompt": "Which root-finding method is guaranteed to converge for any continuous function on a sign-changing bracket $[a, b]$?",
       "choices": [
         "Secant Method",
         "Bisection Method",
@@ -861,15 +861,15 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Numerical Methods & Data Analysis"
       ],
-      "prompt": "What is Data Normalization?",
+      "prompt": "In relational database design, what is Data Normalization?",
       "choices": [
-        "The process of creating multiple copies of data to ensure backup",
-        "The process of organizing data in a structured format to eliminate redundancy and inconsistencies",
-        "The method of encrypting data for security purposes",
-        "The visualization of data in pie and bar graphs"
+        "Creating redundant backup copies of every table across separate servers",
+        "Structuring tables to reduce redundancy and update anomalies",
+        "Encrypting sensitive database columns using cryptographic hash functions",
+        "Plotting raw table columns as pie charts and grouped bar graphs"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **The process of organizing data in a structured format to eliminate redundancy and inconsistencies** (Choice B). **Data normalization** structures relational database tables into normal forms (1NF, 2NF, 3NF) to **eliminate redundant duplicated data** and prevent insert, update, and delete anomalies.",
+      "solution": "The correct answer is **Structuring tables to reduce redundancy and update anomalies** (Choice B). **Data normalization** structures relational database tables into normal forms (1NF, 2NF, 3NF) to **eliminate redundant duplicated data** and prevent insert, update, and delete anomalies.",
       "calculatorTip": "Normalization goal = **eliminate redundancy & update anomalies** (store each fact in ONE clean place!).",
       "trap": "Making extra duplicate copies (Choice A) is literally the **opposite** of normalization!"
     },
@@ -887,13 +887,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In database design, what is a \"Primary Key\"?",
       "choices": [
-        "A field that uniquely identifies each record in a table",
-        "A field used for foreign reference",
-        "A backup identifier",
-        "A graphical representation of a table"
+        "A field uniquely identifying each table record",
+        "A field referencing another table's unique identifier",
+        "A secondary backup label generated during export",
+        "A graphical diagram showing table column links"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **A field that uniquely identifies each record in a table** (Choice A). A **Primary Key** is a column (or minimal combination of columns) that **uniquely identifies every single row (record)** in a database table and cannot contain `NULL` or duplicate values.",
+      "solution": "The correct answer is **A field uniquely identifying each table record** (Choice A). A **Primary Key** is a column (or minimal combination of columns) that **uniquely identifies every single row (record)** in a database table and cannot contain `NULL` or duplicate values.",
       "calculatorTip": "**Primary Key** = unique non-null row ID; **Foreign Key** = links to another table's primary key!",
       "trap": "Choice B describes a **Foreign Key**, NOT a Primary Key!"
     },
@@ -935,13 +935,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A table is in 1NF if:",
       "choices": [
-        "It has no foreign keys",
-        "It has composite primary keys",
-        "It has no partial dependencies",
-        "It has atomic (indivisible) values in each field"
+        "Every table contains zero foreign-key links to other tables",
+        "Every table uses a multi-column composite primary key",
+        "No non-key attribute depends partially on a composite key",
+        "Every cell holds a single atomic value"
       ],
       "answerIndex": 3,
-      "solution": "The correct answer is **It has atomic (indivisible) values in each field** (Choice D). **First Normal Form (1NF)** requires every cell in a table to hold a single **atomic (indivisible) value**—eliminating multi-valued fields and repeating column groups.",
+      "solution": "The correct answer is **Every cell holds a single atomic value** (Choice D). **First Normal Form (1NF)** requires every cell in a table to hold a single **atomic (indivisible) value**—eliminating multi-valued fields and repeating column groups.",
       "calculatorTip": "**1NF** = **Atomic** (one single value per cell, no lists stuffed in a cell!).",
       "trap": "No partial dependency (Choice C) belongs to 2NF; 1NF is strictly about atomic, single-valued fields."
     },
@@ -959,13 +959,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is a Foreign Key?",
       "choices": [
-        "A random identifier",
-        "A backup key",
-        "A hashed security code",
-        "A primary key in another table used for linking records"
+        "A randomly assigned temporary row number for sorting",
+        "A duplicate backup column stored in the same table",
+        "A cryptographic hash protecting sensitive user records",
+        "A column linking to a primary key in another table"
       ],
       "answerIndex": 3,
-      "solution": "The correct answer is **A primary key in another table used for linking records** (Choice D). A **Foreign Key** is a field in one relational table that references the **Primary Key of another table**, enforcing referential integrity and linking related records across tables.",
+      "solution": "The correct answer is **A column linking to a primary key in another table** (Choice D). A **Foreign Key** is a field in one relational table that references the **Primary Key of another table**, enforcing referential integrity and linking related records across tables.",
       "calculatorTip": "**Foreign Key** = cross-table bridge pointing to another table's Primary Key!",
       "trap": "Do not confuse foreign keys with encryption hashes or random backup IDs."
     },
@@ -1007,13 +1007,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the main purpose of matrix deflation in numerical linear algebra?",
       "choices": [
-        "To normalize a matrix for input-output transformation",
-        "To reduce a matrix by removing already-known eigenvalues so subsequent eigenvalues can be found",
-        "To convert sparse matrices into diagonal form",
-        "To estimate the trace of a matrix"
+        "To rescale matrix rows for balanced numerical conditioning",
+        "To remove a known eigenvalue so remaining ones can be found",
+        "To convert a dense square matrix into diagonal form directly",
+        "To approximate the matrix trace without summing diagonal entries"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **To reduce a matrix by removing already-known eigenvalues so subsequent eigenvalues can be found** (Choice B). After the Power Method finds a matrix's dominant eigenvalue $\\lambda_1$, **matrix deflation** eliminates that known eigenvalue (reducing the matrix order or shifting $\\lambda_1$ to zero) so the method can find the **next eigenvalue** $\\lambda_2$.",
+      "solution": "The correct answer is **To remove a known eigenvalue so remaining ones can be found** (Choice B). After the Power Method finds a matrix's dominant eigenvalue $\\lambda_1$, **matrix deflation** eliminates that known eigenvalue (reducing the matrix order or shifting $\\lambda_1$ to zero) so the method can find the **next eigenvalue** $\\lambda_2$.",
       "calculatorTip": "Power Method finds $\\lambda_1$ $\\to$ **Matrix Deflation** strips $\\lambda_1$ out $\\to$ repeat to find $\\lambda_2, \\lambda_3, \\dots$!",
       "trap": "Deflation does not diagonalize a whole sparse matrix at once—it removes already-found eigenvalues one by one."
     },
@@ -1032,12 +1032,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "What is Bessel's correction used for in statistics?",
       "choices": [
         "To increase the mean of a sample",
-        "To correct bias in the sample variance",
+        "To estimate the median more accurately",
         "To normalize a non-Gaussian distribution",
-        "To estimate the median more accurately"
+        "To correct bias in the sample variance"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **To correct bias in the sample variance** (Choice B). **Bessel's correction** replaces $n$ with **$(n - 1)$** in the sample variance denominator ($s^2 = \\frac{1}{n-1}\\sum (x_i - \\bar{x})^2$) to **correct the downward bias** that occurs when estimating unknown population variance from a finite sample.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **To correct bias in the sample variance** (Choice D). **Bessel's correction** replaces $n$ with **$(n - 1)$** in the sample variance denominator ($s^2 = \\frac{1}{n-1}\\sum (x_i - \\bar{x})^2$) to **correct the downward bias** that occurs when estimating unknown population variance from a finite sample.",
       "calculatorTip": "Sample variance uses **$(n - 1)$** (Bessel's correction) because sample deviations around $\\bar{x}$ slightly underestimate true spread around $\\mu$!",
       "trap": "It corrects bias in sample **variance** (not the mean or median)."
     },
@@ -1055,13 +1055,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What happens if the Jacobi method is applied to a matrix with zeros along the diagonal?",
       "choices": [
-        "It always converges",
-        "The method fails due to division by zero",
-        "It becomes the Gauss-Seidel method",
-        "The result is approximate"
+        "It converges smoothly in half as many passes",
+        "It fails from division by zero",
+        "It automatically reduces to the Gauss-Seidel update",
+        "It converges to an approximate least-squares vector"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **The method fails due to division by zero** (Choice B). Each Jacobi update formula isolates $x_i$ by dividing by its diagonal entry $a_{ii}$: $x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j\\ne i} a_{ij}x_j^{(k)}\\right)$—so a **zero on the main diagonal causes immediate division by zero**!",
+      "solution": "The correct answer is **It fails from division by zero** (Choice B). Each Jacobi update formula isolates $x_i$ by dividing by its diagonal entry $a_{ii}$: $x_i^{(k+1)} = \\frac{1}{a_{ii}}\\left(b_i - \\sum_{j\\ne i} a_{ij}x_j^{(k)}\\right)$—so a **zero on the main diagonal causes immediate division by zero**!",
       "calculatorTip": "Zero on diagonal ($a_{ii} = 0$) $\\implies$ **division by zero** (always swap rows to put non-zero/largest pivots on the diagonal first!).",
       "trap": "Even a solvable linear system crashes Jacobi/Gauss-Seidel if you forget to reorder a zero off the diagonal!"
     },
@@ -1079,13 +1079,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which of the following is the advantage of using the Gauss Jordan method?",
       "choices": [
-        "Additional Calculations",
         "No labour of back substitution",
+        "Additional Calculations",
         "More operations involved",
         "Elimination is easier"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **No labour of back substitution** (Choice B). Unlike standard Gaussian elimination (which stops at upper triangular form), **Gauss-Jordan** eliminates both below AND above every pivot to produce the identity matrix—giving the solution vector directly with **no back-substitution required**.",
+      "answerIndex": 0,
+      "solution": "The correct answer is **No labour of back substitution** (Choice A). Unlike standard Gaussian elimination (which stops at upper triangular form), **Gauss-Jordan** eliminates both below AND above every pivot to produce the identity matrix—giving the solution vector directly with **no back-substitution required**.",
       "calculatorTip": "Gauss-Jordan advantage = straight to $I\\mathbf{x} = \\mathbf{c}$, **zero back-substitution**! (Tradeoff: ~50% more arithmetic ops than Gauss.)",
       "trap": "Gauss-Jordan actually takes **more** total arithmetic operations than Gauss elimination, so its sole advantage is eliminating back-substitution (and computing $A^{-1}$ directly)."
     },
@@ -1224,12 +1224,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "The most widely used measure of dispersion is the:",
       "choices": [
         "Mean deviation",
-        "Standard deviation",
+        "Average deviation",
         "Quartile deviation",
-        "Average deviation"
+        "Standard deviation"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **Standard deviation** (Choice B). The **standard deviation** ($\\sigma$ or $s$) is the most widely used measure of data spread because it uses every data point, carries the exact same units as the original data, and connects directly to the normal distribution.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Standard deviation** (Choice D). The **standard deviation** ($\\sigma$ or $s$) is the most widely used measure of data spread because it uses every data point, carries the exact same units as the original data, and connects directly to the normal distribution.",
       "calculatorTip": "King of spread measures = **Standard deviation** (square root of variance, same units as data!).",
       "trap": "Range uses only two extreme numbers; standard deviation captures the spread of the entire dataset."
     },
@@ -1392,12 +1392,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "A hyperbola consists of:",
       "choices": [
         "One curve",
-        "Two separate curves",
+        "A closed shape",
         "A single point",
-        "A closed shape"
+        "Two separate curves"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **Two separate curves** (Choice B). Because a plane intersecting both nappes of a double cone cuts two opposite sheets, a **hyperbola** always consists of **two separate, open symmetric branches (curves)**.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Two separate curves** (Choice D). Because a plane intersecting both nappes of a double cone cuts two opposite sheets, a **hyperbola** always consists of **two separate, open symmetric branches (curves)**.",
       "calculatorTip": "Conic shapes: Circle/Ellipse = 1 closed loop; Parabola = 1 open branch; **Hyperbola = 2 separate open branches**!",
       "trap": "Unlike an ellipse, a hyperbola is unbounded (not closed) and always splits into two mirror-image curves."
     },
@@ -1447,7 +1447,7 @@ window.REE_BUILTIN_PACKS.push({
       "answerIndex": 0,
       "solution": "The correct answer is **The longest axis passing through both foci** (Choice A). The **major axis** of an ellipse (length $2a$) is its longest diameter—running through the center, **both foci**, and both main vertices.",
       "calculatorTip": "**Major axis** ($2a$) = longest axis containing center, **both foci**, and both vertices; Minor axis ($2b$) = shortest perpendicular axis.",
-      "trap": "Choice C is true of **any** line perpendicular to the minor axis, whereas Choice A uniquely defines the major axis passing through both foci."
+      "trap": "Choice C describes **any** line perpendicular to the minor axis, whereas Choice A uniquely defines the major axis passing through both foci."
     },
     {
       "id": "tgma-061",
@@ -1488,12 +1488,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "In a parabola, the directrix is:",
       "choices": [
         "A point at the focus",
-        "A line perpendicular to the axis of symmetry",
+        "The intersection of the parabola with the x-axis",
         "The center of the parabola",
-        "The intersection of the parabola with the x-axis"
+        "A line perpendicular to the axis of symmetry"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **A line perpendicular to the axis of symmetry** (Choice B). In a parabola, the **directrix** is the fixed straight line sitting on the opposite side of the vertex from the focus, oriented **perpendicular to the axis of symmetry**.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **A line perpendicular to the axis of symmetry** (Choice D). In a parabola, the **directrix** is the fixed straight line sitting on the opposite side of the vertex from the focus, oriented **perpendicular to the axis of symmetry**.",
       "calculatorTip": "Parabola geometry: Focus sits inside the curve on the axis; **Directrix** stands **perpendicular to the axis** behind the vertex!",
       "trap": "The directrix is a **line**, never a point (Choice A), and it never touches the parabola."
     },
@@ -1559,13 +1559,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is a population in statistics?",
       "choices": [
-        "A subset of individuals selected for a study",
-        "The entire group of individuals or items being studied",
-        "A specific numerical summary of data",
-        "A type of data visualization"
+        "A smaller representative subset drawn for statistical testing",
+        "The entire group of items under study",
+        "A numerical summary computed from collected sample data",
+        "A graphical display showing class intervals and frequencies"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **The entire group of individuals or items being studied** (Choice B). In statistics, the **population** is the **entire complete group** of all individuals, items, or measurements under study—from which a smaller manageable **sample** is drawn.",
+      "solution": "The correct answer is **The entire group of items under study** (Choice B). In statistics, the **population** is the **entire complete group** of all individuals, items, or measurements under study—from which a smaller manageable **sample** is drawn.",
       "calculatorTip": "**Population** = ALL members (parameters $\\mu, \\sigma$); **Sample** = selected subset (statistics $\\bar{x}, s$)! ",
       "trap": "Choice A defines a **sample** (subset), NOT the population!"
     },
@@ -1607,13 +1607,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is a sample in statistics?",
       "choices": [
-        "The entire group being studied",
-        "A summary of the dataset",
-        "A smaller group selected from a population",
-        "A measure of the center of data"
+        "The entire complete group of items being studied",
+        "A numerical summary metric computed from the whole group",
+        "A measure locating the exact center of a distribution",
+        "A subset selected from a population"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **A smaller group selected from a population** (Choice C). A **sample** is a smaller representative subset selected from a larger population so researchers can infer population traits without measuring every single member.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **A subset selected from a population** (Choice D). A **sample** is a smaller representative subset selected from a larger population so researchers can infer population traits without measuring every single member.",
       "calculatorTip": "Population = whole pot of soup; **Sample** = one well-stirred spoonful!",
       "trap": "Choice A defines the **population** itself."
     },
@@ -1824,12 +1824,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Which type of probability is based on actual observations or experiments?",
       "choices": [
         "Theoretical probability",
-        "Empirical probability",
+        "Conventional probability",
         "Subjective probability",
-        "Conventional probability"
+        "Empirical probability"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **Empirical probability** (Choice B). **Empirical (experimental / relative-frequency) probability** estimates $P(E) \\approx \\frac{\\text{observed occurrences}}{\\text{total trials}}$ directly from actual recorded observations or repeated experiments.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Empirical probability** (Choice D). **Empirical (experimental / relative-frequency) probability** estimates $P(E) \\approx \\frac{\\text{observed occurrences}}{\\text{total trials}}$ directly from actual recorded observations or repeated experiments.",
       "calculatorTip": "Actual data/trials = **Empirical**; Symmetry math ($1/6$ for fair die) = **Theoretical**; Personal hunch = **Subjective**!",
       "trap": "Theoretical probability uses ideal mathematical symmetry without running physical trials."
     },
@@ -1869,15 +1869,15 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Analytic Geometry & Prob/Stat"
       ],
-      "prompt": "What does the complement of an event represent?",
+      "prompt": "What does the complement $A'$ of an event $A$ represent?",
       "choices": [
-        "The event happening twice",
-        "The probability of the event occurring",
-        "The probability of the event not occurring",
-        "The intersection of two events"
+        "The event $A$ occurring twice in two successive trials",
+        "All sample-space outcomes in which event $A$ occurs",
+        "All outcomes where event $A$ does not occur",
+        "The intersection of event $A$ with an independent event"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **The probability of the event not occurring** (Choice C). The **complement** of event $A$ (written $A'$ or $A^c$) consists of all outcomes in which $A$ does **NOT** occur, with $P(A') = 1 - P(A)$.",
+      "solution": "The correct answer is **All outcomes where event $A$ does not occur** (Choice C). The **complement** of event $A$ (written $A'$ or $A^c$) is the set of all outcomes in the sample space where $A$ does **not** happen, and its probability satisfies $P(A') = 1 - P(A)$.",
       "calculatorTip": "Complement rule: $P(\\text{not } A) = 1 - P(A)$ (lifesaver for 'at least one' problems: $1 - P(\\text{none})$!).",
       "trap": "The complement is the exact logical negation ('not occurring'), not the event occurring twice."
     },
@@ -1919,13 +1919,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is a probability distribution?",
       "choices": [
-        "A list of all possible outcomes with their associated probabilities",
-        "A method for solving equations",
-        "A type of hypothesis testing",
-        "A way to calculate averages"
+        "All possible outcomes paired with their probabilities",
+        "An iterative numerical routine for solving nonlinear equations",
+        "A statistical decision rule for testing a null hypothesis",
+        "A graphical technique for comparing categorical bar counts"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **A list of all possible outcomes with their associated probabilities** (Choice A). A **probability distribution** lists every possible value/outcome of a random variable together with its corresponding probability (or probability density), summing or integrating to $1$.",
+      "solution": "The correct answer is **All possible outcomes paired with their probabilities** (Choice A). A **probability distribution** lists every possible value/outcome of a random variable together with its corresponding probability (or probability density), summing or integrating to $1$.",
       "calculatorTip": "Probability distribution = complete map of **outcomes $\\leftrightarrow$ probabilities** (total sum $= 1$)!",
       "trap": "Hypothesis testing and equation solving use distributions, but the distribution itself is the outcome-probability mapping."
     },
@@ -1943,13 +1943,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In a Cartesian coordinate system, what does the origin represent?",
       "choices": [
-        "The intersection of the x-axis and y-axis",
-        "The midpoint of a segment",
-        "The highest point on a graph",
-        "A point outside the coordinate plane"
+        "The intersection of the x- and y-axes",
+        "The midpoint of every plotted line segment",
+        "The highest maximum point on a graphed curve",
+        "A reference point located outside the coordinate plane"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **The intersection of the x-axis and y-axis** (Choice A). In the 2D Cartesian plane, the **origin** $(0, 0)$ is the exact reference point where the horizontal **$x$-axis** and vertical **$y$-axis** intersect perpendicularly.",
+      "solution": "The correct answer is **The intersection of the x- and y-axes** (Choice A). In the 2D Cartesian plane, the **origin** $(0, 0)$ is the exact reference point where the horizontal **$x$-axis** and vertical **$y$-axis** intersect perpendicularly.",
       "calculatorTip": "Origin = **$(0, 0)$**, intersection of $x$- and $y$-axes!",
       "trap": "Every coordinate $(x, y)$ is measured relative to the origin $(0, 0)$."
     },
@@ -1965,7 +1965,7 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Analytic Geometry & Prob/Stat"
       ],
-      "prompt": "Two lines are parallel if and only if:",
+      "prompt": "Two distinct non-vertical lines in the Cartesian plane are parallel if and only if:",
       "choices": [
         "They have the same slope",
         "They have opposite slopes",
@@ -1991,13 +1991,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the general definition of a conic section?",
       "choices": [
-        "A shape with equal sides",
-        "A curve obtained by intersecting a plane with a cone",
-        "A function that represents a straight line",
-        "A region enclosed by a parabola"
+        "Any closed polygon having equal side lengths and angles",
+        "A curve formed by intersecting a plane and a cone",
+        "Any polynomial function representing a straight line segment",
+        "A bounded area enclosed between two intersecting parabolas"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **A curve obtained by intersecting a plane with a cone** (Choice B). A **conic section** (circle, ellipse, parabola, or hyperbola) is literally any curve formed by slicing a double right circular **cone with a flat plane** at different tilt angles.",
+      "solution": "The correct answer is **A curve formed by intersecting a plane and a cone** (Choice B). A **conic section** (circle, ellipse, parabola, or hyperbola) is literally any curve formed by slicing a double right circular **cone with a flat plane** at different tilt angles.",
       "calculatorTip": "Plane slicing a cone: Flat = Circle, Tilted = Ellipse, Parallel to edge = Parabola, Steep (cuts both nappes) = Hyperbola!",
       "trap": "Notice the name itself: **conic** (cone) + **section** (slice/cut)!"
     },
@@ -2013,15 +2013,15 @@ window.REE_BUILTIN_PACKS.push({
         "Telegram Terms & Anki Bank",
         "Analytic Geometry & Prob/Stat"
       ],
-      "prompt": "If two lines are perpendicular, what is true about their slopes?",
+      "prompt": "If two oblique (neither horizontal nor vertical) lines are perpendicular, what is true about their slopes?",
       "choices": [
-        "They are equal",
-        "They are negative reciprocals of each other",
-        "One is zero, and the other is undefined",
-        "They always pass through the origin"
+        "Their slopes are strictly equal ($m_1 = m_2$)",
+        "Both lines must pass through the coordinate origin",
+        "One slope is zero and the other is undefined",
+        "Their slopes are negative reciprocals ($m_1 m_2 = -1$)"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **They are negative reciprocals of each other** (Choice B). For two non-vertical/non-horizontal lines to meet at a $90^\\circ$ right angle (**perpendicular**), their slopes must be **negative reciprocals** of each other ($m_2 = -1/m_1$, equivalently $m_1 m_2 = -1$).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Their slopes are negative reciprocals ($m_1 m_2 = -1$)** (Choice D). For two non-vertical/non-horizontal lines to meet at a $90^\\circ$ right angle (**perpendicular**), their slopes must be **negative reciprocals** of each other ($m_2 = -1/m_1$, equivalently $m_1 m_2 = -1$).",
       "calculatorTip": "Perpendicular slope flip: **flip the fraction AND flip the sign** ($m_1 m_2 = -1$)!",
       "trap": "Equal slopes (Choice A) give parallel lines; negative reciprocals give perpendicular lines!"
     },
@@ -2065,11 +2065,11 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "odd symmetry",
         "rotational symmetry",
-        "even symmetry",
-        "quarter-wave symmetry"
+        "quarter-wave symmetry",
+        "even symmetry"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **even symmetry** (Choice C). A function satisfying $f(t) = f(-t)$ (mirror-symmetric across the vertical $y$-axis, like $\\cos t$ or $t^2$) possesses **even symmetry** (whereas $f(-t) = -f(t)$ is odd symmetry).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **even symmetry** (Choice D). A function satisfying $f(t) = f(-t)$ (mirror-symmetric across the vertical $y$-axis, like $\\cos t$ or $t^2$) possesses **even symmetry** (whereas $f(-t) = -f(t)$ is odd symmetry).",
       "calculatorTip": "**Even**: $f(-t) = +f(t)$ (e.g., $\\cos t$, $t^2$); **Odd**: $f(-t) = -f(t)$ (e.g., $\\sin t$, $t^3$)!",
       "trap": "Check with $t^2$: $(-t)^2 = +t^2$ (even exponent $\\implies$ even symmetry!)."
     },
@@ -2111,15 +2111,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Naperian logarithms have a base closest to which number?",
       "choices": [
-        "2.17",
-        "3.14",
         "2.72",
+        "3.14",
+        "2.17",
         "10"
       ],
-      "answerIndex": 2,
-      "solution": "The correct answer is **2.72** (Choice C). Naperian (natural) logarithms ($\\ln x$) use Euler's constant **$e \\approx 2.71828 \\approx 2.72$** as their base (whereas Briggsian/common logarithms use base 10).",
+      "answerIndex": 0,
+      "solution": "The correct answer is **2.72** (Choice A). Naperian (natural) logarithms ($\\ln x$) use Euler's constant **$e \\approx 2.71828 \\approx 2.72$** as their base (whereas Briggsian/common logarithms use base 10).",
       "calculatorTip": "**Naperian** = Natural log, base **$e \\approx 2.718 \\approx 2.72$**; **Briggsian** = Common log, base $10$!",
-      "trap": "Choice A ($2.17$) transposes the digits `7` and `1` of $2.718$—look carefully before clicking!"
+      "trap": "Choice C ($2.17$) transposes the digits `7` and `1` of $2.718$—look carefully before clicking!"
     },
     {
       "id": "tgma-089",
@@ -2232,12 +2232,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "If $a$ and $a_2$ are real constants, the algebraic equation $y = a + a_2 x$ represents which geometric curve?",
       "choices": [
         "a cosine expansion series",
-        "a straight line",
+        "projectile motion",
         "a circle in polar form",
-        "projectile motion"
+        "a straight line"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **a straight line** (Choice B). In $y = a + a_2 x$, both $y$ and $x$ appear only to the first power with constant intercept $a$ and constant slope $a_2$—the exact slope-intercept equation of a **straight line**.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **a straight line** (Choice D). In $y = a + a_2 x$, both $y$ and $x$ appear only to the first power with constant intercept $a$ and constant slope $a_2$—the exact slope-intercept equation of a **straight line**.",
       "calculatorTip": "First-degree polynomial $y = c_0 + c_1 x$ = **Straight line** regardless of what letters name the constants!",
       "trap": "Don't let the subscripted coefficient $a_2$ fool you into thinking it's quadratic—$x$ itself is strictly to power 1!"
     },
@@ -2472,12 +2472,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "A cubical container that measures 2 m on a side is tightly packed with eight balls and is filled with water. All eight balls are in contact with the walls of the container and the adjacent balls. All of the balls are the same size. What is the volume of water in the container?",
       "choices": [
         "0.38 m³",
-        "3.8 m³",
+        "2.5 m³",
         "4.2 m³",
-        "2.5 m³"
+        "3.8 m³"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **3.8 m³** (Choice B). A $2\\text{ m} \\times 2\\text{ m} \\times 2\\text{ m}$ cube has volume $V_{cube} = 8\\text{ m}^3$. Packing $8$ equal spheres in a $2\\times 2\\times 2$ grid gives each sphere diameter $1\\text{ m}$ ($r = 0.5\\text{ m}$). Total sphere volume $= 8 \\times \\frac{4}{3}\\pi(0.5)^3 = \\frac{4}{3}\\pi \\approx 4.189\\text{ m}^3$, leaving water volume $8 - 4.189 = 3.811\\text{ m}^3 \\approx \\mathbf{3.8\\text{ m}^3}$!",
+      "answerIndex": 3,
+      "solution": "The correct answer is **3.8 m³** (Choice D). A $2\\text{ m} \\times 2\\text{ m} \\times 2\\text{ m}$ cube has volume $V_{cube} = 8\\text{ m}^3$. Packing $8$ equal spheres in a $2\\times 2\\times 2$ grid gives each sphere diameter $1\\text{ m}$ ($r = 0.5\\text{ m}$). Total sphere volume $= 8 \\times \\frac{4}{3}\\pi(0.5)^3 = \\frac{4}{3}\\pi \\approx 4.189\\text{ m}^3$, leaving water volume $8 - 4.189 = 3.811\\text{ m}^3 \\approx \\mathbf{3.8\\text{ m}^3}$!",
       "calculatorTip": "Fast insight: spheres fill $\\pi/6 = 52.36\\%$ of ANY tight cubic packing, leaving $1 - \\pi/6 = 47.64\\%$ water: `8 * (1 - pi/6) = 3.81 m³`!",
       "trap": "Choice C ($4.2\\text{ m}^3$) is the volume of the **balls**, NOT the remaining **water**—always subtract from $8\\text{ m}^3$!"
     },

@@ -193,10 +193,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which statement about photometry and interior lighting quality is **COMPLETELY ACCURATE**?",
       "choices": [
-        "A radiometer compares candle powers; solid angle is in radians; ideal brightness ratio `10:3:1` is Background/Task/Surroundings.",
-        "White phosphor inside a fluorescent tube only extends lamp life; solid angle is in steradians; ideal `10:3:1` ratio is Surroundings/Background/Task.",
-        "White phosphor inside a fluorescent tube increases visible light via secondary emission; solid angle is in steradians; ideal `10:3:1` ratio is Task/Background/Surroundings.",
-        "A photometer measures watts directly; Lambert's law says horizontal illuminance is proportional to the sine of the angle to the normal."
+        "A radiometer compares lamp candle powers; solid angle is in radians; ideal `10:3:1` brightness ratio is Background/Task/Surroundings.",
+        "White phosphor inside a fluorescent tube only extends electrode life; solid angle is in steradians; `10:3:1` is Surroundings/Background/Task.",
+        "White phosphor inside a fluorescent tube creates visible light by secondary emission; solid angle is in steradians; `10:3:1` is Task/Background/Surroundings.",
+        "A photometer measures ballast watts directly; Lambert's cosine law says horizontal illuminance scales with the sine of the incidence angle."
       ],
       "answerIndex": 2,
       "solution": "Every single part of Choice C is verified directly in Excel EE 10: (1) **White phosphor powder** absorbs invisible UV from the mercury discharge and emits visible white light via **secondary emission** (Q26); (2) 3D **solid angle** is expressed in **steradians (sr)** (Q22) and candle powers are compared with a **photometer** (Q21); (3) The optimal visual luminance contrast of **`10 : 3 : 1`** puts the **Task** brightest (`10`), immediate **Background** mid-level (`3`), and general **Surroundings** softest (`1`) (Q33)!",
@@ -217,10 +217,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In lighting design, what physical effects does the **Maintenance Factor (MF)** account for, and what is its typical range from clean, well-maintained interiors down to dirty, poorly cleaned spaces?",
       "choices": [
-        "Depreciation in capital equipment cost; typical range `0.9` down to `0.6`.",
-        "Lamp warm-up time and ballast losses only; typical range `0.6` down to `0.5`.",
-        "Reflectance of room floor tiles only; typical range `0.8` down to `0.6`.",
-        "Dust/dirt accumulation plus gradual fall in lamp light output over life; typical range `0.8` down to `0.4`."
+        "Depreciation in luminaire capital cost and utility wiring maintenance; typical range `0.9` down to `0.6`.",
+        "Ballast warm-up delay, line voltage sag, and starter thermal losses only; typical range `0.6` down to `0.5`.",
+        "Surface reflectance of room floor tiles and ceiling cavity absorption only; typical range `0.8` down to `0.6`.",
+        "Dust/dirt accumulation plus gradual fall in lamp lumen output over life; typical range `0.8` down to `0.4`."
       ],
       "answerIndex": 3,
       "solution": "**Maintenance Factor (MF)** (also called Light Loss Factor, LLF) accounts for **effects of dust/dirt on lamps and room surfaces PLUS the natural drop in lamp lumen output during its operating life** (Excel EE 10 Q29). Typical design values run from about **`0.8`** for clean, well-maintained air-conditioned rooms down to **`0.4`** for dirty industrial environments with poor cleaning schedules (Excel EE 10 Q30).",
@@ -313,15 +313,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A 3-phase squirrel-cage induction motor has a PEC table full-load current of $24\\text{ A}$. Using standard PEC branch-circuit short-circuit and ground-fault percentages (`250%` inverse-time CB; `300%` non-time-delay fuse), what are the maximum allowable ratings before stepping up to a standard size?",
       "choices": [
-        "$30\\text{ A}$ CB and $42\\text{ A}$ NTD fuse",
-        "$60\\text{ A}$ CB and $72\\text{ A}$ (next standard $80\\text{ A}$) NTD fuse",
-        "$72\\text{ A}$ CB and $60\\text{ A}$ NTD fuse",
-        "$42\\text{ A}$ CB and $60\\text{ A}$ NTD fuse"
+        "$60\\text{ A}$ inverse-time CB and $72\\text{ A}$ (next standard $80\\text{ A}$) NTD fuse",
+        "$30\\text{ A}$ inverse-time CB and $42\\text{ A}$ (next standard $45\\text{ A}$) NTD fuse",
+        "$42\\text{ A}$ inverse-time CB and $60\\text{ A}$ NTD fuse",
+        "$72\\text{ A}$ inverse-time CB and $60\\text{ A}$ NTD fuse"
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "Per PEC Table 4.30.4.2 (and Excel PEC Notes p.3) for squirrel-cage motors: Inverse-time (thermal-magnetic) circuit breaker: $250\\% \\times 24\\text{ A} = \\mathbf{60\\text{ A}}$ (already a standard rating!). Non-time-delay (NTD) fuse: $300\\% \\times 24\\text{ A} = \\mathbf{72\\text{ A}}$, which PEC allows stepping up to the next standard rating of **$80\\text{ A}$**.",
       "calculatorTip": "Memorize the 3 motor OCPD multipliers: **175%** dual-element time-delay fuse, **250%** inverse-time CB, **300%** non-time-delay fuse!",
-      "trap": "Choice A ($30\\text{ A} = 125\\%$) sizes the **branch conductor**, NOT the short-circuit breaker—a $30\\text{ A}$ breaker would trip immediately on $6\\times$ motor starting inrush!"
+      "trap": "Choice B ($30\\text{ A} = 125\\%$) sizes the **branch conductor**, NOT the short-circuit breaker—a $30\\text{ A}$ breaker would trip immediately on $6\\times$ motor starting inrush!"
     },
     {
       "id": "ee10-14",
@@ -361,15 +361,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A 3-phase, $400\\text{ V}$ balanced feeder carries $40\\text{ A}$ over a one-way length of $50\\text{ m}$ using $14\\text{ mm}^2$ copper conductors ($\\rho = 1.72\\times 10^{-8}\\,\\Omega\\cdot\\text{m}$, reactance neglected). Compute the line-to-line voltage drop and check compliance with PEC voltage drop recommendations.",
       "choices": [
-        "$V_d = 4.91\\text{ V}$ ($1.23\\%$); fails the $1\\%$ PEC feeder limit",
-        "$V_d = 2.46\\text{ V}$ ($0.61\\%$); passes the $3\\%$ PEC feeder limit",
-        "$V_d = 4.26\\text{ V}$ ($1.06\\%$); safely passes the $3\\%$ feeder / $5\\%$ total PEC limits",
-        "$V_d = 8.52\\text{ V}$ ($2.13\\%$); fails because total drop must stay below $2\\%$"
+        "$V_d = 4.91\\text{ V}$ ($1.23\\%$); exceeds the $1\\%$ feeder / $3\\%$ total PEC voltage-drop limit",
+        "$V_d = 8.52\\text{ V}$ ($2.13\\%$); fails because PEC caps total feeder voltage drop at $2\\%$",
+        "$V_d = 2.46\\text{ V}$ ($0.61\\%$); passes the $3\\%$ feeder / $5\\%$ total PEC voltage-drop limit",
+        "$V_d = 4.26\\text{ V}$ ($1.06\\%$); safely passes the $3\\%$ feeder / $5\\%$ total PEC limits"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "For a balanced 3-phase circuit, the voltage-drop multiplier is **$\\sqrt{3}$** (NOT $2$!): $$V_{d,3\\phi} = \\frac{\\sqrt{3}\\,\\rho L I}{A} = \\frac{\\sqrt{3}(1.72\\times 10^{-8})(50)(40)}{14\\times 10^{-6}} = \\mathbf{4.26\\text{ V}}.$$ Percentage voltage drop: $\\%V_d = \\frac{4.26}{400}\\times 100\\% = \\mathbf{1.06\\%}$. Under PEC Informational Notes, voltage drop should not exceed **$3\\%$** for a branch circuit or feeder alone, and **$5\\%$** combined total (feeder + branch)—so $1.06\\%$ passes cleanly!",
       "calculatorTip": "Compare the two multipliers carefully: **1-phase = $2\\rho L I / A$**, **3-phase = $\\sqrt{3}\\,\\rho L I / A$** (with one-way length $L$!).",
-      "trap": "Using factor $2$ (1-phase formula) gives $4.91\\text{ V}$ (Choice A); doubling one-way $L$ gives $8.52\\text{ V}$ (Choice D)!"
+      "trap": "Using factor $2$ (1-phase formula) gives $4.91\\text{ V}$ (Choice A); doubling one-way $L$ gives $8.52\\text{ V}$ (Choice B)!"
     },
     {
       "id": "ee10-16",
@@ -385,15 +385,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A $75^\\circ\\text{C}$ THWN copper wire has a base PEC table ampacity of $65\\text{ A}$ at $30^\\circ\\text{C}$ ambient. If **7 current-carrying conductors** (plus 1 green ground wire) are pulled together in one conduit running through a $40^\\circ\\text{C}$ mechanical room ($f_{\\text{temp}} = 0.88$, `7–9` wires $f_{\\text{bundle}} = 0.70$), what is its derated ampacity—and what is the maximum number of current-carrying wires allowed with **no** bundle derating?",
       "choices": [
-        "$45.76\\text{ A}$; max `4` wires without derating",
+        "$40.04\\text{ A}$; max `3` wires without derating",
         "$57.20\\text{ A}$; max `2` wires without derating",
         "$34.32\\text{ A}$; max `3` wires without derating",
-        "$40.04\\text{ A}$; max `3` wires without derating"
+        "$45.76\\text{ A}$; max `4` wires without derating"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "First verify conductor count: the green equipment grounding conductor does **NOT** count as current-carrying, so there are **$7$** current-carrying conductors (`7–9` tier $\\to f_{\\text{bundle}} = 0.70$). Multiply base ampacity by BOTH temperature and bundle factors: $$I_{\\text{adj}} = 65\\text{ A} \\times 0.88 \\times 0.70 = \\mathbf{40.04\\text{ A}}.$$ Under PEC (and Excel EE 10 Q11), up to **`3`** current-carrying conductors in a raceway require **zero** bundle derating (`4+` wires trigger derating!).",
       "calculatorTip": "Memorize key PEC bundle tiers: `1–3` = `100%`, `4–6` = `80%`, `7–9` = `70%`, `10–20` = `50%`!",
-      "trap": "Using the `4–6` tier (`0.80`) gives $45.76\\text{ A}$ (Choice A); skipping bundle derating gives $57.20\\text{ A}$ (Choice B)!"
+      "trap": "Using the `4–6` tier (`0.80`) gives $45.76\\text{ A}$ (Choice D); skipping bundle derating gives $57.20\\text{ A}$ (Choice B)!"
     },
     {
       "id": "ee10-17",
@@ -409,15 +409,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Exactly **2 insulated conductors**, each with an overall insulated cross-sectional area of $35\\text{ mm}^2$, are proposed to be pulled inside a $20\\text{ mm}$ conduit having an internal area of $214\\text{ mm}^2$. Calculate the percent conduit fill and state whether it passes PEC Chapter 9.",
       "choices": [
-        "$32.7\\%$ — **FAILS** PEC because the limit for 2 conductors is **$31\\%$** (must upsize conduit!)",
-        "$32.7\\%$ — **PASSES** PEC because all multi-wire conduits allow up to **$40\\%$** fill",
-        "$16.4\\%$ — **PASSES** PEC because the limit for 2 conductors is **$53\\%$**",
-        "$32.7\\%$ — **PASSES** PEC because the limit for 2 conductors is **$35\\%$**"
+        "$32.7\\%$ — PASSES PEC because the 2-wire conduit fill limit is $35\\%$ of internal area",
+        "$16.4\\%$ — PASSES PEC because the 2-wire conduit fill limit is $53\\%$ of internal area",
+        "$32.7\\%$ — FAILS PEC because the 2-wire conduit fill limit is $31\\%$ of internal area",
+        "$32.7\\%$ — PASSES PEC because all multi-conductor raceways allow up to $40\\%$ fill"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Compute actual conduit fill percentage: $$\\%\\text{Fill} = \\frac{2 \\times 35\\text{ mm}^2}{214\\text{ mm}^2} \\times 100\\% = \\frac{70}{214} \\times 100\\% = \\mathbf{32.7\\%}.$$ Under PEC Chapter 9 Table 1, maximum conduit fill is **`53%` for 1 wire**, **`31%` for 2 wires**, and **`40%` for 3 or more wires**. Because $32.7\\% > 31\\%$, this 2-wire pull **FAILS** PEC due to jamming risk around bends—you must use the next larger conduit!",
       "calculatorTip": "Lock in **`53% / 31% / 40%`** for `1 / 2 / 3+` conductors—2 wires have the STRICTEST fill limit!",
-      "trap": "Assuming `40%` applies to `2` conductors (Choice B) is the #1 conduit-fill trap on the board exam!"
+      "trap": "Assuming `40%` applies to `2` conductors (Choice D) is the #1 conduit-fill trap on the board exam!"
     },
     {
       "id": "ee10-18",
@@ -433,15 +433,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A single-family residential dwelling has a habitable floor area of $250\\text{ m}^2$ (excluding porches and garages). Using the PEC residential unit lighting load ($24\\text{ VA/m}^2$) and standard dwelling demand factors (`100%` for the first $3{,}000\\text{ VA}$, `35%` for the remainder up to $120{,}000\\text{ VA}$), find the **net demand general lighting load**.",
       "choices": [
-        "$6{,}000\\text{ VA}$",
-        "$4{,}050\\text{ VA}$",
         "$2{,}100\\text{ VA}$",
-        "$4{,}400\\text{ VA}$"
+        "$4{,}400\\text{ VA}$",
+        "$6{,}000\\text{ VA}$",
+        "$4{,}050\\text{ VA}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "Connected residential general lighting load: $250\\text{ m}^2 \\times 24\\text{ VA/m}^2 = 6{,}000\\text{ VA}$. Apply PEC dwelling demand factors (Table 2.20.3.3): First $3{,}000\\text{ VA}$ at $100\\% = 3{,}000\\text{ VA}$; remaining $(6{,}000 - 3{,}000) = 3{,}000\\text{ VA}$ at $35\\% = 1{,}050\\text{ VA}$. Total net demand load: $$3{,}000 + 1{,}050 = \\mathbf{4{,}050\\text{ VA}}.$$",
       "calculatorTip": "Memorize the 3 Excel PEC Table 2.20.2.3 unit loads: **Residential = `24 VA/m²`**, **Office = `28 VA/m²`**, **Industrial = `16 VA/m²`**!",
-      "trap": "Applying `35%` to the entire $6{,}000\\text{ VA}$ ($2{,}100\\text{ VA}$, Choice C) forgets the mandatory `100%` tier on the first $3{,}000\\text{ VA}$!"
+      "trap": "Applying `35%` to the entire $6{,}000\\text{ VA}$ ($2{,}100\\text{ VA}$, Choice A) forgets the mandatory `100%` tier on the first $3{,}000\\text{ VA}$!"
     },
     {
       "id": "ee10-19",
@@ -457,13 +457,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Under Article 1.1 of the Philippine Electrical Code (PEC), which set of official definitions is matched **with 100% accuracy**?",
       "choices": [
-        "**Approved** = published by a testing lab; **Listed** = acceptable to the Building Official; **Readily Accessible** = reachable with a portable ladder.",
-        "**Identified** = bears a testing lab sticker; **Labeled** = acceptable to the authority having jurisdiction; **Approved** = suitable for a specific use.",
-        "**Approved** = acceptable to the authority having jurisdiction; **Identified** = recognizable as suitable for a specific use/environment; **Listed** = included in a testing organization's published list; **Labeled** = bears an attached compliance mark/label.",
-        "**Readily Accessible** = behind locked panels requiring tools; **Identified** = any wire colored green; **Listed** = approved by the homeowner."
+        "Approved = suitable for a location; Identified = lab-stickered; Listed = contractor-signed; Labeled = acceptable to the AHJ.",
+        "Approved = acceptable to the AHJ; Identified = suitable for a specific use; Listed = on a lab's published list; Labeled = bears an attached mark.",
+        "Approved = published in a lab catalog; Identified = green-tagged; Listed = accepted by OBO; Labeled = reachable by ladder.",
+        "Approved = accepted by the owner; Identified = rated below 600 V; Listed = inspected by the utility; Labeled = locked inside an enclosure."
       ],
-      "answerIndex": 2,
-      "solution": "Choice C matches PEC 2017 Article 1.1 word-for-word: **Approved** = acceptable to the Authority Having Jurisdiction (OBO/EE); **Identified** = recognizable as suitable for a specific purpose, use, or environment; **Listed** = included in a published list by an accredited testing/evaluation organization; **Labeled** = equipment bearing an attached label, symbol, or identifying mark of a certifying organization. And **Readily Accessible** means reachable **quickly without** climbing, removing obstacles, or using portable ladders!",
+      "answerIndex": 1,
+      "solution": "Choice B matches PEC 2017 Article 1.1 word-for-word: **Approved** = acceptable to the Authority Having Jurisdiction (OBO/EE); **Identified** = recognizable as suitable for a specific purpose, use, or environment; **Listed** = included in a published list by an accredited testing/evaluation organization; **Labeled** = equipment bearing an attached label, symbol, or identifying mark of a certifying organization. And **Readily Accessible** means reachable **quickly without** climbing, removing obstacles, or using portable ladders!",
       "calculatorTip": "Use the 4 one-word memory anchors: **Approved = Authority**, **Identified = Suitable**, **Listed = Published List**, **Labeled = Physical Mark**.",
       "trap": "Students constantly confuse **Approved** (the local Building Official/AHJ) with **Listed/Labeled** (an accredited testing lab like UL/BPS)!"
     },
@@ -481,13 +481,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which group of PEC grounding and bonding requirements is **completely correct**?",
       "choices": [
-        "Single ground rod $\\le 50\\,\\Omega$; minimum spacing between two electrodes $= 900\\text{ mm}$; EGC reserved color = **White**; grounded conductor carries fault current only.",
-        "Single ground rod $\\le 25\\,\\Omega$; minimum spacing between two electrodes $= 1{,}800\\text{ mm}$; EGC reserved color = **Green**; **Bonding** = permanent joining of metal parts for safe fault-current continuity.",
-        "Single ground rod $\\le 25\\,\\Omega$; minimum spacing between two electrodes $= 1{,}200\\text{ mm}$; EGC reserved color = **Gray**; grounding connections may be temporary.",
-        "Single ground rod $\\le 10\\,\\Omega$; minimum spacing between two electrodes $= 2{,}400\\text{ mm}$; EGC reserved color = **Yellow**; **Bonding** = driving a copper rod into earth."
+        "Single rod $\\le 50\\,\\Omega$; two-rod spacing $\\ge 900\\text{ mm}$; EGC color = White; Grounded conductor carries fault current only.",
+        "Single rod $\\le 25\\,\\Omega$; two-rod spacing $\\ge 1{,}200\\text{ mm}$; EGC color = Gray; Grounding connections may be temporary if inspected yearly.",
+        "Single rod $\\le 25\\,\\Omega$; two-rod spacing $\\ge 1{,}800\\text{ mm}$; EGC color = Green; Bonding = permanent joining of metal parts for continuity.",
+        "Single rod $\\le 10\\,\\Omega$; two-rod spacing $\\ge 2{,}400\\text{ mm}$; EGC color = Yellow; Bonding = driving an isolated copper ground rod into soil."
       ],
-      "answerIndex": 1,
-      "solution": "Every item in Choice B is an exact PEC 2017 requirement tested in Excel's EE 10 & PEC drills: (1) Single rod/pipe/plate ground resistance must be **$25\\,\\Omega$ or less** (if $> 25\\,\\Omega$, add a second electrode); (2) Minimum distance between two grounding electrodes is **$1{,}800\\text{ mm}$** ($1.8\\text{ m}$); (3) Equipment Grounding Conductor (EGC) color is **Green** (white/gray is reserved for the **grounded** neutral conductor!); (4) All grounding connections must be **permanent and electrically continuous**, and **Bonding** permanently joins metallic parts into an electrically conductive fault path.",
+      "answerIndex": 2,
+      "solution": "Every item in Choice C is an exact PEC 2017 requirement tested in Excel's EE 10 & PEC drills: (1) Single rod/pipe/plate ground resistance must be **$25\\,\\Omega$ or less** (if $> 25\\,\\Omega$, add a second electrode); (2) Minimum distance between two grounding electrodes is **$1{,}800\\text{ mm}$** ($1.8\\text{ m}$); (3) Equipment Grounding Conductor (EGC) color is **Green** (white/gray is reserved for the **grounded** neutral conductor!); (4) All grounding connections must be **permanent and electrically continuous**, and **Bonding** permanently joins metallic parts into an electrically conductive fault path.",
       "calculatorTip": "Keep **Grounded (White/Gray neutral, carries normal return current)** strictly separate from **Grounding (Green EGC, safety fault path only)**!",
       "trap": "Confusing **White** (grounded neutral) with **Green** (equipment grounding conductor) is a classic PEC wording trap!"
     },
@@ -505,12 +505,12 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Under PEC 2017, what is the minimum copper conductor size for general lighting branch circuits, the size at and above which conductors in raceways must be **stranded**, and which ampere rating is **NOT** a standard inverse-time circuit breaker rating in Table 2.40.1.6(A)?",
       "choices": [
-        "$3.5\\text{ mm}^2$ lighting; $5.5\\text{ mm}^2$ stranded; `6000 A` is not standard.",
-        "$2.0\\text{ mm}^2$ lighting; $8.0\\text{ mm}^2$ stranded; `5000 A` is not standard.",
         "$1.5\\text{ mm}^2$ lighting; $8.0\\text{ mm}^2$ stranded; `15 A` is not standard.",
-        "$2.0\\text{ mm}^2$ lighting; $8.0\\text{ mm}^2$ stranded; `10 A` is not standard."
+        "$2.0\\text{ mm}^2$ lighting; $8.0\\text{ mm}^2$ stranded; `10 A` is not standard.",
+        "$3.5\\text{ mm}^2$ lighting; $5.5\\text{ mm}^2$ stranded; `6000 A` is not standard.",
+        "$2.0\\text{ mm}^2$ lighting; $8.0\\text{ mm}^2$ stranded; `5000 A` is not standard."
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "All three exact PEC numbers appear directly in Excel's PEC review drill: (1) Minimum general/lighting branch conductor = **$2.0\\text{ mm}^2$** (PEC Q10 & EE 10 Q3); (2) Conductors installed in raceways size **$8.0\\text{ mm}^2$ and larger** shall be **stranded** (PEC Q17; `$8.0\\text{ mm}^2$ Cu` is also the minimum overhead service drop/lateral!); (3) Standard ampere ratings for inverse-time CBs in PEC Table 2.40.1.6(A) begin at **`15 A`** and run up through **`5,000 A` and `6,000 A`**—so **`10 A`** is NOT a standard inverse-time CB rating (PEC Q23)!",
       "calculatorTip": "Memorize the triple: **`2.0 mm²` lighting**, **`8.0 mm²` stranded & service drop**, and **`10 A` = NOT standard CB**!",
       "trap": "Many students mistakenly pick `5,000 A` or `6,000 A` as 'too big to be standard', forgetting that PEC Table 2.40.1.6(A) goes all the way up to `6,000 A` while starting CBs at `15 A`!"
@@ -529,13 +529,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which statement correctly pairs PEC protective devices and dwelling receptacle clearance limits?",
       "choices": [
-        "**GFCI** protects people against electric shock; **AFCI** trips on arcing-fault waveforms; countertop outlets max **$500\\text{ mm}$** above counter; bathroom outlet within **$900\\text{ mm}$** of basin edge; max wall receptacle height **$1{,}700\\text{ mm}$** from floor.",
-        "**AFCI** protects people against electric shock (also called ELCB); **GFCI** detects arcing waveforms; bathroom outlet within **$1{,}800\\text{ mm}$** of basin.",
-        "**Overload** includes short circuits and ground faults, whereas **Overcurrent** excludes short circuits; countertop outlets max **$300\\text{ mm}$** above counter.",
-        "**GFCI** trips only above $15\\text{ A}$; max wall receptacle height from floor is **$3{,}700\\text{ mm}$**."
+        "GFCI protects against sustained motor overloads only; AFCI prevents shock at $5\\text{ mA}$; countertop max $300\\text{ mm}$; basin within $900\\text{ mm}$; wall outlet max $2{,}000\\text{ mm}$.",
+        "GFCI trips only above $15\\text{ A}$ fault current; AFCI replaces the main service breaker; countertop max $750\\text{ mm}$; basin within $1{,}500\\text{ mm}$; wall outlet max $3{,}700\\text{ mm}$.",
+        "AFCI prevents electric shock (also called ELCB); GFCI detects arcing waveforms; countertop max $500\\text{ mm}$; basin within $1{,}800\\text{ mm}$; wall outlet max $1{,}700\\text{ mm}$.",
+        "GFCI prevents electric shock; AFCI detects arcing faults; countertop max $500\\text{ mm}$; basin within $900\\text{ mm}$; wall outlet max $1{,}700\\text{ mm}$."
       ],
-      "answerIndex": 0,
-      "solution": "Choice A nails five rapid-fire Excel PEC questions at once: **GFCI** (also known as ELCB/RCD, tripping at ~`4–6 mA`) protects individuals from **electric shock**; **AFCI** detects unique **arcing-fault current waveforms** to stop wiring fires; dwelling receptacles sit at most **$500\\text{ mm}$** above countertops (PEC Q12), at least one within **$900\\text{ mm}$** of the outside edge of a bathroom basin/tub (PEC Q13), and no higher than **$1{,}700\\text{ mm}$** above the floor (EE 10 Q13). Also remember **Overcurrent** is the umbrella term including overload, short circuit, AND ground fault!",
+      "answerIndex": 3,
+      "solution": "Choice D nails five rapid-fire Excel PEC questions at once: **GFCI** (also known as ELCB/RCD, tripping at ~`4–6 mA`) protects individuals from **electric shock**; **AFCI** detects unique **arcing-fault current waveforms** to stop wiring fires; dwelling receptacles sit at most **$500\\text{ mm}$** above countertops (PEC Q12), at least one within **$900\\text{ mm}$** of the outside edge of a bathroom basin/tub (PEC Q13), and no higher than **$1{,}700\\text{ mm}$** above the floor (EE 10 Q13). Also remember **Overcurrent** is the umbrella term including overload, short circuit, AND ground fault!",
       "calculatorTip": "Picture a house from counter to ceiling: **`500 mm`** above kitchen counter, **`900 mm`** from bathroom sink, **`1,700 mm`** max floor height!",
       "trap": "Never swap **GFCI** (electric shock / ELCB) and **AFCI** (arcing-fault fire waveform), or invert **Overcurrent** vs **Overload**!"
     },
@@ -553,10 +553,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "According to PEC 2017 overhead service drop and underground service lateral rules, which set of minimum clearances and burial depths is **exact**?",
       "choices": [
-        "Overhead: `2,000 mm` roof, `4,000 mm` public streets, `5,000 mm` pool; Underground: `150 mm` direct buried, `600 mm` RMC.",
-        "Overhead: `2,500 mm` above roof, `3,000 mm` pedestrian/drip loop ($\\le 150\\text{ V}$), `3,700 mm` residential driveway ($\\le 300\\text{ V}$), `5,500 mm` public streets/trucks, `6,900 mm` pool water level; Underground: `600 mm` direct buried, `450 mm` PVC, `150 mm` RMC/IMC.",
-        "Overhead: `3,000 mm` above roof, `3,700 mm` public streets, `7,500 mm` residential driveway; Underground: `450 mm` direct buried, `600 mm` PVC, `300 mm` RMC.",
-        "Overhead: `2,500 mm` above roof, `3,700 mm` public streets, `900 mm` swimming pool; Underground: `600 mm` RMC, `450 mm` IMC, `150 mm` direct buried."
+        "Overhead: `2,000 mm` roof, `3,000 mm` pedestrian, `3,500 mm` driveway, `4,000 mm` public streets, `5,000 mm` pool; Underground: `150 mm` direct buried, `450 mm` PVC, `600 mm` RMC/IMC.",
+        "Overhead: `2,500 mm` roof, `3,000 mm` pedestrian, `3,700 mm` driveway, `5,500 mm` public streets, `6,900 mm` pool; Underground: `600 mm` direct buried, `450 mm` PVC, `150 mm` RMC/IMC.",
+        "Overhead: `3,000 mm` roof, `3,700 mm` pedestrian, `7,500 mm` driveway, `3,700 mm` public streets, `6,900 mm` pool; Underground: `450 mm` direct buried, `600 mm` PVC, `300 mm` RMC/IMC.",
+        "Overhead: `2,500 mm` roof, `3,700 mm` pedestrian, `4,500 mm` driveway, `3,700 mm` public streets, `900 mm` pool; Underground: `600 mm` RMC/IMC, `450 mm` PVC, `150 mm` direct buried."
       ],
       "answerIndex": 1,
       "solution": "Choice B matches Excel's PEC Page 2 clearance sheet verbatim: **Overhead service drop:** `2,500 mm` above roof; `3,000 mm` pedestrian/drip loop ($\\le 150\\text{ V}$ to ground); `3,700 mm` residential driveways ($\\le 300\\text{ V}$); `4,500 mm` residential/commercial $> 300\\text{ V}$; `5,500 mm` public streets/truck traffic; `7,500 mm` railroad tracks; `900 mm` openable windows; `6,900 mm` swimming pool water level. **Underground service lateral burial:** `600 mm` direct-buried cable; `450 mm` approved PVC without concrete; `150 mm` Rigid/Intermediate Metal Conduit (RMC/IMC)!",
@@ -577,13 +577,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which statement about PEC 2017 rule enforceability, location types, and hazardous location classes is **FALSE**?",
       "choices": [
+        "Class I hazardous locations involve flammable gases/vapors, Class II involve combustible dust, and Class III involve easily ignitable fibers/flyings.",
+        "PEC Part I regulates installations inside automotive vehicles and aircraft, while excluding watercraft.",
         "Mandatory PEC rules use `shall` or `shall not`, whereas Fine Print Notes (FPNs) and Appendices are informational only and not enforceable.",
-        "A **Dry location** is not normally subject to dampness, though it may be **temporarily** subject to dampness or wetness (such as a building under construction).",
-        "**Class I** hazardous locations involve flammable gases/vapors, **Class II** involve combustible dust, and **Class III** involve easily ignitable fibers/flyings.",
-        "PEC Part I regulates installations inside automotive vehicles and aircraft, while excluding watercraft."
+        "A Dry location is not normally subject to dampness, though it may be temporarily subject to dampness or wetness (such as a building under construction)."
       ],
-      "answerIndex": 3,
-      "solution": "Choice D reverses the exact scope of **PEC Part I** (Excel PEC Notes p.1): PEC Part I explicitly **COVERS watercraft**, buildings, substations, quarries, airfields, mobile homes, and dockyards—and explicitly **DOES NOT COVER** installations in **railway rolling stock, aircraft, or automotive vehicles**! Choices A, B, and C are all verbatim PEC rules (note Excel EE 10 Q2 specifically tests that a **Dry** location may be **temporarily** wet during construction!).",
+      "answerIndex": 1,
+      "solution": "Choice B is the **FALSE** statement because **PEC Part I** (Excel PEC Notes p.1) explicitly **COVERS watercraft**, buildings, substations, quarries, airfields, mobile homes, and dockyards—and explicitly **DOES NOT COVER** installations in **railway rolling stock, aircraft, or automotive vehicles**! Choices A, C, and D are all accurate PEC rules (note Excel EE 10 Q2 specifically tests that a **Dry** location may be **temporarily** wet during construction!).",
       "calculatorTip": "Quick scope check: **Boats (watercraft) = IN PEC Part I**; **Cars, trains & planes = OUT of PEC**! And **Class I = Gas, II = Dust, III = Fibers**.",
       "trap": "Many examinees assume 'temporarily damp or wet' describes a **Damp** location—under PEC Article 1.1, that exact phrase belongs to **Dry** location (Excel EE 10 Q2)!"
     },
@@ -601,10 +601,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "An industrial plant runs a 3-phase, $480\\text{ V}$ main feeder drawing $700\\text{ A}$. Compute the total kVA load and determine under **R.A. 7920** whether a **Registered Master Electrician (RME)** may legally operate and maintain it alone, AND who must sign and seal the **5 sets of electrical plans** for its Electrical Permit.",
       "choices": [
-        "$582.0\\text{ kVA}$ — exceeds the RME $500\\text{ kVA}$ ceiling (requires REE/PEE for ops); **PEE** must sign & seal the 5 sets of plans.",
-        "$336.0\\text{ kVA}$ — within the RME $500\\text{ kVA}$ & $600\\text{ V}$ limits; **REE** signs & seals the 5 sets of plans.",
-        "$582.0\\text{ kVA}$ — allowed for RME because voltage $480\\text{ V} \\le 600\\text{ V}$; **PEE** signs & seals the plans.",
-        "$582.0\\text{ kVA}$ — exceeds the RME ceiling; **RME** may sign & seal up to 3 sets of plans."
+        "$582.0\\text{ kVA}$ — exceeds the RME $500\\text{ kVA}$ limit (needs REE/PEE); PEE signs & seals the 5 plan sets.",
+        "$336.0\\text{ kVA}$ — falls within both the RME $500\\text{ kVA}$ and $600\\text{ V}$ limits; an REE signs & seals all 5 plan sets.",
+        "$582.0\\text{ kVA}$ — permitted for an RME alone because supply voltage $480\\text{ V} \\le 600\\text{ V}$; PEE signs & seals the 5 plan sets.",
+        "$582.0\\text{ kVA}$ — exceeds the RME $500\\text{ kVA}$ ceiling for operation; an RME may still sign & seal up to 3 sets of plans."
       ],
       "answerIndex": 0,
       "solution": "Compute 3-phase apparent power: $$S = \\frac{\\sqrt{3}\\,V_{LL}\\,I_L}{1{,}000} = \\frac{\\sqrt{3}(480)(700)}{1{,}000} \\approx \\mathbf{582.0\\text{ kVA}}.$$ Under **R.A. 7920**, an RME is restricted to installations **NOT exceeding BOTH $500\\text{ kVA}$ AND $600\\text{ V}$**. Even though $480\\text{ V} \\le 600\\text{ V}$, $582.0\\text{ kVA} > 500\\text{ kVA}$—so an **REE or PEE** is required for operation/maintenance! For an Electrical Permit (Excel PEC Q7), **5 sets of complete electrical plans and specifications must be signed and sealed by a PEE**.",
@@ -617,23 +617,23 @@ window.REE_BUILTIN_PACKS.push({
       "subtopic": "Philippine Power Laws (R.A. 7920, 9136, 11285, 7832)",
       "category": "Concept / Tiebreaker",
       "twistType": "R.A. 7920 Legal Provisions",
-      "sourceTag": "Excel EE 10 · Q20, Q35–37",
+      "sourceTag": "R.A. 7920 · PRC BEE Res. No. 65 s. 2024 & Res. No. 07 s. 2025",
       "path": [
         "EE Professional Subjects",
         "Illumination, PEC & Power Laws",
         "Philippine Power Laws (R.A. 7920, 9136, 11285, 7832)"
       ],
-      "prompt": "Under **R.A. 7920** (New Electrical Engineering Law), which set of statutory facts is **100% accurate**?",
+      "prompt": "Under **R.A. 7920** (New Electrical Engineering Law) and official PRC Board of Electrical Engineering (BEE) resolutions, which statement accurately reflects the history and current governing status of the EE Code of Ethics, PEE dry seal, and statutory provisions?",
       "choices": [
-        "Code of Ethics = BEE Res. No. 18, s. 1995; Article III covers Sections 3–6; PEC is adopted by DPWH.",
-        "Code of Ethics = BEE Res. No. 22, s. 1995; Article III covers Sections 10–30 (Examination & Registration); **Electric Plant** is an establishment/system for production and modification of electric energy.",
-        "Code of Ethics = BEE Res. No. 23, s. 1995; Article III covers Sections 10–20; only DOE enforces the PEC inside buildings.",
-        "Code of Ethics = BEE Res. No. 19, s. 1995; Article III covers Sections 10–28; an REE signs & seals high-rise electrical plans."
+        "The EE Code of Ethics remains governed by BEE Res. No. 08, s. 2011 after Res. No. 65, s. 2024 was repealed; R.A. 7920 Article III covers Sections 10–28; PRC BEE Res. No. 07, s. 2025 authorizes an REE to sign and seal high-rise electrical plans using a QR code instead of a PEE dry seal.",
+        "The EE Code of Ethics began under BEE Res. No. 18, s. 1995 and still governs today without revision; R.A. 7920 Article III covers Sections 3–9; PRC BEE Res. No. 07, s. 2025 replaces the physical PEE dry seal with a mandatory digital QR code on all plans.",
+        "The EE Code of Ethics began under BEE Res. No. 22, s. 1995, was revised by Res. No. 08, s. 2011, and is now governed by PRC BEE Res. No. 65, s. 2024; Article III spans Sections 10–30; Res. No. 07, s. 2025 allows an optional QR code supplementary to the mandatory PEE dry seal.",
+        "The EE Code of Ethics was issued under BEE Res. No. 23, s. 1995 and updated by Res. No. 65, s. 2024 to remove confidentiality and environmental provisions; R.A. 7920 Article III spans Sections 10–20; only the DOE enforces the PEC inside commercial and residential buildings."
       ],
-      "answerIndex": 1,
-      "solution": "Choice B consolidates four verbatim Excel EE 10 board questions: (1) The EE **Code of Ethics** was promulgated under **BEE Resolution No. 22, Series of 1995** (Q20); (2) **Article III** of R.A. 7920 spans **Sections 10 to 30** covering Examination and Registration (Q36); (3) **Electric Plant** is defined as an establishment or system for the **production and modification of electric energy** (Q37); (4) The **Board of Electrical Engineering (BEE/PRC)** adopts PEC under R.A. 7920, and the **Office of the Building Official (OBO)/EE** enforces it!",
-      "calculatorTip": "Anchor numbers for R.A. 7920: **Res. 22 (1995)** = Code of Ethics; **Art. III = Sec. 10–30**; **BEE adopts PEC**; **OBO enforces PEC**.",
-      "trap": "Do not confuse `Res. No. 22` with `Res. No. 18` or `23`—Excel EE 10 Q20 specifically tests **`22`**!"
+      "answerIndex": 2,
+      "solution": "Choice C accurately states both the historical timeline and the current PRC BEE rules: (1) The EE **Code of Ethics** was originally promulgated under **BEE Resolution No. 22, Series of 1995** (often cited in older reviewers), revised under **Board Resolution No. 08, Series of 2011**, and is **currently governed by PRC BEE Resolution No. 65, Series of 2024** (adopted September 27, 2024; explicitly repeals Res. No. 08, s. 2011; adds modern provisions on social media, intellectual property, plagiarism, non-disclosure agreements, diversity and inclusion, and environmental and global responsibility). (2) **PRC BEE Resolution No. 07, Series of 2025** (May 7, 2025) introduces an **optional QR Code** supplementary to—never replacing—the mandatory PEE dry seal under R.A. 7920 Sec. 26 and IRR Rule 2. (3) Under R.A. 7920, **Article III** spans **Sections 10–30** (Examination and Registration), **Electric Plant** is an establishment or system for the production and modification of electric energy, BEE/PRC adopts PEC, and the Office of the Building Official (OBO)/EE enforces it.",
+      "calculatorTip": "Timeline anchor for EE Ethics & Seals: **1995 (Res. 22) $\\to$ 2011 (Res. 08) $\\to$ 2024 (Res. 65, current)**; **2025 (Res. 07)** = optional QR code **supplementary** to the mandatory PEE dry seal; **Art. III = Sec. 10–30**.",
+      "trap": "Older review sheets still quote BEE Res. No. 22, s. 1995 as if it were the current code—always distinguish the 1995 original, the 2011 revision, and the current **PRC BEE Res. No. 65, s. 2024** (and remember the 2025 QR code does NOT replace the dry seal)!"
     },
     {
       "id": "ee10-27",
@@ -649,15 +649,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Republic Act No. **9136** (EPIRA of 2001) restructured and unbundled the Philippine electric power industry into **four sectors**. What are those four sectors, and which two are **regulated common carriers** vs. **competitive**?",
       "choices": [
-        "Generation, Transmission, Distribution, Utilization — Generation and Distribution are regulated; Transmission and Utilization are competitive.",
+        "Generation, Transmission, Distribution, Supply — Generation & Transmission are regulated public utilities; Distribution & Supply are competitive.",
         "Production, Switching, Metering, Billing — all four sectors are fully deregulated.",
-        "Generation, Transmission, Distribution, Supply — **Transmission & Distribution** are regulated common carriers; **Generation & Supply** are competitive.",
-        "Generation, Transmission, Distribution, Supply — **Generation & Transmission** are regulated public utilities; **Distribution & Supply** are competitive."
+        "Generation, Transmission, Distribution, Utilization — Generation and Distribution are regulated; Transmission and Utilization are competitive.",
+        "Generation, Transmission, Distribution, Supply — Transmission & Distribution are regulated common carriers; Generation & Supply are competitive."
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "**R.A. 9136 (EPIRA)** unbundled the power sector into four exact pillars: **Generation, Transmission, Distribution, and Supply**. The physical 'wires' businesses (**Transmission** via TRANSCO/NGCP and **Distribution** via private DUs and electric cooperatives) are natural monopolies classified as **regulated common carriers**, while the energy-trading businesses (**Generation**—explicitly declared **not** a public utility—and retail **Supply**) are **competitive**!",
       "calculatorTip": "Easy mental picture: **Wires (T & D) = Regulated**; **Power sellers (G & S) = Competitive**!",
-      "trap": "EPIRA explicitly states that **Generation is NOT a public utility**—Choice D is a classic trap for students thinking power plants are regulated monopolies!"
+      "trap": "EPIRA explicitly states that **Generation is NOT a public utility**—Choice A is a classic trap for students thinking power plants are regulated monopolies!"
     },
     {
       "id": "ee10-28",
@@ -673,13 +673,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Under **R.A. 9136 (EPIRA)** and Energy Regulatory Commission (ERC) rules, what do **WESM** and **NPC–SPUG** stand for, and what is the ERC minimum demand threshold defining a **large (contestable) customer**?",
       "choices": [
-        "**WESM** = World Energy Spot Market; **SPUG** = System Power Users Group; Large customer $\\ge 0.5\\text{ MW}$.",
-        "**WESM** = Wholesale Energy Saving Market; **SPUG** = Small Power User Generator; Large customer $\\ge 2.0\\text{ MW}$.",
-        "**WESM** = Wholesale Electricity Spot Market; **SPUG** = System Power Utilities Generation; Large customer $\\ge 0.75\\text{ MW}$.",
-        "**WESM** = Wholesale Electricity Spot Market; **SPUG** = Small Power Utilities Group (missionary off-grid electrification); Large customer $\\ge \\mathbf{1.0\\text{ MW}}$."
+        "WESM = Wholesale Electricity Spot Market; SPUG = Small Power Utilities Group (off-grid); Large customer $\\ge 1.0\\text{ MW}$.",
+        "WESM = World Energy Spot Market; SPUG = System Power Users Group (grid peak-shaving); Large customer $\\ge 0.5\\text{ MW}$.",
+        "WESM = Wholesale Energy Saving Market; SPUG = Small Power User Generator (rooftop solar); Large customer $\\ge 2.0\\text{ MW}$.",
+        "WESM = Wholesale Electricity Spot Market; SPUG = System Power Utilities Generation (grid reserve); Large customer $\\ge 0.75\\text{ MW}$."
       ],
-      "answerIndex": 3,
-      "solution": "Choice D answers three consecutive Excel EE 10 items (Q38–40) verbatim: (1) **WESM** = **Wholesale Electricity Spot Market** (the real-time trading venue for bulk electricity); (2) **SPUG** = **Small Power Utilities Group**, the functional unit of NPC performing **missionary electrification** in off-grid islands and remote areas; (3) As specified by **ERC**, a **large customer** has a demand of at least **`1.0 MW`** (or the prevailing threshold set by ERC as retail competition expands).",
+      "answerIndex": 0,
+      "solution": "Choice A answers three consecutive Excel EE 10 items (Q38–40) verbatim: (1) **WESM** = **Wholesale Electricity Spot Market** (the real-time trading venue for bulk electricity); (2) **SPUG** = **Small Power Utilities Group**, the functional unit of NPC performing **missionary electrification** in off-grid islands and remote areas; (3) As specified by **ERC**, a **large customer** has a demand of at least **`1.0 MW`** (or the prevailing threshold set by ERC as retail competition expands).",
       "calculatorTip": "Also remember **PSALM** (Power Sector Assets and Liabilities Management Corp)—the EPIRA body created to privatize NPC plants and manage stranded debts.",
       "trap": "Watch the subtle word swaps in distractors: **Wholesale** (not World), **Electricity** (not Energy), and **Small Power Utilities Group** (not System Power Users)!"
     },
@@ -697,12 +697,12 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Under **R.A. 11285** (Energy Efficiency and Conservation Act of 2019, led by the DOE), how are **Type 1** and **Type 2 Designated Establishments** classified by annual energy consumption, and what energy personnel/audits must they maintain?",
       "choices": [
-        "**Type 1**: `500,000`–`4,000,000 kWh/yr` (must appoint a **CECO**); **Type 2**: `> 4,000,000 kWh/yr` (must appoint a **CEM** and undergo an **energy audit every 3 years**).",
-        "**Type 1**: `100,000`–`500,000 kWh/yr` (requires CEM); **Type 2**: `> 500,000 kWh/yr` (annual energy audit every year).",
-        "**Type 1**: `> 10,000,000 kWh/yr` (regulated by ERC); **Type 2**: `< 500,000 kWh/yr` (exempt from all reporting).",
-        "**Type 1**: residential homes only; **Type 2**: electric cooperatives only (enforced by PRC)."
+        "Type 1: `100k–500k kWh/yr` (must appoint a CEM); Type 2: `> 500k kWh/yr` (mandatory annual energy audit every year).",
+        "Type 1: `500k–4M kWh/yr` (appoint CECO); Type 2: `> 4M kWh/yr` (appoint CEM + energy audit every 3 years).",
+        "Type 1: `> 10M kWh/yr` (regulated directly by ERC); Type 2: `< 500k kWh/yr` (completely exempt from DOE energy reporting).",
+        "Type 1: residential homes over `10k kWh/yr` (monitored by LGU); Type 2: electric cooperatives only (audited by PRC every 5 years)."
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "solution": "**R.A. 11285** designates the **Department of Energy (DOE)** as lead agency and sets two mandatory annual consumption thresholds for commercial, industrial, and transport **Designated Establishments**: **Type 1** (`500,000` to `4,000,000 kWh/yr`) must appoint a Certified Energy Conservation Officer (**CECO**); **Type 2** (`> 4,000,000 kWh/yr`) must appoint a Certified Energy Manager (**CEM**) and submit an independent **energy audit every 3 years** (in addition to annual energy consumption and conservation reports).",
       "calculatorTip": "Memorize the clean ladder: **`500k–4M kWh` = Type 1 (CECO)** $\\to$ **`> 4M kWh` = Type 2 (CEM + 3-yr audit)**!",
       "trap": "Do not swap **CECO** (Type 1, smaller threshold) and **CEM** (Type 2, `> 4,000,000 kWh/yr`), or change the **3-year** audit cycle!"
@@ -721,10 +721,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A private distribution utility purchases $25{,}000\\text{ MWh}$ in a billing period and bills $22{,}250\\text{ MWh}$ to its customers. Compute its percent system loss and identify how **R.A. 7832** (Anti-Electricity Pilferage Act) treats this loss against the original statutory private-utility cap (`9.5%`) and unauthorized jumpers/tampered meters.",
       "choices": [
-        "$12.36\\%$ loss — fully recoverable from customers; jumpers require a court conviction before disconnection.",
-        "$8.90\\%$ loss — safely under the `9.5%` statutory cap; broken meter seals are never admissible as evidence.",
-        "$11.00\\%$ loss — exceeds the `9.5%` statutory private-utility cap (excess cannot be passed to customers); unauthorized jumpers/tampered meters are **prima facie evidence** of illegal use.",
-        "$11.00\\%$ loss — below the `14%` private-utility cap; R.A. 7832 covers household meters only and excludes transmission lines."
+        "$12.36\\%$ loss — fully recoverable from captive customers under R.A. 7832; illegal jumpers require a final court conviction before disconnection.",
+        "$8.90\\%$ loss — safely under the `9.5%` private-utility statutory cap; broken meter seals alone are never admissible as evidence of pilferage.",
+        "$11.00\\%$ loss — exceeds the `9.5%` private-utility cap (excess absorbed by utility); jumpers/tampered meters are prima facie evidence of theft.",
+        "$11.00\\%$ loss — safely below the `14%` private-utility statutory cap; R.A. 7832 covers household meters only and excludes transmission line hardware."
       ],
       "answerIndex": 2,
       "solution": "Compute percentage system loss (always divide lost energy by **total input energy**): $$\\%SL = \\frac{25{,}000 - 22{,}250}{25{,}000} \\times 100\\% = \\frac{2{,}750}{25{,}000} \\times 100\\% = \\mathbf{11.00\\%}.$$ Under **R.A. 7832** (Anti-Electricity and Electric Transmission Lines/Materials Pilferage Act of 1994), the statutory recoverable system-loss ceiling phased down to **`9.5%`** for **private utilities** (and **`14%`** for **electric cooperatives**, later tightened further by ERC)—so the excess above the cap **cannot** be passed on to customers. Furthermore, R.A. 7832 makes jumpers, tampered seals, reversed meters, and unauthorized connections **prima facie evidence** of power pilferage and explicitly penalizes theft of **transmission lines/materials** too!",

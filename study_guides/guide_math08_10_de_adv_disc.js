@@ -4,11 +4,11 @@ window.REE_STUDY_GUIDES.push({
   "subject": "Mathematics",
   "code": "Math 08–10",
   "title": "Differential Equations, Advanced & Discrete Math",
-  "subtitle": "From solving rate-of-change equations and Laplace/Fourier transforms to PDEs, special functions, matrices, logic, sets, and graph theory—explained in plain everyday English.",
+  "subtitle": "Differential equations, method selection, Laplace and Fourier transforms, PDEs, special functions, matrices, eigenvalues, logic, sets, and graph theory.",
   "examTag": "Mathematics Reference",
-  "readMinutes": 28,
+  "readMinutes": 30,
   "practiceHash": "#/Mathematics/Differential%20Equations%2C%20Advanced%20%26%20Discrete%20Math",
-  "intro": "Higher engineering mathematics looks intimidating only because three different worlds get bundled together: **Differential Equations** (how changing systems evolve over time, like cooling coffee or charging inductors), **Advanced Engineering Math** (turning messy waves, complex phasors, and 3D fields into clean algebra via Laplace, Fourier, PDEs, and matrices), and **Discrete Mathematics** (exact yes/no logic, sets, networks, and counting steps). This paper teaches every high-yield formula from scratch with plain-English intuition, general solving steps, common board-exam twists, and verified worked examples.",
+  "intro": "Differential Equations represents 15% of REE Mathematics, backed by Advanced Engineering Math and Discrete Math. Each page opens with a focused check problem and reveals the solving recipe, method-selection rules, and board-exam traps.",
   "sections": [
     {
       "id": "de-first-order",
@@ -48,7 +48,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Hidden redundant constants:** $y = C_1 e^{x + C_2} = (C_1 e^{C_2})e^x = C e^x$ actually has only **1** essential constant, so its DE is **1st-order**!"
               ],
               "example": "In $(y'')^2 + 3(y')^5 - y = 0$, the highest derivative is $y''$, so **Order = 2** and **Degree = 2** (NOT 5!). For the 1-constant family $y = Ce^{3x}$, differentiating once gives $y' = 3Ce^{3x} = 3y \\implies y' - 3y = 0$.",
-              "trap": "NEVER pick the biggest exponent in the whole equation as the degree—look ONLY at the exponent on the **highest-order derivative**!"
+              "trap": "NEVER pick the biggest exponent in the whole equation as the degree—look ONLY at the exponent on the **highest-order derivative**!",
+              "problem": "State the order, degree, and ODE/PDE classification of $(y'')^2 + 3(y')^5 - y = 0$, and form the DE of the 1-constant family $y = Ce^{3x}$.",
+              "answer": "**Order = 2, Degree = 2** (nonlinear ODE, NOT degree 5!); family DE is **$y' - 3y = 0$**.",
+              "walkthrough": "Highest derivative is $y''$ (order 2), and its exponent is $2$ (ignore the $5$ on $y'$). Differentiating $y = Ce^{3x}$ once gives $y' = 3Ce^{3x} = 3y$."
             }
           ]
         },
@@ -85,7 +88,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Direct slope form:** $dy/dx = f(x)g(y) \\implies \\int dy/g(y) = \\int f(x)\\,dx + C$."
               ],
               "example": "Solve $dy/dx = 2xy$ with $y(0) = 3$: separate to $dy/y = 2x\\,dx \\implies \\ln|y| = x^2 + C_1 \\implies y = Ce^{x^2}$. Using $y(0)=3$ gives $C=3$, so $y(1) = 3e^{1} \\approx 8.155$.",
-              "trap": "You can ONLY separate by multiplying/dividing—you CANNOT separate a sum like $dy/dx = x + y$ directly (that one is Linear or $u = x + y$!)."
+              "trap": "You can ONLY separate by multiplying/dividing—you CANNOT separate a sum like $dy/dx = x + y$ directly (that one is Linear or $u = x + y$!).",
+              "problem": "Solve $\\frac{dy}{dx} = 2xy$ with $y(0) = 3$, and evaluate $y(1)$.",
+              "answer": "**$y(x) = 3e^{x^2}$**, **$y(1) = 3e \\approx 8.155$**",
+              "walkthrough": "Separate $dy/y = 2x\\,dx \\implies \\ln|y| = x^2 + C_1 \\implies y = Ce^{x^2}$. Plugging $y(0) = 3$ sets $C = 3$."
             },
             {
               "label": "2. Homogeneous First-Order ODE (y = vx)",
@@ -115,7 +121,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Shifted lines:** Equations with $(a_1x + b_1y + c_1)$ where lines intersect can be shifted to the intersection point to become homogeneous."
               ],
               "example": "Solve $dy/dx = (x + y)/x$ with $y(1) = 2$: let $y = vx \\implies v + x\\,dv/dx = 1 + v \\implies dv = dx/x \\implies v = \\ln x + C$. Thus $y = x(\\ln x + 2)$, and $y(e) = e(1 + 2) = 3e \\approx 8.155$.",
-              "trap": "Never forget the product rule when substituting $dy$: it is $v\\,dx + x\\,dv$, NOT just $x\\,dv$!"
+              "trap": "Never forget the product rule when substituting $dy$: it is $v\\,dx + x\\,dv$, NOT just $x\\,dv$!",
+              "problem": "Solve $\\frac{dy}{dx} = \\frac{x + y}{x}$ with $y(1) = 2$, and evaluate $y(e)$.",
+              "answer": "**$y = x(\\ln x + 2)$**, **$y(e) = 3e \\approx 8.155$**",
+              "walkthrough": "Substitute $y = vx, y' = v + xv'$: $v + xv' = 1 + v \\implies dv = dx/x \\implies v = \\ln x + C$. From $y(1) = 2$, $C = 2$, so $y(e) = e(1 + 2) = 3e$."
             },
             {
               "label": "3. Linear-Combination Substitution (u = ax + by + c)",
@@ -145,7 +154,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Trigonometric forms:** $dy/dx = \\sin(x + y)$ becomes separable immediately via $u = x + y$."
               ],
               "example": "Solve $dy/dx = (x + y)^2$ with $y(0) = 0$: let $u = x + y \\implies du/dx = 1 + u^2 \\implies \\arctan u = x + C$. With $u(0)=0$, $C=0$, so $y = \\tan x - x$. At $x = \\pi/4$, $y = 1 - \\pi/4 \\approx 0.2146$.",
-              "trap": "Remember the `+ a` term in $du/dx = a + b(dy/dx)$—dropping the derivative of $ax$ breaks the separation!"
+              "trap": "Remember the `+ a` term in $du/dx = a + b(dy/dx)$—dropping the derivative of $ax$ breaks the separation!",
+              "problem": "Solve $\\frac{dy}{dx} = (x + y)^2$ with $y(0) = 0$, and evaluate $y(\\pi/4)$.",
+              "answer": "**$y = \\tan x - x$**, **$y(\\pi/4) = 1 - \\pi/4 \\approx 0.2146$**",
+              "walkthrough": "Set $u = x + y \\implies du/dx = 1 + u^2 \\implies \\arctan u = x + C$. With $u(0) = 0$, $C = 0$, so $x + y = \\tan x \\implies y = \\tan x - x$."
             },
             {
               "label": "4. Exact Differential Equation",
@@ -179,7 +191,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Non-exact integrating factor $\\mu(y)$:** If $(N_x - M_y)/M = k(y)$ depends ONLY on $y$, use $\\mu(y) = e^{\\int k(y)\\,dy}$."
               ],
               "example": "Solve $(2xy + 3)\\,dx + (x^2 - 4y)\\,dy = 0$: $\\partial M/\\partial y = 2x = \\partial N/\\partial x$ (exact!). Integrate $M$ in $x$: $F = x^2 y + 3x + g(y)$. Matching $F_y = x^2 + g'(y) = x^2 - 4y$ gives $g(y) = -2y^2$, so $x^2 y + 3x - 2y^2 = C$. Through $(1,2)$, $C = 2 + 3 - 8 = -3$.",
-              "trap": "When writing $M\\,dx - N_0\\,dy = 0$, include the **minus sign** inside $N = -N_0$ before testing $\\partial N/\\partial x$!"
+              "trap": "When writing $M\\,dx - N_0\\,dy = 0$, include the **minus sign** inside $N = -N_0$ before testing $\\partial N/\\partial x$!",
+              "problem": "Test $(2xy + 3)\\,dx + (x^2 - 4y)\\,dy = 0$ for exactness, and find the constant $C$ for the curve passing through $(1, 2)$.",
+              "answer": "**Exact** ($M_y = 2x = N_x$); general solution **$x^2 y + 3x - 2y^2 = C$**, with **$C = -3$**.",
+              "walkthrough": "$F = \\int (2xy + 3)\\,dx + g(y) = x^2 y + 3x + g(y)$. Matching $F_y = x^2 + g'(y) = x^2 - 4y$ gives $g(y) = -2y^2$. At $(1, 2)$, $2 + 3 - 8 = -3$."
             },
             {
               "label": "5. First-Order Linear ODE & Integrating Factor",
@@ -209,7 +224,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Checking your answer:** Multiplying standard form by $\\mu(x)$ ALWAYS collapses the left side into $\\frac{d}{dx}[y\\,\\mu(x)]$."
               ],
               "example": "Solve $y' + (1/x)y = 3x$ with $y(1) = 4$: $\\mu(x) = e^{\\int (1/x)\\,dx} = x$. Then $xy = \\int 3x^2\\,dx = x^3 + C \\implies y = x^2 + C/x$. Since $y(1) = 4$, $C = 3$, giving $y(2) = 4 + 3/2 = 5.5$.",
-              "trap": "Always divide out the leading coefficient in front of $dy/dx$ FIRST—and NEVER forget to divide the constant **$C$** by $\\mu(x)$ at the end!"
+              "trap": "Always divide out the leading coefficient in front of $dy/dx$ FIRST—and NEVER forget to divide the constant **$C$** by $\\mu(x)$ at the end!",
+              "problem": "Solve $y' + \\frac{1}{x}y = 3x$ with $y(1) = 4$ using an integrating factor, and compute $y(2)$.",
+              "answer": "**$y = x^2 + 3/x$**, **$y(2) = 5.5$**",
+              "walkthrough": "Integrating factor $\\mu(x) = e^{\\int (1/x)\\,dx} = x$. Then $xy = \\int 3x^2\\,dx = x^3 + C \\implies y = x^2 + C/x$. From $y(1)=4$, $C = 3$, giving $y(2) = 4 + 1.5 = 5.5$."
             },
             {
               "label": "6. Bernoulli Differential Equation",
@@ -239,7 +257,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Negative or fractional $n$:** Works identically—for $y' + y = x\\sqrt{y}$ ($n = 1/2$), set $v = y^{1/2}$."
               ],
               "example": "Solve $y' + y = y^2$ ($n = 2$) with $y(0) = 1/2$: set $v = y^{-1}$ so $v' - v = -1$. Linear IF $e^{-x}$ gives $v = 1 + Ce^x$. Since $v(0) = 2$, $C = 1 \\implies y(x) = 1/(1 + e^x)$, so $y(\\ln 2) = 1/3$.",
-              "trap": "Multiply BOTH $P(x)$ AND $Q(x)$ by **$(1 - n)$** (including its minus sign when $n > 1$!)—forgetting $(1 - n)$ on $Q(x)$ is the top error."
+              "trap": "Multiply BOTH $P(x)$ AND $Q(x)$ by **$(1 - n)$** (including its minus sign when $n > 1$!)—forgetting $(1 - n)$ on $Q(x)$ is the top error.",
+              "problem": "Solve the Bernoulli ODE $y' + y = y^2$ with $y(0) = 1/2$, and evaluate $y(\\ln 2)$.",
+              "answer": "**$y(x) = \\frac{1}{1 + e^x}$**, **$y(\\ln 2) = 1/3$**",
+              "walkthrough": "With $n = 2$, set $v = y^{1-2} = y^{-1}$, giving linear ODE $v' - v = -1 \\implies v = 1 + Ce^x$. Since $v(0) = 2$, $C = 1$, so $y = 1/(1 + e^x)$ and $y(\\ln 2) = 1/3$."
             }
           ]
         }
@@ -287,7 +308,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Two-stage room change:** If the object moves into a new room with ambient $T_{m2}$, restart $t = 0$ with the new $T_m$ (keeping the same $k$ if medium properties don't change)."
               ],
               "example": "Coffee at $T_0 = 85^\\circ\\text{C}$ in a $T_m = 25^\\circ\\text{C}$ room cools to $55^\\circ\\text{C}$ in $10\\text{ min}$. Excess temp drops from $60^\\circ\\text{C}$ to $30^\\circ\\text{C}$ (halves!) in $10\\text{ min}$, so after $20\\text{ min}$ excess halves again to $15^\\circ\\text{C} \\implies T(20) = 25 + 15 = 40^\\circ\\text{C}$.",
-              "trap": "Never take ratios of raw temperatures like $55/85$—you MUST subtract ambient $T_m$ first and take ratios of **$(T - T_m)$**!"
+              "trap": "Never take ratios of raw temperatures like $55/85$—you MUST subtract ambient $T_m$ first and take ratios of **$(T - T_m)$**!",
+              "problem": "Coffee at $85^\\circ\\text{C}$ in a $25^\\circ\\text{C}$ room cools to $55^\\circ\\text{C}$ in $10\\text{ min}$. Find its temperature after $20\\text{ min}$.",
+              "answer": "**$40^\\circ\\text{C}$**",
+              "walkthrough": "Work strictly with excess temperature $T - T_m$: it drops from $60^\\circ\\text{C}$ to $30^\\circ\\text{C}$ (halves) in $10\\text{ min}$. After another $10\\text{ min}$ it halves to $15^\\circ\\text{C}$, so $T(20) = 25 + 15 = 40^\\circ\\text{C}$."
             },
             {
               "label": "Exponential Growth, Radioactive Decay & Half-Life",
@@ -321,7 +345,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Doubling time ($t_2$):** For population growth, $t_2 = \\ln 2 / k$ and $N(t) = N_0 \\cdot 2^{t/t_2}$."
               ],
               "example": "An isotope has half-life $t_{1/2} = 100\\text{ yr}$ ($|k| = \\ln 2/100 \\approx 0.006931/\\text{yr}$). Starting from $N_0 = 80\\text{ mg}$, after $250\\text{ yr}$ ($2.5$ half-lives): $N = 80(0.5)^{2.5} \\approx 14.14\\text{ mg}$.",
-              "trap": "Read carefully: 'how long until **one-quarter decays**?' means $N = \\mathbf{0.75} N_0$ remains, NOT $0.25 N_0$!"
+              "trap": "Read carefully: 'how long until **one-quarter decays**?' means $N = \\mathbf{0.75} N_0$ remains, NOT $0.25 N_0$!",
+              "problem": "An $80\\text{ mg}$ radioactive sample has half-life $t_{1/2} = 100\\text{ yr}$. How much remains after $250\\text{ yr}$?",
+              "answer": "**$14.14\\text{ mg}$** ($80 \\times 0.5^{2.5}$)",
+              "walkthrough": "$250\\text{ yr} = 2.5$ half-lives, so $N(250) = 80(1/2)^{2.5} = 80/(4\\sqrt{2}) \\approx 14.14\\text{ mg}$."
             },
             {
               "label": "Mixing Tank Balance (Rate In − Rate Out)",
@@ -355,7 +382,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Unequal flow rates ($r_{\\text{in}} \\ne r_{\\text{out}}$):** $V(t)$ changes with $t$, giving an integrating factor $\\mu(t) = [V(t)]^{r_{\\text{out}}/(r_{\\text{in}} - r_{\\text{out}})}$."
               ],
               "example": "A $100\\text{ L}$ tank starts with pure water ($Q_0 = 0$). Brine at $c_{\\text{in}} = 2\\text{ g/L}$ flows in at $5\\text{ L/min}$ and well-stirred mix flows out at $5\\text{ L/min}$: $dQ/dt + 0.05Q = 10 \\implies Q(t) = 200(1 - e^{-0.05t})$. At $t = 20\\text{ min}$, $Q(20) = 200(1 - e^{-1}) \\approx 126.42\\text{ g}$.",
-              "trap": "Always check whether **$r_{\\text{in}} = r_{\\text{out}}$**! If inflow and outflow differ, leaving $V$ constant instead of $V_0 + (r_{\\text{in}} - r_{\\text{out}})t$ ruins the solution."
+              "trap": "Always check whether **$r_{\\text{in}} = r_{\\text{out}}$**! If inflow and outflow differ, leaving $V$ constant instead of $V_0 + (r_{\\text{in}} - r_{\\text{out}})t$ ruins the solution.",
+              "problem": "A $100\\text{ L}$ tank starts with pure water. Brine ($2\\text{ g/L}$) enters at $5\\text{ L/min}$ and well-mixed solution leaves at $5\\text{ L/min}$. Find the salt mass after $20\\text{ min}$.",
+              "answer": "**$126.42\\text{ g}$** ($200(1 - e^{-1})$)",
+              "walkthrough": "Constant volume gives $dQ/dt + 0.05Q = 10$ with $Q(0) = 0 \\implies Q(t) = 200(1 - e^{-0.05t})$. At $t = 20$, $Q(20) = 200(1 - e^{-1}) = 126.42\\text{ g}$."
             },
             {
               "label": "First-Order RL & RC Electrical Circuit ODEs",
@@ -389,7 +419,10 @@ window.REE_STUDY_GUIDES.push({
                 "**AC source $E(t) = E_m\\sin\\omega t$:** Solve as a 1st-order linear ODE to get decaying transient + steady-state sinusoidal current."
               ],
               "example": "A series RL circuit ($R = 10\\,\\Omega$, $L = 2\\text{ H}$, $i(0) = 0$) switches onto $E = 50\\text{ V}$ DC: $\\tau = L/R = 0.2\\text{ s}$, steady current $I_\\infty = 50/10 = 5\\text{ A}$, so $i(0.2\\text{ s}) = 5(1 - e^{-1}) \\approx 3.161\\text{ A}$.",
-              "trap": "Inductor current $i_L$ and capacitor voltage $v_C$ CANNOT jump instantaneously—use $i_L(0^+) = i_L(0^-)$ and $v_C(0^+) = v_C(0^-)$ for your initial condition!"
+              "trap": "Inductor current $i_L$ and capacitor voltage $v_C$ CANNOT jump instantaneously—use $i_L(0^+) = i_L(0^-)$ and $v_C(0^+) = v_C(0^-)$ for your initial condition!",
+              "problem": "A series RL circuit ($R = 10\\,\\Omega, L = 2\\text{ H}, i(0) = 0$) switches onto $50\\text{ V}$ DC. Find $\\tau$ and $i(0.2\\text{ s})$.",
+              "answer": "**$\\tau = 0.2\\text{ s}$**, **$i(0.2\\text{ s}) = 3.161\\text{ A}$**",
+              "walkthrough": "$\\tau = L/R = 2/10 = 0.2\\text{ s}$ and $I_\\infty = 50/10 = 5\\text{ A}$. At $t = \\tau$, $i(\\tau) = 5(1 - e^{-1}) = 3.161\\text{ A}$."
             }
           ]
         },
@@ -430,7 +463,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Cauchy–Euler (variable coefficients $x^2 y'' + axy' + by = 0$):** Try $y = x^m$, giving auxiliary equation $m(m - 1) + am + b = 0$!"
               ],
               "example": "Solve $y'' - 5y' + 6y = 0$ with $y(0) = 3, y'(0) = 7$: $(r-2)(r-3) = 0 \\implies y = C_1 e^{2x} + C_2 e^{3x}$. Plugging $x=0$ gives $C_1 + C_2 = 3$ and $2C_1 + 3C_2 = 7 \\implies C_1 = 2, C_2 = 1$, so $y(1) = 2e^2 + e^3 \\approx 34.86$.",
-              "trap": "When roots repeat ($r_1 = r_2 = r$), NEVER write $C_1 e^{rx} + C_2 e^{rx}$ (that collapses to one constant!)—you MUST multiply the second term by **$x$**!"
+              "trap": "When roots repeat ($r_1 = r_2 = r$), NEVER write $C_1 e^{rx} + C_2 e^{rx}$ (that collapses to one constant!)—you MUST multiply the second term by **$x$**!",
+              "problem": "Solve $y'' - 5y' + 6y = 0$ with $y(0) = 3, y'(0) = 7$, and compute $y(1)$.",
+              "answer": "**$y(x) = 2e^{2x} + e^{3x}$**, **$y(1) \\approx 34.86$**",
+              "walkthrough": "Characteristic equation $(r - 2)(r - 3) = 0$ gives $y = C_1 e^{2x} + C_2 e^{3x}$. Solving $C_1 + C_2 = 3$ and $2C_1 + 3C_2 = 7$ yields $C_1 = 2, C_2 = 1$."
             },
             {
               "label": "Nonhomogeneous ODEs (y_c + y_p), Operator D & Series RLC ODE",
@@ -460,13 +496,60 @@ window.REE_STUDY_GUIDES.push({
                 "**Variation of parameters:** Works for ANY forcing function $f(x)$ (even $\\sec x$ or $\\ln x$) where undetermined coefficients fails."
               ],
               "example": "For $(D^2 + 4)y = 12$: $y_c = C_1\\cos 2x + C_2\\sin 2x$, and constant trial $y_p = A$ gives $4A = 12 \\implies y_p = 3$, so $y = C_1\\cos 2x + C_2\\sin 2x + 3$. A series RLC with $L=1\\text{ H}, R=6\\,\\Omega, C=0.2\\text{ F}$ has $r^2 + 6r + 5 = 0 \\implies r = -1, -5$ (**overdamped**).",
-              "trap": "Always find **$y_c$ BEFORE guessing $y_p$**—otherwise you will miss resonance duplicates (when the forcing frequency matches a natural root) and get `0 = nonzero`!"
+              "trap": "Always find **$y_c$ BEFORE guessing $y_p$**—otherwise you will miss resonance duplicates (when the forcing frequency matches a natural root) and get `0 = nonzero`!",
+              "problem": "Solve $(D^2 + 4)y = 12$, and classify the damping of a series RLC circuit with $L = 1\\text{ H}, R = 6\\,\\Omega, C = 0.2\\text{ F}$.",
+              "answer": "**$y = C_1\\cos 2x + C_2\\sin 2x + 3$**; RLC is **overdamped** ($r = -1, -5$).",
+              "walkthrough": "Homogeneous roots $r = \\pm 2j$ give $y_c$; constant trial $y_p = A$ gives $4A = 12 \\implies y_p = 3$. RLC characteristic $r^2 + 6r + 5 = 0$ has two distinct real roots $\\implies$ overdamped."
             }
           ],
           "bullets": [
             "**Initial Value Problem (IVP) vs. Boundary Value Problem (BVP):** An **IVP** specifies all conditions at ONE single starting point (e.g., $y(0) = 1, y'(0) = 0$) and has a guaranteed unique solution for standard linear ODEs. A **BVP** pins conditions at TWO different endpoints (e.g., $y(0) = 0, y(L) = 0$ on a vibrating string) and can have **zero, one, or infinitely many** solutions!",
             "**Orthogonal Trajectories:** To find curves crossing a given family at $90^\\circ$ (like electric field lines crossing equipotentials), find the family's DE $dy/dx = f(x,y)$, flip to the negative reciprocal $dy/dx = -1/f(x,y)$, and solve!"
           ]
+        },
+        {
+          "type": "table",
+          "caption": "ODE & PDE Method Selector: Matching Equations & Spotting Failure Cases",
+          "headers": [
+            "Equation Structure",
+            "Best Method",
+            "When It Fails / Switch To..."
+          ],
+          "rows": [
+            [
+              "$dy/dx = f(x)g(y)$",
+              "**Variable Separable**",
+              "Fails on sums like $y' = x + y$; watch for lost constant roots when dividing by $g(y)$."
+            ],
+            [
+              "$y' + P(x)y = Q(x)$ (1st-order linear)",
+              "**Integrating Factor** $\\mu = e^{\\int P\\,dx}$",
+              "Must normalize leading coeff. of $y'$ to `1` first; if $Q(x)y^n$ ($n \\ne 0, 1$), switch to **Bernoulli** ($v = y^{1-n}$)."
+            ],
+            [
+              "$M\\,dx + N\\,dy = 0$ with $M_y = N_x$",
+              "**Exact ODE** ($F(x,y) = C$)",
+              "If $M_y \\ne N_x$, check for an integrating factor $\\mu(x)$ or $\\mu(y)$, or test homogeneity $y = vx$."
+            ],
+            [
+              "$ay'' + by' + cy = f(x)$ with poly / $e^{kx}$ / $\\sin, \\cos$ forcing",
+              "**Undetermined Coefficients** ($y_c + y_p$)",
+              "Fails on non-constant coefficients OR forcing like $\\sec x, \\tan x, \\ln x, 1/x$ $\\to$ switch to **Variation of Parameters**!"
+            ],
+            [
+              "Linear constant-coeff. IVP with step/impulse switching ($u(t-a), \\delta(t)$)",
+              "**Laplace Transform**",
+              "Unbeatable for circuit switching IVPs; not suitable for nonlinear ODEs."
+            ],
+            [
+              "Equation has $\\partial u/\\partial t$ and $\\partial^2 u/\\partial x^2$ (2+ independent vars)",
+              "**PDE** (classify via $B^2 - 4AC$ + Separation of Variables)",
+              "Never treat partial derivatives as ordinary derivatives—check Elliptic ($<0$), Parabolic ($=0$), or Hyperbolic ($>0$)."
+            ]
+          ],
+          "problem": "Select the right method for each equation: (1) $y'' + y = \\sec x$; (2) $y' + 3y = 5y^3$; (3) $\\frac{\\partial u}{\\partial t} = 4\\frac{\\partial^2 u}{\\partial x^2}$. Why does Undetermined Coefficients fail on (1)?",
+          "answer": "(1) **Variation of Parameters** (Undetermined Coefficients fails because $\\sec x$ has infinitely many linearly independent derivatives); (2) **Bernoulli** ($v = y^{-2}$); (3) **Parabolic PDE** (1D Heat equation).",
+          "walkthrough": "Undetermined Coefficients only works for forcing functions whose derivatives stay inside a finite family (polynomials, exponentials, sines/cosines). Equation (2) matches $y' + P(x)y = Q(x)y^n$ with $n = 3$, and (3) has two independent variables ($x, t$) with $B^2 - 4AC = 0$."
         }
       ]
     },
@@ -512,7 +595,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Polar multiply/divide:** Multiply magnitudes & add angles; divide magnitudes & subtract angles."
               ],
               "example": "For $z = 3 + 4j$: modulus $r = \\sqrt{3^2 + 4^2} = 5$, angle $\\theta = \\tan^{-1}(4/3) \\approx 53.13^\\circ$ ($0.9273\\text{ rad}$), so $z = 5\\angle 53.13^\\circ = 5e^{j0.9273}$. Its inverse is $z^{-1} = (3 - 4j)/25 = 0.12 - 0.16j$.",
-              "trap": "Always check the **quadrant** of $(a, b)$—your calculator's `tan⁻¹(b/a)` returns angles ONLY in Q1/Q4, so add $180^\\circ$ whenever $a < 0$!"
+              "trap": "Always check the **quadrant** of $(a, b)$—your calculator's `tan⁻¹(b/a)` returns angles ONLY in Q1/Q4, so add $180^\\circ$ whenever $a < 0$!",
+              "problem": "Convert $z = 3 + 4j$ to polar form and find its multiplicative inverse $z^{-1}$.",
+              "answer": "**$5\\angle 53.13^\\circ$** ($5e^{j0.9273}$); **$z^{-1} = 0.12 - 0.16j$**",
+              "walkthrough": "$r = \\sqrt{3^2 + 4^2} = 5$, $\\theta = \\tan^{-1}(4/3) = 53.13^\\circ$. Multiply $1/(3+4j)$ by conjugate $(3-4j)/(3-4j)$ to get $(3 - 4j)/25 = 0.12 - 0.16j$."
             },
             {
               "label": "Triangle Inequality & De Moivre's Theorem (Powers & Roots)",
@@ -546,7 +632,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Sum of all $n$-th roots:** Because the $n$ roots sit symmetrically like spokes on a wheel ($n \\ge 2$), they ALWAYS sum to **`0`**!"
               ],
               "example": "Compute $(1 + j)^6$: convert $1 + j = \\sqrt{2}\\angle 45^\\circ$, then $(1+j)^6 = (\\sqrt{2})^6\\angle(6\\times 45^\\circ) = 8\\angle 270^\\circ = -8j$. For $z_1 = 3$ and $z_2 = 4j$, triangle inequality holds: $|3 + 4j| = 5 \\le 3 + 4 = 7$.",
-              "trap": "Every nonzero complex number has **$n$ distinct $n$-th roots** (two square roots, three cube roots, etc.)—don't stop at $k = 0$ if the problem asks for ALL roots!"
+              "trap": "Every nonzero complex number has **$n$ distinct $n$-th roots** (two square roots, three cube roots, etc.)—don't stop at $k = 0$ if the problem asks for ALL roots!",
+              "problem": "Compute $(1 + j)^6$ cleanly via De Moivre's Theorem, and state the sum of all $5$ fifth roots of $32$.",
+              "answer": "**$-8j$**; sum of all five fifth roots is **$0$**.",
+              "walkthrough": "Convert $1 + j = \\sqrt{2}\\angle 45^\\circ$, then $(\\sqrt{2})^6 \\angle (6 \\times 45^\\circ) = 8\\angle 270^\\circ = -8j$. Symmetric $n$-th roots ($n \\ge 2$) always sum to $0$."
             },
             {
               "label": "Complex Trigonometric & Hyperbolic Identities (cos 2z, etc.)",
@@ -576,7 +665,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Hyperbolic-to-trig flip:** $\\cosh(jy) = \\cos y$ and $\\sinh(jy) = j\\sin y$."
               ],
               "example": "April 2025 board classic: if $\\cos z = 2$, find $\\cos 2z$. Just use $\\cos 2z = 2\\cos^2 z - 1 = 2(2^2) - 1 = 7$! Also $\\cos(j\\cdot 1) = \\cosh 1 = (e + e^{-1})/2 \\approx 1.5431 > 1$.",
-              "trap": "Real $\\cos x$ cannot exceed `1`, so students panic when they see $\\cos z = 2$ and call it 'impossible'—in the complex plane, $\\cos z$ takes EVERY complex value!"
+              "trap": "Real $\\cos x$ cannot exceed `1`, so students panic when they see $\\cos z = 2$ and call it 'impossible'—in the complex plane, $\\cos z$ takes EVERY complex value!",
+              "problem": "If $\\cos z = 2$ (for complex $z$), compute $\\cos 2z$, and explain why $\\cos z = 2$ is valid in $\\mathbb{C}$.",
+              "answer": "**$\\cos 2z = 7$**; complex $\\cos z$ is **unbounded** (since $\\cos(jy) = \\cosh y \\ge 1$) yet still obeys all trig identities.",
+              "walkthrough": "Apply $\\cos 2z = 2\\cos^2 z - 1 = 2(2^2) - 1 = 7$ directly."
             }
           ]
         },
@@ -613,7 +705,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Non-analytic traps:** Simple-looking functions like $f(z) = \\bar{z} = x - jy$ or $|z|^2 = x^2 + y^2$ FAIL Cauchy–Riemann!"
               ],
               "example": "Test $f(z) = z^2 = (x^2 - y^2) + j(2xy)$: $u_x = 2x = v_y$ and $u_y = -2y = -v_x$ (C–R holds everywhere $\\implies$ entire analytic!). Also $\\nabla^2 u = 2 + (-2) = 0$, confirming $u$ is harmonic and $v = 2xy$ is its harmonic conjugate.",
-              "trap": "Watch the **minus sign** in the second C–R equation: $u_y = \\mathbf{-}v_x$ (NOT $+v_x$!). Swapping the sign makes $f(z) = \\bar{z}$ look falsely analytic."
+              "trap": "Watch the **minus sign** in the second C–R equation: $u_y = \\mathbf{-}v_x$ (NOT $+v_x$!). Swapping the sign makes $f(z) = \\bar{z}$ look falsely analytic.",
+              "problem": "Verify whether $f(z) = z^2 = (x^2 - y^2) + j(2xy)$ satisfies the Cauchy–Riemann equations and Laplace's equation.",
+              "answer": "**Yes—analytic everywhere** ($u_x = 2x = v_y$, $u_y = -2y = -v_x$, and $\\nabla^2 u = 2 - 2 = 0$).",
+              "walkthrough": "Check both C–R equations carefully (watching the minus sign in $u_y = -v_x$). Both hold for all $(x, y)$, so $v = 2xy$ is the harmonic conjugate of $u = x^2 - y^2$."
             }
           ]
         }
@@ -657,7 +752,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Multiply by $t$ rule:** $\\mathcal{L}\\{t\\,f(t)\\} = -F'(s)$ (differentiate in $s$ and flip the sign)."
               ],
               "example": "Find $\\mathcal{L}\\{e^{-3t}\\sin 4t\\}$: start with $\\mathcal{L}\\{\\sin 4t\\} = \\frac{4}{s^2 + 16}$, then replace $s$ with $(s + 3)$ to get $\\frac{4}{(s+3)^2 + 16} = \\frac{4}{s^2 + 6s + 25}$. At $s = 1$, this equals $4/32 = 0.125$.",
-              "trap": "Watch the shift sign! $e^{\\mathbf{+a}t}$ shifts to $(s \\mathbf{- a})$, while $e^{\\mathbf{-a}t}$ shifts to $(s \\mathbf{+ a})$—always the **opposite sign**!"
+              "trap": "Watch the shift sign! $e^{\\mathbf{+a}t}$ shifts to $(s \\mathbf{- a})$, while $e^{\\mathbf{-a}t}$ shifts to $(s \\mathbf{+ a})$—always the **opposite sign**!",
+              "problem": "Find the Laplace transform $\\mathcal{L}\\{e^{-3t}\\sin 4t\\}$ and evaluate it at $s = 1$.",
+              "answer": "**$\\dfrac{4}{(s + 3)^2 + 16} = \\dfrac{4}{s^2 + 6s + 25}$**; at $s = 1$, equals **$0.125$**.",
+              "walkthrough": "Start with $\\mathcal{L}\\{\\sin 4t\\} = \\frac{4}{s^2 + 16}$, then apply First-Shift for $e^{-3t}$ by replacing $s$ with $(s + 3)$."
             },
             {
               "label": "Laplace Derivative Property (Solving IVPs Algebraically)",
@@ -687,7 +785,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Initial & Final Value Theorems:** $f(0^+) = \\lim_{s\\to\\infty} sF(s)$ and $f(\\infty) = \\lim_{s\\to 0} sF(s)$ (valid only if all poles of $sF(s)$ have negative real parts!)."
               ],
               "example": "Solve $y' + 2y = 6$, $y(0) = 1$: $(sY - 1) + 2Y = \\frac{6}{s} \\implies Y(s) = \\frac{s+6}{s(s+2)} = \\frac{3}{s} - \\frac{2}{s+2} \\implies y(t) = 3 - 2e^{-2t}$. Check: $y(1) = 3 - 2e^{-2} \\approx 2.7293$.",
-              "trap": "Never drop the $-f(0)$ and $-s f(0) - f'(0)$ terms unless the problem explicitly states zero initial conditions ('initially at rest')!"
+              "trap": "Never drop the $-f(0)$ and $-s f(0) - f'(0)$ terms unless the problem explicitly states zero initial conditions ('initially at rest')!",
+              "problem": "Use the Laplace Transform to solve the IVP $y' + 2y = 6$, $y(0) = 1$, and evaluate $y(1)$.",
+              "answer": "**$y(t) = 3 - 2e^{-2t}$**, **$y(1) \\approx 2.7293$**",
+              "walkthrough": "Transform: $(sY - 1) + 2Y = 6/s \\implies Y(s) = \\frac{s + 6}{s(s + 2)} = \\frac{3}{s} - \\frac{2}{s + 2}$. Invert to $y(t) = 3 - 2e^{-2t}$."
             }
           ]
         },
@@ -755,7 +856,10 @@ window.REE_STUDY_GUIDES.push({
               "$1$",
               "Infinitely brief spike $\\to$ flat `1` everywhere"
             ]
-          ]
+          ],
+          "problem": "State $\\mathcal{L}\\{\\cos(5t)\\}$, $\\mathcal{L}\\{\\sinh(5t)\\}$, and $\\mathcal{L}\\{t^3\\}$ from memory without integrating.",
+          "answer": "**$\\dfrac{s}{s^2 + 25}$**, **$\\dfrac{5}{s^2 - 25}$**, and **$\\dfrac{6}{s^4}$**.",
+          "walkthrough": "Cos puts $s$ on top with $+$ below; hyperbolic $\\sinh$ puts constant $a$ on top with $-$ below; $t^n \\to n!/s^{n+1}$ gives $3!/s^4 = 6/s^4$."
         },
         {
           "type": "concept",
@@ -794,7 +898,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Dirichlet jump value:** At a jump discontinuity, the Fourier series converges to the exact **midpoint** $\\frac{1}{2}[f(t^-) + f(t^+)]$."
               ],
               "example": "A symmetric $\\pm 100\\text{ V}$ inverter square wave has fundamental peak $b_1 = 4(100)/\\pi \\approx 127.32\\text{ V}$, zero 2nd harmonic, and 3rd harmonic peak $b_3 = 4(100)/(3\\pi) \\approx 42.44\\text{ V}$.",
-              "trap": "Do NOT miss the factor of **`4`** in $4V_0/\\pi$—the fundamental peak of a $\\pm V_0$ square wave is **LARGER** than $V_0$ ($1.273 V_0$) so it can build flat corners!"
+              "trap": "Do NOT miss the factor of **`4`** in $4V_0/\\pi$—the fundamental peak of a $\\pm V_0$ square wave is **LARGER** than $V_0$ ($1.273 V_0$) so it can build flat corners!",
+              "problem": "For a symmetric $\\pm 100\\text{ V}$ inverter square wave, find the peak amplitude of its **fundamental** ($n=1$), **2nd**, and **3rd** harmonics.",
+              "answer": "Fundamental **$127.32\\text{ V}$**, 2nd harmonic **$0\\text{ V}$**, 3rd harmonic **$42.44\\text{ V}$**.",
+              "walkthrough": "Half-wave symmetry kills all even harmonics ($b_2 = 0$). Odd peaks follow $b_n = 4V_0/(n\\pi)$: $b_1 = 400/\\pi = 127.32\\text{ V}$ and $b_3 = 400/(3\\pi) = 42.44\\text{ V}$."
             },
             {
               "label": "Fourier Transform & Self-Transform of a Gaussian Pulse",
@@ -824,7 +931,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Discrete-time cousin (Z-Transform):** For sampled sequences $f[n]$, $F(z) = \\sum_{n=0}^{\\infty} f[n]z^{-n}$ replaces Laplace ($z = e^{sT}$, unit step $\\to z/(z-1)$)."
               ],
               "example": "For the Gaussian pulse $f(t) = e^{-2t^2}$ ($a = 2$), its Fourier transform is $F(\\omega) = \\sqrt{\\pi/2}\\,e^{-\\omega^2/8}$—another Gaussian! Peak height at $\\omega = 0$ is $\\sqrt{\\pi/2} \\approx 1.2533$; at $\\omega = 2\\sqrt{2}$ it drops to $\\sqrt{\\pi/2}\\,e^{-1} \\approx 0.4611$.",
-              "trap": "Never claim a narrow Gaussian pulse stays narrow in frequency—by the time–bandwidth scaling $e^{-\\omega^2/(4a)}$, **narrower in time ALWAYS means wider in frequency**!"
+              "trap": "Never claim a narrow Gaussian pulse stays narrow in frequency—by the time–bandwidth scaling $e^{-\\omega^2/(4a)}$, **narrower in time ALWAYS means wider in frequency**!",
+              "problem": "Find the Fourier Transform of $f(t) = e^{-2t^2}$, and state what happens to its frequency bandwidth if the time pulse is narrowed.",
+              "answer": "**$F(\\omega) = \\sqrt{\\pi/2}\\,e^{-\\omega^2/8}$**; narrowing the time pulse makes the frequency spectrum **wider**.",
+              "walkthrough": "Plug $a = 2$ into $\\sqrt{\\pi/a}\\,e^{-\\omega^2/(4a)}$. Increasing $a$ narrows $e^{-at^2}$ in time while widening $e^{-\\omega^2/(4a)}$ in frequency."
             }
           ]
         },
@@ -867,7 +977,10 @@ window.REE_STUDY_GUIDES.push({
               "$\\sqrt{\\dfrac{\\pi}{a}}\\,e^{-\\omega^2/(4a)}$",
               "**Gaussian transforms into another Gaussian!**"
             ]
-          ]
+          ],
+          "problem": "Compare the Fourier Transform of an impulse $\\delta(t)$ versus pure DC ($1$) and one-sided decay $e^{-at}u(t)$ ($a > 0$).",
+          "answer": "$\\delta(t) \\to \\mathbf{1}$ (flat spectrum), $1 \\to \\mathbf{2\\pi\\,\\delta(\\omega)}$ (spike at DC), $e^{-at}u(t) \\to \\mathbf{1/(a + j\\omega)}$.",
+          "walkthrough": "Time-frequency duality: a razor-thin spike in time spreads evenly across all frequencies, whereas a flat DC level in time concentrates into a single impulse at $\\omega = 0$."
         }
       ]
     },
@@ -913,7 +1026,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Product separation in 3D:** $V(x,y,z) = X(x)Y(y)Z(z)$ splits Laplace's equation into three 1D ODEs whose separation constants sum to `0`."
               ],
               "example": "A lossless coaxial cable has $L = 0.25\\,\\mu\\text{H/m}$ and $C = 100\\text{ pF/m}$: its wave speed is $v = 1/\\sqrt{(0.25\\times 10^{-6})(100\\times 10^{-12})} = 2.0\\times 10^8\\text{ m/s}$ ($2/3$ the speed of light!). Also $V = x^2 + y^2 - 2z^2$ solves 3D Laplace since $\\nabla^2 V = 2 + 2 - 4 = 0$.",
-              "trap": "Do NOT swap Parabolic and Hyperbolic: **Heat** ($u_t = \\alpha^2 u_{xx}$, one time derivative) is **Parabolic**; **Wave / Coax** ($u_{tt} = c^2 u_{xx}$, two time derivatives) is **Hyperbolic**!"
+              "trap": "Do NOT swap Parabolic and Hyperbolic: **Heat** ($u_t = \\alpha^2 u_{xx}$, one time derivative) is **Parabolic**; **Wave / Coax** ($u_{tt} = c^2 u_{xx}$, two time derivatives) is **Hyperbolic**!",
+              "problem": "Classify the Heat, Wave, and Laplace PDEs (Elliptic / Parabolic / Hyperbolic), and find wave speed $v$ on a lossless coax with $L = 0.25\\,\\mu\\text{H/m}$ and $C = 100\\text{ pF/m}$.",
+              "answer": "Heat = **Parabolic**, Wave/Coax = **Hyperbolic**, Laplace = **Elliptic**; **$v = 2.0 \\times 10^8\\text{ m/s}$**.",
+              "walkthrough": "Check $B^2 - 4AC$ ($<0$ Elliptic, $=0$ Parabolic, $>0$ Hyperbolic). Coax wave speed $v = 1/\\sqrt{LC} = 1/\\sqrt{2.5 \\times 10^{-17}} = 2.0 \\times 10^8\\text{ m/s}$."
             },
             {
               "label": "Legendre ODE (x=0 Ordinary) & Bessel ODE (Real Roots of J_n)",
@@ -947,7 +1063,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Orthogonality:** Legendre polynomials are orthogonal on $[-1, 1]$: $\\int_{-1}^{1} P_m(x)P_n(x)\\,dx = 0$ for $m \\ne n$."
               ],
               "example": "In an air-filled circular waveguide of radius $a = 5\\text{ cm}$ ($0.05\\text{ m}$), the first root of $J_0(x) = 0$ ($x_{01} \\approx 2.4048$) sets the $\\text{TM}_{01}$ cutoff frequency $f_c = (2.4048)(3\\times 10^8)/(2\\pi \\times 0.05) \\approx 2.296\\text{ GHz}$.",
-              "trap": "Two giant board traps: (1) In Legendre's ODE, **$x = 0$ is an ORDINARY point** (NOT singular—only $x = \\pm 1$ are singular!); (2) $J_n(x) = 0$ has **INFINITELY MANY strictly real roots** (NOT just $n$ roots!)."
+              "trap": "Two giant board traps: (1) In Legendre's ODE, **$x = 0$ is an ORDINARY point** (NOT singular—only $x = \\pm 1$ are singular!); (2) $J_n(x) = 0$ has **INFINITELY MANY strictly real roots** (NOT just $n$ roots!).",
+              "problem": "Classify $x = 0$ and $x = \\pm 1$ in Legendre's ODE, and compute the $\\text{TM}_{01}$ cutoff frequency of an air-filled circular waveguide of radius $a = 5\\text{ cm}$ ($x_{01} = 2.4048$).",
+              "answer": "Legendre: **$x = 0$ is ordinary**, **$x = \\pm 1$ are regular singular**; **$f_c \\approx 2.296\\text{ GHz}$**.",
+              "walkthrough": "Dividing by $(1 - x^2)$ stays smooth at $x = 0$ and blows up only at $x = \\pm 1$. Waveguide cutoff: $f_c = \\frac{2.4048(3\\times 10^8)}{2\\pi(0.05)} = 2.296\\text{ GHz}$."
             }
           ]
         },
@@ -984,7 +1103,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Symmetric vs. Skew-Symmetric:** Symmetric obeys $A^T = A$; Skew-Symmetric obeys $A^T = -A$ (which forces all main diagonal entries to be **`0`**!)."
               ],
               "example": "Solve $2x + y = 7$ and $x - 3y = -7$ by Cramer's Rule: $D = 2(-3) - 1(1) = -7$, $D_x = 7(-3) - 1(-7) = -14$, $D_y = 2(-7) - 7(1) = -21 \\implies x = (-14)/(-7) = 2$ and $y = (-21)/(-7) = 3$.",
-              "trap": "NEVER assume $\\det(A + B) = \\det(A) + \\det(B)$—that is FALSE in general! And for scaling, remember $\\det(kA) = \\mathbf{k^n}\\det(A)$ (NOT $k\\det(A)$)!"
+              "trap": "NEVER assume $\\det(A + B) = \\det(A) + \\det(B)$—that is FALSE in general! And for scaling, remember $\\det(kA) = \\mathbf{k^n}\\det(A)$ (NOT $k\\det(A)$)!",
+              "problem": "Solve $2x + y = 7$ and $x - 3y = -7$ using Cramer's Rule, and state when Cramer's Rule fails.",
+              "answer": "**$x = 2,\\; y = 3$**; fails whenever **$\\det A = 0$** (singular matrix).",
+              "walkthrough": "$D = 2(-3) - 1(1) = -7$, $D_x = 7(-3) - 1(-7) = -14$, $D_y = 2(-7) - 7(1) = -21 \\implies x = 2, y = 3$."
             },
             {
               "label": "Eigenvalues, Characteristic Equation & Trace/Det Shortcuts",
@@ -1014,7 +1136,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Given one eigenvalue of a 2×2 matrix:** Immediately grab the second eigenvalue via $\\lambda_2 = \\text{tr}(A) - \\lambda_1$!"
               ],
               "example": "For $A = \\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}$: $\\text{tr}(A) = 5 + 2 = 7$ and $\\det(A) = 10 - 4 = 6$, so $\\lambda^2 - 7\\lambda + 6 = (\\lambda - 6)(\\lambda - 1) = 0 \\implies \\lambda = 6, 1$.",
-              "trap": "On a 2×2 characteristic equation $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$, watch the **MINUS** sign in front of the trace!"
+              "trap": "On a 2×2 characteristic equation $\\lambda^2 - \\text{tr}(A)\\lambda + \\det(A) = 0$, watch the **MINUS** sign in front of the trace!",
+              "problem": "Find both eigenvalues of $A = \\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}$ using the trace–determinant shortcut.",
+              "answer": "**$\\lambda = 6$ and $\\lambda = 1$**",
+              "walkthrough": "$\\text{tr}(A) = 7$ and $\\det(A) = 10 - 4 = 6$, giving $\\lambda^2 - 7\\lambda + 6 = (\\lambda - 6)(\\lambda - 1) = 0$."
             }
           ]
         }
@@ -1062,7 +1187,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Negating quantifiers:** $\\neg(\\forall x\\, P(x)) \\equiv \\exists x\\, \\neg P(x)$ and $\\neg(\\exists x\\, P(x)) \\equiv \\forall x\\, \\neg P(x)$."
               ],
               "example": "Statement ($p \\to q$): 'If the breaker trips ($p$), power shuts off ($q$).' Its logically identical **contrapositive** ($\\neg q \\to \\neg p$) is: 'If power did NOT shut off, the breaker did NOT trip.' By De Morgan, $\\neg(p \\land q)$ ('not both fault AND overheat') equals $\\neg p \\lor \\neg q$ ('no fault OR no overheat').",
-              "trap": "Never confuse the **Converse** ($q \\to p$) or **Inverse** ($\\neg p \\to \\neg q$) with the **Contrapositive** ($\\neg q \\to \\neg p$)—ONLY the contrapositive keeps the same truth table as $p \\to q$!"
+              "trap": "Never confuse the **Converse** ($q \\to p$) or **Inverse** ($\\neg p \\to \\neg q$) with the **Contrapositive** ($\\neg q \\to \\neg p$)—ONLY the contrapositive keeps the same truth table as $p \\to q$!",
+              "problem": "Write the logically equivalent **contrapositive** and exact **negation** of 'If the breaker trips ($p$), power shuts off ($q$).'",
+              "answer": "Contrapositive: **$\\neg q \\to \\neg p$** ('If power did not shut off, the breaker did not trip'); Negation: **$p \\land \\neg q$** ('The breaker tripped AND power stayed on').",
+              "walkthrough": "Only the contrapositive shares the truth table of $p \\to q$ (converse and inverse do not). An implication is false solely when $p$ is true and $q$ is false."
             }
           ]
         },
@@ -1099,7 +1227,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Empty set quirk:** $\\emptyset$ is a subset of EVERY set (including itself), and $|\\mathcal{P}(\\emptyset)| = 2^0 = 1$ (since $\\mathcal{P}(\\emptyset) = \\{\\emptyset\\}$)."
               ],
               "example": "A 4-element set $A = \\{a,b,c,d\\}$ has $2^4 = 16$ total subsets and $2^4 - 1 = 15$ proper subsets. In a class of $50$ reviewees, if $30$ study DE, $25$ study Discrete Math, and $10$ study both, then $|D \\cup M| = 30 + 25 - 10 = 45$ (leaving $50 - 45 = 5$ studying neither).",
-              "trap": "Read carefully whether a problem asks for **subsets** ($2^n$) or **proper subsets** ($2^n - 1$)—forgetting the `− 1` costs an easy point!"
+              "trap": "Read carefully whether a problem asks for **subsets** ($2^n$) or **proper subsets** ($2^n - 1$)—forgetting the `− 1` costs an easy point!",
+              "problem": "How many **proper subsets** does a 4-element set have? Also, in a group of $50$ students where $30$ study DE, $25$ study Discrete Math, and $10$ study both, how many study neither?",
+              "answer": "**$15$ proper subsets** ($2^4 - 1$); **$5$ study neither**.",
+              "walkthrough": "Total subsets $= 2^4 = 16$; exclude the set itself for $15$ proper subsets. $|D \\cup M| = 30 + 25 - 10 = 45$, leaving $50 - 45 = 5$."
             },
             {
               "label": "Generalized Pigeonhole Principle",
@@ -1133,7 +1264,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Modular remainders:** Among any $n + 1$ integers, at least two have the same remainder when divided by $n$ (so their difference is divisible by $n$!)."
               ],
               "example": "A parts bin mixes resistors of $k = 4$ values. To guarantee at least $m = 3$ identical resistors blindly, you must draw $N_{\\min} = 4(3 - 1) + 1 = 9$ resistors. Assigning $N = 25$ jobs across $k = 4$ servers forces at least one server to handle $\\lceil 25/4 \\rceil = 7$ jobs.",
-              "trap": "Never use floor or regular rounding for $\\lceil N/k \\rceil$—even `6.01` MUST round **UP** to `7`!"
+              "trap": "Never use floor or regular rounding for $\\lceil N/k \\rceil$—even `6.01` MUST round **UP** to `7`!",
+              "problem": "A parts bin holds resistors of $4$ different values. What is the minimum blind draw to guarantee **$3$ identical resistors**? And assigning $25$ jobs to $4$ servers guarantees at least one gets how many?",
+              "answer": "**$9$ resistors** ($4(3 - 1) + 1$); at least **$7$ jobs** ($\\lceil 25/4 \\rceil$).",
+              "walkthrough": "Worst case before guaranteeing 3 of one type is 2 of each of the 4 values ($8$ draws); the 9th forces a 3rd match. For jobs, $\\lceil 25/4 \\rceil = \\lceil 6.25 \\rceil = 7$."
             }
           ]
         },
@@ -1191,7 +1325,10 @@ window.REE_STUDY_GUIDES.push({
               "BOTH Injective AND Surjective",
               "Exact 1-to-1 pairing ($|A| = |B|$)—ONLY bijections have an **inverse $f^{-1}$**!"
             ]
-          ]
+          ],
+          "problem": "What single property separates an **Equivalence Relation** from a **Partial Order**, and which function property is required for an inverse $f^{-1}$ to exist?",
+          "answer": "Equivalence requires **Symmetric**, while Partial Order requires **Antisymmetric** (both need Reflexive + Transitive); only a **Bijection** (both 1-to-1 and onto) has an inverse $f^{-1}$.",
+          "walkthrough": "Equivalence groups equal items cleanly (e.g., `mod n`), while partial order ranks hierarchy without two-way arrows between distinct items (e.g., $\\le$ or $\\subseteq$)."
         },
         {
           "type": "concept",
@@ -1226,7 +1363,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Euler Circuit vs. Hamiltonian Cycle:** **Euler** walks every **EDGE** once (Circuit iff **all degrees even**; Path iff **0 or 2 odd vertices**); **Hamiltonian** visits every **VERTEX** once!"
               ],
               "example": "A graph has $V = 6$ nodes each of degree $3$: by Handshaking, $2E = 6(3) = 18 \\implies E = 9$ edges. Drawn planar without crossings, Euler's formula gives $F = 2 - 6 + 9 = 5$ faces (4 inside + 1 outer). A radial tree linking $12$ substations has exactly $E = 12 - 1 = 11$ feeders.",
-              "trap": "In Euler's planar formula $V - E + F = 2$, **$F$ ALWAYS counts the unbounded outside region** as 1 face! And NEVER confuse Euler (every **edge**) with Hamilton (every **vertex**)!"
+              "trap": "In Euler's planar formula $V - E + F = 2$, **$F$ ALWAYS counts the unbounded outside region** as 1 face! And NEVER confuse Euler (every **edge**) with Hamilton (every **vertex**)!",
+              "problem": "A connected planar graph has $6$ vertices each of degree $3$. Find its edge count $E$ and face count $F$, plus the edge count of a $12$-substation radial tree.",
+              "answer": "**$E = 9$ edges**, **$F = 5$ faces** (including outer face); radial tree has **$11$ feeders** ($V - 1$).",
+              "walkthrough": "Handshaking: $2E = 6(3) = 18 \\implies E = 9$. Euler planar: $F = 2 - V + E = 2 - 6 + 9 = 5$. Any tree has $E = V - 1 = 11$."
             },
             {
               "label": "Linear Homogeneous Recurrence Relations",
@@ -1256,7 +1396,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Direct ODE parallel:** Characteristic roots of recurrences work identically to higher-order constant-coefficient ODEs, swapping $e^{rx} \\leftrightarrow r^n$ and $x \\leftrightarrow n$!"
               ],
               "example": "Solve $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 2, a_1 = 5$: $r^2 - 5r + 6 = (r-2)(r-3) = 0 \\implies a_n = A(2^n) + B(3^n)$. From $A+B=2$ and $2A+3B=5$, $A = 1, B = 1 \\implies a_n = 2^n + 3^n$ (check: $a_2 = 13$, $a_3 = 35$).",
-              "trap": "Always move $c_1 a_{n-1} + c_2 a_{n-2}$ to the **left** before forming $r^2 - c_1 r - c_2 = 0$—forgetting to flip their signs reverses the signs of the roots!"
+              "trap": "Always move $c_1 a_{n-1} + c_2 a_{n-2}$ to the **left** before forming $r^2 - c_1 r - c_2 = 0$—forgetting to flip their signs reverses the signs of the roots!",
+              "problem": "Solve the recurrence $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 2, a_1 = 5$, and verify $a_2$.",
+              "answer": "**$a_n = 2^n + 3^n$** ($a_2 = 13$)",
+              "walkthrough": "Characteristic $r^2 - 5r + 6 = (r - 2)(r - 3) = 0 \\implies a_n = A(2^n) + B(3^n)$. Matching $A + B = 2$ and $2A + 3B = 5$ gives $A = B = 1$."
             }
           ]
         }
@@ -1276,102 +1419,131 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Complex Analysis",
               "meaning": "A complex function $f(z) = u(x,y) + jv(x,y)$ is **analytic** (differentiable everywhere in a neighborhood) only when its partials obey **$u_x = v_y$** and **$u_y = -v_x$**. Taking one more derivative proves automatically that BOTH $u$ and $v$ obey Laplace's equation ($\\nabla^2 u = 0$, $\\nabla^2 v = 0$)—making them **harmonic conjugates**.",
               "application": "In 2D high-voltage insulator and cable-sheath design, engineers use analytic functions (**conformal mapping**) because lines of constant $u$ (equipotential voltage contours) automatically cross lines of constant $v$ (electric flux lines) at exact $90^\\circ$ angles!",
-              "twist": "Watch two classic exam traps: (1) the minus sign in **$u_y = -v_x$**; (2) simple real-smooth functions like $f(z) = \\bar{z} = x - jy$ or $|z|^2 = x^2 + y^2$ are **NOT analytic** anywhere because they fail Cauchy–Riemann!"
+              "twist": "Watch two classic exam traps: (1) the minus sign in **$u_y = -v_x$**; (2) simple real-smooth functions like $f(z) = \\bar{z} = x - jy$ or $|z|^2 = x^2 + y^2$ are **NOT analytic** anywhere because they fail Cauchy–Riemann!",
+              "problem": "Why is $f(z) = \\bar{z} = x - jy$ **not analytic** anywhere, even though $u = x$ and $v = -y$ are smooth everywhere?",
+              "answer": "Because $u_x = 1$ while $v_y = -1$ ($u_x \\ne v_y$), violating the first **Cauchy–Riemann equation**."
             },
             {
               "term": "Fourier Transform of a Gaussian Pulse Is Another Gaussian!",
               "tag": "Fourier Deep Cut",
               "meaning": "The bell-shaped **Gaussian pulse** $f(t) = e^{-at^2}$ ($a > 0$) is famous in signal theory because its Fourier Transform is **another Gaussian bell curve**: $\\mathcal{F}\\{e^{-at^2}\\} = \\sqrt{\\pi/a}\\,e^{-\\omega^2/(4a)}$. No ringing ripples, no sharp frequency cutoffs—just a clean Gaussian in both domains!",
               "application": "Fiber-optic telecom lasers, radar pulses, and MRI radio-frequency excitations use Gaussian-shaped pulses because they achieve the absolute minimum **time–bandwidth product** (Heisenberg uncertainty limit), packing maximum speed into minimum channel bandwidth.",
-              "twist": "Remember the inverse-width tradeoff inside $e^{-\\omega^2/(4a)}$: squeezing a Gaussian pulse **narrower in time** (larger $a$) stretches its Fourier Gaussian **wider in frequency**—you can NEVER make a signal infinitely narrow in both time and frequency at once!"
+              "twist": "Remember the inverse-width tradeoff inside $e^{-\\omega^2/(4a)}$: squeezing a Gaussian pulse **narrower in time** (larger $a$) stretches its Fourier Gaussian **wider in frequency**—you can NEVER make a signal infinitely narrow in both time and frequency at once!",
+              "problem": "What makes the Gaussian pulse $e^{-at^2}$ unique under the Fourier Transform, and how does shrinking its time width affect its frequency width?",
+              "answer": "Its Fourier Transform is **another Gaussian** $\\sqrt{\\pi/a}\\,e^{-\\omega^2/(4a)}$; shrinking time width (larger $a$) makes its frequency spectrum **wider**."
             },
             {
               "term": "Square-Wave Fundamental Amplitude ($4V_0/\\pi$) & Odd Harmonics Only",
               "tag": "Fourier Series",
               "meaning": "Breaking a symmetric $\\pm V_0$ square wave into pure sine waves yields $v(t) = \\frac{4V_0}{\\pi}\\left(\\sin\\omega_0 t + \\frac{1}{3}\\sin 3\\omega_0 t + \\frac{1}{5}\\sin 5\\omega_0 t + \\cdots\\right)$. Its fundamental sine wave has peak amplitude **$4V_0/\\pi \\approx 1.273 V_0$**—over `27%` taller than the square wave itself—and **every even harmonic ($2, 4, 6, \\dots$) is strictly zero**!",
               "application": "In single-phase H-bridge power inverters and VFD motor drives, switching $\\pm V_{\\text{dc}}$ produces a square wave whose fundamental RMS is $\\frac{2\\sqrt{2}}{\\pi}V_{\\text{dc}} \\approx 0.900 V_{\\text{dc}}$; filters focus on removing the 3rd, 5th, and 7th harmonics because half-wave symmetry already kills all even harmonics.",
-              "twist": "Board-exam favorite: if a periodic signal has **half-wave symmetry** ($f(t + T/2) = -f(t)$), ALL even harmonics vanish automatically! And at any vertical jump, the Fourier series converges to the **midpoint** (with ~`9%` **Gibbs overshoot** near the corner)."
+              "twist": "Board-exam favorite: if a periodic signal has **half-wave symmetry** ($f(t + T/2) = -f(t)$), ALL even harmonics vanish automatically! And at any vertical jump, the Fourier series converges to the **midpoint** (with ~`9%` **Gibbs overshoot** near the corner).",
+              "problem": "Why does a symmetric $\\pm V_0$ square wave contain **zero even harmonics**, and why is its fundamental peak ($1.273 V_0$) taller than $V_0$?",
+              "answer": "**Half-wave symmetry** ($f(t + T/2) = -f(t)$) cancels every even harmonic; the fundamental overshoots to $4V_0/\\pi \\approx 1.273 V_0$ so subtracting the 3rd, 5th, ... harmonics flattens the top."
             },
             {
               "term": "Legendre's ODE: x = 0 Is an Ordinary Point, x = ±1 Are Regular Singular",
               "tag": "Special Functions",
               "meaning": "Divide Legendre's equation $(1 - x^2)y'' - 2xy' + n(n+1)y = 0$ by $(1 - x^2)$: the coefficient denominators vanish ONLY at **$x = +1$ and $x = -1$** (**regular singular points**). Right at **$x = 0$**, $1 - 0^2 = 1 \\ne 0$, so **$x = 0$ is a completely smooth ORDINARY point** where ordinary power series converge on $|x| < 1$!",
               "application": "When solving Laplace's equation $\\nabla^2 V = 0$ in **spherical coordinates** (like electric fields around a charged metal sphere or radiation patterns of dipole antennas), $x = \\cos\\theta$, so $x = \\pm 1$ are the north and south poles ($\\theta = 0, \\pi$)—forcing the physical solution to collapse to finite **Legendre polynomials $P_n(\\cos\\theta)$**.",
-              "twist": "High-yield DE/Adv Math trap: students blur Legendre with Bessel (where $x = 0$ IS singular!) and wrongly call $x = 0$ singular for Legendre. Lock it in: **Legendre $\\to x = 0$ is ORDINARY**, $x = \\pm 1$ are regular singular!"
+              "twist": "High-yield DE/Adv Math trap: students blur Legendre with Bessel (where $x = 0$ IS singular!) and wrongly call $x = 0$ singular for Legendre. Lock it in: **Legendre $\\to x = 0$ is ORDINARY**, $x = \\pm 1$ are regular singular!",
+              "problem": "Compare the nature of the point $x = 0$ in **Legendre's ODE** versus **Bessel's ODE**.",
+              "answer": "In **Legendre's ODE**, $x = 0$ is an **ordinary point** (only $x = \\pm 1$ are regular singular); in **Bessel's ODE**, $x = 0$ is a **regular singular point**."
             },
             {
               "term": "Bessel Function $J_n(x) = 0$: Infinitely Many Strictly Real Roots",
               "tag": "Waveguides & EM",
               "meaning": "Solving Bessel's ODE $x^2 y'' + xy' + (x^2 - n^2)y = 0$ gives the Bessel function of the first kind, $J_n(x)$—picture it as a gently fading cosine wave spreading outward like circular ripples on a drumhead. Because it oscillates across zero forever, **$J_n(x) = 0$ has infinitely many strictly real roots** for every integer order $n \\ge 0$ (and zero complex roots)!",
               "application": "Inside circular **cylindrical waveguides** and coaxial resonators, the zero-field boundary at wall radius $r = a$ requires $J_n(k_c a) = 0$. Every positive real root $x_{nm}$ (starting with $x_{01} \\approx 2.4048$ for $J_0$) defines a discrete $\\text{TM}_{nm}$ cutoff frequency $f_{c,nm} = \\frac{x_{nm}}{2\\pi a\\sqrt{\\mu\\varepsilon}}$.",
-              "twist": "Never treat $J_n(x)$ like a degree-$n$ polynomial that has only $n$ roots! $J_n(x)$ is an infinite-series transcendental function with **infinitely many positive real roots**, creating an infinite ladder of cylindrical waveguide modes."
+              "twist": "Never treat $J_n(x)$ like a degree-$n$ polynomial that has only $n$ roots! $J_n(x)$ is an infinite-series transcendental function with **infinitely many positive real roots**, creating an infinite ladder of cylindrical waveguide modes.",
+              "problem": "How many roots does $J_n(x) = 0$ have, and are they real or complex?",
+              "answer": "**Infinitely many strictly real roots** (never just $n$ roots—$J_n$ is an oscillating transcendental function!)."
             },
             {
               "term": "Lossless Coaxial Cable & PDE Classification (Elliptic / Parabolic / Hyperbolic)",
               "tag": "PDEs & Lines",
               "meaning": "Applying KVL and KCL to a lossless transmission line or coaxial cable (inductance $L$ and capacitance $C$ per meter, $R = G = 0$) yields the **1D Wave (Telegrapher's) PDE**: **$\\frac{\\partial^2 v}{\\partial x^2} = LC\\frac{\\partial^2 v}{\\partial t^2}$**, a **Hyperbolic** PDE ($B^2 - 4AC > 0$) whose voltage surges travel at speed $v = 1/\\sqrt{LC}$.",
               "application": "Power-system surge analysis (lightning traveling waves on HV lines) and RF coaxial cables use this exact PDE: wave speed $v = 1/\\sqrt{LC}$ predicts reflection arrival times, while surge impedance $Z_0 = \\sqrt{L/C}$ dictates how to terminate a line with zero reflections.",
-              "twist": "Memorize the big-three PDE classification lock: **Laplace ($\\nabla^2 V = 0$) = Elliptic** ($<0$, steady fields); **1D Heat ($u_t = \\alpha^2 u_{xx}$) = Parabolic** ($=0$, diffusion); **1D Wave / Coax ($u_{tt} = c^2 u_{xx}$) = Hyperbolic** ($>0$, traveling waves)."
+              "twist": "Memorize the big-three PDE classification lock: **Laplace ($\\nabla^2 V = 0$) = Elliptic** ($<0$, steady fields); **1D Heat ($u_t = \\alpha^2 u_{xx}$) = Parabolic** ($=0$, diffusion); **1D Wave / Coax ($u_{tt} = c^2 u_{xx}$) = Hyperbolic** ($>0$, traveling waves).",
+              "problem": "Write the PDE for voltage on a lossless coax cable ($L, C$ per meter), state its PDE class, and give its wave speed.",
+              "answer": "**$v_{xx} = LC\\,v_{tt}$**, **Hyperbolic** ($B^2 - 4AC > 0$), wave speed **$v = 1/\\sqrt{LC}$**."
             },
             {
               "term": "Initial Value Problem (IVP) vs. Boundary Value Problem (BVP)",
               "tag": "DE Theory",
               "meaning": "An **Initial Value Problem (IVP)** specifies $y$ and its derivatives ($y(0), y'(0)$) all at **one single starting point** $x_0$—like launching a rocket from a known position and velocity. A **Boundary Value Problem (BVP)** pins values at **two or more separate locations** (like $y(0) = 0$ and $y(L) = 0$ at the two ends of a bridge beam or guitar string).",
               "application": "Switching transients in RLC circuits are **IVPs** (fixed $i(0), v_C(0)$ at switch closure $\\implies$ one unique trajectory), whereas standing-wave cavity resonators and structural column buckling are **BVPs** (only discrete resonant eigenvalues survive!).",
-              "twist": "Standard linear IVPs with smooth coefficients ALWAYS have **exactly one unique solution**, whereas a linear BVP can have **no solution, one unique solution, or infinitely many solutions** (eigenfunctions)!"
+              "twist": "Standard linear IVPs with smooth coefficients ALWAYS have **exactly one unique solution**, whereas a linear BVP can have **no solution, one unique solution, or infinitely many solutions** (eigenfunctions)!",
+              "problem": "How do an **IVP** and a **BVP** differ in where conditions are specified and in whether a unique solution is guaranteed?",
+              "answer": "An **IVP** specifies all conditions at **one starting point** (guaranteed unique solution for smooth linear ODEs); a **BVP** specifies conditions at **two or more locations** and can have zero, one, or infinitely many solutions."
             },
             {
               "term": "Bernoulli Special Cases (n = 0, n = 1) & Euler's Multiplier",
               "tag": "1st-Order ODEs",
               "meaning": "In Bernoulli's equation $y' + P(x)y = Q(x)y^n$, the substitution $v = y^{1-n}$ is needed ONLY when $n \\ne 0, 1$. Why? When **$n = 0$**, $y^0 = 1$ makes it already **1st-order linear**; when **$n = 1$**, $y' + [P(x) - Q(x)]y = 0$ makes it immediately **variable separable** (and linear homogeneous)! Meanwhile, the linear integrating factor $\\mu(x) = e^{\\int P\\,dx}$ is formally called **Euler's multiplier**.",
               "application": "Population saturation (**Logistic Equation** $dP/dt = kP - mP^2$) is literally a Bernoulli equation with $n = 2$! Substituting $v = P^{-1}$ linearizes it in two lines to produce the classic S-shaped epidemic/population curve.",
-              "twist": "Directly asked in Excel DE 1 handouts: 'In $y' + P(x)y = R(x)y^\\alpha$, if $\\alpha = 1$, the equation is **separable** (and linear)!'—don't try dividing by $y^1$ with $v = y^{1-1} = y^0 = 1$!"
+              "twist": "Directly asked in Excel DE 1 handouts: 'In $y' + P(x)y = R(x)y^\\alpha$, if $\\alpha = 1$, the equation is **separable** (and linear)!'—don't try dividing by $y^1$ with $v = y^{1-1} = y^0 = 1$!",
+              "problem": "In Bernoulli's ODE $y' + P(x)y = Q(x)y^n$, what happens when $n = 0$ versus $n = 1$—and what is Euler's multiplier?",
+              "answer": "$n = 0$ is already **1st-order linear**; $n = 1$ is immediately **variable separable**; **Euler's multiplier** is the linear integrating factor $\\mu(x) = e^{\\int P\\,dx}$."
             },
             {
               "term": "Complex Trig Unboundedness ($\\cos z = 2 \\implies \\cos 2z = 7$) & $|e^{jz}|$",
               "tag": "Apr 2025 Board",
               "meaning": "On the real number line, $-1 \\le \\cos x \\le 1$ forever. Once $z = x + jy$ enters the complex plane, $\\cos(jy) = \\cosh y = (e^y + e^{-y})/2$ shoots smoothly to $+\\infty$, so **$\\cos z$ and $\\sin z$ are unbounded**—yet every real trig identity ($\\cos^2 z + \\sin^2 z = 1$, $\\cos 2z = 2\\cos^2 z - 1$) STILL holds identically!",
               "application": "In lossy transmission lines and evanescent waveguide cutoff modes, complex propagation angles $\\gamma = \\alpha + j\\beta$ turn trig functions into real hyperbolic attenuations ($\\cosh\\alpha x, \\sinh\\alpha x$).",
-              "twist": "Both tested on the **April 2025 REE Math Board Exam**: (1) If $\\cos z = 2$, plug straight into $\\cos 2z = 2(2)^2 - 1 = \\mathbf{7}$; (2) For $|e^{jz}|$, plug $z = x + jy \\implies jz = -y + jx$, so $|e^{jz}| = \\mathbf{e^{-y}}$ (the real part $x$ has modulus $|e^{jx}| = 1$!)."
+              "twist": "Both tested on the **April 2025 REE Math Board Exam**: (1) If $\\cos z = 2$, plug straight into $\\cos 2z = 2(2)^2 - 1 = \\mathbf{7}$; (2) For $|e^{jz}|$, plug $z = x + jy \\implies jz = -y + jx$, so $|e^{jz}| = \\mathbf{e^{-y}}$ (the real part $x$ has modulus $|e^{jx}| = 1$!).",
+              "problem": "For complex $z = x + jy$, what is $|e^{jz}|$—and why does the real part $x$ disappear from the magnitude?",
+              "answer": "**$|e^{jz}| = e^{-y}$** because $e^{jz} = e^{-y}e^{jx}$ and $|e^{jx}| = 1$ for every real $x$."
             },
             {
               "term": "Determinant Additivity Trap ($\\det(A+B) \\ne \\det A + \\det B$) & $\\det(kA) = k^n\\det A$",
               "tag": "Matrices",
               "meaning": "Determinants behave nicely under **multiplication** ($\\det(AB) = \\det A \\cdot \\det B$), **transposition** ($\\det(A^T) = \\det A$), and **inversion** ($\\det(A^{-1}) = 1/\\det A$)—but they are **NOT additive**: in general, **$\\det(A + B) \\ne \\det A + \\det B$**! Also, multiplying every entry of an $n \\times n$ matrix by $k$ multiplies its determinant by **$k^n$** (once per row!).",
               "application": "In 3-phase power-system impedance matrices ($3\\times 3$), scaling all impedances by a transformer turns-ratio factor $k$ scales the network determinant by $k^3$, not $k$.",
-              "twist": "Direct Excel Advanced Math 1 question: given $[C] = [A] + [B]$, the ONLY always-valid general statement is **$\\det[C] \\ne \\det[A] + \\det[B]$**! Test with $A = I_2, B = I_2$: $\\det(2I_2) = 4 \\ne 1 + 1 = 2$."
+              "twist": "Direct Excel Advanced Math 1 question: given $[C] = [A] + [B]$, the ONLY always-valid general statement is **$\\det[C] \\ne \\det[A] + \\det[B]$**! Test with $A = I_2, B = I_2$: $\\det(2I_2) = 4 \\ne 1 + 1 = 2$.",
+              "problem": "For $3 \\times 3$ matrices $A$ and $B$, is $\\det(A + B) = \\det A + \\det B$ generally true—and what is $\\det(2A)$?",
+              "answer": "**False** in general ($\\det$ is NOT additive); **$\\det(2A) = 2^3 \\det A = 8\\det A$** (scales by $k^n$, once per row)."
             },
             {
               "term": "Laplace Convolution Theorem & Final Value Theorem Stability Guard",
               "tag": "Laplace & Control",
               "meaning": "Multiplying two Laplace transforms $F(s)G(s)$ does **NOT** transform back to $f(t)g(t)$—it transforms back to the **convolution integral** $(f * g)(t) = \\int_0^t f(\\tau)g(t - \\tau)\\,d\\tau$! Meanwhile, the **Final Value Theorem** says $f(\\infty) = \\lim_{s\\to 0} sF(s)$—letting you read steady-state voltage/current without inverting $F(s)$.",
               "application": "Control engineers compute any linear system's output by multiplying transfer function times input: $Y(s) = H(s)X(s)$ (turning messy time-domain convolution into one multiplication) and check steady-state tracking error instantly via $\\lim_{s\\to 0} s E(s)$.",
-              "twist": "Trap on the Final Value Theorem: it is VALID **ONLY** if all poles of $sF(s)$ lie strictly in the **left half-plane** ($\\text{Re}(s) < 0$)! Applying it to $\\sin t$ ($F(s) = 1/(s^2+1)$, poles at $\\pm j$) gives a fake answer `0` even though $\\sin t$ oscillates forever and has no limit!"
+              "twist": "Trap on the Final Value Theorem: it is VALID **ONLY** if all poles of $sF(s)$ lie strictly in the **left half-plane** ($\\text{Re}(s) < 0$)! Applying it to $\\sin t$ ($F(s) = 1/(s^2+1)$, poles at $\\pm j$) gives a fake answer `0` even though $\\sin t$ oscillates forever and has no limit!",
+              "problem": "Why does applying the Final Value Theorem ($\\lim_{s\\to 0} sF(s) = 0$) to $F(s) = \\frac{1}{s^2 + 1}$ ($\\sin t$) give a bogus answer?",
+              "answer": "Because $sF(s)$ has poles on the imaginary axis ($s = \\pm j$), violating the FVT requirement that **all poles lie strictly in the left half-plane** ($\\text{Re}(s) < 0$)."
             },
             {
               "term": "Contrapositive vs. Converse vs. Inverse (and Vacuous Truth)",
               "tag": "Discrete Logic",
               "meaning": "Given an implication $p \\to q$ ('if $p$, then $q$'): its **Contrapositive** ($\\neg q \\to \\neg p$) is ALWAYS logically identical to $p \\to q$; its **Converse** ($q \\to p$) and **Inverse** ($\\neg p \\to \\neg q$) are equivalent to **each other**, NOT to $p \\to q$! Also, whenever the hypothesis $p$ is False, $p \\to q$ is **vacuously True** regardless of $q$.",
               "application": "In PLC relay-interlock verification and formal software proofs, proving 'if the breaker stayed closed, no fault occurred' ($\\neg q \\to \\neg p$) mathematically proves 'if a fault occurs, the breaker trips' ($p \\to q$).",
-              "twist": "Classic exam trap: negating $p \\to q$ is **NOT** $p \\to \\neg q$! The negation of 'if $p$ then $q$' is **$p \\land \\neg q$** ('$p$ happened AND $q$ failed to happen'—the single row where the promise was broken!)."
+              "twist": "Classic exam trap: negating $p \\to q$ is **NOT** $p \\to \\neg q$! The negation of 'if $p$ then $q$' is **$p \\land \\neg q$** ('$p$ happened AND $q$ failed to happen'—the single row where the promise was broken!).",
+              "problem": "Which form ($q \\to p$, $\\neg p \\to \\neg q$, or $\\neg q \\to \\neg p$) is ALWAYS logically equivalent to $p \\to q$, and what is the truth value of $p \\to q$ whenever $p$ is False?",
+              "answer": "Only the **contrapositive ($\\neg q \\to \\neg p$)** is equivalent to $p \\to q$; whenever $p$ is False, $p \\to q$ is **vacuously True**."
             },
             {
               "term": "Equivalence Relation vs. Partial Order (Antisymmetric ≠ Not Symmetric!)",
               "tag": "Relations",
               "meaning": "An **Equivalence Relation** is Reflexive + **Symmetric** + Transitive (groups equal items into neat buckets). A **Partial Order** is Reflexive + **Antisymmetric** + Transitive (ranks items with $\\le$ or $\\subseteq$). Crucially, **antisymmetric does NOT mean 'not symmetric'**—antisymmetry only bans two-way arrows between **different** elements ($a \\ne b$).",
               "application": "Task scheduling in power-plant maintenance (**PERT/CPM** dependency graphs) forms a **partial order** (if Task A precedes B and B precedes A, they can't be distinct tasks without a deadlock!), while grouping buses on the same voltage level forms an **equivalence relation**.",
-              "twist": "Mind-bender from Excel Discrete Math 03 notes: the pure equality relation $R = \\{(1,1), (2,2), (3,3)\\}$ is **BOTH symmetric AND antisymmetric** at the same time! Meanwhile $\\{(1,2), (2,1), (2,3)\\}$ is **NEITHER** symmetric NOR antisymmetric!"
+              "twist": "Mind-bender from Excel Discrete Math 03 notes: the pure equality relation $R = \\{(1,1), (2,2), (3,3)\\}$ is **BOTH symmetric AND antisymmetric** at the same time! Meanwhile $\\{(1,2), (2,1), (2,3)\\}$ is **NEITHER** symmetric NOR antisymmetric!",
+              "problem": "Can a relation be **both** symmetric AND antisymmetric at the same time? Give a concrete example.",
+              "answer": "**Yes!** Pure equality $R = \\{(1,1), (2,2), (3,3)\\}$ has no off-diagonal pairs, so it satisfies both symmetry and antisymmetry simultaneously."
             },
             {
               "term": "Euler Circuit (Every Edge) vs. Hamiltonian Cycle (Every Vertex) & Handshaking Parity",
               "tag": "Graph Theory",
               "meaning": "An **Euler circuit** traverses every **EDGE** exactly once and returns home—guaranteed to exist in a connected graph **if and only if every vertex has EVEN degree** (an Euler path allows exactly `2` odd-degree endpoints). A **Hamiltonian cycle** visits every **VERTEX** exactly once—and has NO simple degree formula (finding one is NP-complete!).",
               "application": "A line-patrol drone inspecting every **span of wire** needs an **Euler path/circuit** (solved in milliseconds by checking vertex degrees); a repair truck visiting every **substation node** once needs a **Hamiltonian cycle** (Traveling Salesperson Problem).",
-              "twist": "By the **Handshaking Lemma** ($\\sum \\deg(v) = 2E$, always even!), it is mathematically **IMPOSSIBLE** for any graph to have an **odd number of odd-degree vertices** (for instance, a graph with five degree-3 nodes cannot exist: $5 \\times 3 = 15$ is odd!)."
+              "twist": "By the **Handshaking Lemma** ($\\sum \\deg(v) = 2E$, always even!), it is mathematically **IMPOSSIBLE** for any graph to have an **odd number of odd-degree vertices** (for instance, a graph with five degree-3 nodes cannot exist: $5 \\times 3 = 15$ is odd!).",
+              "problem": "Can a simple graph have five vertices all of degree $3$, and what vertex-degree rule guarantees an **Euler circuit**?",
+              "answer": "**No**—sum of degrees would be $5(3) = 15$ (odd!), violating $\\sum\\deg(v) = 2E$. A connected graph has an **Euler circuit** iff **every vertex has even degree**."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

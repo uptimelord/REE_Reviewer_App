@@ -1,12 +1,12 @@
 {
   "id": "tg_board_2024_ee_esas",
-  "title": "2024 & 2019–2022 REE Past Board Exams (Verified)",
-  "shortTitle": "2024 & 2019–22 Past Boards",
+  "title": "2024 & 2019–2022 REE Board Practice (Examinee Recollections)",
+  "shortTitle": "2024 & 2019–22 Board Practice",
   "subject": "Cross-Subject Past Boards",
   "codes": {},
   "weekTag": "Past Boards 2024 & 2019–22",
   "recommendedMinutes": 110,
-  "description": "90 Python-verified, deduplicated REE Past Board Exam items reconstructed from APRIL-2024-ESAS.pdf (28 items, visually transcribed from all 11 typeset pages), EE-AUGUST-2024.pdf (42 items), and April 2022 ESAS & EE Past Boards (20 items), routed to their true REE subjects with all source typos and unit errata caught.",
+  "description": "90 Python-verified practice items reconstructed from examinee recollections and community review compilations (not an official PRC examination paper), covering April 2024 ESAS (28 items), August 2024 EE (42 items), and 2019–2022 ESAS & EE recalls (20 items), routed to their true REE subjects with source typos and unit errata corrected.",
   "questions": [
     {
       "id": "tg24-001",
@@ -1121,15 +1121,15 @@
       "sourceTag": "EE-AUGUST-2024.pdf — Page 7 (Q30)",
       "prompt": "A copper wire has a resistance of $25\\ \\Omega$ at $10^\\circ\\text{C}$, where its temperature coefficient of resistance is $\\alpha_{10} = 0.00405\\ ^\\circ\\text{C}^{-1}$. What is the **maximum operating temperature** if its resistance is allowed to increase by at most $20\\%$?",
       "choices": [
-        "$58.80^\\circ\\text{C}$",
-        "$59.38^\\circ\\text{C}$",
+        "$60.13^\\circ\\text{C}$",
         "$59.24^\\circ\\text{C}$",
-        "$60.13^\\circ\\text{C}$"
+        "$58.80^\\circ\\text{C}$",
+        "$59.38^\\circ\\text{C}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "A $20\\%$ increase means $R_2 / R_1 = 1.20$. Using $R_2 = R_1\\left[1 + \\alpha_1(T_2 - T_1)\\right]$: $$1.20 = 1 + 0.00405(T_2 - 10) \\implies T_2 - 10 = \\frac{0.20}{0.00405} = 49.38^\\circ\\text{C}$$ Add the starting temperature $T_1 = 10^\\circ\\text{C}$: $$T_2 = 10 + 49.38 = 59.38^\\circ\\text{C}$$",
       "calculatorTip": "Press `10 + 0.20 / 0.00405 = 59.38 C`—notice the initial $25\\ \\Omega$ value cancels out completely!",
-      "trap": "Using the inferred-zero-resistance approximation $T_0 = 234.5^\\circ\\text{C}$ instead of the given $\\alpha_{10} = 0.00405$ shifts the answer to $58.9^\\circ\\text{C}$ (near Choice A)—always use the explicitly given $\\alpha$!",
+      "trap": "Using the inferred-zero-resistance approximation $T_0 = 234.5^\\circ\\text{C}$ instead of the given $\\alpha_{10} = 0.00405$ shifts the answer to $58.9^\\circ\\text{C}$ (near Choice C)—always use the explicitly given $\\alpha$!",
       "path": [
         "EE Professional Subjects",
         "Past Board Exams (2024–2026)",
@@ -1604,7 +1604,7 @@
         "study of residential wiring systems only",
         "design of structural ceilings only",
         "calculation of feeder conductor sizes only",
-        "study of **photometry** and its practical lighting applications"
+        "study of photometry and its practical lighting applications"
       ],
       "answerIndex": 3,
       "solution": "**Illumination engineering** is rooted in **photometry**—the science of measuring visible light as perceived by the human eye (luminous flux in lumens, luminous intensity in candelas, illuminance in lux, and luminance)—and applying those principles to lighting design.",
@@ -1650,11 +1650,11 @@
       "prompt": "Which of the following does **NOT** belong to the **technical performance standards** of a distribution utility under the Philippine Distribution Code?",
       "choices": [
         "Plant efficiency",
-        "Collection efficiency",
+        "Load distribution (voltage/power quality)",
         "Reliability",
-        "Load distribution (voltage/power quality)"
+        "Collection efficiency"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "**Collection efficiency** (percentage of billed customer revenue successfully collected) is a **financial/commercial** metric, NOT an electrical **technical performance standard** (unlike reliability indices SAIFI/SAIDI, power quality, and system efficiency).",
       "calculatorTip": "Spot the money metric: **Collection efficiency = financial/billing**, NOT technical engineering!",
       "trap": "Note: the raw PDF mistakenly wrote 'Philippine Electrical Code' instead of 'Philippine Distribution Code'—either way, **Collection efficiency** is purely financial, not technical!",
@@ -1697,12 +1697,12 @@
       "sourceTag": "ESAS_2019_2022_Past_board_exam_questions_in_Engineering_Sciences.pdf — April 2022 (Q10)",
       "prompt": "The parabola defined by the equation $9y^2 + 36x = 0$ opens in which direction?",
       "choices": [
-        "Upward",
-        "To the left",
+        "To the right",
         "Downward",
-        "To the right"
+        "To the left",
+        "Upward"
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "solution": "Solve for $y^2$ to put the parabola in standard vertex form $y^2 = 4px$: $$9y^2 = -36x \\implies y^2 = -4x$$ Because $y$ is squared, the parabola opens **horizontally**; and because $4p = -4 < 0$ (meaning $x = -\\frac{y^2}{4} \\le 0$ for all real $y$), it opens **to the left**.",
       "calculatorTip": "Quick sign test: plug $y = 2 \\implies x = -1$ (negative $x$-side), so the curve opens **to the left**!",
       "trap": "Seeing $+36x$ on the left side tricks students into picking 'To the right'—always isolate $y^2$ on one side first ($y^2 = -4x$)!",

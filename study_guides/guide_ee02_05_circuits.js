@@ -4,11 +4,11 @@ window.REE_STUDY_GUIDES.push({
   "subject": "EE Professional Subjects",
   "code": "EE 02–05",
   "title": "DC & AC Circuits, Transients & Polyphase",
-  "subtitle": "DC wire laws, Kirchhoff, Wye–Delta, network theorems, AC phasors, power factor correction, RL/RC/RLC transients, resonance, and 3-phase systems—taught from zero.",
+  "subtitle": "DC wire laws, Kirchhoff, Wye–Delta, network theorems, AC phasors, power factor correction, RL/RC/RLC transients, resonance, and 3-phase systems.",
   "examTag": "EE Professional Reference",
   "readMinutes": 35,
   "practiceHash": "#/EE%20Professional%20Subjects/DC%20%26%20AC%20Circuits%2C%20Transients%20%26%20Polyphase",
-  "intro": "Circuit analysis is the backbone of the entire REE board exam—almost every machine, transformer, and power-system question boils down to a DC or AC circuit. This guide teaches EE 02 through EE 05 from scratch in plain everyday words, giving every equation its own compact card with symbol meanings, step-by-step solving rules, common board twists, and Python-verified worked examples.",
+  "intro": "Circuit analysis underpins electrical machines, transformers, and power systems. Each page opens with a focused problem—including one-condition changes in transients, resonance, and 3-phase systems—followed by the governing formula, steps, and common mistakes.",
   "sections": [
     {
       "id": "circuits-dc-fundamentals",
@@ -51,7 +51,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Series vs. parallel bulbs:** In parallel (same $V$), lower $R$ glows brighter ($P = V^2/R$). In series (same $I$), higher $R$ glows brighter ($P = I^2R$)."
               ],
               "example": "A heater with $R = 5\\,\\Omega$ carries $I = 12\\text{ A}$: voltage is $V = 12 \\times 5 = 60\\text{ V}$, and heat power is $P = 12^2 \\times 5 = 720\\text{ W}$ (or $60 \\times 12 = 720\\text{ W}$).",
-              "trap": "Never use a resistor's cold resistance when a problem asks for the hot operating power of an incandescent filament—compute $R_{\\text{hot}} = V_{\\text{rated}}^2 / P_{\\text{rated}}$."
+              "trap": "Never use a resistor's cold resistance when a problem asks for the hot operating power of an incandescent filament—compute $R_{\\text{hot}} = V_{\\text{rated}}^2 / P_{\\text{rated}}$.",
+              "problem": "A $5\\,\\Omega$ heater carries $12\\text{ A}$ DC. Find its voltage drop and power dissipated—and state which of two incandescent bulbs (`100 W, 220 V` vs. `40 W, 220 V`) glows brighter when wired in **series** across $220\\text{ V}$.",
+              "answer": "$V = 60\\text{ V}$, $P = 720\\text{ W}$; in **series**, the **`40 W` bulb** glows brighter (higher hot resistance takes larger $I^2R$ share).",
+              "walkthrough": "$V = IR = 12(5) = 60\\text{ V}$ and $P = I^2R = 144(5) = 720\\text{ W}$. Hot resistance scales as $R = V^2/P$, so the `40 W` bulb has $2.5\\times$ higher resistance than the `100 W` bulb; in series both carry the same current, so $P = I^2R$ is larger on the `40 W` bulb."
             },
             {
               "label": "Wire Resistance, Circular Mils & Stretching",
@@ -84,7 +87,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Comparing two metals:** For equal resistance and length, $A_2/A_1 = \\rho_2/\\rho_1$."
               ],
               "example": "A $500\\text{ ft}$ copper wire ($\\rho = 10.4\\,\\Omega\\cdot\\text{CM/ft}$) of diameter $0.10\\text{ in} = 100\\text{ mils}$ has $A = 100^2 = 10{,}000\\text{ CM}$, so $R = 10.4(500)/10{,}000 = 0.52\\,\\Omega$. If a $2\\,\\Omega$ wire is drawn to $3\\times$ its length, $R_2 = 2(3^2) = 18\\,\\Omega$.",
-              "trap": "Stretching a wire to $3\\times$ its length ALSO thins its area to $1/3$, so resistance grows by $3^2 = 9\\times$—NOT $3\\times$!"
+              "trap": "Stretching a wire to $3\\times$ its length ALSO thins its area to $1/3$, so resistance grows by $3^2 = 9\\times$—NOT $3\\times$!",
+              "problem": "A $500\\text{ ft}$ copper wire ($\\rho = 10.4\\,\\Omega\\cdot\\text{CM/ft}$) has diameter $0.10\\text{ in}$. Find its resistance—and if a separate $2.0\\,\\Omega$ copper wire is drawn through a die to **$3\\times$ its original length** (constant metal volume), find its new resistance.",
+              "answer": "$0.52\\,\\Omega$ for the $500\\text{ ft}$ wire; **$18.0\\,\\Omega$** for the drawn wire.",
+              "walkthrough": "Convert $0.10\\text{ in} = 100\\text{ mils}$, so $A = 100^2 = 10{,}000\\text{ CM}$ and $R = 10.4(500)/10{,}000 = 0.52\\,\\Omega$. Drawing to $3\\times$ length thins area to $1/3$, so $R_2 = R_1(3)^2 = 2.0(9) = 18.0\\,\\Omega$."
             },
             {
               "label": "Resistance vs. Temperature (Inferred Zero $T_0$)",
@@ -113,7 +119,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Carbon & semiconductors:** Have **negative** $\\alpha$—their resistance drops as temperature rises."
               ],
               "example": "A copper coil ($T_0 = 234.5^\\circ\\text{C}$) measures $40\\,\\Omega$ at $20^\\circ\\text{C}$. At $75^\\circ\\text{C}$: $R_2 = 40 \\times \\frac{234.5 + 75}{234.5 + 20} = 40 \\times \\frac{309.5}{254.5} \\approx 48.64\\,\\Omega$.",
-              "trap": "Never plug $\\alpha_{20}$ (measured at $20^\\circ\\text{C}$) directly into $R_2 = R_1[1 + \\alpha(T_2 - T_1)]$ when $T_1 = 50^\\circ\\text{C}$! Convert via $T_0$ first."
+              "trap": "Never plug $\\alpha_{20}$ (measured at $20^\\circ\\text{C}$) directly into $R_2 = R_1[1 + \\alpha(T_2 - T_1)]$ when $T_1 = 50^\\circ\\text{C}$! Convert via $T_0$ first.",
+              "problem": "An annealed copper coil ($T_0 = 234.5^\\circ\\text{C}$) measures $40.0\\,\\Omega$ at $20^\\circ\\text{C}$. Calculate its resistance when operating hot at $75^\\circ\\text{C}$.",
+              "answer": "**$48.64\\,\\Omega$**.",
+              "walkthrough": "Use the inferred-zero ratio directly: $R_2 = R_1 (T_0 + T_2)/(T_0 + T_1) = 40 \\times (234.5 + 75)/(234.5 + 20) = 40(309.5/254.5) \\approx 48.64\\,\\Omega$."
             }
           ]
         },
@@ -149,7 +158,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Terminal voltage of a battery/source:** $V_t = E - I r_{\\text{int}}$ when discharging, or $V_t = E + I r_{\\text{int}}$ when charging."
               ],
               "example": "Across $4\\,\\Omega$ and $6\\,\\Omega$ in series with $24\\text{ V}$: $V_{6\\Omega} = 24 \\times \\frac{6}{4+6} = 14.4\\text{ V}$. With $10\\text{ A}$ entering $4\\,\\Omega \\parallel 6\\,\\Omega$: $I_{4\\Omega} = 10 \\times \\frac{6}{4+6} = 6.0\\text{ A}$.",
-              "trap": "In a 2-branch current divider, the **smaller** resistor takes the **larger** current—always put the **opposite** resistor in the numerator!"
+              "trap": "In a 2-branch current divider, the **smaller** resistor takes the **larger** current—always put the **opposite** resistor in the numerator!",
+              "problem": "A $4\\,\\Omega$ resistor and a $6\\,\\Omega$ resistor are connected (a) in series across $24\\text{ V}$, and (b) in parallel sharing $10\\text{ A}$ total. Find the voltage across the $6\\,\\Omega$ resistor in (a) and the current through the $4\\,\\Omega$ resistor in (b).",
+              "answer": "(a) $V_{6\\Omega} = 14.4\\text{ V}$; (b) $I_{4\\Omega} = 6.0\\text{ A}$.",
+              "walkthrough": "Voltage divider uses the same resistor on top: $V_{6\\Omega} = 24 \\times 6/(4+6) = 14.4\\text{ V}$. Two-branch current divider uses the **opposite** resistor on top: $I_{4\\Omega} = 10 \\times 6/(4+6) = 6.0\\text{ A}$."
             },
             {
               "label": "Delta-to-Wye ($\\Delta \\to Y$) Conversion",
@@ -178,7 +190,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Equal resistors:** Converting three equal $R_\\Delta$ resistors to Wye simply divides by 3 ($R_Y = R_\\Delta / 3$)."
               ],
               "example": "A Delta has $R_a = 30\\,\\Omega$, $R_b = 10\\,\\Omega$, $R_c = 20\\,\\Omega$ (sum $= 60\\,\\Omega$). The three Wye legs are $R_1 = (10 \\times 20)/60 = 3.33\\,\\Omega$, $R_2 = (20 \\times 30)/60 = 10\\,\\Omega$, and $R_3 = (30 \\times 10)/60 = 5\\,\\Omega$.",
-              "trap": "$\\Delta \\leftrightarrow Y$ applies strictly to a **3-terminal** network—never drop a 4th wire attached to the center!"
+              "trap": "$\\Delta \\leftrightarrow Y$ applies strictly to a **3-terminal** network—never drop a 4th wire attached to the center!",
+              "problem": "Convert a Delta resistor network with sides $R_a = 30\\,\\Omega$, $R_b = 10\\,\\Omega$, and $R_c = 20\\,\\Omega$ into its equivalent Wye legs $R_1, R_2, R_3$.",
+              "answer": "$R_1 = 3.33\\,\\Omega$, $R_2 = 10.0\\,\\Omega$, $R_3 = 5.0\\,\\Omega$.",
+              "walkthrough": "Sum of Delta sides is $30 + 10 + 20 = 60\\,\\Omega$. Each Wye leg equals the product of its two adjacent Delta sides divided by $60$: $R_1 = 10(20)/60 = 3.33\\,\\Omega$, $R_2 = 20(30)/60 = 10\\,\\Omega$, $R_3 = 30(10)/60 = 5\\,\\Omega$."
             },
             {
               "label": "Wye-to-Delta ($Y \\to \\Delta$) Conversion",
@@ -207,7 +222,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Inductors $\\Delta \\leftrightarrow Y$:** Inductors behave just like resistors ($L_Y = L_\\Delta / 3$ and $L_\\Delta = 3 L_Y$)."
               ],
               "example": "Wye legs $R_1 = 2\\,\\Omega$, $R_2 = 4\\,\\Omega$, $R_3 = 8\\,\\Omega$ give common numerator $N = 2(4) + 4(8) + 8(2) = 56$. Opposite Delta sides are $R_a = 56/2 = 28\\,\\Omega$, $R_b = 56/4 = 14\\,\\Omega$, and $R_c = 56/8 = 7\\,\\Omega$.",
-              "trap": "Do NOT mix up capacitor and resistor ratios: for equal capacitors, **$C_\\Delta = C_Y / 3$** (opposite of resistors!)."
+              "trap": "Do NOT mix up capacitor and resistor ratios: for equal capacitors, **$C_\\Delta = C_Y / 3$** (opposite of resistors!).",
+              "problem": "Convert a Wye resistor network with legs $R_1 = 2\\,\\Omega$, $R_2 = 4\\,\\Omega$, $R_3 = 8\\,\\Omega$ into its equivalent Delta sides—and state how equal **capacitors** scale between Wye and Delta.",
+              "answer": "$R_a = 28\\,\\Omega$, $R_b = 14\\,\\Omega$, $R_c = 7\\,\\Omega$; for equal capacitors, $C_\\Delta = C_Y / 3$ (inverted compared to resistors).",
+              "walkthrough": "Common numerator $N = 2(4) + 4(8) + 8(2) = 56$. Divide $N$ by each opposite Wye leg: $56/2 = 28\\,\\Omega$, $56/4 = 14\\,\\Omega$, $56/8 = 7\\,\\Omega$. Because $X_C \\propto 1/C$, equal capacitors satisfy $C_Y = 3 C_\\Delta$."
             }
           ]
         }
@@ -250,7 +268,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Millman's Theorem shortcut:** For parallel voltage sources ($V_i$ in series with $R_i$) feeding one node, $V_{\\text{node}} = \\frac{\\sum (V_i / R_i)}{\\sum (1 / R_i)}$!"
               ],
               "example": "Node $V$ connects to $24\\text{ V}$ via $4\\,\\Omega$, to ground via $6\\,\\Omega$, and to $12\\text{ V}$ via $12\\,\\Omega$. KCL: $\\frac{V-24}{4} + \\frac{V}{6} + \\frac{V-12}{12} = 0$. Multiply by $12$: $3(V-24) + 2V + (V-12) = 0 \\implies 6V = 84 \\implies V = 14\\text{ V}$.",
-              "trap": "Always measure every branch current consistently (e.g., all leaving node $k$: $(V_k - V_j)/R$) so signs never flip mid-equation."
+              "trap": "Always measure every branch current consistently (e.g., all leaving node $k$: $(V_k - V_j)/R$) so signs never flip mid-equation.",
+              "problem": "A single node $V$ connects to $24\\text{ V}$ through $4\\,\\Omega$, to ground through $6\\,\\Omega$, and to $12\\text{ V}$ through $12\\,\\Omega$. Use Nodal Analysis (or Millman's Theorem) to find node voltage $V$.",
+              "answer": "**$14.0\\text{ V}$**.",
+              "walkthrough": "Write KCL leaving node $V$: $(V - 24)/4 + V/6 + (V - 12)/12 = 0$. Multiply through by $12$: $3(V - 24) + 2V + (V - 12) = 0 \\implies 6V = 84 \\implies V = 14.0\\text{ V}$."
             },
             {
               "label": "Mesh Analysis (KVL Around Window Loops)",
@@ -283,7 +304,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Planar requirement:** Mesh analysis works ONLY on flat (planar) circuits that can be drawn without crossing wires."
               ],
               "example": "Two clockwise meshes share a $2\\,\\Omega$ resistor. Mesh 1 has $4\\,\\Omega$ + $2\\,\\Omega$ with a $16\\text{ V}$ source; Mesh 2 has $4\\,\\Omega$ + $2\\,\\Omega$ with no source. Equations: $6 I_1 - 2 I_2 = 16$ and $-2 I_1 + 6 I_2 = 0 \\implies I_1 = 3\\text{ A}$, $I_2 = 1\\text{ A}$ (shared branch carries $3 - 1 = 2\\text{ A}$).",
-              "trap": "If you draw one loop clockwise and another counterclockwise, the shared resistor term switches sign—stick to **all clockwise**!"
+              "trap": "If you draw one loop clockwise and another counterclockwise, the shared resistor term switches sign—stick to **all clockwise**!",
+              "problem": "Two clockwise loops share a $2\\,\\Omega$ branch. Loop 1 contains a $16\\text{ V}$ source, $4\\,\\Omega$, and the shared $2\\,\\Omega$; Loop 2 contains $4\\,\\Omega$ and the shared $2\\,\\Omega$ with no source. Find mesh currents $I_1, I_2$ and the current in the shared $2\\,\\Omega$ branch.",
+              "answer": "$I_1 = 3.0\\text{ A}$, $I_2 = 1.0\\text{ A}$; shared branch current $= 2.0\\text{ A}$.",
+              "walkthrough": "Mesh 1: $6I_1 - 2I_2 = 16$. Mesh 2: $-2I_1 + 6I_2 = 0 \\implies I_1 = 3I_2$. Substitute into Mesh 1: $18I_2 - 2I_2 = 16 \\implies I_2 = 1\\text{ A}$, $I_1 = 3\\text{ A}$, and shared branch current is $I_1 - I_2 = 2\\text{ A}$."
             },
             {
               "label": "Thevenin Equivalent Circuit ($V_{\\text{th}}$ & $R_{\\text{th}}$)",
@@ -312,7 +336,10 @@ window.REE_STUDY_GUIDES.push({
                 "**AC circuits:** Works identically using phasor voltage $\\mathbf{V}_{\\text{th}}$ and complex impedance $\\mathbf{Z}_{\\text{th}}$."
               ],
               "example": "A $30\\text{ V}$ battery feeds a $3\\,\\Omega$ series resistor and $6\\,\\Omega$ shunt resistor across $a$–$b$. Open-circuit $V_{\\text{th}} = 30 \\times \\frac{6}{3+6} = 20\\text{ V}$. Shorting the battery gives $R_{\\text{th}} = 3 \\parallel 6 = 2\\,\\Omega$. Adding an $8\\,\\Omega$ load yields $I_L = 20 / (2 + 8) = 2\\text{ A}$.",
-              "trap": "Kill independent **voltage** sources by **shorting** (0 V wire), and independent **current** sources by **opening** (0 A gap)—never swap them!"
+              "trap": "Kill independent **voltage** sources by **shorting** (0 V wire), and independent **current** sources by **opening** (0 A gap)—never swap them!",
+              "problem": "A $30\\text{ V}$ source feeds a $3\\,\\Omega$ series resistor and a $6\\,\\Omega$ shunt resistor across terminals $a$–$b$. Find the Thevenin equivalent ($V_{\\text{th}}, R_{\\text{th}}$) and the current through an $8\\,\\Omega$ load connected across $a$–$b$.",
+              "answer": "$V_{\\text{th}} = 20.0\\text{ V}$, $R_{\\text{th}} = 2.0\\,\\Omega$; $I_L = 2.0\\text{ A}$.",
+              "walkthrough": "Open-circuit voltage across the $6\\,\\Omega$ resistor is $V_{\\text{th}} = 30 \\times 6/(3+6) = 20\\text{ V}$. Shorting the $30\\text{ V}$ source puts $3\\,\\Omega \\parallel 6\\,\\Omega = 2\\,\\Omega = R_{\\text{th}}$. With $R_L = 8\\,\\Omega$, $I_L = 20/(2+8) = 2.0\\text{ A}$."
             },
             {
               "label": "Norton Equivalent & Source Transformation",
@@ -341,7 +368,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Two-load battery trick:** Given $(V_1, I_1)$ and $(V_2, I_2)$ at two loads, internal resistance is $r = (V_1 - V_2) / (I_2 - I_1)$."
               ],
               "example": "From the Thevenin circuit above ($V_{\\text{th}} = 20\\text{ V}$, $R_{\\text{th}} = 2\\,\\Omega$), its Norton equivalent is $I_N = 20 / 2 = 10\\text{ A}$ in parallel with $R_N = 2\\,\\Omega$.",
-              "trap": "Source transformation keeps the **external** terminal behavior identical, NOT the power dissipated inside the source resistor itself!"
+              "trap": "Source transformation keeps the **external** terminal behavior identical, NOT the power dissipated inside the source resistor itself!",
+              "problem": "Convert a Thevenin source of $V_{\\text{th}} = 20\\text{ V}$ in series with $R_{\\text{th}} = 2\\,\\Omega$ into its Norton equivalent, and state whether internal power dissipation inside the $2\\,\\Omega$ resistor stays identical.",
+              "answer": "$I_N = 10.0\\text{ A}$ in parallel with $R_N = 2.0\\,\\Omega$; **no**—only external terminal $V$–$I$ behavior is equivalent.",
+              "walkthrough": "$I_N = V_{\\text{th}}/R_{\\text{th}} = 20/2 = 10\\text{ A}$ placed in parallel with $R_N = 2\\,\\Omega$. At open circuit, the Thevenin resistor dissipates $0\\text{ W}$ while the Norton resistor dissipates $10^2(2) = 200\\text{ W}$."
             },
             {
               "label": "Maximum Power Transfer (DC & AC Conjugate Match)",
@@ -370,7 +400,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Efficiency at max power:** Always exactly **$50\\%$** (half the power heats $R_{\\text{th}}$, half reaches $R_L$)."
               ],
               "example": "With $V_{\\text{th}} = 20\\text{ V}$ and $R_{\\text{th}} = 2\\,\\Omega$, max load power occurs at $R_L = 2\\,\\Omega$, giving $P_{\\max} = 20^2 / (4 \\times 2) = 50\\text{ W}$ (at $50\\%$ efficiency).",
-              "trap": "In AC, if the load is fixed to be purely resistive ($R_L$ only, no capacitor/inductor to cancel $X_{\\text{th}}$), pick $R_L = |\\mathbf{Z}_{\\text{th}}|$, NOT $R_L = R_{\\text{th}}$!"
+              "trap": "In AC, if the load is fixed to be purely resistive ($R_L$ only, no capacitor/inductor to cancel $X_{\\text{th}}$), pick $R_L = |\\mathbf{Z}_{\\text{th}}|$, NOT $R_L = R_{\\text{th}}$!",
+              "problem": "A DC source has $V_{\\text{th}} = 20\\text{ V}$ and $R_{\\text{th}} = 2\\,\\Omega$. Find the load resistance $R_L$ for maximum load power, $P_{\\max}$, and efficiency—then state the optimal resistive-only load $R_L$ if an AC source has $\\mathbf{Z}_{\\text{th}} = 3 + j4\\,\\Omega$.",
+              "answer": "DC: $R_L = 2\\,\\Omega$, $P_{\\max} = 50\\text{ W}$, $\\eta = 50\\%$. AC resistive-only load: $R_L = |\\mathbf{Z}_{\\text{th}}| = \\mathbf{5\\,\\Omega}$.",
+              "walkthrough": "For DC, match $R_L = R_{\\text{th}} = 2\\,\\Omega$, giving $P_{\\max} = 20^2/(4 \\times 2) = 50\\text{ W}$ at $50\\%$ efficiency. In AC when only a pure resistor can be adjusted ($X_L = 0$), maximum power occurs at $R_L = \\sqrt{R_{\\text{th}}^2 + X_{\\text{th}}^2} = \\sqrt{3^2 + 4^2} = 5\\,\\Omega$."
             }
           ]
         }
@@ -383,7 +416,7 @@ window.REE_STUDY_GUIDES.push({
       "blocks": [
         {
           "type": "table",
-          "caption": "Board-Exam Cheat Sheet: RMS, Average, Form Factor & Crest Factor",
+          "caption": "RMS, Average, Form Factor & Crest Factor of Standard Waveforms",
           "headers": [
             "Waveform (Peak $V_m$)",
             "RMS Value",
@@ -442,7 +475,10 @@ window.REE_STUDY_GUIDES.push({
               "also called peak factor: $V_m / V_{\\text{rms}}$ ($1.414$ for sine, $1.00$ for square wave)"
             ]
           ],
-          "note": "Square wave is the ONLY symmetrical waveform whose RMS value, average value, and peak value are all equal (Form Factor = Crest Factor = 1.00)."
+          "note": "Square wave is the ONLY symmetrical waveform whose RMS value, average value, and peak value are all equal (Form Factor = Crest Factor = 1.00).",
+          "problem": "Compare a pure sine wave, a half-wave rectified sine wave, and a symmetrical square wave (all peak $V_m$). Which has Form Factor $= 1.11$, which has Form Factor $= 1.57$, and which has Form Factor $=$ Crest Factor $= 1.00$?",
+          "answer": "Pure sine: $\\text{FF} = 1.11$ ($\\text{CF} = 1.414$); Half-wave rectified sine: $\\text{FF} = 1.57$ ($\\text{CF} = 2.00$); Symmetrical square wave: $\\text{FF} = \\text{CF} = 1.00$.",
+          "walkthrough": "Form Factor $= V_{\\text{rms}}/V_{\\text{avg}}$ and Crest Factor $= V_m/V_{\\text{rms}}$. For a square wave of amplitude $\\pm V_m$, peak, RMS, and rectified average all equal $V_m$, giving $1.00$ for both ratios."
         },
         {
           "type": "concept",
@@ -480,7 +516,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Evaluating $v(t)$ at a given $t$:** Convert $\\omega t$ (radians!) to degrees ($\\times 180/\\pi$) before adding $\\phi$ in degrees, OR convert $\\phi$ to radians."
               ],
               "example": "For $v(t) = 170 \\sin(377t + 30^\\circ)$: peak $V_m = 170\\text{ V}$, frequency $f = 377/(2\\pi) \\approx 60\\text{ Hz}$, and period $T = 1/60 \\approx 16.67\\text{ ms}$.",
-              "trap": "NEVER add radians ($377t$) directly to degrees ($30^\\circ$) inside a calculator—convert both to the exact same angle unit!"
+              "trap": "NEVER add radians ($377t$) directly to degrees ($30^\\circ$) inside a calculator—convert both to the exact same angle unit!",
+              "problem": "Given $v(t) = 170\\sin(377t + 30^\\circ)\\text{ V}$, identify peak voltage $V_m$, frequency $f$, and period $T$.",
+              "answer": "$V_m = 170\\text{ V}$, $f \\approx 60.0\\text{ Hz}$, $T \\approx 16.67\\text{ ms}$.",
+              "walkthrough": "Read $V_m = 170\\text{ V}$ and $\\omega = 377\\text{ rad/s}$ directly from the equation. Then $f = 377/(2\\pi) \\approx 60.0\\text{ Hz}$ and $T = 1/60 \\approx 16.67\\text{ ms}$."
             },
             {
               "label": "Sine-Wave RMS, Average & Form Factor",
@@ -509,7 +548,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Why RMS matters:** An AC current of $10\\text{ A}_{\\text{rms}}$ produces the exact same heat in a resistor as $10\\text{ A}$ of steady DC."
               ],
               "example": "A sine wave with peak $V_m = 170\\text{ V}$ has $V_{\\text{rms}} = 170/\\sqrt{2} \\approx 120.2\\text{ V}$, $V_{\\text{avg}} = 2(170)/\\pi \\approx 108.2\\text{ V}$, and Form Factor $120.2 / 108.2 = 1.11$.",
-              "trap": "The average of a pure sine wave over one **full** cycle is **zero** (positive and negative halves cancel)—$2V_m/\\pi$ is always the **half-cycle** average."
+              "trap": "The average of a pure sine wave over one **full** cycle is **zero** (positive and negative halves cancel)—$2V_m/\\pi$ is always the **half-cycle** average.",
+              "problem": "A pure sine wave has peak voltage $V_m = 170\\text{ V}$. Calculate its RMS voltage, half-cycle average voltage, and full-cycle average voltage.",
+              "answer": "$V_{\\text{rms}} \\approx 120.2\\text{ V}$, half-cycle $V_{\\text{avg}} \\approx 108.2\\text{ V}$, full-cycle average $= \\mathbf{0\\text{ V}}$.",
+              "walkthrough": "$V_{\\text{rms}} = 170/\\sqrt{2} \\approx 120.2\\text{ V}$; half-cycle $V_{\\text{avg}} = 2(170)/\\pi \\approx 108.2\\text{ V}$ (ratio $120.2/108.2 = 1.11$). Over a full cycle, positive and negative lobes cancel to zero."
             },
             {
               "label": "Reactance ($X_L, X_C$) & Complex Impedance ($\\mathbf{Z}$)",
@@ -538,7 +580,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Series AC voltage drops:** Never add magnitudes plainly! $V_T = \\sqrt{V_R^2 + (V_L - V_C)^2}$."
               ],
               "example": "At $60\\text{ Hz}$, a series circuit has $R = 10\\,\\Omega$, $L = 50\\text{ mH}$, $C = 200\\,\\mu\\text{F}$: $X_L = 2\\pi(60)(0.05) = 18.85\\,\\Omega$, $X_C = 1/(2\\pi(60)(200\\times 10^{-6})) = 13.26\\,\\Omega$. Thus $\\mathbf{Z} = 10 + j5.59\\,\\Omega = 11.45\\angle 29.2^\\circ\\,\\Omega$.",
-              "trap": "Always subtract $X_C$ from $X_L$ (opposite signs!)—never add $X_L + X_C$ together!"
+              "trap": "Always subtract $X_C$ from $X_L$ (opposite signs!)—never add $X_L + X_C$ together!",
+              "problem": "At $60\\text{ Hz}$, a series branch has $R = 10\\,\\Omega$, $L = 50\\text{ mH}$, and $C = 200\\,\\mu\\text{F}$. Compute $X_L$, $X_C$, and total impedance $\\mathbf{Z}$ in polar form.",
+              "answer": "$X_L = 18.85\\,\\Omega$, $X_C = 13.26\\,\\Omega$; $\\mathbf{Z} = 10 + j5.59\\,\\Omega = 11.45\\angle 29.2^\\circ\\,\\Omega$ (inductive).",
+              "walkthrough": "$X_L = 2\\pi(60)(0.05) = 18.85\\,\\Omega$; $X_C = 1/(2\\pi(60)(200\\times 10^{-6})) = 13.26\\,\\Omega$. Net reactance is $X_L - X_C = +5.59\\,\\Omega$, so $|\\mathbf{Z}| = \\sqrt{10^2 + 5.59^2} = 11.45\\,\\Omega$ at $\\tan^{-1}(5.59/10) = 29.2^\\circ$."
             },
             {
               "label": "Admittance ($\\mathbf{Y}$), Conductance ($G$) & Susceptance ($B$)",
@@ -567,7 +612,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Going from $\\mathbf{Y}$ back to series $\\mathbf{Z}$:** $R = G / (G^2 + B^2)$ and $X = -B / (G^2 + B^2)$."
               ],
               "example": "Given $\\mathbf{Z} = 6 + j8\\,\\Omega$ ($R^2 + X^2 = 100$): $G = 6/100 = 0.06\\text{ S}$ and $B = -8/100 = -0.08\\text{ S}$, so $\\mathbf{Y} = 0.06 - j0.08\\text{ S}$ (inductive!).",
-              "trap": "Huge board trap: for $\\mathbf{Z} = R + jX$, conductance $G$ is $R/(R^2 + X^2)$—NEVER $1/R$!"
+              "trap": "Huge board trap: for $\\mathbf{Z} = R + jX$, conductance $G$ is $R/(R^2 + X^2)$—NEVER $1/R$!",
+              "problem": "Convert the series inductive impedance $\\mathbf{Z} = 6 + j8\\,\\Omega$ into its equivalent admittance $\\mathbf{Y} = G + jB$, and explain why $G \\neq 1/6\\text{ S}$.",
+              "answer": "$\\mathbf{Y} = 0.06 - j0.08\\text{ S}$ ($G = 0.06\\text{ S}$, $B = -0.08\\text{ S}$).",
+              "walkthrough": "Rationalizing $1/(6+j8) = (6 - j8)/(6^2 + 8^2) = (6 - j8)/100 = 0.06 - j0.08\\text{ S}$. Because reactance sits in the denominator $R^2 + X^2$, $G = R/(R^2+X^2)$, not $1/R$, and inductive susceptance is negative."
             },
             {
               "label": "Effective RMS of Combined DC + AC or Harmonics",
@@ -596,7 +644,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Power in a resistor:** Total heat is simply $P = I_{\\text{rms}}^2 R = I_{\\text{DC}}^2 R + I_{1,\\text{rms}}^2 R + \\dots$."
               ],
               "example": "A wire carries $i(t) = 3 + 4\\sin(\\omega t)\\text{ A}$: DC $= 3\\text{ A}$, AC RMS $= 4/\\sqrt{2} = 2.828\\text{ A}$. Effective current is $I_{\\text{rms}} = \\sqrt{3^2 + (4/\\sqrt{2})^2} = \\sqrt{9 + 8} = \\sqrt{17} \\approx 4.12\\text{ A}$.",
-              "trap": "Forgetting to divide the AC peak ($4\\text{ A}$) by $\\sqrt{2}$ gives $\\sqrt{3^2 + 4^2} = 5\\text{ A}$—a classic wrong distractor!"
+              "trap": "Forgetting to divide the AC peak ($4\\text{ A}$) by $\\sqrt{2}$ gives $\\sqrt{3^2 + 4^2} = 5\\text{ A}$—a classic wrong distractor!",
+              "problem": "A resistor carries the non-sinusoidal current $i(t) = 3 + 4\\sin(\\omega t)\\text{ A}$. Find the true effective (RMS) current.",
+              "answer": "**$4.12\\text{ A}$** ($\\sqrt{17}\\text{ A}$).",
+              "walkthrough": "Keep the DC component as $3\\text{ A}$ and convert the AC peak to RMS: $4/\\sqrt{2} = 2.828\\text{ A}$. Combine in quadrature: $I_{\\text{rms}} = \\sqrt{3^2 + (4/\\sqrt{2})^2} = \\sqrt{9 + 8} = \\sqrt{17} \\approx 4.12\\text{ A}$."
             }
           ]
         }
@@ -639,11 +690,14 @@ window.REE_STUDY_GUIDES.push({
                 "Remember $+Q$ for inductive (lagging) loads and $-Q$ for capacitive (leading) loads."
               ],
               "variations": [
-                "**Finding $Q$ from $P$ and PF:** First get $\\theta = \\cos^{-1}(\\text{PF})$, then $Q = P \\tan\\theta$ (super fast!).",
+                "**Finding $Q$ from $P$ and PF:** First get $\\theta = \\cos^{-1}(\\text{PF})$, then $Q = P \\tan\\theta$ (direct shortcut).",
                 "**Pure resistor / inductor / capacitor:** Pure $R$ has $Q = 0, \\text{PF} = 1$; pure $L$ or $C$ has $P = 0, \\text{PF} = 0$."
               ],
               "example": "A single-phase motor takes $10\\text{ A}$ at $230\\text{ V}$ and $0.80$ lagging PF ($\\sin\\theta = 0.60$): $S = 230(10) = 2{,}300\\text{ VA}$, $P = 2{,}300(0.8) = 1{,}840\\text{ W}$, and $Q = +2{,}300(0.6) = +1{,}380\\text{ VAR}$.",
-              "trap": "Never plug peak $V_m$ and $I_m$ into $VI\\cos\\theta$ without dividing by $2$!"
+              "trap": "Never plug peak $V_m$ and $I_m$ into $VI\\cos\\theta$ without dividing by $2$!",
+              "problem": "A single-phase motor draws $10\\text{ A}_{\\text{rms}}$ at $230\\text{ V}_{\\text{rms}}$ and $0.80$ lagging PF. Compute apparent power $S$, real power $P$, and reactive power $Q$.",
+              "answer": "$S = 2{,}300\\text{ VA}$, $P = 1{,}840\\text{ W}$, $Q = +1{,}380\\text{ VAR}$ (lagging).",
+              "walkthrough": "$S = VI = 230(10) = 2{,}300\\text{ VA}$; $P = S\\cos\\theta = 2{,}300(0.80) = 1{,}840\\text{ W}$; with $\\sin\\theta = \\sqrt{1 - 0.8^2} = 0.60$, $Q = +2{,}300(0.60) = +1{,}380\\text{ VAR}$."
             },
             {
               "label": "Complex Power ($\\mathbf{S} = \\mathbf{V}\\mathbf{I}^*$) & Power Factor",
@@ -672,7 +726,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Lagging vs. leading check:** Positive imaginary part ($+jQ$) = inductive **lagging**; negative imaginary part ($-jQ$) = capacitive **leading**."
               ],
               "example": "Given $\\mathbf{V} = 120\\angle 30^\\circ\\text{ V}$ and $\\mathbf{I} = 5\\angle -20^\\circ\\text{ A}$ (RMS): $\\mathbf{I}^* = 5\\angle +20^\\circ\\text{ A}$, so $\\mathbf{S} = (120\\angle 30^\\circ)(5\\angle 20^\\circ) = 600\\angle 50^\\circ\\text{ VA} = 385.7\\text{ W} + j459.6\\text{ VAR}$ (lagging).",
-              "trap": "Multiplying $\\mathbf{V}\\mathbf{I}$ **without** conjugating $\\mathbf{I}$ adds the angles ($30^\\circ - 20^\\circ = 10^\\circ$) instead of subtracting ($30^\\circ - (-20^\\circ) = 50^\\circ$)—completely wrong!"
+              "trap": "Multiplying $\\mathbf{V}\\mathbf{I}$ **without** conjugating $\\mathbf{I}$ adds the angles ($30^\\circ - 20^\\circ = 10^\\circ$) instead of subtracting ($30^\\circ - (-20^\\circ) = 50^\\circ$)—completely wrong!",
+              "problem": "An AC load has RMS terminal voltage $\\mathbf{V} = 120\\angle 30^\\circ\\text{ V}$ and current $\\mathbf{I} = 5\\angle -20^\\circ\\text{ A}$. Compute complex power $\\mathbf{S} = P + jQ$ and state whether the load is lagging or leading.",
+              "answer": "$\\mathbf{S} = 600\\angle 50^\\circ\\text{ VA} = 385.7\\text{ W} + j459.6\\text{ VAR}$ (**lagging**).",
+              "walkthrough": "Conjugate the current phasor first: $\\mathbf{I}^* = 5\\angle +20^\\circ\\text{ A}$. Then $\\mathbf{S} = \\mathbf{V}\\mathbf{I}^* = (120\\angle 30^\\circ)(5\\angle +20^\\circ) = 600\\angle 50^\\circ = 385.7 + j459.6\\text{ VA}$. Positive $+Q$ confirms lagging."
             },
             {
               "label": "Capacitor Sizing for Power Factor Correction",
@@ -705,7 +762,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Line current reduction:** Raising PF from $\\text{PF}_1$ to $\\text{PF}_2$ cuts supply current by $I_2 / I_1 = \\text{PF}_1 / \\text{PF}_2$."
               ],
               "example": "A $10\\text{ kW}$, $230\\text{ V}$, $60\\text{ Hz}$ load has $\\text{PF}_1 = 0.70$ lag ($\\tan\\theta_1 = 1.020$). Raising it to $\\text{PF}_2 = 0.95$ lag ($\\tan\\theta_2 = 0.3287$) needs $Q_C = 10(1.020 - 0.3287) = 6.92\\text{ kVAR}$ and $C = 6{,}915 / (2\\pi \\cdot 60 \\cdot 230^2) \\approx 346.8\\,\\mu\\text{F}$.",
-              "trap": "Adding a parallel capacitor changes $Q$, $S$, and line current—it does **NOT** change the motor's real power $P$ or the current inside the motor itself!"
+              "trap": "Adding a parallel capacitor changes $Q$, $S$, and line current—it does **NOT** change the motor's real power $P$ or the current inside the motor itself!",
+              "problem": "A $10\\text{ kW}$, $230\\text{ V}$, $60\\text{ Hz}$ inductive load operates at $0.70$ lagging PF. Find the parallel capacitor kVAR ($Q_C$) and capacitance ($C$) needed to raise supply PF to $0.95$ lagging—and state whether the motor's own real power $P$ changes.",
+              "answer": "$Q_C \\approx 6.92\\text{ kVAR}$, $C \\approx 346.8\\,\\mu\\text{F}$; motor real power $P$ stays **unchanged** at $10\\text{ kW}$.",
+              "walkthrough": "$\\theta_1 = \\cos^{-1}(0.70) = 45.57^\\circ$ ($\\tan\\theta_1 = 1.0202$); $\\theta_2 = \\cos^{-1}(0.95) = 18.19^\\circ$ ($\\tan\\theta_2 = 0.3287$). $Q_C = 10(1.0202 - 0.3287) = 6.915\\text{ kVAR}$, and $C = 6{,}915/(2\\pi(60)(230^2)) \\approx 346.8\\,\\mu\\text{F}$."
             },
             {
               "label": "Combining Multiple AC Loads (Boucherot's Method)",
@@ -734,7 +794,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Adding a synchronous motor:** Its real power adds to $P_T$ while its over-excited leading $-Q$ subtracts from $Q_T$."
               ],
               "example": "Load A draws $4\\text{ kW} + j3\\text{ kVAR}$ (lag) and Load B draws $6\\text{ kW} - j1\\text{ kVAR}$ (lead). Totals: $P_T = 10\\text{ kW}$, $Q_T = +2\\text{ kVAR}$, $S_T = \\sqrt{10^2 + 2^2} \\approx 10.20\\text{ kVA}$, and $\\text{PF}_T = 10 / 10.20 \\approx 0.981$ lagging.",
-              "trap": "NEVER add kVA ratings ($S_1 + S_2$) directly unless all loads share the exact same phase angle—always add $P$s and signed $Q$s!"
+              "trap": "NEVER add kVA ratings ($S_1 + S_2$) directly unless all loads share the exact same phase angle—always add $P$s and signed $Q$s!",
+              "problem": "Two parallel loads draw $\\mathbf{S}_A = 4\\text{ kW} + j3\\text{ kVAR}$ and $\\mathbf{S}_B = 6\\text{ kW} - j1\\text{ kVAR}$. Find total real power $P_T$, reactive power $Q_T$, apparent power $S_T$, and overall power factor.",
+              "answer": "$P_T = 10\\text{ kW}$, $Q_T = +2\\text{ kVAR}$, $S_T \\approx 10.20\\text{ kVA}$, $\\text{PF}_T \\approx 0.981$ lagging.",
+              "walkthrough": "Sum $P$s and signed $Q$s separately: $P_T = 4 + 6 = 10\\text{ kW}$ and $Q_T = 3 - 1 = +2\\text{ kVAR}$. Combine via Pythagoras: $S_T = \\sqrt{10^2 + 2^2} = \\sqrt{104} \\approx 10.20\\text{ kVA}$, $\\text{PF}_T = 10/10.20 = 0.981$ lagging."
             }
           ]
         }
@@ -781,7 +844,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Steady-state rule of thumb:** After $5\\tau$, $e^{-5} \\approx 0.0067$, so the circuit has finished **$99.3\\%$** of its transition (considered complete!)."
               ],
               "example": "An uncharged $50\\,\\mu\\text{F}$ capacitor charges through $R = 10\\text{ k}\\Omega$ from a $20\\text{ V}$ battery: $\\tau = (10^4)(50\\times 10^{-6}) = 0.5\\text{ s}$, $v_C(0^+)=0$, $v_C(\\infty)=20\\text{ V}$. At $t = 0.5\\text{ s}$ ($1\\tau$): $v_C = 20(1 - e^{-1}) \\approx 12.64\\text{ V}$. For an RL coil with $R = 4\\,\\Omega$ and $L = 0.8\\text{ H}$, $\\tau = 0.8/4 = 0.2\\text{ s}$.",
-              "trap": "Always compute $R_{\\text{th}}$ using the **post-switch** circuit ($t > 0$), not the pre-switch circuit! And note $\\tau_{RL} = L/R$ (NOT $LR$!)."
+              "trap": "Always compute $R_{\\text{th}}$ using the **post-switch** circuit ($t > 0$), not the pre-switch circuit! And note $\\tau_{RL} = L/R$ (NOT $LR$!).",
+              "problem": "An uncharged $50\\,\\mu\\text{F}$ capacitor is switched onto a $20\\text{ V}$ DC source through $R = 10\\text{ k}\\Omega$. Find the time constant $\\tau$, the voltage at $t = 0.5\\text{ s}$, and the initial charging current $i_C(0^+)$ right after closing the switch.",
+              "answer": "$\\tau = 0.50\\text{ s}$, $v_C(0.5\\text{ s}) \\approx 12.64\\text{ V}$, and $i_C(0^+) = 2.0\\text{ mA}$.",
+              "walkthrough": "$\\tau = RC = (10^4)(50\\times 10^{-6}) = 0.50\\text{ s}$. At $t = 0^+$, continuity holds $v_C(0^+) = 0\\text{ V}$ (acts like a short), so $i_C(0^+) = 20/10^4 = 2.0\\text{ mA}$. At $t = 1\\tau$, $v_C = 20(1 - e^{-1}) \\approx 12.64\\text{ V}$."
             },
             {
               "label": "Second-Order RLC Damping ($\\alpha$ vs. $\\omega_0$)",
@@ -810,7 +876,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Double-energy transient:** Any circuit storing energy in BOTH an inductor and a capacitor produces a 2nd-order differential equation (double-energy transient)."
               ],
               "example": "A series RLC circuit has $R = 20\\,\\Omega$, $L = 0.1\\text{ H}$, $C = 100\\,\\mu\\text{F}$: $\\alpha = 20 / (2 \\times 0.1) = 100\\text{ s}^{-1}$ and $\\omega_0 = 1 / \\sqrt{0.1 \\times 10^{-4}} \\approx 316.2\\text{ rad/s}$. Since $\\alpha < \\omega_0$, the response is **underdamped** (oscillatory).",
-              "trap": "In a **series** circuit, increasing $R$ adds **more** damping ($\\alpha \\propto R$); in a **parallel** circuit, increasing $R$ gives **less** damping ($\\alpha \\propto 1/R$)!"
+              "trap": "In a **series** circuit, increasing $R$ adds **more** damping ($\\alpha \\propto R$); in a **parallel** circuit, increasing $R$ gives **less** damping ($\\alpha \\propto 1/R$)!",
+              "problem": "A series RLC circuit has $R = 20\\,\\Omega$, $L = 0.10\\text{ H}$, and $C = 100\\,\\mu\\text{F}$. Classify its natural damping—then state how **doubling $R$** changes damping in a **series** RLC circuit versus a **parallel** RLC circuit.",
+              "answer": "**Underdamped** ($\\alpha = 100 < \\omega_0 = 316.2\\text{ rad/s}$). Doubling $R$ makes a **series** RLC **more damped** ($\\alpha = R/(2L)$ doubles), but makes a **parallel** RLC **less damped** ($\\alpha = 1/(2RC)$ halves).",
+              "walkthrough": "For series RLC, $\\alpha = R/(2L) = 20/0.2 = 100\\text{ s}^{-1}$ and $\\omega_0 = 1/\\sqrt{0.1 \\times 10^{-4}} = 316.2\\text{ rad/s}$; since $\\alpha < \\omega_0$, it rings. Because $R$ sits in the numerator for series $\\alpha$ and the denominator for parallel $\\alpha$, raising $R$ pushes their damping in opposite directions."
             }
           ]
         },
@@ -846,7 +915,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Above vs. below $f_0$ (series):** Below $f_0$, $X_C > X_L$ (capacitive / leading); above $f_0$, $X_L > X_C$ (inductive / lagging)."
               ],
               "example": "A series circuit with $R = 5\\,\\Omega$, $L = 25\\text{ mH}$, and $C = 10\\,\\mu\\text{F}$ resonates at $f_0 = 1 / (2\\pi\\sqrt{25\\times 10^{-3} \\times 10\\times 10^{-6}}) \\approx 318.3\\text{ Hz}$, where $Z_{\\min} = 5\\,\\Omega$.",
-              "trap": "Even though $V_L$ and $V_C$ cancel as vectors ($V_L - V_C = 0$), each individual coil or capacitor voltage ($Q V_s$) can be **many times higher** than the supply voltage!"
+              "trap": "Even though $V_L$ and $V_C$ cancel as vectors ($V_L - V_C = 0$), each individual coil or capacitor voltage ($Q V_s$) can be **many times higher** than the supply voltage!",
+              "problem": "A series RLC circuit has $R = 5\\,\\Omega$, $L = 25\\text{ mH}$, and $C = 10\\,\\mu\\text{F}$. Find the resonant frequency $f_0$, resonant impedance $Z(f_0)$, and whether the circuit is capacitive or inductive at $250\\text{ Hz}$.",
+              "answer": "$f_0 \\approx 318.3\\text{ Hz}$, $Z(f_0) = 5\\,\\Omega$; at $250\\text{ Hz}$ (below $f_0$), it is **capacitive** (leading).",
+              "walkthrough": "$f_0 = 1/(2\\pi\\sqrt{25\\times 10^{-3} \\times 10\\times 10^{-6}}) \\approx 318.3\\text{ Hz}$, where $X_L = X_C$ leaves $Z = R = 5\\,\\Omega$. Below $f_0$, $X_C > X_L$, so capacitive reactance dominates."
             },
             {
               "label": "Quality Factor ($Q$), Bandwidth ($BW$) & Half-Power Points",
@@ -875,7 +947,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Selectivity trade-off:** Higher $Q$ means narrower $BW$ (sharper radio tuning)."
               ],
               "example": "Continuing $R = 5\\,\\Omega$, $L = 25\\text{ mH}$, $C = 10\\,\\mu\\text{F}$ ($f_0 = 318.3\\text{ Hz}$): $Q = 2\\pi(318.3)(0.025)/5 = 10.0$, and $BW = 318.3 / 10.0 = 31.8\\text{ Hz}$ (so $f_1 \\approx 302.4\\text{ Hz}$, $f_2 \\approx 334.2\\text{ Hz}$).",
-              "trap": "At half-power frequencies, **power** is $0.50 P_{\\max}$, while **current** is $0.707 I_{\\max}$ ($1/\\sqrt{2}$) and $|Z| = \\sqrt{2} R$!"
+              "trap": "At half-power frequencies, **power** is $0.50 P_{\\max}$, while **current** is $0.707 I_{\\max}$ ($1/\\sqrt{2}$) and $|Z| = \\sqrt{2} R$!",
+              "problem": "For the series RLC circuit above ($R = 5\\,\\Omega$, $L = 25\\text{ mH}$, $C = 10\\,\\mu\\text{F}$, $f_0 = 318.3\\text{ Hz}$), find $Q$ and bandwidth $BW$—then state what happens to $f_0$, $Q$, and $BW$ if (a) $R$ doubles to $10\\,\\Omega$, or (b) $L$ increases $4\\times$ while $C$ drops to $1/4$ at fixed $R = 5\\,\\Omega$.",
+              "answer": "Baseline: $Q = 10.0$, $BW = 31.83\\text{ Hz}$. (a) Doubling $R$: $f_0$ unchanged, $Q$ halves ($5.0$), $BW$ doubles ($63.7\\text{ Hz}$). (b) $4L, C/4$: $f_0$ unchanged ($LC$ constant), $Q$ **quadruples** ($40.0$), $BW$ drops to **$1/4$** ($7.96\\text{ Hz}$).",
+              "walkthrough": "$Q = \\frac{1}{R}\\sqrt{L/C} = \\frac{1}{5}\\sqrt{0.025/10^{-5}} = 10.0$, and $BW = f_0/Q = 31.83\\text{ Hz}$. Doubling $R$ cuts $Q$ in half and doubles $BW = R/(2\\pi L)$. Scaling $L \\to 4L$ and $C \\to C/4$ leaves $LC$ (and $f_0$) identical while scaling $\\sqrt{(4L)/(C/4)} = \\sqrt{16\\,L/C} = 4\\sqrt{L/C}$, which quadruples $Q$ to $40.0$ and cuts $BW = R/(2\\pi\\cdot 4L)$ to $1/4$ ($7.96\\text{ Hz}$)."
             },
             {
               "label": "Practical Parallel (Tank) Resonance (Coil $R+jX_L \\parallel C$)",
@@ -904,7 +979,10 @@ window.REE_STUDY_GUIDES.push({
                 "**High-$Q$ coil shortcut:** When coil $Q_L = \\omega_0 L / R > 10$, $f_r \\approx f_0 = 1/(2\\pi\\sqrt{LC})$ and $Z_{\\text{tank}} \\approx Q_L^2 R$."
               ],
               "example": "A coil ($R = 10\\,\\Omega$, $L = 10\\text{ mH}$) sits in parallel with $C = 25\\,\\mu\\text{F}$: $f_r = \\frac{1}{2\\pi}\\sqrt{\\frac{1}{0.01 \\times 25\\times 10^{-6}} - \\left(\\frac{10}{0.01}\\right)^2} = \\frac{1}{2\\pi}\\sqrt{4\\times 10^6 - 10^6} \\approx 275.7\\text{ Hz}$, with $Z_{\\text{tank}} = 0.01 / (10 \\times 25\\times 10^{-6}) = 40\\,\\Omega$.",
-              "trap": "Series resonance gives **minimum Z / maximum I** (acceptor circuit); parallel resonance gives **maximum Z / minimum line I** (rejector circuit)!"
+              "trap": "Series resonance gives **minimum Z / maximum I** (acceptor circuit); parallel resonance gives **maximum Z / minimum line I** (rejector circuit)!",
+              "problem": "A practical coil ($R = 10\\,\\Omega$, $L = 10\\text{ mH}$) is placed in parallel with $C = 25\\,\\mu\\text{F}$. Compute the unity-PF tank resonant frequency $f_r$ and maximum dynamic impedance $Z_{\\text{tank}}$.",
+              "answer": "$f_r \\approx 275.7\\text{ Hz}$; $Z_{\\text{tank}} = 40.0\\,\\Omega$.",
+              "walkthrough": "$f_r = \\frac{1}{2\\pi}\\sqrt{\\frac{1}{0.01(25\\times 10^{-6})} - (10/0.01)^2} = \\frac{1}{2\\pi}\\sqrt{3\\times 10^6} \\approx 275.7\\text{ Hz}$, and $Z_{\\text{tank}} = L/(RC) = 0.01/(10 \\times 25\\times 10^{-6}) = 40.0\\,\\Omega$."
             }
           ]
         }
@@ -964,7 +1042,10 @@ window.REE_STUDY_GUIDES.push({
               "impedance angle of ONE phase load ($\\mathbf{Z}_\\phi$)—NOT the $30^\\circ$ line-to-phase shift!"
             ]
           ],
-          "note": "Board exams ALWAYS quote 3-phase system voltages as **line-to-line RMS ($V_L$)** unless the word 'phase' or 'line-to-neutral' explicitly appears."
+          "note": "Board exams ALWAYS quote 3-phase system voltages as **line-to-line RMS ($V_L$)** unless the word 'phase' or 'line-to-neutral' explicitly appears.",
+          "problem": "Three identical heating elements draw $6.0\\text{ kW}$ total when wired in balanced **Wye** on a $400\\text{ V}$ 3-phase supply. If rewired in **Delta** on the same $400\\text{ V}$ supply, what total power do they draw—and what happens to total power if one supply line fuse blows on each connection?",
+          "answer": "Delta draws **$18.0\\text{ kW}$** ($3\\times$ Wye). Losing one supply line cuts **both** balanced resistive Wye and Delta power to **$50\\%$** (whereas losing one internal Delta leg cuts Delta power to $2/3$).",
+          "walkthrough": "In Delta each element sees $\\sqrt{3}\\times$ more voltage ($V_L$ instead of $V_L/\\sqrt{3}$), tripling power per element ($P_\\Delta = 3 P_Y = 18\\text{ kW}$). If one supply line opens on a Wye bank, two elements stay in series across $V_L$, giving $V_L^2/(2R) = 0.5 P_Y$. If one supply line opens on a Delta bank, one element sees $V_L$ while the other two sit in series across $V_L$, giving $V_L^2/R + V_L^2/(2R) = 1.5 V_L^2/R = 0.5 P_\\Delta$."
         },
         {
           "type": "concept",
@@ -998,7 +1079,10 @@ window.REE_STUDY_GUIDES.push({
                 "**$ACB$ (negative) sequence:** Swaps the $\\pm 30^\\circ$ shifts ($\\mathbf{V}_{AB}$ lags $\\mathbf{V}_{AN}$ by $30^\\circ$, and $\\mathbf{I}_A$ leads $\\mathbf{I}_{AB}$ by $30^\\circ$)."
               ],
               "example": "On a $400\\text{ V}$ 3-phase line, a Wye load sees $V_\\phi = 400/\\sqrt{3} \\approx 230.9\\text{ V}$ per leg. A Delta load with $I_\\phi = 10\\text{ A}$ inside each leg draws $I_L = \\sqrt{3}(10) \\approx 17.32\\text{ A}$ in each supply wire.",
-              "trap": "Never connect line impedance directly in series with a Delta branch without converting $\\Delta \\to Y$ ($\\mathbf{Z}_Y = \\mathbf{Z}_\\Delta / 3$) first!"
+              "trap": "Never connect line impedance directly in series with a Delta branch without converting $\\Delta \\to Y$ ($\\mathbf{Z}_Y = \\mathbf{Z}_\\Delta / 3$) first!",
+              "problem": "On a balanced $400\\text{ V}$ 3-phase supply, find the phase voltage of a Wye load and the line current of a Delta load whose internal phase current is $10\\text{ A}$.",
+              "answer": "Wye $V_\\phi \\approx 230.9\\text{ V}$; Delta $I_L \\approx 17.32\\text{ A}$.",
+              "walkthrough": "In Wye, $V_\\phi = V_L/\\sqrt{3} = 400/\\sqrt{3} \\approx 230.9\\text{ V}$. In Delta, $I_L = \\sqrt{3} I_\\phi = \\sqrt{3}(10) \\approx 17.32\\text{ A}$."
             },
             {
               "label": "Balanced Three-Phase Power ($P, Q, S$)",
@@ -1027,7 +1111,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Total copper loss in 3 lines:** $P_{\\text{loss}} = 3 I_L^2 R_{\\text{line}}$ (for 3 identical supply conductors)."
               ],
               "example": "A balanced 3-phase motor draws $I_L = 25\\text{ A}$ from a $440\\text{ V}$ supply at $0.85$ lagging PF: $S_{3\\phi} = \\sqrt{3}(440)(25) \\approx 19.05\\text{ kVA}$ and $P_{3\\phi} = 19.05(0.85) \\approx 16.19\\text{ kW}$.",
-              "trap": "The $\\theta$ in $\\sqrt{3}V_L I_L \\cos\\theta$ is ALWAYS the **phase** angle between $V_\\phi$ and $I_\\phi$—never plug in the angle between $V_{AB}$ and $I_A$!"
+              "trap": "The $\\theta$ in $\\sqrt{3}V_L I_L \\cos\\theta$ is ALWAYS the **phase** angle between $V_\\phi$ and $I_\\phi$—never plug in the angle between $V_{AB}$ and $I_A$!",
+              "problem": "A balanced 3-phase motor draws $25\\text{ A}$ line current from a $440\\text{ V}$ line at $0.85$ lagging PF. Calculate its apparent power $S_{3\\phi}$ and active power $P_{3\\phi}$.",
+              "answer": "$S_{3\\phi} \\approx 19.05\\text{ kVA}$; $P_{3\\phi} \\approx 16.19\\text{ kW}$.",
+              "walkthrough": "$S_{3\\phi} = \\sqrt{3} V_L I_L = \\sqrt{3}(440)(25) \\approx 19.05\\text{ kVA}$, and $P_{3\\phi} = S_{3\\phi}(0.85) \\approx 16.19\\text{ kW}$."
             },
             {
               "label": "Unbalanced 3-Phase: Neutral Current & Floating Neutral Shift",
@@ -1056,7 +1143,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Total unbalanced power:** Simply sum the real powers of the three separate legs: $P_T = P_A + P_B + P_C$."
               ],
               "example": "A 4-wire Wye load draws $\\mathbf{I}_A = 10\\angle 0^\\circ\\text{ A}$, $\\mathbf{I}_B = 15\\angle -120^\\circ\\text{ A}$, and $\\mathbf{I}_C = 10\\angle 120^\\circ\\text{ A}$. Since $10\\angle 0^\\circ + 10\\angle -120^\\circ + 10\\angle 120^\\circ = 0$, the extra $5\\angle -120^\\circ\\text{ A}$ leaves $\\mathbf{I}_N = -(5\\angle -120^\\circ) = 5\\angle 60^\\circ\\text{ A}$ (magnitude $5\\text{ A}$).",
-              "trap": "Never use $P = \\sqrt{3} V_L I_L \\cos\\theta$ on an **unbalanced** load—compute each phase separately and add $P_A + P_B + P_C$!"
+              "trap": "Never use $P = \\sqrt{3} V_L I_L \\cos\\theta$ on an **unbalanced** load—compute each phase separately and add $P_A + P_B + P_C$!",
+              "problem": "A 4-wire unbalanced Wye load carries $\\mathbf{I}_A = 10\\angle 0^\\circ\\text{ A}$, $\\mathbf{I}_B = 15\\angle -120^\\circ\\text{ A}$, and $\\mathbf{I}_C = 10\\angle 120^\\circ\\text{ A}$. Find the neutral current magnitude—and state which phase suffers dangerous overvoltage if the neutral wire breaks open while loads remain unequal.",
+              "answer": "$|\\mathbf{I}_N| = 5.0\\text{ A}$ ($5\\angle 60^\\circ\\text{ A}$); on an open neutral, the **lightest-loaded (highest-impedance) phase** suffers overvoltage.",
+              "walkthrough": "Three balanced $10\\text{ A}$ phasors sum to zero, leaving the extra $5\\angle -120^\\circ\\text{ A}$ on Phase B, so $\\mathbf{I}_N = -(5\\angle -120^\\circ) = 5\\angle 60^\\circ\\text{ A}$. If the neutral opens, Millman's shift pulls the floating star point $O'$ toward the heaviest load (lowest $Z$), shrinking its voltage and pushing the lightest load toward full line voltage."
             },
             {
               "label": "Two-Wattmeter Method (3-Wire Three-Phase Power)",
@@ -1085,7 +1175,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Blondel's Theorem:** Any $N$-wire system needs at most **$N - 1$** wattmeters (so 3-wire needs 2; 4-wire unbalanced needs 3!)."
               ],
               "example": "Two wattmeters on a balanced 3-phase motor read $W_1 = 8\\text{ kW}$ and $W_2 = 4\\text{ kW}$: total power $P = 8 + 4 = 12\\text{ kW}$, $\\tan\\theta = \\sqrt{3}(8-4)/(8+4) = \\sqrt{3}/3 \\implies \\theta = 30^\\circ$, so $\\text{PF} = \\cos 30^\\circ = 0.866$.",
-              "trap": "If a problem says one wattmeter deflected **backward** and its leads were reversed to read `2 kW`, you MUST plug **$W_2 = -2\\text{ kW}$**—not $+2\\text{ kW}$!"
+              "trap": "If a problem says one wattmeter deflected **backward** and its leads were reversed to read `2 kW`, you MUST plug **$W_2 = -2\\text{ kW}$**—not $+2\\text{ kW}$!",
+              "problem": "Two wattmeters measuring a balanced 3-phase motor read $W_1 = 8\\text{ kW}$ and $W_2 = 4\\text{ kW}$. Find total power $P$, reactive power $Q$, and power factor—then state what PF gives $W_2 = 0$.",
+              "answer": "$P = 12\\text{ kW}$, $Q \\approx 6.93\\text{ kVAR}$, $\\text{PF} = 0.866$; $W_2 = 0$ occurs at **$\\text{PF} = 0.50$** ($\\theta = 60^\\circ$).",
+              "walkthrough": "$P = W_1 + W_2 = 12\\text{ kW}$, $Q = \\sqrt{3}(W_1 - W_2) = 4\\sqrt{3} \\approx 6.93\\text{ kVAR}$, $\\tan\\theta = \\sqrt{3}(4/12) = 1/\\sqrt{3} \\implies \\theta = 30^\\circ$, $\\text{PF} = \\cos 30^\\circ = 0.866$. At $\\theta = 60^\\circ$ ($\\text{PF} = 0.50$), $W_2 = V_L I_L\\cos(30^\\circ + 60^\\circ) = 0$."
             }
           ]
         }
@@ -1105,88 +1198,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "DC Wires",
               "meaning": "AWG (also called **Brown & Sharpe gauge**) numbers wire **backward**—a **bigger** gauge number means a **thinner** wire! Every **3 gauge steps** (e.g., #10 $\\to$ #13) cuts cross-sectional area in **half** and **doubles** resistance; every **6 gauge steps** cuts diameter in half (and quadruples resistance); every **10 gauge steps** scales area and resistance by **$10\\times$**.",
               "application": "Memorizing one single anchor—**#10 AWG solid copper** has diameter $\\approx 0.10\\text{ in}$ (`100 mils`), area $\\approx 10{,}000\\text{ CM}$, and resistance $\\approx 1\\,\\Omega$ per `1,000 ft`—lets you estimate almost any AWG wire size in seconds on the board exam!",
-              "twist": "Exam trivia straight from Excel EE 02: the other name for American Wire Gauge is **Brown & Sharpe (B&S) gauge**, and **silver** is the best metallic conductor (followed by copper, gold, and aluminum)."
+              "twist": "Exam trivia straight from Excel EE 02: the other name for American Wire Gauge is **Brown & Sharpe (B&S) gauge**, and **silver** is the best metallic conductor (followed by copper, gold, and aluminum).",
+              "problem": "In American Wire Gauge (Brown & Sharpe), how do cross-sectional area and resistance change when wire size moves up by 3 gauge numbers (e.g., #10 AWG to #13 AWG), and what is #10 AWG solid copper's approximate resistance per `1,000 ft`?",
+              "answer": "Moving up **3 gauge steps halves area and doubles resistance** (higher AWG = thinner wire); `#10 AWG` copper is roughly **`1 ohm per 1,000 ft`** (`~10,000 CM`)."
             },
             {
               "term": "Constant-Volume Wire Stretching ($R \\propto L^2 \\propto 1/d^4$)",
               "tag": "DC Wires",
               "meaning": "When an existing wire is pulled or drawn through a die into a longer, thinner wire, **no metal is added or removed**—volume $V = A L$ stays constant. Stretching length by factor $k$ automatically shrinks area by $1/k$, so resistance multiplies by **$k^2$** (and halving diameter multiplies resistance by **$2^4 = 16\\times$**!).",
               "application": "Copper rod drawing mills calculate final coil resistance directly from the draw ratio $(L_2/L_1)^2$ or $(d_1/d_2)^4$ without needing wire resistivity $\\rho$ at all.",
-              "twist": "Read the wording carefully: '**a second wire twice as long of the same gauge**' gives $2R$, whereas '**the wire is drawn/stretched to twice its length**' gives **$4R$**!"
+              "twist": "Read the wording carefully: '**a second wire twice as long of the same gauge**' gives $2R$, whereas '**the wire is drawn/stretched to twice its length**' gives **$4R$**!",
+              "problem": "A $3\\,\\Omega$ copper wire is drawn through a die until its length doubles (constant volume), while a second identical wire is simply replaced by a wire of the same gauge twice as long. Compare their final resistances.",
+              "answer": "Drawn wire: **$12\\,\\Omega$** ($R \\propto L^2 = 4\\times$); same-gauge double-length wire: **$6\\,\\Omega$** ($R \\propto L = 2\\times$)."
             },
             {
               "term": "Why Maximum Power Transfer Gives Only 50% Efficiency",
               "tag": "Network Theorems",
               "meaning": "Matching $R_L = R_{\\text{th}}$ delivers the highest possible **Watts** to the load, **but** because the same current flows through equal $R_L$ and $R_{\\text{th}}$, exact **50%** of generated power turns into waste heat inside the source itself!",
               "application": "Radio antennas, audio amplifiers, and RF microchips match impedance ($Z_L = Z_{\\text{th}}^*$) because signals are tiny and every microwatt counts. Power plants and utility grids NEVER match $R_L = R_{\\text{th}}$—they keep source/line resistance tiny ($R_{\\text{th}} \\ll R_L$) to run above **95% efficiency**!",
-              "twist": "Two classic concept questions: (1) Max efficiency occurs as $R_L \\to \\infty$ (approaching 100%, zero power); (2) Max power occurs at $R_L = R_{\\text{th}}$ (strictly **50% efficiency**)."
+              "twist": "Two classic concept questions: (1) Max efficiency occurs as $R_L \\to \\infty$ (approaching 100%, zero power); (2) Max power occurs at $R_L = R_{\\text{th}}$ (strictly **50% efficiency**).",
+              "problem": "Why do RF/audio amplifiers match load impedance ($R_L = R_{\\text{th}}$), whereas utility power grids keep $R_{\\text{th}} \\ll R_L$?",
+              "answer": "Matching $R_L = R_{\\text{th}}$ maximizes load power at strictly **$50\\%$ efficiency** (vital for tiny signals), whereas power grids prioritize high efficiency ($>95\\%$) by keeping source/line resistance tiny."
             },
             {
               "term": "Superposition Theorem Fails for Power",
               "tag": "Network Theorems",
               "meaning": "**Superposition** says that in any **linear** network (resistors, inductors, capacitors, linear dependent sources), the total voltage or current equals the algebraic sum of responses from each independent source acting alone. Because power is **quadratic ($P = I^2 R$)**—not linear—you **CANNOT** add individual powers ($P_T \\neq P_1 + P_2$ unless cross-terms vanish)!",
               "application": "When solving a two-source circuit with Superposition, always find individual branch currents $I_1$ and $I_2$ first, sum them to get total current $I_T = I_1 + I_2$, and ONLY THEN square to get $P = (I_1 + I_2)^2 R$.",
-              "twist": "The ONE special exception where powers DO add is **different frequencies** (like DC + 60 Hz AC, or fundamental + harmonics), where the cross-term averages to zero over a full cycle!"
+              "twist": "The ONE special exception where powers DO add is **different frequencies** (like DC + 60 Hz AC, or fundamental + harmonics), where the cross-term averages to zero over a full cycle!",
+              "problem": "Can you find total resistor power in a two-DC-source circuit by computing $P_1$ from Source 1 alone, $P_2$ from Source 2 alone, and adding $P_1 + P_2$? When IS power superposition valid?",
+              "answer": "**No** for same-frequency or DC sources because $P = I^2R$ is nonlinear ($P = (I_1+I_2)^2R \\neq I_1^2R + I_2^2R$). Power adds only across **different frequencies** (such as DC + AC or distinct harmonics)."
             },
             {
               "term": "Capacitor Voltage & Inductor Current Continuity (Inductive Kickback)",
               "tag": "Transients",
               "meaning": "Because stored energy cannot teleport instantaneously, **voltage across a capacitor cannot jump instantly** ($v_C(0^+) = v_C(0^-)$) and **current through an inductor cannot jump instantly** ($i_L(0^+) = i_L(0^-)$). However, capacitor **current** and inductor **voltage** CAN jump instantly!",
               "application": "Opening a switch on an energized relay coil or DC motor field winding tries to force $di/dt \\to -\\infty$, causing $v_L = L\\,di/dt$ to spike to thousands of volts (**inductive kickback**) that arcs across contacts—which is why engineers wire a **flyback diode** or **field discharge resistor** across coils.",
-              "twist": "Quick DC switch checks: an **uncharged capacitor** acts like a **short circuit** at $t = 0^+$ and an **open circuit** at $t = \\infty$; a **de-energized inductor** acts like an **open circuit** at $t = 0^+$ and a **short circuit** at $t = \\infty$!"
+              "twist": "Quick DC switch checks: an **uncharged capacitor** acts like a **short circuit** at $t = 0^+$ and an **open circuit** at $t = \\infty$; a **de-energized inductor** acts like an **open circuit** at $t = 0^+$ and a **short circuit** at $t = \\infty$!",
+              "problem": "Right after a DC switch flips at $t = 0^+$, which two quantities cannot jump instantaneously—and why does opening a switch on an energized relay coil create a dangerous arc?",
+              "answer": "**Capacitor voltage $v_C$** and **inductor current $i_L$** cannot jump instantly. Opening an inductive coil tries to force $di/dt \\to -\\infty$, spiking $v_L = L\\,di/dt$ (**inductive kickback**) unless clamped by a flyback diode or discharge resistor."
             },
             {
               "term": "Time Constant Milestones ($1\\tau, 5\\tau$) & Double-Energy Transients",
               "tag": "Transients",
               "meaning": "One time constant ($1\\tau$) is the time for a first-order exponential to travel **$63.2\\%$** ($1 - e^{-1}$) toward its final value (or decay to **$36.8\\%$** of its start). A **single-energy transient** happens in pure RC or pure RL circuits (1st-order ODE); a **double-energy transient** happens in RLC circuits storing both electric and magnetic energy (2nd-order ODE).",
               "application": "RC debounce timers, soft-start circuits, and protection relay delays use $1\\tau$ for threshold timing and treat **$5\\tau$ ($99.3\\%$)** as practical steady state.",
-              "twist": "Watch the wording: 'time to decay **by** $63.2\\%$' and 'time to decay **to** $36.8\\%$' BOTH mean exact **$1\\tau$**! And if current rises at its initial slope $V/L$ without curving, it would hit steady state in exact **$1\\tau$**."
+              "twist": "Watch the wording: 'time to decay **by** $63.2\\%$' and 'time to decay **to** $36.8\\%$' BOTH mean exact **$1\\tau$**! And if current rises at its initial slope $V/L$ without curving, it would hit steady state in exact **$1\\tau$**.",
+              "problem": "What percentage of a first-order exponential transition finishes after $1\\tau$ and after $5\\tau$, and what distinguishes a single-energy transient from a double-energy transient?",
+              "answer": "$1\\tau$ completes **$63.2\\%$** (decays to $36.8\\%$); $5\\tau$ completes **$99.3\\%$** (practical steady state). Pure RC or RL circuits give **single-energy** (1st-order) transients; RLC circuits give **double-energy** (2nd-order) transients."
             },
             {
               "term": "CIVIL Memory Hook & Why Complex Power Uses the Conjugate",
               "tag": "AC Phasors",
               "meaning": "Spell **C-I-V-I-L**: in a **C**apacitor, **I** leads **V** (leading PF); in an inductor (**L**), **V** leads **I** (lagging PF). Defining complex power as $\\mathbf{S} = \\mathbf{V}\\mathbf{I}^* = VI\\angle(\\theta_V - \\theta_I)$ ensures an inductive load ($\\theta_V > \\theta_I$) gets **positive $+Q$** (consuming lagging VARs) and a capacitive load gets **negative $-Q$** (supplying VARs).",
               "application": "Standard utility metering and IEEE convention treat inductive motors as **absorbing $+Q$** and capacitor banks as **delivering $-Q$**, making plant power-factor calculations additive.",
-              "twist": "If you ever see a pure resistor, voltage and current are **in phase** ($\\theta = 0^\\circ$, $\\text{PF} = 1$). Adding resistance to an RC circuit moves the phase angle **closer to $0^\\circ$** (higher PF)!"
+              "twist": "If you ever see a pure resistor, voltage and current are **in phase** ($\\theta = 0^\\circ$, $\\text{PF} = 1$). Adding resistance to an RC circuit moves the phase angle **closer to $0^\\circ$** (higher PF)!",
+              "problem": "Why is complex power defined as $\\mathbf{S} = \\mathbf{V}\\mathbf{I}^*$ (using the current conjugate) rather than $\\mathbf{V}\\mathbf{I}$?",
+              "answer": "Conjugating $\\mathbf{I}$ makes $\\angle\\mathbf{S} = \\theta_V - \\theta_I$, giving **positive $+Q$** for inductive (lagging) loads and **negative $-Q$** for capacitive (leading) loads under IEEE convention."
             },
             {
               "term": "Voltage Magnification ($Q V_s$) vs. Current Magnification ($Q I_s$)",
               "tag": "Resonance",
               "meaning": "At **series resonance**, impedance collapses to $R$, driving a huge current that creates giant voltages across $L$ and $C$: **$V_L = V_C = Q V_s$** (easily $10\\times$ to $100\\times$ the supply voltage!). At **parallel resonance**, impedance peaks so line current is tiny, while a huge circulating tank current **$I_L \\approx I_C \\approx Q I_{\\text{line}}$** bounces back and forth between $L$ and $C$.",
               "application": "Radio receivers use high-$Q$ series resonance to boost faint microvolt antenna signals, while power engineers guard against accidental series resonance on cable/transformer circuits that can punch through insulation!",
-              "twist": "Series resonance = **voltage** magnifier (**acceptor** circuit, $Z_{\\min}$); Parallel resonance = **current** magnifier (**rejector** circuit, $Z_{\\max}$)."
+              "twist": "Series resonance = **voltage** magnifier (**acceptor** circuit, $Z_{\\min}$); Parallel resonance = **current** magnifier (**rejector** circuit, $Z_{\\max}$).",
+              "problem": "At resonance, how do series RLC and parallel RLC circuits differ in impedance extremum and which quantity gets magnified by quality factor $Q$?",
+              "answer": "**Series resonance** (acceptor) gives **minimum $Z = R$** and magnifies **voltage** ($V_L = V_C = Q V_s$); **parallel resonance** (rejector) gives **maximum $Z$** and magnifies **circulating tank current** ($I_L \\approx I_C \\approx Q I_{\\text{line}}$)."
             },
             {
               "term": "Delta vs. Wye Load Power Ratio ($P_\\Delta = 3 P_Y$)",
               "tag": "Polyphase",
               "meaning": "Take three identical resistors or impedances and wire them first in **Wye**, then rewire the exact same three elements in **Delta** across the same 3-phase line voltage $V_L$. In Delta, each element sees $\\sqrt{3}\\times$ higher voltage ($V_L$ instead of $V_L/\\sqrt{3}$), so each draws $3\\times$ the power—giving **$P_\\Delta = 3 P_Y$** and **$I_{L,\\Delta} = 3 I_{L,Y}$**!",
               "application": "**Wye–Delta ($Y$–$\\Delta$) motor starters** start big 3-phase induction motors wired in Wye to slash starting inrush current and starting torque to **$1/3$**, then switch to Delta once near full speed.",
-              "twist": "Classic board trap: a Wye resistor bank loses one fuse (one line opens)—power drops to **$50\\%$** ($1/2$). A Delta resistor bank loses one branch—power drops to **$2/3$**; lose one **supply line** to a Delta bank and power drops to **$50\\%$** ($1/2$)!"
+              "twist": "Classic board trap: a Wye resistor bank loses one fuse (one line opens)—power drops to **$50\\%$** ($1/2$). A Delta resistor bank loses one branch—power drops to **$2/3$**; lose one **supply line** to a Delta bank and power drops to **$50\\%$** ($1/2$)!",
+              "problem": "Why does a Wye–Delta starter connect a Delta-rated 3-phase induction motor in Wye during startup?",
+              "answer": "In Wye, each winding receives $1/\\sqrt{3}$ voltage, cutting both **starting line current** and **starting torque** to exactly **$1/3$** of their direct-on-line Delta values."
             },
             {
               "term": "Two-Wattmeter Reading Sign Table & Blondel's Theorem",
               "tag": "Polyphase",
               "meaning": "By **Blondel's Theorem**, total power in any $N$-wire circuit takes at most **$N - 1$ wattmeters** (2 wattmeters for any 3-wire 3-phase circuit, balanced or unbalanced!). For a balanced load, the ratio $W_2 / W_1$ directly tracks power factor: **$W_1 = W_2$ at $\\text{PF} = 1.0$**, **$W_2 = 0$ at $\\text{PF} = 0.50$ ($\\theta = 60^\\circ$)**, **$W_2 < 0$ for $\\text{PF} < 0.50$**, and **$W_1 = -W_2$ at $\\text{PF} = 0$**.",
               "application": "Field test crews measuring a lightly loaded 3-phase induction motor (often $\\text{PF} \\approx 0.3$) see one analog wattmeter kick backward and must flip its potential coil—then **subtract** its reading from the other meter!",
-              "twist": "If both wattmeters read equal and positive, $\\text{PF} = 1.0$. If one reads **zero** while the other reads $10\\text{ kW}$, total power is $10\\text{ kW}$ and $\\text{PF} = \\mathbf{0.50}$—not zero!"
+              "twist": "If both wattmeters read equal and positive, $\\text{PF} = 1.0$. If one reads **zero** while the other reads $10\\text{ kW}$, total power is $10\\text{ kW}$ and $\\text{PF} = \\mathbf{0.50}$—not zero!",
+              "problem": "By Blondel's Theorem, how many wattmeters are required for an unbalanced 3-wire vs. 4-wire 3-phase system—and what does one negative wattmeter reading mean on a balanced 3-wire load?",
+              "answer": "An $N$-wire system needs at most **$N - 1$** wattmeters (2 for 3-wire, 3 for 4-wire unbalanced). On a balanced 3-wire load, one negative reading means **$\\text{PF} < 0.50$** ($\\theta > 60^\\circ$)."
             },
             {
               "term": "Floating (Open) Neutral Hazard in Unbalanced 4-Wire Systems",
               "tag": "Polyphase",
               "meaning": "In a 4-wire Wye distribution system, the neutral wire pins the load star point at $0\\text{ V}$ so every phase stays at $V_L/\\sqrt{3}$ (e.g., `230 V`). If the neutral breaks (**open neutral**) while phase loads are unbalanced, the floating star point shifts toward the **heaviest-loaded phase** (smallest impedance)—dropping voltage on the heavy phase and **over-volting the lightly loaded phases** toward full line voltage (`400 V`)!",
               "application": "This is why PEC strictly forbids putting a single-pole fuse or switch in a grounded neutral conductor alone—an open neutral on a building feeder can instantly destroy refrigerators, computers, and lighting on the lightly loaded legs.",
-              "twist": "Remember the direction: on an open neutral, the **lightest load** (highest impedance) gets the **highest dangerous overvoltage**, while the heaviest load sags!"
+              "twist": "Remember the direction: on an open neutral, the **lightest load** (highest impedance) gets the **highest dangerous overvoltage**, while the heaviest load sags!",
+              "problem": "Why does PEC prohibit placing a single-pole fuse or switch in the grounded neutral conductor alone on an unbalanced 4-wire Wye feeder?",
+              "answer": "An open neutral lets the load star point float toward the **heaviest-loaded phase**, causing severe **overvoltage** on lightly loaded phases that can damage connected equipment."
             },
             {
               "term": "Phase Sequence ($ABC$ vs. $ACB$) & Swapping Two Supply Wires",
               "tag": "Polyphase",
               "meaning": "**Phase sequence** is the order in which the three phase voltages reach their positive peaks: **$ABC$** (positive / standard: $0^\\circ, -120^\\circ, +120^\\circ$) versus **$ACB$** (negative / reversed: $0^\\circ, +120^\\circ, -120^\\circ$). Swapping **any two** of the three supply leads reverses phase sequence immediately!",
               "application": "Reversing phase sequence reverses the rotating magnetic field of every 3-phase induction or synchronous motor (making pumps or elevators spin backward!), while balanced resistive heaters don't care at all. Unbalanced reactive loads also shift their branch currents when phase sequence flips!",
-              "twist": "Swapping **two** wires reverses phase sequence ($ABC \\to ACB$); cycling all **three** wires ($A \\to B \\to C \\to A$) keeps the **exact same** phase sequence ($ABC = BCA = CAB$)!"
+              "twist": "Swapping **two** wires reverses phase sequence ($ABC \\to ACB$); cycling all **three** wires ($A \\to B \\to C \\to A$) keeps the **exact same** phase sequence ($ABC = BCA = CAB$)!",
+              "problem": "What happens to 3-phase sequence when you swap any two supply wires versus cycling all three wires ($A \\to B \\to C \\to A$), and which equipment is affected?",
+              "answer": "Swapping **two** wires reverses phase sequence ($ABC \\to ACB$), reversing 3-phase motor rotation and altering unbalanced reactive currents; cycling all **three** preserves sequence ($ABC = BCA = CAB$)."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

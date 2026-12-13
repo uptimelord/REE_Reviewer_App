@@ -265,12 +265,12 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A 3-phase, $60\\text{ Hz}$ Nominal-$\\pi$ transmission line delivers $20\\text{ MVA}$ at $66\\text{ kV}$ and $0.80$ lagging power factor. If total per-phase impedance is $Z = 15 + j75\\,\\Omega$ and total shunt admittance is $Y = j0.0006\\text{ S}$, what is the transmission efficiency?",
       "choices": [
-        "$90.80\\%$",
-        "$91.70\\%$",
         "$93.50\\%$",
-        "$92.62\\%$"
+        "$91.70\\%$",
+        "$92.62\\%$",
+        "$90.80\\%$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "Delivered real power: $P_R = 20\\text{ MVA} \\times 0.80 = 16.0\\text{ MW}$. Receiving phase voltage: $V_{RN} = 66{,}000 / \\sqrt{3} = 38{,}105\\text{ V}$; load current $I_R = \\frac{20\\times 10^6}{\\sqrt{3}(66{,}000)}\\angle -36.87^\\circ = 174.95\\angle -36.87^\\circ\\text{ A}$. Receiving shunt current: $I_{C2} = 38{,}105(j0.0003) = j11.43\\text{ A}$. Series-branch current: $I_Z = I_R + I_{C2} = 168.34\\angle -33.76^\\circ\\text{ A}$. 3-phase copper loss: $P_{\\text{loss}} = 3|I_Z|^2 R = 3(168.34)^2(15) = 1.275\\text{ MW}$. Efficiency: $\\eta = \\frac{16.0}{16.0 + 1.275} \\times 100\\% = \\mathbf{92.62\\%}$.",
       "calculatorTip": "Notice how $+j11.43\\text{ A}$ trims the lagging current from $174.95\\text{ A}$ down to $168.34\\text{ A}$—always compute $|I_Z|$ before $3I_Z^2 R$!",
       "trap": "Plugging load current $I_R = 174.95\\text{ A}$ directly into $3 I^2 R$ ignores the shunt capacitor relief and yields $92.07\\%$ instead of $92.62\\%$!"
@@ -337,12 +337,12 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "During lightly loaded late-night hours on a $300\\text{ km}$ EHV transmission line, the receiving-end voltage rises **higher** than the sending-end voltage. What is this phenomenon called, and what substation equipment counteracts it?",
       "choices": [
+        "Corona effect; corrected by opening the neutral ground",
         "Skin effect; corrected by installing series capacitors",
-        "Ferranti effect; corrected by switching in shunt reactors",
         "Proximity effect; corrected by switching in shunt capacitors",
-        "Corona effect; corrected by opening the neutral ground"
+        "Ferranti effect; corrected by switching in shunt reactors"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "A $300\\text{ km}$ line ($> 250\\text{ km}$) is a **long transmission line** with substantial distributed shunt capacitance. At no load or light load, leading capacitive charging current flowing through the line's series inductance boosts receiving voltage above sending voltage ($|V_R| = |V_S|/|A| > |V_S|$)—the **Ferranti effect**. Utilities absorb that excess reactive power using **shunt reactors** (inductors) at the receiving end.",
       "calculatorTip": "Length benchmarks from Excel ETDS 1: **Short** $< 80\\text{ km}$ ($Y$ neglected), **Medium** $80\\text{–}250\\text{ km}$ (lumped $\\pi/T$), **Long** $> 250\\text{ km}$ (distributed).",
       "trap": "Shunt **capacitors** boost voltage during heavy lagging load; shunt **reactors** pull voltage DOWN during light-load Ferranti rise!"
@@ -362,11 +362,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Under the Philippine Distribution Code (PDC) and standard AC distribution practice, which combination of statements is completely **TRUE**?",
       "choices": [
         "PDC undervoltage is $\\le 95\\%$ nominal; a distributor is sized mainly by current-carrying capacity.",
-        "PDC undervoltage is $\\le 85\\%$ nominal; radial feeders give the lowest voltage drop.",
         "PDC undervoltage is $\\le 90\\%$ nominal; a distributor is designed primarily for permissible voltage drop.",
-        "PDC overvoltage is $\\ge 105\\%$ nominal; 3-phase delta is preferred for combined light and power."
+        "PDC overvoltage is $\\ge 105\\%$ nominal; 3-phase delta is preferred for combined light and power.",
+        "PDC undervoltage is $\\le 85\\%$ nominal; radial feeders give the lowest voltage drop."
       ],
-      "answerIndex": 2,
+      "answerIndex": 1,
       "solution": "Under the **Philippine Distribution Code (PDC)**, **undervoltage** is defined as RMS voltage **$\\le 90\\%$** of nominal (and **overvoltage** as **$\\ge 110\\%$**). In distribution design, a **distributor** (which has customer tappings along its length) is designed primarily from the point of view of **voltage drop**, whereas a **feeder** (no tappings) is sized primarily by **current-carrying capacity**. Also, combined light and power uses a **3-phase, 4-wire Wye system with neutral**, and **interconnected** systems minimize voltage drop!",
       "calculatorTip": "Lock the PDC pair: **Undervoltage $\\le 90\\%$**, **Overvoltage $\\ge 110\\%$** (both $\\pm 10\\%$ thresholds!).",
       "trap": "Do not swap **feeder** (current capacity) and **distributor** (voltage drop) — Excel ETDS 2 Q12 specifically tests **distributor $\\to$ voltage drop**!"
@@ -385,15 +385,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A synchronous generator rated $30\\text{ MVA}$, $13.2\\text{ kV}$ has a subtransient reactance of $X'' = 0.12\\text{ pu}$ on its own nameplate base. Express this reactance on a new system base of $100\\text{ MVA}$ and $13.8\\text{ kV}$.",
       "choices": [
-        "$0.4372\\text{ pu}$",
         "$0.3826\\text{ pu}$",
-        "$0.1098\\text{ pu}$",
-        "$0.3660\\text{ pu}$"
+        "$0.4372\\text{ pu}$",
+        "$0.3660\\text{ pu}$",
+        "$0.1098\\text{ pu}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "Apply the per-unit base-change formula (new MVA on top, **old kV on top and squared**): $$Z_{\\text{pu,new}} = Z_{\\text{pu,old}} \\left(\\frac{S_{\\text{new}}}{S_{\\text{old}}}\\right) \\left(\\frac{V_{\\text{old}}}{V_{\\text{new}}}\\right)^2 = 0.12 \\left(\\frac{100}{30}\\right) \\left(\\frac{13.2}{13.8}\\right)^2 = 0.12(3.3333)(0.9149) \\approx \\mathbf{0.3660\\text{ pu}}.$$",
       "calculatorTip": "Sanity check direction: $S_{\\text{base}}$ went UP ($\\to$ bigger pu) and $V_{\\text{base}}$ went UP ($\\to$ slightly smaller pu than $0.12 \\times 100/30 = 0.40$), confirming $0.3660 < 0.40$!",
-      "trap": "Flipping the voltage ratio to $(13.8/13.2)^2$ produces the trap answer **$0.4372\\text{ pu}$** (Choice A)!"
+      "trap": "Flipping the voltage ratio to $(13.8/13.2)^2$ produces the trap answer **$0.4372\\text{ pu}$** (Choice B)!"
     },
     {
       "id": "ee89-17",
@@ -433,15 +433,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Using the symmetrical components phase-rotation operator $a = 1\\angle 120^\\circ$, evaluate the complex expression $a j + a^2$ in rectangular form.",
       "choices": [
-        "$0.134 - j0.500$",
         "$-1.366 - j1.366$",
+        "$1.366 - j1.366$",
         "$-0.366 + j0.366$",
-        "$1.366 - j1.366$"
+        "$0.134 - j0.500$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "Write $a = -0.5 + j0.866$ and $a^2 = -0.5 - j0.866$. Multiply $a$ by $j$ (rotates $+120^\\circ$ by $+90^\\circ$ to $210^\\circ$): $a j = (-0.5 + j0.866)(j) = -0.866 - j0.500$. Add $a^2 = -0.500 - j0.866$: $$a j + a^2 = (-0.866 - 0.500) + j(-0.500 - 0.866) = \\mathbf{-1.366 - j1.366}.$$",
       "calculatorTip": "In `CMPLX` (DEG) mode, key `(1∠120)*i + (1∠240)` to read `-1.3660 - 1.3660i` straight off the screen!",
-      "trap": "Choice A ($0.134 - j0.500$) is the value of $a j + 1$ (Board Exam Q21!)—always check whether the second term is $+1$ or $+a^2$!"
+      "trap": "Choice D ($0.134 - j0.500$) is the value of $a j + 1$ (Board Exam Q21!)—always check whether the second term is $+1$ or $+a^2$!"
     },
     {
       "id": "ee89-19",
@@ -457,15 +457,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "An unbalanced 3-phase feeder carries phase currents $I_a = 60\\angle 0^\\circ\\text{ A}$, $I_b = 45\\angle -120^\\circ\\text{ A}$, and $I_c = 45\\angle 120^\\circ\\text{ A}$. Compute the **positive-sequence current** $I_{a1}$.",
       "choices": [
-        "$5\\angle 0^\\circ\\text{ A}$",
         "$45\\angle 0^\\circ\\text{ A}$",
-        "$50\\angle 0^\\circ\\text{ A}$",
-        "$60\\angle 0^\\circ\\text{ A}$"
+        "$60\\angle 0^\\circ\\text{ A}$",
+        "$5\\angle 0^\\circ\\text{ A}$",
+        "$50\\angle 0^\\circ\\text{ A}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "Apply $I_{a1} = \\frac{1}{3}(I_a + a I_b + a^2 I_c)$ with $a = 1\\angle 120^\\circ$ and $a^2 = 1\\angle 240^\\circ$: $a I_b = (1\\angle 120^\\circ)(45\\angle -120^\\circ) = 45\\angle 0^\\circ\\text{ A}$, and $a^2 I_c = (1\\angle 240^\\circ)(45\\angle 120^\\circ) = 45\\angle 360^\\circ = 45\\angle 0^\\circ\\text{ A}$. Therefore: $$I_{a1} = \\frac{60 + 45 + 45}{3} = \\frac{150}{3} = \\mathbf{50\\angle 0^\\circ\\text{ A}}.$$",
       "calculatorTip": "Notice how $a$ aligns $I_b$ (at $-120^\\circ$) back to $0^\\circ$ and $a^2$ aligns $I_c$ (at $+120^\\circ$) back to $0^\\circ$—positive-sequence averages the aligned normal-rotation currents!",
-      "trap": "Forgetting the $1/3$ front factor gives $150\\text{ A}$; computing $I_{a0}$ or $I_{a2}$ instead yields $5\\angle 0^\\circ\\text{ A}$ (Choice A)!"
+      "trap": "Forgetting the $1/3$ front factor gives $150\\text{ A}$; computing $I_{a0}$ or $I_{a2}$ instead yields $5\\angle 0^\\circ\\text{ A}$ (Choice C)!"
     },
     {
       "id": "ee89-20",
@@ -481,15 +481,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In a 3-phase, 4-wire solidly grounded Wye distribution feeder, the measured phase currents are $I_a = 40 + j0\\text{ A}$, $I_b = -10 - j18\\text{ A}$, and $I_c = -12 + j18\\text{ A}$. Determine the **zero-sequence current** $I_{a0}$ and the **neutral conductor current** $I_n$.",
       "choices": [
-        "$I_{a0} = 18\\text{ A},\\; I_n = 6\\text{ A}$",
         "$I_{a0} = 0\\text{ A},\\; I_n = 18\\text{ A}$",
         "$I_{a0} = 18\\text{ A},\\; I_n = 54\\text{ A}$",
-        "$I_{a0} = 6\\text{ A},\\; I_n = 18\\text{ A}$"
+        "$I_{a0} = 6\\text{ A},\\; I_n = 18\\text{ A}$",
+        "$I_{a0} = 18\\text{ A},\\; I_n = 6\\text{ A}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "By Kirchhoff's Current Law at the neutral point, total neutral current is simply the phasor sum of all three phases: $$I_n = I_a + I_b + I_c = (40 - 10 - 12) + j(0 - 18 + 18) = \\mathbf{18\\angle 0^\\circ\\text{ A}}.$$ Because all three phases share identical zero-sequence current ($I_n = 3 I_{a0}$): $$I_{a0} = \\frac{I_n}{3} = \\frac{18}{3} = \\mathbf{6\\angle 0^\\circ\\text{ A}}.$$",
       "calculatorTip": "Always check $I_n = 3 I_{a0}$: the **neutral wire** always carries **$3\\times$** the single-phase zero-sequence current!",
-      "trap": "Swapping $I_{a0}$ and $I_n$ gives Choice A ($18\\text{ A}$ and $6\\text{ A}$)—remember the neutral carries the **sum** of all three phases, so $I_n$ is always the bigger number!"
+      "trap": "Swapping $I_{a0}$ and $I_n$ gives Choice D ($18\\text{ A}$ and $6\\text{ A}$)—remember the neutral carries the **sum** of all three phases, so $I_n$ is always the bigger number!"
     },
     {
       "id": "ee89-21",
@@ -505,15 +505,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "At a $69\\text{ kV}$ substation bus on a $100\\text{ MVA}$ system base, the Thevenin positive-sequence reactance is $X_1 = 0.25\\text{ pu}$ (with pre-fault voltage $1.0\\text{ pu}$). Calculate the **3-phase short-circuit MVA** and **symmetrical fault current** at the bus.",
       "choices": [
-        "$400\\text{ MVA}$ and $3{,}347\\text{ A}$",
-        "$400\\text{ MVA}$ and $5{,}797\\text{ A}$",
         "$25\\text{ MVA}$ and $209\\text{ A}$",
-        "$400\\text{ MVA}$ and $1{,}932\\text{ A}$"
+        "$400\\text{ MVA}$ and $1{,}932\\text{ A}$",
+        "$400\\text{ MVA}$ and $5{,}797\\text{ A}$",
+        "$400\\text{ MVA}$ and $3{,}347\\text{ A}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "Short-circuit capacity (3-phase fault MVA): $$\\text{MVA}_{\\text{sc}} = \\frac{\\text{MVA}_{\\text{base}}}{|X_1|} = \\frac{100}{0.25} = \\mathbf{400\\text{ MVA}}.$$ Symmetrical 3-phase fault current: $$I_{f,3\\phi} = \\frac{\\text{MVA}_{\\text{sc}}}{\\sqrt{3}\\,V_{LL}} = \\frac{400\\times 10^6}{\\sqrt{3}(69{,}000)} \\approx \\mathbf{3{,}347\\text{ A}}\\;(3.347\\text{ kA}).$$",
       "calculatorTip": "Cross-check via base current: $I_{\\text{base}} = 100\\times 10^6/(\\sqrt{3}\\times 69{,}000) = 836.74\\text{ A}$; $I_{f,\\text{pu}} = 1/0.25 = 4\\text{ pu} \\implies 4(836.74) = 3{,}347\\text{ A}$!",
-      "trap": "Forgetting $\\sqrt{3}$ in $400\\text{ MVA} / (\\sqrt{3} \\times 69\\text{ kV})$ gives the trap value **$5{,}797\\text{ A}$** (Choice B)!"
+      "trap": "Forgetting $\\sqrt{3}$ in $400\\text{ MVA} / (\\sqrt{3} \\times 69\\text{ kV})$ gives the trap value **$5{,}797\\text{ A}$** (Choice C)!"
     },
     {
       "id": "ee89-22",
@@ -529,14 +529,14 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A solidly grounded generator bus has per-unit sequence reactances $X_1 = 0.18\\text{ pu}$, $X_2 = 0.18\\text{ pu}$, and $X_0 = 0.09\\text{ pu}$ (pre-fault voltage $E_a = 1.0\\text{ pu}$, bolted fault $Z_f = 0$). Compute the **single line-to-ground (SLG) fault current** in per-unit and compare it to a bolted 3-phase fault.",
       "choices": [
-        "$2.222\\text{ pu}$ (smaller than the $5.556\\text{ pu}$ 3-phase fault)",
-        "$6.667\\text{ pu}$ (exceeds the $5.556\\text{ pu}$ 3-phase fault!)",
         "$4.811\\text{ pu}$ ($86.6\\%$ of the 3-phase fault)",
-        "$5.556\\text{ pu}$ (identical to the 3-phase fault)"
+        "$5.556\\text{ pu}$ (identical to the 3-phase fault)",
+        "$2.222\\text{ pu}$ (smaller than the $5.556\\text{ pu}$ 3-phase fault)",
+        "$6.667\\text{ pu}$ (exceeds the $5.556\\text{ pu}$ 3-phase fault!)"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "For a bolted SLG fault, all three sequence networks sit in **series**: $$|I_{a1}| = \\frac{E_a}{X_1 + X_2 + X_0} = \\frac{1.0}{0.18 + 0.18 + 0.09} = \\frac{1.0}{0.45} = 2.222\\text{ pu}.$$ Total SLG fault current is three times $I_{a1}$: $$|I_{f,\\text{SLG}}| = 3(2.222) = \\mathbf{6.667\\text{ pu}}.$$ Meanwhile, a 3-phase bolted fault is only $|I_{f,3\\phi}| = 1.0 / 0.18 = 5.556\\text{ pu}$—proving that whenever $X_0 < X_1$ (with $X_2 = X_1$), an **SLG fault is MORE severe than a 3-phase fault**!",
-      "calculatorTip": "Always multiply $I_{a1}$ by **3** for SLG fault current—Choice A (`2.222 pu`) is only $I_{a1}$, NOT total fault current!",
+      "calculatorTip": "Always multiply $I_{a1}$ by **3** for SLG fault current—Choice C (`2.222 pu`) is only $I_{a1}$, NOT total fault current!",
       "trap": "Never assume a 3-phase fault is automatically the largest fault on a bus—near solidly grounded generators ($X_0 < X_1$), SLG faults beat 3-phase faults!"
     },
     {
@@ -553,15 +553,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "At a bus with $X_1 = 0.20\\text{ pu}$, $X_2 = 0.20\\text{ pu}$, and $X_0 = 0.05\\text{ pu}$ ($E_a = 1.0\\text{ pu}$), a bolted **line-to-line (LL) fault** occurs between Phases $b$ and $c$. What is the magnitude of the fault current in per-unit?",
       "choices": [
-        "$2.500\\text{ pu}$",
-        "$6.667\\text{ pu}$",
         "$4.330\\text{ pu}$",
-        "$3.849\\text{ pu}$"
+        "$3.849\\text{ pu}$",
+        "$6.667\\text{ pu}$",
+        "$2.500\\text{ pu}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "solution": "A line-to-line fault does **NOT** involve ground, so zero-sequence reactance $X_0 = 0.05\\text{ pu}$ is completely unused ($I_{a0} = 0$). Positive-sequence current: $|I_{a1}| = \\frac{E_a}{X_1 + X_2} = \\frac{1.0}{0.20 + 0.20} = 2.500\\text{ pu}$. Faulted phase current magnitude: $$|I_{f,\\text{LL}}| = \\sqrt{3}\\,|I_{a1}| = \\sqrt{3}(2.500) \\approx \\mathbf{4.330\\text{ pu}}.$$ (Shortcut: whenever $X_1 = X_2$, $|I_{f,\\text{LL}}| = 0.866\\,|I_{f,3\\phi}| = 0.866 \\times 5.0 = 4.330\\text{ pu}$.)",
       "calculatorTip": "Verify instantly: $3\\phi$ fault $= 1/0.20 = 5.0\\text{ pu}$; LL fault $= (\\sqrt{3}/2)(5.0) = 4.330\\text{ pu}$!",
-      "trap": "Two traps here: (1) adding $X_0$ into the denominator gives $3.849\\text{ pu}$ (Choice D); (2) forgetting $\\times\\sqrt{3}$ stops at $2.500\\text{ pu}$ (Choice A)!"
+      "trap": "Two traps here: (1) adding $X_0$ into the denominator gives $3.849\\text{ pu}$ (Choice B); (2) forgetting $\\times\\sqrt{3}$ stops at $2.500\\text{ pu}$ (Choice D)!"
     },
     {
       "id": "ee89-24",
@@ -578,11 +578,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Two parallel generators—$G_1$ ($40\\text{ MVA}$, $X'' = 10\\%$) and $G_2$ ($60\\text{ MVA}$, $X'' = 15\\%$)—feed a single series step-up transformer ($80\\text{ MVA}$, $X = 8\\%$). Using the **short-circuit MVA method**, find the 3-phase fault MVA at the high-voltage output terminals of the transformer.",
       "choices": [
         "$1{,}800.0\\text{ MVA}$",
-        "$222.22\\text{ MVA}$",
+        "$444.44\\text{ MVA}$",
         "$800.00\\text{ MVA}$",
-        "$444.44\\text{ MVA}$"
+        "$222.22\\text{ MVA}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "Convert each element into its own individual fault MVA ($\\text{MVA}_{\\text{rated}} / X_{\\text{pu}}$): $\\text{MVA}_{G1} = 40 / 0.10 = 400\\text{ MVA}$; $\\text{MVA}_{G2} = 60 / 0.15 = 400\\text{ MVA}$; $\\text{MVA}_{T} = 80 / 0.08 = 1{,}000\\text{ MVA}$. Combine the two **parallel** generators by direct addition: $\\text{MVA}_{\\text{gen}} = 400 + 400 = 800\\text{ MVA}$. Combine $\\text{MVA}_{\\text{gen}}$ in **series** with the transformer using product-over-sum: $$\\text{MVA}_{\\text{sc}} = \\frac{800 \\times 1{,}000}{800 + 1{,}000} = \\frac{800{,}000}{1{,}800} \\approx \\mathbf{444.44\\text{ MVA}}.$$",
       "calculatorTip": "Remember the MVA Method reversal: **Parallel paths ADD**, while **Series paths use product-over-sum** ($M_1 M_2 / (M_1 + M_2)$)!",
       "trap": "Adding the transformer in series ($800 + 1{,}000 = 1{,}800\\text{ MVA}$, Choice A) violates the fact that adding series impedance MUST **reduce** the fault level!"
@@ -601,10 +601,10 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "How are the positive-, negative-, and zero-sequence networks connected for a **Double Line-to-Ground (DLG)** fault, and how does a generator neutral grounding impedance $Z_n$ appear in the zero-sequence network?",
       "choices": [
-        "All three networks in **parallel**; $Z_n$ appears as **$3 Z_n$** in the zero-sequence network.",
-        "All three networks in **series**; $Z_n$ appears as **$Z_n$** in the zero-sequence network.",
-        "Positive and negative in **parallel** with zero open; $Z_n$ appears as **$3 Z_n$**.",
-        "All three networks in **parallel**; $Z_n$ appears as **$Z_n / 3$** in the zero-sequence network."
+        "All three networks in parallel; $Z_n$ appears as $3 Z_n$ in the zero-sequence network.",
+        "All three networks in series; $Z_n$ appears as $Z_n$ in the zero-sequence network.",
+        "Positive and negative in parallel with zero open; $Z_n$ appears as $3 Z_n$.",
+        "All three networks in parallel; $Z_n$ appears as $Z_n / 3$ in the zero-sequence network."
       ],
       "answerIndex": 0,
       "solution": "For a **Double Line-to-Ground (DLG)** fault, the sequence voltages at the fault are equal ($V_{a1} = V_{a2} = V_{a0}$ when $Z_f = 0$), which means all three sequence networks connect in **parallel**. Because all three phases' zero-sequence currents flow together through the single neutral path ($I_n = 3 I_{a0}$), the voltage drop across $Z_n$ is $I_n Z_n = I_{a0}(3 Z_n)$—so $Z_n$ ALWAYS enters the zero-sequence network as **$3 Z_n$**!",
@@ -625,15 +625,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A 3-phase circuit breaker protects a $69\\text{ kV}$ substation bus where the bolted 3-phase fault level is $1{,}500\\text{ MVA}$. Estimate its required **symmetrical interrupting current**, **asymmetrical momentary RMS current ($1.6\\times$)**, and **peak making current ($\\sqrt{2}\\times 1.8\\times$)**.",
       "choices": [
+        "$12.55\\text{ kA},\\; 17.75\\text{ kA},\\; 22.59\\text{ kA}$",
         "$21.74\\text{ kA},\\; 34.78\\text{ kA},\\; 55.34\\text{ kA}$",
         "$12.55\\text{ kA},\\; 20.08\\text{ kA},\\; 31.95\\text{ kA}$",
-        "$12.55\\text{ kA},\\; 31.95\\text{ kA},\\; 20.08\\text{ kA}$",
-        "$12.55\\text{ kA},\\; 17.75\\text{ kA},\\; 22.59\\text{ kA}$"
+        "$12.55\\text{ kA},\\; 31.95\\text{ kA},\\; 20.08\\text{ kA}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "solution": "Symmetrical RMS interrupting current: $$I_{\\text{sym}} = \\frac{1{,}500}{\\sqrt{3} \\times 69} = \\mathbf{12.55\\text{ kA}_{\\text{rms}}}.$$ Asymmetrical RMS momentary (close-and-latch) duty: $$I_{\\text{mom}} = 1.6 \\times 12.5508 \\approx \\mathbf{20.08\\text{ kA}_{\\text{rms}}}.$$ Peak making capacity: $$I_{\\text{making}} = \\sqrt{2} \\times 1.8 \\times 12.5508 \\approx \\mathbf{31.95\\text{ kA}_{\\text{peak}}}.$$",
       "calculatorTip": "Compute $I_{\\text{sym}}$ first (`1500 / (sqrt(3)*69) = 12.5508`), keep the exact unrounded answer in `ANS`, then multiply by `1.6` and `sqrt(2)*1.8`!",
-      "trap": "Choice C swaps momentary (`1.6x` RMS) and making (`2.55x` peak); Choice A forgets $\\sqrt{3}$ in $I_{\\text{sym}}$!"
+      "trap": "Choice D swaps momentary (`1.6x` RMS) and making (`2.55x` peak); Choice B forgets $\\sqrt{3}$ in $I_{\\text{sym}}$!"
     },
     {
       "id": "ee89-27",
@@ -649,15 +649,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A single-phase wattmeter connected through a `600:5` Current Transformer (CT) and a `13,800:115` Potential Transformer (PT) reads $250\\text{ W}$. What is the actual line power, and what MUST you do to the **CT secondary** before removing the wattmeter while the line stays energized?",
       "choices": [
-        "$3.60\\text{ MW}$; open-circuit the CT secondary first to stop current flow.",
-        "$30.0\\text{ kW}$; short-circuit the CT secondary first before disconnecting the meter.",
+        "$360\\text{ kW}$; short-circuit both the CT and PT secondaries before disconnecting.",
         "$3.60\\text{ MW}$; short-circuit the CT secondary first before disconnecting the meter.",
-        "$360\\text{ kW}$; short-circuit both the CT and PT secondaries before disconnecting."
+        "$3.60\\text{ MW}$; open-circuit the CT secondary first to stop current flow.",
+        "$30.0\\text{ kW}$; short-circuit the CT secondary first before disconnecting the meter."
       ],
-      "answerIndex": 2,
+      "answerIndex": 1,
       "solution": "Find both instrument ratios: $\\text{CTR} = 600/5 = 120$ and $\\text{PTR} = 13{,}800/115 = 120$. Actual power multiplies by **both** ratios: $$P_{\\text{line}} = (\\text{CTR})(\\text{PTR})\\,P_{\\text{meter}} = (120)(120)(250\\text{ W}) = 3{,}600{,}000\\text{ W} = \\mathbf{3.60\\text{ MW}}.$$ **CRITICAL SAFETY RULE:** Always **short-circuit an energized CT secondary** before opening the meter loop—leaving a CT open saturates its iron core and creates **lethal kV spikes**! (Never short a PT!)",
       "calculatorTip": "Easy sanity check: `120 * 120 = 14,400`, times `250 W` = `3.6 MW`.",
-      "trap": "NEVER short-circuit a PT (Choice D blows fuses/explodes!) and NEVER open-circuit an energized CT (Choice A induces deadly high voltage)!"
+      "trap": "NEVER short-circuit a PT (Choice A blows fuses/explodes!) and NEVER open-circuit an energized CT (Choice C induces deadly high voltage)!"
     },
     {
       "id": "ee89-28",
@@ -697,13 +697,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which pairing of **IEEE / ANSI Standard Device Function Numbers** is **100% accurate**?",
       "choices": [
-        "`21` = Distance Relay; `50/51` = Overcurrent Relays; `67` = Directional Overcurrent; `87` = Differential Relay",
-        "`21` = Overvoltage Relay; `52` = Differential Relay; `79` = Lockout Relay; `86` = Auto-Recloser",
         "`25` = Undervoltage Relay; `32` = Distance Relay; `51` = AC Circuit Breaker; `87` = Thermal Relay",
-        "`27` = Reverse Power Relay; `49` = Synchronizing Check; `59` = Ground Fault; `67` = Lockout Relay"
+        "`21` = Distance Relay; `50/51` = Overcurrent Relays; `67` = Directional Overcurrent; `87` = Differential Relay",
+        "`27` = Reverse Power Relay; `49` = Synchronizing Check; `59` = Ground Fault; `67` = Lockout Relay",
+        "`21` = Overvoltage Relay; `52` = Differential Relay; `79` = Lockout Relay; `86` = Auto-Recloser"
       ],
-      "answerIndex": 0,
-      "solution": "Choice A matches the exact IEEE C37.2 codes: **`21`** = Distance (impedance/mho) relay, **`50`** = Instantaneous overcurrent, **`51`** = AC Time overcurrent, **`67`** = AC Directional overcurrent, and **`87`** = Differential relay. For quick review of the other high-yield codes: **`25`** = Synchro-check, **`27`** = Undervoltage, **`32`** = Directional/Reverse Power, **`46`** = Negative-sequence/phase-balance, **`49`** = Thermal, **`52`** = AC Circuit Breaker, **`59`** = Overvoltage, **`64`** = Ground detector, **`79`** = AC Auto-Recloser, **`86`** = Lockout!",
+      "answerIndex": 1,
+      "solution": "Choice B matches the exact IEEE C37.2 codes: **`21`** = Distance (impedance/mho) relay, **`50`** = Instantaneous overcurrent, **`51`** = AC Time overcurrent, **`67`** = AC Directional overcurrent, and **`87`** = Differential relay. For quick review of the other high-yield codes: **`25`** = Synchro-check, **`27`** = Undervoltage, **`32`** = Directional/Reverse Power, **`46`** = Negative-sequence/phase-balance, **`49`** = Thermal, **`52`** = AC Circuit Breaker, **`59`** = Overvoltage, **`64`** = Ground detector, **`79`** = AC Auto-Recloser, **`86`** = Lockout!",
       "calculatorTip": "Zero calculation needed—memorize the core 15 IEEE codes (`21, 25, 27, 32, 46, 49, 50, 51, 52, 59, 64, 67, 79, 86, 87`) for instant 5-second board points!",
       "trap": "Students frequently swap **`79` (Auto-Recloser)** with **`86` (Lockout)**, or **`27` (Undervoltage)** with **`59` (Overvoltage)**—keep `27 < 59` in order of voltage level!"
     },
@@ -722,12 +722,12 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Which statement regarding power transformer protection and high-voltage AC circuit breakers is **INCORRECT**?",
       "choices": [
         "A Buchholz relay is a gas- and oil-actuated relay protecting oil-immersed transformers with a conservator tank against internal faults.",
-        "In a circuit breaker, **total clearing time** is measured from the instant of the fault to the final extinction of the arc.",
-        "Compressed air used in an air-blast circuit breaker must be **free from moisture** to preserve dielectric strength.",
-        "A Merz-Price differential protection scheme can ONLY be installed on overhead transmission lines and cannot protect alternators."
+        "Compressed air used in an air-blast circuit breaker must be free from moisture to preserve dielectric strength.",
+        "A Merz-Price differential protection scheme can ONLY be installed on overhead transmission lines and cannot protect alternators.",
+        "In a circuit breaker, total clearing time is measured from the instant of the fault to the final extinction of the arc."
       ],
-      "answerIndex": 3,
-      "solution": "**Merz-Price circulating-current protection (`IEEE 87`)** is famously designed for **alternators (synchronous generators)** and **power transformers**—making Choice D clearly false! All three remaining statements match Excel EE 08–09 facts directly: Buchholz relays detect internal gas/oil surges on conservator transformers, total clearing time spans fault inception to arc extinction, and air-blast breakers require dry moisture-free air (and HV AC breakers carry a classic `3 s` rated short-circuit current duration).",
+      "answerIndex": 2,
+      "solution": "**Merz-Price circulating-current protection (`IEEE 87`)** is famously designed for **alternators (synchronous generators)** and **power transformers**—making Choice C clearly false! All three remaining statements match Excel EE 08–09 facts directly: Buchholz relays detect internal gas/oil surges on conservator transformers, total clearing time spans fault inception to arc extinction, and air-blast breakers require dry moisture-free air (and HV AC breakers carry a classic `3 s` rated short-circuit current duration).",
       "calculatorTip": "Review the 3 breaker time definitions from Excel ETDS 2: fault $\\to$ trip coil = **protection time**; fault $\\to$ arc extinction = **total clearing time**; fault/open $\\to$ automatic re-closure = **reclosing time**.",
       "trap": "Excel EE 08 Apparatus 2 Q23 directly asks what Merz-Price protection suits best—the key answer is **Alternators** (and transformers), NOT long transmission lines!"
     }

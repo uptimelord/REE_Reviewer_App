@@ -48,15 +48,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q11 & Q24",
       "prompt": "A **$6.0\\text{ m}$** simply supported horizontal beam (pin at left end $A$, roller at right end $B$) carries a **triangular distributed load** increasing linearly from **$0\\text{ kN/m}$** at $A$ to **$6.0\\text{ kN/m}$** at $B$. What is the vertical reaction **$R_B$** at roller $B$?",
       "choices": [
+        "$6.0\\text{ kN}$",
         "$12.0\\text{ kN}$",
         "$9.0\\text{ kN}$",
-        "$6.0\\text{ kN}$",
         "$18.0\\text{ kN}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "solution": "Replace the triangular load with its equivalent concentrated load equal to its area: $$W = \\frac{1}{2} w L = \\frac{1}{2}(6.0)(6.0) = 18.0\\text{ kN}$$ A triangle's centroid sits **$1/3$ from the tall end $B$** (so **$2/3$ from $A$**, i.e., $4.0\\text{ m}$ from $A$). Taking moments about pin $A$ ($\\sum M_A = 0$): $$R_B(6.0) = 18.0(4.0) \\implies R_B = 12.0\\text{ kN}$$",
       "calculatorTip": "Fast beam shortcut: for a triangle peaking at $B$, **$2/3$** of the total load goes to the heavy end $B$ ($12\\text{ kN}$) and **$1/3$** goes to the pointy end $A$ ($6\\text{ kN}$)!",
-      "trap": "Choice B ($9.0\\text{ kN}$) places the resultant at the beam midpoint $L/2$; Choice C ($6.0\\text{ kN}$) places the centroid $1/3$ from the pointy tip instead of the tall end; Choice D ($18.0\\text{ kN}$) is the total load."
+      "trap": "Choice C ($9.0\\text{ kN}$) places the resultant at the beam midpoint $L/2$; Choice A ($6.0\\text{ kN}$) places the centroid $1/3$ from the pointy tip instead of the tall end; Choice D ($18.0\\text{ kN}$) is the total load."
     },
     {
       "id": "es45-03",
@@ -120,15 +120,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q08 & Q26",
       "prompt": "An **$80\\text{ kg}$** switchgear crate rests stationary on a flat concrete floor ($\\mu_s = 0.45$, $\\mu_k = 0.30$). A technician pushes horizontally on the crate with a steady **$280\\text{ N}$** force. Using $g = 9.81\\text{ m/s}^2$, what is the **actual friction force** exerted by the floor on the crate?",
       "choices": [
-        "$353.2\\text{ N}$",
+        "$280.0\\text{ N}$",
         "$235.4\\text{ N}$",
-        "$73.2\\text{ N}$",
-        "$280.0\\text{ N}$"
+        "$353.2\\text{ N}$",
+        "$73.2\\text{ N}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "First check the maximum static grip available: $$f_{s,\\max} = \\mu_s N = (0.45)(80)(9.81) = 353.2\\text{ N}$$ Because the applied push ($280\\text{ N}$) is **less** than $353.2\\text{ N}$, the crate **does not move**. Static friction self-adjusts to exactly balance the horizontal push: $$f_s = P = 280.0\\text{ N}$$",
       "calculatorTip": "NEVER blindly report $\\mu_s N$! Always compare applied push $P$ to $\\mu_s N$ first: if $P < \\mu_s N$, actual friction equals **$P$**!",
-      "trap": "Choice A ($353.2\\text{ N}$) is the **maximum possible** static friction $\\mu_s N$; Choice B ($235.4\\text{ N}$) uses kinetic friction $\\mu_k N$ even though the crate isn't sliding!"
+      "trap": "Choice C ($353.2\\text{ N}$) is the **maximum possible** static friction $\\mu_s N$; Choice B ($235.4\\text{ N}$) uses kinetic friction $\\mu_k N$ even though the crate isn't sliding!"
     },
     {
       "id": "es45-06",
@@ -144,15 +144,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q31 & Q35",
       "prompt": "A uniform maintenance ladder leans against a **smooth (frictionless)** vertical wall. If the coefficient of static friction between the ladder's feet and the horizontal floor is **$\\mu_s = 0.40$**, what is the smallest angle **$\\theta$** (measured from the **horizontal floor**) at which the ladder can rest without slipping?",
       "choices": [
-        "$51.34^\\circ$",
         "$21.80^\\circ$",
         "$68.20^\\circ$",
+        "$51.34^\\circ$",
         "$38.66^\\circ$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Taking moments about the base of a uniform ladder against a smooth wall gives $N_{\\text{wall}}(L\\sin\\theta) = W(\\tfrac{L}{2}\\cos\\theta) \\implies N_{\\text{wall}} = \\tfrac{1}{2}W\\cot\\theta$. Since horizontal floor friction $f_s = \\mu_s W$ balances $N_{\\text{wall}}$: $$\\mu_s = \\frac{1}{2}\\cot\\theta \\implies \\tan\\theta = \\frac{1}{2\\mu_s} = \\frac{1}{2(0.40)} = 1.25 \\implies \\theta = \\arctan(1.25) = 51.34^\\circ$$",
       "calculatorTip": "Memorize the classic ladder identity: **$\\mu_{\\min} = 0.5\\cot\\theta$** $\\implies \\theta = \\arctan(1 / (2\\mu_s))$! Press `SHIFT tan (1 ÷ 0.8) = 51.34°`.",
-      "trap": "Choice B ($21.80^\\circ = \\arctan 0.40$) uses angle of repose directly; Choice C ($68.20^\\circ$) drops the `0.5` factor; Choice D ($38.66^\\circ$) is the angle from the vertical wall!"
+      "trap": "Choice A ($21.80^\\circ = \\arctan 0.40$) uses angle of repose directly; Choice B ($68.20^\\circ$) drops the `0.5` factor; Choice D ($38.66^\\circ$) is the angle from the vertical wall!"
     },
     {
       "id": "es45-07",
@@ -168,15 +168,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q07",
       "prompt": "A cable pulling a **$500\\text{ N}$** transformer coil is wrapped **$1.5$ full turns** around a fixed round steel drum ($\\mu_s = 0.25$). What is the **minimum holding pull ($T_2$)** a worker must apply on the free end just to prevent the $500\\text{ N}$ load from sliding downward?",
       "choices": [
-        "$227.97\\text{ N}$",
-        "$47.39\\text{ N}$",
+        "$103.94\\text{ N}$",
         "$343.64\\text{ N}$",
-        "$103.94\\text{ N}$"
+        "$227.97\\text{ N}$",
+        "$47.39\\text{ N}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "Convert $1.5$ full turns into **RADIANS**: $\\theta = 1.5 \\times 2\\pi = 3\\pi\\text{ rad}$. Since the $500\\text{ N}$ weight tries to drop, it is the tight side ($T_1 = 500\\text{ N}$). By the belt-friction law $T_1 / T_2 = e^{\\mu\\theta}$: $$T_2 = \\frac{T_1}{e^{\\mu\\theta}} = \\frac{500}{e^{0.25(3\\pi)}} = \\frac{500}{10.551} = 47.39\\text{ N}$$",
       "calculatorTip": "Press `500 ÷ e^(0.25 × 3 × π) = 47.39`. Always convert turns to **radians** ($\\times 2\\pi$) before typing `e^(μθ)`!",
-      "trap": "Choice A ($227.97\\text{ N}$) uses only half a turn ($\\pi$); Choice C ($343.64\\text{ N}$) plugs `1.5` directly without $\\times 2\\pi$; Choice D ($103.94\\text{ N}$) uses only $1$ turn ($2\\pi$)."
+      "trap": "Choice C ($227.97\\text{ N}$) uses only half a turn ($\\pi$); Choice B ($343.64\\text{ N}$) plugs `1.5` directly without $\\times 2\\pi$; Choice A ($103.94\\text{ N}$) uses only $1$ turn ($2\\pi$)."
     },
     {
       "id": "es45-08",
@@ -194,13 +194,13 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "$2.25\\text{ m}$",
         "$2.50\\text{ m}$",
-        "$2.00\\text{ m}$",
-        "$1.50\\text{ m}$"
+        "$1.50\\text{ m}$",
+        "$2.00\\text{ m}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "Use the trapezoid centroid formula measured from base $b_1$: $$\\bar{y} = \\frac{h}{3}\\left(\\frac{b_1 + 2 b_2}{b_1 + b_2}\\right) = \\frac{4.5}{3}\\left(\\frac{6.0 + 2(3.0)}{6.0 + 3.0}\\right) = 1.5\\left(\\frac{12}{9}\\right) = 2.00\\text{ m}$$",
       "calculatorTip": "Intuition check: a trapezoid is heavier near its wider bottom base ($b_1 = 6\\text{ m}$), so $\\bar{y}$ MUST sit **below** the midpoint $h/2 = 2.25\\text{ m}$ (ruling out $2.25$ and $2.50$ instantly)!",
-      "trap": "Choice A ($2.25\\text{ m}$) picks the midpoint $h/2$; Choice B ($2.50\\text{ m}$) swaps $b_1$ and $b_2$ (measuring from the shorter top base); Choice D ($1.50\\text{ m}$) treats it as a triangle ($h/3$)."
+      "trap": "Choice A ($2.25\\text{ m}$) picks the midpoint $h/2$; Choice B ($2.50\\text{ m}$) swaps $b_1$ and $b_2$ (measuring from the shorter top base); Choice C ($1.50\\text{ m}$) treats it as a triangle ($h/3$)."
     },
     {
       "id": "es45-09",
@@ -217,14 +217,14 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "A solid rectangular cross-section is **$b = 10\\text{ cm}$** wide and **$h = 12\\text{ cm}$** tall. Find its area moment of inertia **$I$** about a horizontal axis parallel to the width located **$4.0\\text{ cm}$ below its bottom edge**.",
       "choices": [
         "$3{,}360\\text{ cm}^4$",
-        "$7{,}680\\text{ cm}^4$",
+        "$13{,}440\\text{ cm}^4$",
         "$5{,}760\\text{ cm}^4$",
-        "$13{,}440\\text{ cm}^4$"
+        "$7{,}680\\text{ cm}^4$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "The **Parallel-Axis Theorem** ($I = I_c + A d^2$) MUST start from the shape's **centroidal** inertia $I_c$! First compute $I_c$ and area $A$: $$I_c = \\frac{b h^3}{12} = \\frac{10(12^3)}{12} = 1{,}440\\text{ cm}^4, \\qquad A = 10(12) = 120\\text{ cm}^2$$ The centroid sits $h/2 = 6\\text{ cm}$ above the bottom edge, so its distance to an axis $4\\text{ cm}$ **below** the bottom edge is $d = 6 + 4 = 10\\text{ cm}$: $$I = 1{,}440 + 120(10^2) = 1{,}440 + 12{,}000 = 13{,}440\\text{ cm}^4$$",
       "calculatorTip": "ALWAYS measure transfer distance $d$ from the **CENTROID** (never from the base edge)! Type `10×12^3÷12 + 120×(6+4)^2 = 13440`.",
-      "trap": "Choice A ($3{,}360$) uses $d = 4\\text{ cm}$ instead of $10\\text{ cm}$; Choice B ($7{,}680$) illegally transfers from the base $I_{\\text{base}} + A(4^2)$ instead of starting at the centroid $I_c$!"
+      "trap": "Choice A ($3{,}360$) uses $d = 4\\text{ cm}$ instead of $10\\text{ cm}$; Choice D ($7{,}680$) illegally transfers from the base $I_{\\text{base}} + A(4^2)$ instead of starting at the centroid $I_c$!"
     },
     {
       "id": "es45-10",
@@ -288,15 +288,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-2 Q47",
       "prompt": "What is the **maximum safe speed** at which a utility truck can round a flat (**unbanked**) horizontal curve of radius **$r = 80\\text{ m}$** without skidding if tire-to-road static friction is **$\\mu_s = 0.50$**? ($g = 9.81\\text{ m/s}^2$)",
       "choices": [
-        "$28.01\\text{ m/s}$",
+        "$14.01\\text{ m/s}$",
         "$6.32\\text{ m/s}$",
-        "$19.81\\text{ m/s}$",
-        "$14.01\\text{ m/s}$"
+        "$28.01\\text{ m/s}$",
+        "$19.81\\text{ m/s}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "On a flat unbanked road, inward static friction supplies the required centripetal force ($\\mu_s m g = m v^2 / r$). Notice mass $m$ cancels out completely: $$v_{\\max} = \\sqrt{\\mu_s g r} = \\sqrt{(0.50)(9.81)(80)} = \\sqrt{392.4} = 19.81\\text{ m/s}$$",
       "calculatorTip": "Press `√(0.5 × 9.81 × 80) = 19.81`. Remember: unbanked safe speed $v_{\\max} = \\sqrt{\\mu_s g r}$ does NOT depend on vehicle mass!",
-      "trap": "Choice A ($28.01\\text{ m/s}$) forgets $\\mu_s = 0.50$; Choice B ($6.32\\text{ m/s}$) forgets $g = 9.81$."
+      "trap": "Choice C ($28.01\\text{ m/s}$) forgets $\\mu_s = 0.50$; Choice B ($6.32\\text{ m/s}$) forgets $g = 9.81$."
     },
     {
       "id": "es45-13",
@@ -312,15 +312,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q38",
       "prompt": "A **$15\\text{ kg}$** transformer crate is dragged **UP** a rough **$30^\\circ$** ramp ($\\mu_k = 0.25$) at **constant velocity** by a cable pulling parallel to the ramp. Using $g = 9.81\\text{ m/s}^2$, what cable pull $P$ is required?",
       "choices": [
-        "$41.7\\text{ N}$",
         "$110.4\\text{ N}$",
         "$73.6\\text{ N}$",
-        "$105.4\\text{ N}$"
+        "$105.4\\text{ N}$",
+        "$41.7\\text{ N}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "At constant velocity, acceleration $a = 0$, so $P$ must overcome BOTH the downhill weight component ($mg\\sin 30^\\circ$) AND kinetic friction pointing **down** the ramp ($f_k = \\mu_k N = \\mu_k mg\\cos 30^\\circ$): $$P = mg(\\sin 30^\\circ + \\mu_k\\cos 30^\\circ) = 15(9.81)(0.500 + 0.25 \\times 0.8660) = 105.4\\text{ N}$$",
       "calculatorTip": "Press `15 × 9.81 × (sin 30 + 0.25 × cos 30) = 105.4`. Moving **UP** $\\implies$ gravity AND friction BOTH pull down (`+` sign)!",
-      "trap": "Choice A ($41.7\\text{ N}$) subtracts friction instead of adding; Choice B ($110.4\\text{ N}$) uses $N = mg$ instead of $mg\\cos 30^\\circ$; Choice C ($73.6\\text{ N}$) ignores friction."
+      "trap": "Choice D ($41.7\\text{ N}$) subtracts friction instead of adding; Choice A ($110.4\\text{ N}$) uses $N = mg$ instead of $mg\\cos 30^\\circ$; Choice B ($73.6\\text{ N}$) ignores friction."
     },
     {
       "id": "es45-14",
@@ -336,15 +336,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 04-1 Q15",
       "prompt": "A uniform steel cable chain of total length **$2.0\\text{ m}$** and total mass **$4.0\\text{ kg}$** lies on a smooth horizontal workbench with **$0.60\\text{ m}$** hanging freely over the edge. Using $g = 9.81\\text{ m/s}^2$, how much **work** is needed to pull the hanging portion completely onto the bench?",
       "choices": [
-        "$3.53\\text{ J}$",
+        "$23.54\\text{ J}$",
         "$7.06\\text{ J}$",
-        "$11.77\\text{ J}$",
-        "$23.54\\text{ J}$"
+        "$3.53\\text{ J}$",
+        "$11.77\\text{ J}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Only the **$0.60\\text{ m}$** hanging piece needs to be lifted. Its mass is proportional to its length fraction: $$m_{\\text{hang}} = 4.0\\left(\\frac{0.60}{2.0}\\right) = 1.20\\text{ kg}$$ Its center of gravity sits **halfway down** the hanging segment ($h_{\\text{cg}} = 0.60 / 2 = 0.30\\text{ m}$), so: $$W = m_{\\text{hang}}\\,g\\,h_{\\text{cg}} = (1.20)(9.81)(0.30) = 3.53\\text{ J}$$",
       "calculatorTip": "Memorize the hanging-chain shortcut: $W = m_{\\text{hang}} g (L_{\\text{hang}} / 2)$! Press `1.2 × 9.81 × 0.30 = 3.53`.",
-      "trap": "Choice B ($7.06\\text{ J}$) lifts the hanging mass the full $0.60\\text{ m}$ instead of its midpoint $0.30\\text{ m}$; Choice C ($11.77\\text{ J}$) lifts the entire $4.0\\text{ kg}$ chain!"
+      "trap": "Choice B ($7.06\\text{ J}$) lifts the hanging mass the full $0.60\\text{ m}$ instead of its midpoint $0.30\\text{ m}$; Choice D ($11.77\\text{ J}$) lifts the entire $4.0\\text{ kg}$ chain!"
     },
     {
       "id": "es45-15",
@@ -360,15 +360,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 04 Core",
       "prompt": "A **$0.40\\text{ kg}$** test ball flying horizontally at **$+25\\text{ m/s}$** strikes a rigid concrete wall and rebounds straight backward at **$-15\\text{ m/s}$**. If wall contact lasts **$0.020\\text{ s}$**, what is the magnitude of the **average force** exerted by the wall on the ball?",
       "choices": [
-        "$200\\text{ N}$",
-        "$800\\text{ N}$",
         "$500\\text{ N}$",
-        "$16\\text{ N}$"
+        "$16\\text{ N}$",
+        "$200\\text{ N}$",
+        "$800\\text{ N}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "Apply the **Impulse–Momentum Theorem** ($F_{\\text{avg}} \\Delta t = m(v_2 - v_1)$), keeping the **negative sign** on the rebound velocity: $$J = (0.40)(-15 - 25) = (0.40)(-40) = -16.0\\text{ N}\\cdot\\text{s}$$ Divide magnitude by impact duration $\\Delta t = 0.020\\text{ s}$: $$F_{\\text{avg}} = \\frac{16.0}{0.020} = 800\\text{ N}$$",
       "calculatorTip": "Reversing direction means speeds **ADD** in $|\\Delta v|$ ($25 + 15 = 40\\text{ m/s}$)! Press `0.40 × 40 ÷ 0.020 = 800`.",
-      "trap": "Choice A ($200\\text{ N}$) subtracts $25 - 15 = 10\\text{ m/s}$ instead of accounting for direction reversal; Choice D ($16$) is impulse in $\\text{N}\\cdot\\text{s}$ without dividing by $\\Delta t$!"
+      "trap": "Choice C ($200\\text{ N}$) subtracts $25 - 15 = 10\\text{ m/s}$ instead of accounting for direction reversal; Choice B ($16$) is impulse in $\\text{N}\\cdot\\text{s}$ without dividing by $\\Delta t$!"
     },
     {
       "id": "es45-16",
@@ -384,15 +384,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 04 Core",
       "prompt": "A steel bearing dropped from rest from a height of **$h_0 = 5.0\\text{ m}$** onto a massive fixed steel anvil rebounds to **$h_1 = 3.2\\text{ m}$** on its first bounce. What is the **coefficient of restitution ($e$)**, and how high will it reach on its **second bounce ($h_2$)**?",
       "choices": [
-        "$e = 0.64$; $h_2 = 2.05\\text{ m}$",
-        "$e = 0.80$; $h_2 = 2.56\\text{ m}$",
         "$e = 0.80$; $h_2 = 2.05\\text{ m}$",
-        "$e = 0.64$; $h_2 = 1.31\\text{ m}$"
+        "$e = 0.80$; $h_2 = 2.56\\text{ m}$",
+        "$e = 0.64$; $h_2 = 1.31\\text{ m}$",
+        "$e = 0.64$; $h_2 = 2.05\\text{ m}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "solution": "Because impact speed scales with $\\sqrt{h}$, the coefficient of restitution against a fixed floor is $e = \\sqrt{h_1 / h_0}$: $$e = \\sqrt{\\frac{3.2}{5.0}} = \\sqrt{0.64} = 0.80$$ Every subsequent bounce multiplies height by **$e^2$** ($0.64$), so the 2nd bounce reaches: $$h_2 = e^2 h_1 = (0.64)(3.2) = 2.048\\text{ m} \\approx 2.05\\text{ m}$$",
       "calculatorTip": "Memorize: **$e = \\sqrt{h_1 / h_0}$** (take the square root!), while **$h_n = e^{2n} h_0$** (square $e$ for every bounce)!",
-      "trap": "Choice A & D report $h_1 / h_0 = 0.64$ as $e$ (forgetting the square root!); Choice B multiplies $h_1$ by $e$ instead of $e^2$!"
+      "trap": "Choice C & D report $h_1 / h_0 = 0.64$ as $e$ (forgetting the square root!); Choice B multiplies $h_1$ by $e$ instead of $e^2$!"
     },
     {
       "id": "es45-17",
@@ -481,14 +481,14 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "A **$2.0\\text{ m}$** long composite post consists of a steel core ($A_s = 2{,}000\\text{ mm}^2$, $E_s = 200\\text{ GPa}$) tightly bonded inside a bronze sleeve ($A_b = 3{,}000\\text{ mm}^2$, $E_b = 100\\text{ GPa}$). What total compressive axial load **$P$** shortens the combined post by **$\\delta = 1.0\\text{ mm}$**?",
       "choices": [
         "$200\\text{ kN}$",
+        "$500\\text{ kN}$",
         "$150\\text{ kN}$",
-        "$350\\text{ kN}$",
-        "$500\\text{ kN}$"
+        "$350\\text{ kN}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "Because both materials compress together in **parallel**, they share the exact same shortening $\\delta = 1.0\\text{ mm}$ over $L = 2{,}000\\text{ mm}$ (strain $\\varepsilon = 1.0 / 2{,}000 = 5 \\times 10^{-4}$), and their forces add ($P = P_s + P_b$): $$P_s = \\varepsilon E_s A_s = (5 \\times 10^{-4})(200{,}000)(2{,}000) = 200{,}000\\text{ N} = 200\\text{ kN}$$ $$P_b = \\varepsilon E_b A_b = (5 \\times 10^{-4})(100{,}000)(3{,}000) = 150{,}000\\text{ N} = 150\\text{ kN}$$ $$P = 200 + 150 = 350\\text{ kN}$$",
       "calculatorTip": "Remember $1\\text{ GPa} = 1{,}000\\text{ MPa} = 1\\text{ kN/mm}^2$! Compute strain `1 ÷ 2000 = 0.0005`, then `0.0005 × (200×2000 + 100×3000) = 350 kN`.",
-      "trap": "Choice A ($200\\text{ kN}$) and Choice B ($150\\text{ kN}$) only account for one material; Choice D ($500\\text{ kN}$) applies steel's $200\\text{ GPa}$ to the bronze sleeve too."
+      "trap": "Choice A ($200\\text{ kN}$) and Choice C ($150\\text{ kN}$) only account for one material; Choice B ($500\\text{ kN}$) applies steel's $200\\text{ GPa}$ to the bronze sleeve too."
     },
     {
       "id": "es45-21",
@@ -504,15 +504,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 05 Q05 & Q23",
       "prompt": "A continuous steel crane rail ($\\alpha = 12 \\times 10^{-6}/^\\circ\\text{C}$, $E = 200\\text{ GPa}$) is welded solidly between immovable end stops with **zero expansion gap**. If afternoon sunlight heats the rail by **$\\Delta T = +25^\\circ\\text{C}$**, what thermal stress develops in the rail?",
       "choices": [
+        "$60.0\\text{ MPa}$ compression",
         "$60.0\\text{ MPa}$ tension",
         "$0\\text{ MPa}$ (thermal heating never causes stress)",
-        "$120.0\\text{ MPa}$ compression",
-        "$60.0\\text{ MPa}$ compression"
+        "$120.0\\text{ MPa}$ compression"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "Because the rigid end stops **block** the rail from expanding freely, thermal stress develops independently of rail length: $$\\sigma_T = E \\alpha \\Delta T = (200{,}000\\text{ MPa})(12 \\times 10^{-6}/^\\circ\\text{C})(25^\\circ\\text{C}) = 60.0\\text{ MPa}$$ Because the rail tries to grow longer and the end stops push **inward** to hold it back, the stress is **COMPRESSION**!",
       "calculatorTip": "Lock in the sign pair: **Blocked Heating = COMPRESSION**; **Blocked Cooling = TENSION**; **Free Expansion = ZERO stress**!",
-      "trap": "Choice A ($60.0\\text{ MPa}$ tension) flips the stress sign (that's for constrained **cooling**!); Choice B confuses blocked rails with a free-expanding rod."
+      "trap": "Choice B ($60.0\\text{ MPa}$ tension) flips the stress sign (that's for constrained **cooling**!); Choice C confuses blocked rails with a free-expanding rod."
     },
     {
       "id": "es45-22",
@@ -528,15 +528,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 05 Core",
       "prompt": "Lab tensile and torsion tests on an isotropic metal alloy give Young's modulus **$E = 210\\text{ GPa}$** and shear modulus (modulus of rigidity) **$G = 84\\text{ GPa}$**. What is the alloy's **Poisson's ratio ($\\nu$)**?",
       "choices": [
-        "$0.25$",
-        "$0.40$",
         "$0.50$",
-        "$1.50$"
+        "$1.50$",
+        "$0.25$",
+        "$0.40$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Use the fundamental isotropic elastic relation $E = 2 G(1 + \\nu)$: $$1 + \\nu = \\frac{E}{2 G} = \\frac{210}{2(84)} = \\frac{210}{168} = 1.25 \\implies \\nu = 1.25 - 1 = 0.25$$",
-      "calculatorTip": "Press `210 ÷ (2 × 84) - 1 = 0.25`. Sanity check: for all normal engineering metals, $\\nu$ MUST sit strictly between `0` and `0.5` (instantly killing Choice D = `1.50`!).",
-      "trap": "Choice D ($1.50$) forgets the `2` in $2G(1 + \\nu)$ ($210/84 - 1 = 1.50$, physically impossible for an isotropic solid!)."
+      "calculatorTip": "Press `210 ÷ (2 × 84) - 1 = 0.25`. Sanity check: for all normal engineering metals, $\\nu$ MUST sit strictly between `0` and `0.5` (instantly killing Choice B = `1.50`!).",
+      "trap": "Choice B ($1.50$) forgets the `2` in $2G(1 + \\nu)$ ($210/84 - 1 = 1.50$, physically impossible for an isotropic solid!)."
     },
     {
       "id": "es45-23",
@@ -553,11 +553,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "A thin-walled **cylindrical** compressed-air tank has an inner diameter of **$d = 600\\text{ mm}$** and wall thickness **$t = 15\\text{ mm}$**. If the allowable tensile stress in the steel wall is **$120\\text{ MPa}$**, what is the **maximum safe internal pressure ($p$)** the tank can hold?",
       "choices": [
         "$12.0\\text{ MPa}$",
-        "$6.0\\text{ MPa}$",
+        "$9.0\\text{ MPa}$",
         "$3.0\\text{ MPa}$",
-        "$9.0\\text{ MPa}$"
+        "$6.0\\text{ MPa}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "In a cylindrical pressure vessel, **hoop (circumferential) stress** ($\\sigma_h = pd/(2t)$) is **TWICE** longitudinal stress ($\\sigma_L = pd/(4t)$), so hoop stress ALWAYS governs the safe pressure limit: $$\\sigma_h = \\frac{p d}{2 t} \\implies p_{\\max} = \\frac{2 t \\sigma_{\\text{allow}}}{d} = \\frac{2(15)(120)}{600} = 6.0\\text{ MPa}$$",
       "calculatorTip": "Press `2 × 15 × 120 ÷ 600 = 6.0`. Always design cylinders using **hoop stress** ($2t$), NEVER longitudinal ($4t$)!",
       "trap": "Choice A ($12.0\\text{ MPa}$) uses the longitudinal/spherical formula $pd/(4t)$—which overstresses the hoop walls to $240\\text{ MPa}$ and bursts the tank lengthwise! Choice C ($3.0\\text{ MPa}$) confuses diameter $d$ with radius $r$ in $pr/t$."
@@ -600,15 +600,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Excel ESAS 05 Q03 & Q17",
       "prompt": "A solid steel drive shaft of diameter **$d = 60\\text{ mm}$** and length **$L = 4.0\\text{ m}$** ($G = 80\\text{ GPa}$) carries a torque of **$T = 3.0\\text{ kN}\\cdot\\text{m}$**. What is the total **angle of twist ($\\theta$)** in **degrees**?",
       "choices": [
-        "$0.12^\\circ$",
-        "$13.51^\\circ$",
         "$3.38^\\circ$",
-        "$6.75^\\circ$"
+        "$0.12^\\circ$",
+        "$6.75^\\circ$",
+        "$13.51^\\circ$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "First compute polar moment of inertia $J = \\dfrac{\\pi d^4}{32}$: $$J = \\frac{\\pi(0.06)^4}{32} = 1.2723 \\times 10^{-6}\\text{ m}^4$$ Now compute angle of twist $\\theta = \\dfrac{T L}{J G}$ (which comes out strictly in **RADIANS**!) and convert to degrees: $$\\theta = \\frac{(3{,}000)(4.0)}{(1.2723 \\times 10^{-6})(80 \\times 10^9)} = 0.11789\\text{ rad} \\times \\frac{180^\\circ}{\\pi} = 6.75^\\circ$$",
       "calculatorTip": "One-shot keystroke for solid shafts: `(32 × T × L) ÷ (π × d^4 × G) × 180 ÷ π` $\\to$ `6.75°`!",
-      "trap": "Choice A ($0.12^\\circ$) reports the raw radian value without converting to degrees; Choice B ($13.51^\\circ$) uses bending inertia $\\pi d^4 / 64$ instead of polar $J = \\pi d^4 / 32$!"
+      "trap": "Choice B ($0.12^\\circ$) reports the raw radian value without converting to degrees; Choice D ($13.51^\\circ$) uses bending inertia $\\pi d^4 / 64$ instead of polar $J = \\pi d^4 / 32$!"
     },
     {
       "id": "es45-26",
@@ -648,15 +648,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 05 Core",
       "prompt": "A simply supported rectangular timber beam of span **$L = 6.0\\text{ m}$**, width **$b = 100\\text{ mm}$**, and vertical depth **$h = 300\\text{ mm}$** carries a concentrated center load of **$P = 24\\text{ kN}$**. What is the **maximum bending normal stress ($\\sigma_{\\max}$)** in the beam?",
       "choices": [
-        "$72.0\\text{ MPa}$",
         "$24.0\\text{ MPa}$",
-        "$12.0\\text{ MPa}$",
-        "$96.0\\text{ MPa}$"
+        "$96.0\\text{ MPa}$",
+        "$72.0\\text{ MPa}$",
+        "$12.0\\text{ MPa}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "For a simply supported beam with a mid-span point load $P$, maximum bending moment is $M_{\\max} = \\dfrac{P L}{4}$: $$M_{\\max} = \\frac{(24\\text{ kN})(6.0\\text{ m})}{4} = 36\\text{ kN}\\cdot\\text{m} = 36{,}000\\text{ N}\\cdot\\text{m}$$ Compute rectangular section modulus $S = \\dfrac{b h^2}{6}$ (depth $h$ gets squared!): $$S = \\frac{(0.10)(0.30^2)}{6} = 1.5 \\times 10^{-3}\\text{ m}^3 \\implies \\sigma_{\\max} = \\frac{M_{\\max}}{S} = \\frac{36{,}000}{1.5 \\times 10^{-3}} = 24.0\\text{ MPa}$$",
       "calculatorTip": "Press `(24000 × 6 ÷ 4) ÷ (0.10 × 0.30^2 ÷ 6) ÷ 1e6 = 24.0`. Always square the **vertical depth $h$**!",
-      "trap": "Choice A ($72.0\\text{ MPa}$) swaps $b$ and $h$ in $S = bh^2/6$ (laying the beam flat!); Choice C ($12.0\\text{ MPa}$) uses the uniform-load formula $PL/8$; Choice D ($96.0\\text{ MPa}$) uses cantilever $PL$."
+      "trap": "Choice C ($72.0\\text{ MPa}$) swaps $b$ and $h$ in $S = bh^2/6$ (laying the beam flat!); Choice D ($12.0\\text{ MPa}$) uses the uniform-load formula $PL/8$; Choice B ($96.0\\text{ MPa}$) uses cantilever $PL$."
     },
     {
       "id": "es45-28",
@@ -672,15 +672,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 05 Core",
       "prompt": "A solid rectangular steel beam ($b = 80\\text{ mm}$ wide by $h = 200\\text{ mm}$ deep) carries a vertical shear force of **$V = 48\\text{ kN}$**. What is the **maximum transverse shear stress ($\\tau_{\\max}$)**, and **where** on the cross-section does it occur?",
       "choices": [
-        "$3.0\\text{ MPa}$ at the outer top and bottom edges",
-        "$3.0\\text{ MPa}$ uniformly across the entire cross-section",
+        "$4.5\\text{ MPa}$ at the outer top and bottom edges",
         "$4.5\\text{ MPa}$ at the neutral axis",
-        "$4.5\\text{ MPa}$ at the outer top and bottom edges"
+        "$3.0\\text{ MPa}$ uniformly across the entire cross-section",
+        "$3.0\\text{ MPa}$ at the outer top and bottom edges"
       ],
-      "answerIndex": 2,
+      "answerIndex": 1,
       "solution": "For a solid rectangular beam, transverse shear stress follows a parabolic profile that is **zero at the top and bottom edges** and peaks at **$1.5\\times$ the average shear right at the neutral axis**: $$\\tau_{\\text{avg}} = \\frac{V}{A} = \\frac{48{,}000\\text{ N}}{(80\\text{ mm})(200\\text{ mm})} = 3.0\\text{ MPa}$$ $$\\tau_{\\max} = \\frac{3}{2}\\tau_{\\text{avg}} = 1.5(3.0) = 4.5\\text{ MPa} \\quad (\\text{at the neutral axis})$$",
       "calculatorTip": "Memorize the two exact beam shear multipliers at the **neutral axis**: **Rectangle = $3V/(2A) = 1.5\\tau_{\\text{avg}}$**; **Circle = $4V/(3A) = 1.333\\tau_{\\text{avg}}$**!",
-      "trap": "Choice A & B forget the $3/2$ factor; Choice D places maximum shear at the outer edges (that's where **bending** peaks—shear is $0$ at outer edges!)."
+      "trap": "Choice C & D forget the $3/2$ factor; Choice A places maximum shear at the outer edges (that's where **bending** peaks—shear is $0$ at outer edges!)."
     },
     {
       "id": "es45-29",
@@ -696,15 +696,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "ESAS 05 Core",
       "prompt": "A stressed steel plate element experiences **$\\sigma_x = +90\\text{ MPa}$** (tension), **$\\sigma_y = -30\\text{ MPa}$** (compression), and in-plane shear **$\\tau_{xy} = 80\\text{ MPa}$**. Using Mohr's circle, find the **principal stresses ($\\sigma_1, \\sigma_2$)** and **maximum in-plane shear stress ($\\tau_{\\max}$)**.",
       "choices": [
-        "$\\sigma_1 = 145.4\\text{ MPa}$, $\\sigma_2 = -25.4\\text{ MPa}$, $\\tau_{\\max} = 85.4\\text{ MPa}$",
-        "$\\sigma_1 = 170\\text{ MPa}$, $\\sigma_2 = -110\\text{ MPa}$, $\\tau_{\\max} = 140\\text{ MPa}$",
         "$\\sigma_1 = 110\\text{ MPa}$, $\\sigma_2 = -50\\text{ MPa}$, $\\tau_{\\max} = 80\\text{ MPa}$",
-        "$\\sigma_1 = 130\\text{ MPa}$, $\\sigma_2 = -70\\text{ MPa}$, $\\tau_{\\max} = 100\\text{ MPa}$"
+        "$\\sigma_1 = 130\\text{ MPa}$, $\\sigma_2 = -70\\text{ MPa}$, $\\tau_{\\max} = 100\\text{ MPa}$",
+        "$\\sigma_1 = 145.4\\text{ MPa}$, $\\sigma_2 = -25.4\\text{ MPa}$, $\\tau_{\\max} = 85.4\\text{ MPa}$",
+        "$\\sigma_1 = 170\\text{ MPa}$, $\\sigma_2 = -110\\text{ MPa}$, $\\tau_{\\max} = 140\\text{ MPa}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "Keep the **minus sign** on compressive $\\sigma_y = -30\\text{ MPa}$! Compute Mohr's circle center $C$ and radius $R$: $$C = \\frac{\\sigma_x + \\sigma_y}{2} = \\frac{90 + (-30)}{2} = 30\\text{ MPa}$$ $$R = \\sqrt{\\left(\\frac{\\sigma_x - \\sigma_y}{2}\\right)^2 + \\tau_{xy}^2} = \\sqrt{\\left(\\frac{90 - (-30)}{2}\\right)^2 + 80^2} = \\sqrt{60^2 + 80^2} = 100\\text{ MPa}$$ Thus $\\tau_{\\max} = R = 100\\text{ MPa}$, $\\sigma_1 = 30 + 100 = 130\\text{ MPa}$, and $\\sigma_2 = 30 - 100 = -70\\text{ MPa}$!",
       "calculatorTip": "Watch the double negative inside $\\sigma_x - \\sigma_y$: `90 - (-30) = 120`, half is `60`, and `60–80–100` is a clean 3-4-5 right triangle!",
-      "trap": "Choice A ($145.4, -25.4$) drops the minus sign on compressive $\\sigma_y = -30\\text{ MPa}$; Choice C thinks $\\tau_{\\max} = \\tau_{xy} = 80\\text{ MPa}$."
+      "trap": "Choice C ($145.4, -25.4$) drops the minus sign on compressive $\\sigma_y = -30\\text{ MPa}$; Choice A thinks $\\tau_{\\max} = \\tau_{xy} = 80\\text{ MPa}$."
     },
     {
       "id": "es45-30",

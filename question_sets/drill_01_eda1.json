@@ -66,15 +66,15 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "How many distinguishable $9$-letter arrangements of the word `CAPACITOR` begin with the letter `R`?",
       "choices": [
-        "$10{,}080$",
-        "$20{,}160$",
         "$40{,}320$",
+        "$20{,}160$",
+        "$10{,}080$",
         "$90{,}720$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Fix `R` in the first slot ($1$ way). The remaining $8$ letters are `C, A, P, A, C, I, T, O`, where `C` repeats $2$ times and `A` repeats $2$ times. Using permutations with identical elements: $$P = \\frac{8!}{2!\\,2!} = \\frac{40{,}320}{4} = 10{,}080$$",
       "calculatorTip": "Type `8! ÷ (2! × 2!) = 10080`.",
-      "trap": "Choice D ($90{,}720$) forgets to fix `R` in position 1; Choice C ($40{,}320$) forgets the repeated `C` and `A`; Choice B ($20{,}160$) divides by only one `2!`.",
+      "trap": "Choice D ($90{,}720$) forgets to fix `R` in position 1; Choice A ($40{,}320$) forgets the repeated `C` and `A`; Choice B ($20{,}160$) divides by only one `2!`.",
       "path": [
         "Mathematics",
         "Engineering Data Analysis",
@@ -167,11 +167,11 @@
       "prompt": "A utility's monthly peak-load dataset (in kW) is strongly **positively (right) skewed** because of a few unusually hot summer days. Which ordering is typically expected, and which measure of center is **least** affected by those extreme spikes?",
       "choices": [
         "$\\text{Mean} < \\text{Median} < \\text{Mode}$; the Mean is least affected.",
-        "$\\text{Mode} < \\text{Median} < \\text{Mean}$; the Median is least affected.",
+        "$\\text{Mean} < \\text{Median} < \\text{Mode}$; the Median is least affected.",
         "$\\text{Mode} < \\text{Median} < \\text{Mean}$; the Mean is least affected.",
-        "$\\text{Mean} < \\text{Median} < \\text{Mode}$; the Median is least affected."
+        "$\\text{Mode} < \\text{Median} < \\text{Mean}$; the Median is least affected."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "In a right-skewed distribution, extreme high values pull the **Mean** furthest to the right (toward the long tail), leaving $\\text{Mode} < \\text{Median} < \\text{Mean}$. Because the **Median** depends only on the middle rank position rather than the numeric magnitude of extreme values, it is resistant to outliers.",
       "calculatorTip": "Visual shortcut: the Mean always gets pulled toward the long tail ('mean chases the tail').",
       "trap": "Mixing up left-skewed vs. right-skewed orderings, or thinking the Mean is resistant to extreme spikes.",
@@ -243,13 +243,13 @@
       "choices": [
         "$\\mu_Y = 50,\\; \\sigma_Y^2 = 27$",
         "$\\mu_Y = 50,\\; \\sigma_Y^2 = 71$",
-        "$\\mu_Y = 50,\\; \\sigma_Y^2 = 81$",
-        "$\\mu_Y = 60,\\; \\sigma_Y^2 = 81$"
+        "$\\mu_Y = 60,\\; \\sigma_Y^2 = 81$",
+        "$\\mu_Y = 50,\\; \\sigma_Y^2 = 81$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "For any linear shift and scale $Y = aX + b$: $$\\mu_Y = a\\mu_X + b = 3(20) - 10 = 50$$ $$\\sigma_Y^2 = a^2\\,\\sigma_X^2 = (3^2)(9) = 81$$ Subtracting $10$ shifts the entire dataset uniformly without changing how spread out it is, while multiplying by $3$ triples the standard deviation and multiplies the variance by $3^2 = 9$.",
       "calculatorTip": "Remember: $E[aX+b] = aE[X]+b$, $\\text{SD}(aX+b) = |a|\\,\\text{SD}(X)$, $\\text{Var}(aX+b) = a^2\\text{Var}(X)$.",
-      "trap": "Choice A ($27$) multiplies variance by $3$ instead of $3^2$; Choice B ($71$) subtracts $10$ from the variance; Choice D ($60$) forgets the $-10$ on the mean.",
+      "trap": "Choice A ($27$) multiplies variance by $3$ instead of $3^2$; Choice B ($71$) subtracts $10$ from the variance; Choice C ($60$) forgets the $-10$ on the mean.",
       "path": [
         "Mathematics",
         "Engineering Data Analysis",
@@ -292,14 +292,14 @@
       "prompt": "A discrete random variable $X$ takes only the values $x \\in \\{1, 2, 3, 4\\}$ with probability mass function $p(x) = k x^2$. What value of $k$ makes $p(x)$ a valid probability distribution?",
       "choices": [
         "$k = \\dfrac{1}{4}$",
-        "$k = \\dfrac{1}{10}$",
+        "$k = \\dfrac{1}{30}$",
         "$k = \\dfrac{1}{16}$",
-        "$k = \\dfrac{1}{30}$"
+        "$k = \\dfrac{1}{10}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "A valid discrete PMF requires $p(x) \\ge 0$ and $\\sum p(x) = 1$: $$k(1^2 + 2^2 + 3^2 + 4^2) = k(1 + 4 + 9 + 16) = 30k = 1 \\implies k = \\frac{1}{30}$$",
       "calculatorTip": "Use calculator summation `Σ(X², 1, 4) = 30`, then invert to get `1/30`.",
-      "trap": "Choice B ($1/10$) sums $1+2+3+4$ without squaring; Choice A ($1/4$) assumes all four outcomes are equally likely; Choice C ($1/16$) uses only the largest term $4^2$.",
+      "trap": "Choice D ($1/10$) sums $1+2+3+4$ without squaring; Choice A ($1/4$) assumes all four outcomes are equally likely; Choice C ($1/16$) uses only the largest term $4^2$.",
       "path": [
         "Mathematics",
         "Engineering Data Analysis",
@@ -341,12 +341,12 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Why does the formula for **sample variance** $s^2$ divide the sum of squared deviations by $n - 1$ (Bessel's correction) instead of $n$?",
       "choices": [
-        "Because dividing by $n$ always produces a negative number for small samples.",
         "Because deviations around the sample mean $\\bar{x}$ underestimate true population spread (1 degree of freedom is used), so $n - 1$ makes $s^2$ an unbiased estimator of $\\sigma^2$.",
+        "Because dividing by $n$ always produces a negative number for small samples.",
         "Because the sample mean is always larger than the true population mean.",
         "To make the sample standard deviation smaller than the population standard deviation."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "Because $\\bar{x}$ is calculated from the sample itself, the sample points lie slightly closer on average to $\\bar{x}$ than to the unknown true mean $\\mu$ (and $\\sum(x_i - \\bar{x}) = 0$ leaves only $n - 1$ independent deviations). Dividing by $n$ would systematically **underestimate** $\\sigma^2$; dividing by $n - 1$ corrects this bias.",
       "calculatorTip": "Always check the problem wording: 'sample' $\\to$ `sx` ($n-1$); 'entire population / all units' $\\to$ `σx` ($N$).",
       "trap": "Thinking $n-1$ makes variance smaller (dividing by a smaller number actually makes $s^2$ slightly LARGER to remove downward bias!).",
@@ -368,10 +368,10 @@
       "choices": [
         "$n = 15,\\; p = 0.80$",
         "$n = 48,\\; p = 0.25$",
-        "$n = 60,\\; p = 0.20$",
-        "$n = 60,\\; p = 0.80$"
+        "$n = 60,\\; p = 0.80$",
+        "$n = 60,\\; p = 0.20$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "For a Binomial distribution, $\\mu = np$ and $\\sigma^2 = npq$ where $q = 1 - p$. Divide variance by mean: $$q = \\frac{\\sigma^2}{\\mu} = \\frac{9.6}{12} = 0.80 \\implies p = 1 - 0.80 = 0.20$$ Now solve for $n$: $$n = \\frac{\\mu}{p} = \\frac{12}{0.20} = 60$$",
       "calculatorTip": "Fast shortcut: `q = var ÷ mean = 9.6 ÷ 12 = 0.8`, so `p = 1 - 0.8 = 0.2`, then `n = 12 ÷ 0.2 = 60`.",
       "trap": "Choice A ($n=15, p=0.80$) mistakes the ratio $\\sigma^2/\\mu = 0.80$ for $p$ instead of $q$!",
@@ -391,15 +391,15 @@
       "sourceTag": "In Notes/Handouts",
       "prompt": "An automated soldering line produces defective circuit boards independently with probability $p = 0.10$. If a quality engineer tests a random batch of $6$ boards, what is the probability that **at most $1$** board is defective?",
       "choices": [
-        "$11.43\\%$",
+        "$88.57\\%$",
         "$35.43\\%$",
         "$53.14\\%$",
-        "$88.57\\%$"
+        "$11.43\\%$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "'At most $1$' means $X = 0$ OR $X = 1$: $$P(X = 0) = \\binom{6}{0}(0.10)^0(0.90)^6 = 0.531441$$ $$P(X = 1) = \\binom{6}{1}(0.10)^1(0.90)^5 = 0.354294$$ $$P(X \\le 1) = 0.531441 + 0.354294 = 0.885735 \\approx 88.57\\%$$",
       "calculatorTip": "Type `0.9^6 + 6C1 × 0.1 × 0.9^5 = 0.885735`.",
-      "trap": "Choice B ($35.43\\%$) calculates 'exactly 1' instead of 'at most 1'; Choice C ($53.14\\%$) computes 0 defects only; Choice A ($11.43\\%$) computes the complement $P(X \\ge 2)$.",
+      "trap": "Choice B ($35.43\\%$) calculates 'exactly 1' instead of 'at most 1'; Choice C ($53.14\\%$) computes 0 defects only; Choice D ($11.43\\%$) computes the complement $P(X \\ge 2)$.",
       "path": [
         "Mathematics",
         "Engineering Data Analysis",
@@ -416,15 +416,15 @@
       "sourceTag": "Syllabus Bridge Gap",
       "prompt": "Lightning-induced momentary faults on a regional transmission line follow a Poisson process at an average rate of **$1.5$ faults per week**. What is the probability of observing **exactly $2$ faults during a $2$-week period**?",
       "choices": [
-        "$14.94\\%$",
         "$22.40\\%$",
+        "$14.94\\%$",
         "$25.10\\%$",
         "$44.81\\%$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "First scale the Poisson mean $\\lambda$ to the target $2$-week window: $$\\lambda = (1.5\\text{ faults/week})(2\\text{ weeks}) = 3$$ Now apply the Poisson formula $P(X = k) = \\dfrac{\\lambda^k e^{-\\lambda}}{k!}$: $$P(X = 2) = \\frac{3^2 e^{-3}}{2!} = 4.5 e^{-3} \\approx 0.22404 = 22.40\\%$$",
       "calculatorTip": "Type `3² × e^(-3) ÷ 2! = 0.22404`.",
-      "trap": "Choice C ($25.10\\%$) forgets to double $\\lambda$ from $1.5$ to $3$ for the $2$-week interval; Choice D ($44.81\\%$) forgets $2!$ in the denominator; Choice A ($14.94\\%$) computes $P(X=1)$.",
+      "trap": "Choice C ($25.10\\%$) forgets to double $\\lambda$ from $1.5$ to $3$ for the $2$-week interval; Choice D ($44.81\\%$) forgets $2!$ in the denominator; Choice B ($14.94\\%$) computes $P(X=1)$.",
       "path": [
         "Mathematics",
         "Engineering Data Analysis",
@@ -442,7 +442,7 @@
       "prompt": "A crate holds only **$12$ circuit breakers**, of which $4$ are faulty. An inspector pulls $3$ breakers **without replacement**. Why is the Binomial distribution technically inaccurate here, and which distribution gives the exact probability?",
       "choices": [
         "Because the sample size $3$ is odd; the Geometric distribution must be used instead.",
-        "Because sampling without replacement from a small finite lot makes the trials dependent with changing defect probability; the **Hypergeometric** distribution is exact.",
+        "Because sampling without replacement from a small finite lot makes the trials dependent with changing defect probability; the Hypergeometric distribution is exact.",
         "Because the defects are rare events; the Poisson distribution is always exact for finite crates.",
         "The Binomial distribution IS exact as long as the first draw has probability $4/12$."
       ],

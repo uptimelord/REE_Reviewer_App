@@ -4,11 +4,11 @@ window.REE_STUDY_GUIDES.push({
   "subject": "Mathematics",
   "code": "Math 01–05",
   "title": "Algebra, Trigonometry & Geometry",
-  "subtitle": "Every core formula from Algebra, Plane & Spherical Trigonometry, Mensuration, and 2D/3D Analytic Geometry—built for speed and zero board-exam traps.",
+  "subtitle": "Algebra, progressions, word problems, plane and spherical trigonometry, mensuration, and 2D/3D analytic geometry—with fast method selection and board-exam failure checks.",
   "examTag": "Mathematics Reference",
-  "readMinutes": 26,
+  "readMinutes": 27,
   "practiceHash": "#/Mathematics/Algebra%2C%20Trigonometry%20%26%20Geometry",
-  "intro": "Math 01 through Math 05 form the foundation of every REE Mathematics exam—from fast exponent and clock-hand tricks to triangle checks, solid volumes, and conic sections. This paper teaches every essential rule in plain everyday English, with one clean zero-scroll card, general steps, common twists, and a Python-verified worked example for each formula.",
+  "intro": "Algebra, Trigonometry, Geometry, and Analytic Geometry form 20% of REE Mathematics and underpin every Calculus and DE item. Each page starts with a check problem and unfolds the exact formula, domain rules, and common traps.",
   "sections": [
     {
       "id": "alg-core",
@@ -48,7 +48,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Zero power rule:** $a^0 = 1$ for any $a \\ne 0$, while $0^0$ is indeterminate."
               ],
               "example": "Simplify $\\frac{2^3 \\cdot 2^2}{2^4} = 2^{3+2-4} = 2^1 = 2$. For a fractional power, $27^{2/3} = (\\sqrt[3]{27})^2 = 3^2 = 9$.",
-              "trap": "Never distribute an exponent across a sum: $(a + b)^2 = a^2 + 2ab + b^2$, NOT $a^2 + b^2$!"
+              "trap": "Never distribute an exponent across a sum: $(a + b)^2 = a^2 + 2ab + b^2$, NOT $a^2 + b^2$!",
+              "problem": "Simplify $\\frac{2^3 \\cdot 2^2}{2^4}$ and evaluate $27^{2/3}$.",
+              "answer": "**$2$** and **$9$**",
+              "walkthrough": "Add/subtract exponents of the same base: $2^{3+2-4} = 2^1 = 2$. Take the cube root first: $(\\sqrt[3]{27})^2 = 3^2 = 9$."
             },
             {
               "label": "Logarithm Laws, Change of Base & Reciprocal Rule",
@@ -78,7 +81,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Special values:** $\\log_b 1 = 0$ and $\\log_b b = 1$ for every valid base $b$."
               ],
               "example": "Given $\\frac{1}{\\log_2 a} + \\frac{1}{\\log_3 a} + \\frac{1}{\\log_4 a} = 1$: flip each term to base $a$ to get $\\log_a 2 + \\log_a 3 + \\log_a 4 = \\log_a(24) = 1 \\implies a = 24$. Also $\\log_2 32 = \\frac{\\ln 32}{\\ln 2} = 5$.",
-              "trap": "In the real number system, $\\log$ of zero or a **negative number** is UNDEFINED—and $\\log(y + z)$ NEVER splits into $\\log y + \\log z$!"
+              "trap": "In the real number system, $\\log$ of zero or a **negative number** is UNDEFINED—and $\\log(y + z)$ NEVER splits into $\\log y + \\log z$!",
+              "problem": "Solve $\\frac{1}{\\log_2 a} + \\frac{1}{\\log_3 a} + \\frac{1}{\\log_4 a} = 1$ for $a > 0$, and state the real domain rule for logarithms.",
+              "answer": "**$a = 24$**; real $\\log_b x$ requires **$x > 0$** (never zero or negative) and $b > 0, b \\ne 1$.",
+              "walkthrough": "Flip each reciprocal to base $a$: $\\log_a 2 + \\log_a 3 + \\log_a 4 = \\log_a(2 \\cdot 3 \\cdot 4) = \\log_a 24 = 1 \\implies a = 24$."
             }
           ]
         },
@@ -115,7 +121,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Sum of squares of roots:** $r_1^2 + r_2^2 = (r_1 + r_2)^2 - 2 r_1 r_2$."
               ],
               "example": "For $2x^2 - 3x - 5 = 0$: roots are $x = \\frac{3 \\pm \\sqrt{49}}{4} \\implies 2.5$ and $-1$ (sum $= 1.5$, product $= -2.5$). Swapping $a$ and $c$ gives $-5x^2 - 3x + 2 = 0$, or $5x^2 + 3x - 2 = 0$, whose roots are indeed $1/2.5 = 0.4$ and $-1$.",
-              "trap": "When swapping $a$ and $c$ for reciprocal roots, keep $b$'s exact sign—if you multiply through by $-1$ to make the leading term positive, flip ALL three signs!"
+              "trap": "When swapping $a$ and $c$ for reciprocal roots, keep $b$'s exact sign—if you multiply through by $-1$ to make the leading term positive, flip ALL three signs!",
+              "problem": "For $2x^2 - 3x - 5 = 0$, find the sum and product of roots, and write the quadratic whose roots are their **reciprocals**.",
+              "answer": "Sum **$1.5$**, product **$-2.5$**; reciprocal-root equation **$5x^2 + 3x - 2 = 0$**.",
+              "walkthrough": "Sum $= -b/a = 3/2 = 1.5$; product $= c/a = -5/2 = -2.5$. Swap $a$ and $c$ ($-5x^2 - 3x + 2 = 0$) and multiply by $-1$: $5x^2 + 3x - 2 = 0$."
             },
             {
               "label": "Remainder Theorem & Factor Theorem",
@@ -145,7 +154,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Inequality flip rule:** Multiplying or dividing an inequality by a negative number ALWAYS **reverses** the inequality sign!"
               ],
               "example": "Divide $P(y) = 4y^3 + 18y^2 + 8y - 4$ by $(2y + 3)$. Set $2y + 3 = 0 \\implies y = -1.5$. Then $R = 4(-1.5)^3 + 18(-1.5)^2 + 8(-1.5) - 4 = -13.5 + 40.5 - 12 - 4 = 11$.",
-              "trap": "Watch the sign when setting the divisor to zero: dividing by $(2y + 3)$ means plugging in $y = -3/2$, NOT $+3/2$!"
+              "trap": "Watch the sign when setting the divisor to zero: dividing by $(2y + 3)$ means plugging in $y = -3/2$, NOT $+3/2$!",
+              "problem": "Find the remainder when $P(y) = 4y^3 + 18y^2 + 8y - 4$ is divided by $(2y + 3)$ without long division.",
+              "answer": "**$11$**",
+              "walkthrough": "Set $2y + 3 = 0 \\implies y = -1.5$. Plug into $P(-1.5) = 4(-3.375) + 18(2.25) + 8(-1.5) - 4 = -13.5 + 40.5 - 12 - 4 = 11$."
             },
             {
               "label": "Binomial Theorem: r-th Term Formula",
@@ -175,7 +187,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Middle term:** If $n$ is even, the single middle term sits at $r = n/2 + 1$."
               ],
               "example": "Find the 4th term of $(2x - y)^5$. Here $n = 5, r = 4 \\implies k = 3$: $T_4 = \\binom{5}{3}(2x)^{5-3}(-y)^3 = 10(4x^2)(-y^3) = -40x^2 y^3$.",
-              "trap": "Forgetting that $k = r - 1$ (off-by-one) or dropping the minus sign inside $(-y)^k$ are the two most common binomial mistakes."
+              "trap": "Forgetting that $k = r - 1$ (off-by-one) or dropping the minus sign inside $(-y)^k$ are the two most common binomial mistakes.",
+              "problem": "Find the 4th term of $(2x - y)^5$.",
+              "answer": "**$-40x^2 y^3$**",
+              "walkthrough": "For the 4th term, $k = r - 1 = 3$: $T_4 = \\binom{5}{3}(2x)^2(-y)^3 = 10(4x^2)(-y^3) = -40x^2 y^3$."
             },
             {
               "label": "Sum of Coefficients & Constant Term Shortcut",
@@ -205,7 +220,10 @@ window.REE_STUDY_GUIDES.push({
                 "**No integer $k$:** If solving for $k$ gives a fraction, that power of $x$ does not exist (coefficient $= 0$)."
               ],
               "example": "Sum of all coefficients in $(2x + 3)^4$ is $(2(1) + 3)^4 = 5^4 = 625$. For the constant term of $(x^2 + 1/x)^6$, set $2(6 - k) - k = 0 \\implies 12 = 3k \\implies k = 4$, giving $\\binom{6}{4} = 15$.",
-              "trap": "Read carefully whether the prompt asks for **sum of ALL coefficients** ($P(1)$) versus **sum of coefficients of $x$-terms only** ($P(1) - P(0)$)!"
+              "trap": "Read carefully whether the prompt asks for **sum of ALL coefficients** ($P(1)$) versus **sum of coefficients of $x$-terms only** ($P(1) - P(0)$)!",
+              "problem": "Find the sum of all coefficients in $(2x + 3)^4$, and find the constant term (free of $x$) in $(x^2 + 1/x)^6$.",
+              "answer": "Sum of all coefficients **$625$**; constant term **$15$**.",
+              "walkthrough": "Plug $x = 1$: $(2 + 3)^4 = 625$. For the constant term, set $2(6 - k) - k = 0 \\implies k = 4$, giving $\\binom{6}{4} = 15$."
             }
           ]
         }
@@ -249,7 +267,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Sum of first $n$ integers:** $1 + 2 + \\dots + n = n(n + 1)/2$."
               ],
               "example": "For AP $5, 8, 11, \\dots$ ($a_1 = 5, d = 3$): the 10th term is $a_{10} = 5 + 9(3) = 32$, and the sum of the first 10 terms is $S_{10} = \\frac{10}{2}(5 + 32) = 185$.",
-              "trap": "Inserting $k$ arithmetic means between two endpoints creates **$k + 2$ total terms** (so $k + 1$ gaps), NOT $k$ gaps!"
+              "trap": "Inserting $k$ arithmetic means between two endpoints creates **$k + 2$ total terms** (so $k + 1$ gaps), NOT $k$ gaps!",
+              "problem": "For the AP $5, 8, 11, \\dots$, find the 10th term $a_{10}$ and the sum of the first 10 terms $S_{10}$.",
+              "answer": "**$a_{10} = 32$**, **$S_{10} = 185$**",
+              "walkthrough": "With $a_1 = 5, d = 3$: $a_{10} = 5 + 9(3) = 32$ and $S_{10} = \\frac{10}{2}(5 + 32) = 185$."
             },
             {
               "label": "Geometric Progression (GP) & Infinite Geometric Series",
@@ -279,7 +300,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Even-root sign check:** When solving $r^4 = 81/16$, $r$ can be $+3/2$ or $-3/2$ unless terms stay positive."
               ],
               "example": "For GP $12, 4, 4/3, \\dots$ ($a_1 = 12, r = 1/3$): $a_4 = 12(1/3)^3 = 4/9$, and the infinite sum is $S_\\infty = \\frac{12}{1 - 1/3} = 18$.",
-              "trap": "In bouncing-ball problems, NEVER forget that every rebound travels **twice** (up AND back down)—only the initial drop happens once!"
+              "trap": "In bouncing-ball problems, NEVER forget that every rebound travels **twice** (up AND back down)—only the initial drop happens once!",
+              "problem": "For the GP $12, 4, 4/3, \\dots$, find the 4th term $a_4$ and the infinite sum $S_\\infty$.",
+              "answer": "**$a_4 = 4/9$**, **$S_\\infty = 18$**",
+              "walkthrough": "Common ratio $r = 1/3$ ($|r| < 1$). Then $a_4 = 12(1/3)^3 = 4/9$ and $S_\\infty = \\frac{12}{1 - 1/3} = 18$."
             },
             {
               "label": "Harmonic Progression (HP) & AM–GM–HM Identity",
@@ -305,7 +329,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Harmonic mean of $n$ numbers:** $\\text{HM} = n / \\sum(1/x_i)$."
               ],
               "example": "Between $4$ and $12$: $\\text{AM} = (4+12)/2 = 8$, $\\text{HM} = \\frac{2(4)(12)}{4+12} = 6$, and $\\text{GM} = \\sqrt{4 \\times 12} = 6.93$. Check: $\\text{AM} \\cdot \\text{HM} = 8 \\times 6 = 48 = \\text{GM}^2$, and $4, 6, 12$ is an HP (reciprocals $\\frac{3}{12}, \\frac{2}{12}, \\frac{1}{12}$).",
-              "trap": "There is NO simple closed-form sum formula for an HP—never try to apply AP sum directly without flipping reciprocals!"
+              "trap": "There is NO simple closed-form sum formula for an HP—never try to apply AP sum directly without flipping reciprocals!",
+              "problem": "Between $4$ and $12$, compute the Arithmetic, Geometric, and Harmonic means, and check $\\text{GM}^2 = \\text{AM} \\cdot \\text{HM}$.",
+              "answer": "**$\\text{AM} = 8$**, **$\\text{GM} = 6.93$** ($\\sqrt{48}$), **$\\text{HM} = 6$** ($8 \\times 6 = 48 = \\text{GM}^2$).",
+              "walkthrough": "$\\text{AM} = (4+12)/2 = 8$, $\\text{HM} = \\frac{2(4)(12)}{4+12} = 6$, and $\\text{GM} = \\sqrt{48} = 6.93$. Notice $\\text{HM} \\le \\text{GM} \\le \\text{AM}$."
             }
           ]
         },
@@ -346,7 +373,10 @@ window.REE_STUDY_GUIDES.push({
                 "**River/wind motion:** Downstream speed $= v_b + v_c$, upstream speed $= v_b - v_c$."
               ],
               "example": "Jim finishes a job in $10\\text{ hr}$; Jim and Jerry together take $4\\text{ hr}$. Jerry alone: $\\frac{1}{10} + \\frac{1}{t_J} = \\frac{1}{4} \\implies t_J = 6.67\\text{ hr}$. For $25$ cups of $40\\%$ caffeine from $0\\%$ decaf ($x$) and $50\\%$ coffee ($25 - x$): $0(x) + 0.50(25 - x) = 0.40(25) \\implies 20$ cups of $50\\%$ and $5$ cups decaf.",
-              "trap": "Never average work times! If A takes $10\\text{ hr}$ and B takes $6.67\\text{ hr}$, working together MUST be faster than the faster worker alone ($4\\text{ hr} < 6.67\\text{ hr}$)."
+              "trap": "Never average work times! If A takes $10\\text{ hr}$ and B takes $6.67\\text{ hr}$, working together MUST be faster than the faster worker alone ($4\\text{ hr} < 6.67\\text{ hr}$).",
+              "problem": "Jim finishes a job alone in $10\\text{ hr}$; Jim and Jerry together take $4\\text{ hr}$. How long does Jerry take alone?",
+              "answer": "**$6.67\\text{ hr}$** ($20/3\\text{ hr}$)",
+              "walkthrough": "Add work rates: $\\frac{1}{10} + \\frac{1}{t_J} = \\frac{1}{4} \\implies \\frac{1}{t_J} = \\frac{5 - 2}{20} = \\frac{3}{20} \\implies t_J = 6.67\\text{ hr}$."
             },
             {
               "label": "Clock Hands Angle Formula",
@@ -376,7 +406,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Symmetry / 'as far ahead as behind':** Track the distance $x = M$ and hour-hand position $5H + M/12$ in minute marks."
               ],
               "example": "When between 12:00 noon and 1:00 p.m. are the clock hands exactly $180^\\circ$ apart? Set $H = 0, \\theta = 180^\\circ$: $M = \\frac{2}{11}(0 + 180) = \\frac{360}{11} = 32.73\\text{ min}$ (about 12:33 p.m.).",
-              "trap": "For the 12:00–1:00 hour, ALWAYS plug **$H = 0$**, NOT $H = 12$—otherwise $30(12) + 180$ pushes $M$ past $60$!"
+              "trap": "For the 12:00–1:00 hour, ALWAYS plug **$H = 0$**, NOT $H = 12$—otherwise $30(12) + 180$ pushes $M$ past $60$!",
+              "problem": "At what time between 12:00 noon and 1:00 p.m. are the hour and minute hands exactly $180^\\circ$ apart?",
+              "answer": "**12:32.73 p.m.** ($M = 360/11 \\approx 32.73\\text{ min}$)",
+              "walkthrough": "Set $H = 0$ (NOT $12$!) and $\\theta = 180^\\circ$: $M = \\frac{2}{11}(0 + 180) = \\frac{360}{11} = 32.73\\text{ min}$."
             }
           ]
         }
@@ -420,7 +453,10 @@ window.REE_STUDY_GUIDES.push({
                 "**270° reduction check:** $\\sin(270^\\circ - A) = \\sin 270^\\circ \\cos A - \\cos 270^\\circ \\sin A = -\\cos A$."
               ],
               "example": "If $\\sin\\theta = 3/5$ in QI, then $\\cos\\theta = \\sqrt{1 - (3/5)^2} = 4/5$, $\\tan\\theta = 3/4$, and $\\sec\\theta = \\sqrt{1 + (3/4)^2} = 5/4$.",
-              "trap": "All six trig functions are **dimensionless** (pure ratios of lengths—never meters or degrees!), and $\\tan, \\cot, \\sec, \\csc$ can exceed $1$ (only $|\\sin|, |\\cos| \\le 1$)."
+              "trap": "All six trig functions are **dimensionless** (pure ratios of lengths—never meters or degrees!), and $\\tan, \\cot, \\sec, \\csc$ can exceed $1$ (only $|\\sin|, |\\cos| \\le 1$).",
+              "problem": "If $\\sin\\theta = 3/5$ in Quadrant I, find $\\cos\\theta$, $\\tan\\theta$, and $\\sec\\theta$.",
+              "answer": "**$\\cos\\theta = 4/5$**, **$\\tan\\theta = 3/4$**, **$\\sec\\theta = 5/4$**",
+              "walkthrough": "All ratios are positive in QI: $\\cos\\theta = \\sqrt{1 - 9/25} = 4/5$, $\\tan\\theta = 3/4$, $\\sec\\theta = 1/\\cos\\theta = 5/4$."
             },
             {
               "label": "Double-Angle & Half-Angle Formulas (Sign Rule!)",
@@ -445,7 +481,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Tangent double & half:** $\\tan 2x = \\frac{2\\tan x}{1 - \\tan^2 x}$; $\\tan(x/2) = \\frac{1 - \\cos x}{\\sin x} = \\frac{\\sin x}{1 + \\cos x}$ (no $\\pm$ ambiguity!)."
               ],
               "example": "Given $\\cos x = -7/25$ with $180^\\circ < x < 270^\\circ$ (QIII): dividing by $2$ gives $90^\\circ < x/2 < 135^\\circ$ (QII, where sine is `+` and cosine is `-`). Thus $\\sin(x/2) = +\\sqrt{\\frac{1 - (-7/25)}{2}} = +4/5$ and $\\cos(x/2) = -\\sqrt{\\frac{1 + (-7/25)}{2}} = -3/5$.",
-              "trap": "Board exam classic: the $\\pm$ sign of $\\sin(x/2)$ or $\\cos(x/2)$ is determined by the quadrant of **$x/2$**, NEVER by the quadrant of $x$!"
+              "trap": "Board exam classic: the $\\pm$ sign of $\\sin(x/2)$ or $\\cos(x/2)$ is determined by the quadrant of **$x/2$**, NEVER by the quadrant of $x$!",
+              "problem": "Given $\\cos x = -7/25$ with $180^\\circ < x < 270^\\circ$ (QIII), find the exact values and signs of $\\sin(x/2)$ and $\\cos(x/2)$.",
+              "answer": "**$\\sin(x/2) = +4/5$**, **$\\cos(x/2) = -3/5$**",
+              "walkthrough": "Divide the angle bounds by $2$: $90^\\circ < x/2 < 135^\\circ$ puts **$x/2$ in QII** (sine $+$, cosine $-$). Plug into $\\pm\\sqrt{(1 \\mp \\cos x)/2}$."
             }
           ]
         },
@@ -482,7 +521,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Obtuse angle check:** If $a^2 + b^2 < c^2$, then $\\cos C < 0$, meaning angle $C$ is obtuse ($> 90^\\circ$)."
               ],
               "example": "Triangle with $a = 8, b = 10$, included angle $C = 60^\\circ$: $c = \\sqrt{8^2 + 10^2 - 2(8)(10)\\cos 60^\\circ} = \\sqrt{84} = 9.17$. By Law of Sines, $\\sin A = 8\\sin 60^\\circ / 9.17 \\implies A = 49.11^\\circ$.",
-              "trap": "In Law of Cosines, NEVER forget the minus sign in $-2ab\\cos C$—and if $C > 90^\\circ$, $\\cos C$ is negative so $-2ab\\cos C$ becomes positive!"
+              "trap": "In Law of Cosines, NEVER forget the minus sign in $-2ab\\cos C$—and if $C > 90^\\circ$, $\\cos C$ is negative so $-2ab\\cos C$ becomes positive!",
+              "problem": "A triangle has $a = 8, b = 10,$ and included angle $C = 60^\\circ$. Which law must you use first, and what is side $c$?",
+              "answer": "**Law of Cosines** (SAS); **$c = \\sqrt{84} \\approx 9.17$**",
+              "walkthrough": "No opposite side-angle pair is known, so Law of Sines cannot start. Law of Cosines gives $c = \\sqrt{64 + 100 - 2(8)(10)(0.5)} = \\sqrt{84} = 9.17$."
             },
             {
               "label": "Mollweide's Equations (Complete 6-Part Triangle Check)",
@@ -507,7 +549,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Cyclic permutations:** Any swap of $(a,b,c)$ with matching $(A,B,C)$ gives an equally valid Mollweide check."
               ],
               "example": "Check the $3\\text{–}4\\text{–}5$ right triangle ($a=3, b=4, c=5, A=36.87^\\circ, B=53.13^\\circ, C=90^\\circ$): $\\text{LHS} = \\frac{3+4}{5} = 1.40$; $\\text{RHS} = \\frac{\\cos(-8.13^\\circ)}{\\sin 45^\\circ} = \\frac{0.98995}{0.70711} = 1.40$ — exact match!",
-              "trap": "Don't confuse **Mollweide's equations** (plane triangle 6-part check) with **Napier's analogies** (spherical triangles) or **Heron's formula** (area from 3 sides only)."
+              "trap": "Don't confuse **Mollweide's equations** (plane triangle 6-part check) with **Napier's analogies** (spherical triangles) or **Heron's formula** (area from 3 sides only).",
+              "problem": "Why is **Mollweide's equation** preferred over Law of Sines or Law of Cosines to verify a completed oblique triangle?",
+              "answer": "Because a single Mollweide equation involves **all 6 parts** ($a, b, c, A, B, C$) simultaneously—catching any single-part error in one check.",
+              "walkthrough": "On a $3\\text{–}4\\text{–}5$ right triangle, $\\frac{3+4}{5} = 1.40$ matches $\\frac{\\cos((36.87^\\circ - 53.13^\\circ)/2)}{\\sin 45^\\circ} = 1.40$ identically."
             },
             {
               "label": "Angles of Elevation/Depression & Bearings",
@@ -537,7 +582,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Shortest distance to a line/highway:** Drop a perpendicular $h = d / (\\cot\\alpha + \\cot\\beta)$ inside the triangle."
               ],
               "example": "An observer measures $30^\\circ$ elevation to a tower top, walks $d = 50\\text{ m}$ closer, and measures $45^\\circ$. Height $h = \\frac{50}{\\cot 30^\\circ - \\cot 45^\\circ} = \\frac{50}{1.7321 - 1} = 68.30\\text{ m}$.",
-              "trap": "Angles of elevation and depression are ALWAYS measured from the **horizontal**—NEVER from the vertical wall! And bearings are measured from **North or South**, never East/West."
+              "trap": "Angles of elevation and depression are ALWAYS measured from the **horizontal**—NEVER from the vertical wall! And bearings are measured from **North or South**, never East/West.",
+              "problem": "An observer reads $30^\\circ$ elevation to a tower top, walks $50\\text{ m}$ straight closer, and reads $45^\\circ$. Find the tower height above eye level.",
+              "answer": "**$68.30\\text{ m}$**",
+              "walkthrough": "Both sights are on the same side: $h = \\frac{d}{\\cot 30^\\circ - \\cot 45^\\circ} = \\frac{50}{1.7321 - 1} = 68.30\\text{ m}$."
             },
             {
               "label": "Spherical Trigonometry: Napier's Rules & Spherical Excess",
@@ -567,8 +615,22 @@ window.REE_STUDY_GUIDES.push({
                 "**Oblique spherical Law of Cosines:** $\\cos c = \\cos a \\cos b + \\sin a \\sin b \\cos C$."
               ],
               "example": "Right spherical triangle ($C=90^\\circ$) with $a=30^\\circ, b=60^\\circ$: $\\cos c = \\cos 30^\\circ \\cos 60^\\circ = 0.4330 \\implies c = 64.34^\\circ$. On a sphere of $R=6\\text{ m}$, a triangle with $A=100^\\circ, B=90^\\circ, C=80^\\circ$ has $E = 90^\\circ$ and area $= \\frac{\\pi(6^2)(90^\\circ)}{180^\\circ} = 18\\pi = 56.55\\text{ m}^2$.",
-              "trap": "Remember the **`co-`** ($90^\\circ - \\text{part}$) sits on hypotenuse $c$ and acute angles $A, B$—NEVER on legs $a$ and $b$! And recall $\\sin(\\text{co-}x) = \\cos x$."
+              "trap": "Remember the **`co-`** ($90^\\circ - \\text{part}$) sits on hypotenuse $c$ and acute angles $A, B$—NEVER on legs $a$ and $b$! And recall $\\sin(\\text{co-}x) = \\cos x$.",
+              "problem": "In a right spherical triangle ($C = 90^\\circ$) with legs $a = 30^\\circ, b = 60^\\circ$, find hypotenuse $c$; and find the area of a spherical triangle ($A=100^\\circ, B=90^\\circ, C=80^\\circ$) on a sphere of radius $R = 6\\text{ m}$.",
+              "answer": "**$c = 64.34^\\circ$**; spherical area **$18\\pi \\approx 56.55\\text{ m}^2$**",
+              "walkthrough": "Spherical Pythagorean rule: $\\cos c = \\cos 30^\\circ \\cos 60^\\circ = 0.4330 \\implies c = 64.34^\\circ$. Excess $E = 270^\\circ - 180^\\circ = 90^\\circ \\implies A = \\pi(36)(90)/180 = 18\\pi$."
             }
+          ]
+        },
+        {
+          "type": "alert",
+          "title": "Triangle & Equation Failure Cases to Watch",
+          "body": "Four recurring failure traps cause unnecessary point losses in Algebra, Trig, and Analytic Geometry:",
+          "bullets": [
+            "**SSA Ambiguous Case (Law of Sines):** When solving for an angle from two sides and a non-included angle, $\\sin B = \\sin(180^\\circ - B)$ can create **0, 1, or 2 valid triangles**—always test whether $A + (180^\\circ - B) < 180^\\circ$!",
+            "**Extraneous Roots in Logs & Radicals:** Squaring both sides or combining logs can introduce fake roots that violate $x > 0$ or make a square root negative—always plug roots back into the **original** equation.",
+            "**Mean Selection:** Equal **time** legs $\\to$ Arithmetic Mean; equal **distance** legs $\\to$ Harmonic Mean; compounding **growth ratios** $\\to$ Geometric Mean.",
+            "**Hyperbola Axis Trap:** The **positive** squared term always holds $a^2$ and sets the focus axis, regardless of which denominator is larger."
           ]
         }
       ]
@@ -615,7 +677,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Escribed circle (tangent to side $b$):** $r_b = A / (s - b)$."
               ],
               "example": "Triangle with sides $13, 14, 15\\text{ cm}$: $s = 21$, $A = \\sqrt{21(8)(7)(6)} = 84\\text{ cm}^2$. Inradius $r = 84/21 = 4.0\\text{ cm}$ and circumradius $R = \\frac{13 \\times 14 \\times 15}{4(84)} = 8.125\\text{ cm}$.",
-              "trap": "Always check the triangle inequality ($a + b > c$) first—and remember $s$ is **half** the perimeter, NOT the full perimeter!"
+              "trap": "Always check the triangle inequality ($a + b > c$) first—and remember $s$ is **half** the perimeter, NOT the full perimeter!",
+              "problem": "For a triangle with sides $13, 14, 15\\text{ cm}$, compute its area $A$, inradius $r$, and circumradius $R$.",
+              "answer": "**$A = 84\\text{ cm}^2$**, **$r = 4.0\\text{ cm}$**, **$R = 8.125\\text{ cm}$**",
+              "walkthrough": "$s = 21 \\implies A = \\sqrt{21(8)(7)(6)} = 84$. Then $r = A/s = 84/21 = 4.0$ and $R = \\frac{13\\cdot 14\\cdot 15}{4(84)} = 8.125\\text{ cm}$."
             },
             {
               "label": "Median Length Formula (Apollonius's Theorem)",
@@ -645,7 +710,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Area bisection:** Any median splits a triangle into two smaller triangles of **exact equal area**."
               ],
               "example": "A triangular lot has sides $130\\text{ m}, 180\\text{ m}, 190\\text{ m}$. The median bisecting the longest side ($c = 190$) has length $m_c = \\frac{1}{2}\\sqrt{2(130)^2 + 2(180)^2 - 190^2} = \\frac{1}{2}\\sqrt{62{,}500} = 125\\text{ m}$.",
-              "trap": "Put the **bisected** side $c$ after the minus sign—swapping $c$ with $a$ or $b$ computes the wrong median!"
+              "trap": "Put the **bisected** side $c$ after the minus sign—swapping $c$ with $a$ or $b$ computes the wrong median!",
+              "problem": "A triangular lot has sides $130, 180,$ and $190\\text{ m}$. Find the length of the median drawn to the longest side.",
+              "answer": "**$125\\text{ m}$**",
+              "walkthrough": "Put the bisected side $c = 190$ after the minus sign: $m_c = \\frac{1}{2}\\sqrt{2(130)^2 + 2(180)^2 - 190^2} = \\frac{1}{2}\\sqrt{62{,}500} = 125\\text{ m}$."
             },
             {
               "label": "Regular Polygons, Diagonals & Circle Segment Theorems",
@@ -679,7 +747,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Common chord of two intersecting circles:** Connect centers (distance $d$); the chord is perpendicular to the center line and bisected—use Pythagoras on each half!"
               ],
               "example": "A $20$-sided polygon has $D = \\frac{20(17)}{2} = 170$ diagonals and interior angle $\\frac{18 \\times 180^\\circ}{20} = 162^\\circ$. If two chords intersect inside a circle with pieces $4$ and $9$ on one chord and $6$ and $x$ on the other, $4(9) = 6x \\implies x = 6$.",
-              "trap": "In the secant theorems, multiply the **WHOLE** secant by the **EXTERNAL** part—never the internal chord by the external part!"
+              "trap": "In the secant theorems, multiply the **WHOLE** secant by the **EXTERNAL** part—never the internal chord by the external part!",
+              "problem": "How many diagonals does a $20$-sided polygon have, and what is each interior angle if it is regular?",
+              "answer": "**$170$ diagonals**, **$162^\\circ$** each",
+              "walkthrough": "$D = \\frac{20(20 - 3)}{2} = 170$ diagonals; $\\theta_{\\text{int}} = \\frac{(20 - 2)180^\\circ}{20} = 162^\\circ$."
             }
           ]
         },
@@ -712,7 +783,10 @@ window.REE_STUDY_GUIDES.push({
               "3 **Altitudes** (perpendicular heights)",
               "**Ortho** = right angle ($90^\\circ$). Lies at the right-angle vertex in a right triangle, outside in an obtuse triangle."
             ]
-          ]
+          ],
+          "problem": "Match each triangle center to its defining lines: **Circumcenter**, **Incenter**, **Centroid**, and **Orthocenter**.",
+          "answer": "**Circumcenter** = perpendicular bisectors; **Incenter** = angle bisectors; **Centroid** = medians; **Orthocenter** = altitudes.",
+          "walkthrough": "Circumcenter is equidistant from all 3 vertices ($R$); Incenter is equidistant from all 3 sides ($r$); Centroid splits medians $2:1$; Orthocenter uses right-angle altitudes."
         },
         {
           "type": "concept",
@@ -747,7 +821,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Scaling rule:** Multiplying all linear dimensions by $k$ scales area by $k^2$ and volume by $k^3$ (e.g., $+1\\%$ cube side $\\implies 1.01^3 - 1 = +3.03\\%$ volume!)."
               ],
               "example": "For $r = 3\\text{ cm}, h = 4\\text{ cm}$ ($\\ell = 5\\text{ cm}$): cylinder volume $= \\pi(3^2)(4) = 113.10\\text{ cm}^3$; cone volume $= \\frac{1}{3}(113.10) = 37.70\\text{ cm}^3$; cone lateral area $= \\pi(3)(5) = 47.12\\text{ cm}^2$.",
-              "trap": "Never plug slant height $\\ell$ into the volume formula—and never plug vertical height $h$ into the cone's lateral area $\\pi r \\ell$!"
+              "trap": "Never plug slant height $\\ell$ into the volume formula—and never plug vertical height $h$ into the cone's lateral area $\\pi r \\ell$!",
+              "problem": "For a right circular cone of radius $r = 3\\text{ cm}$ and vertical height $h = 4\\text{ cm}$, compute its volume and lateral surface area.",
+              "answer": "Volume **$37.70\\text{ cm}^3$** ($12\\pi$); lateral area **$47.12\\text{ cm}^2$** ($15\\pi$).",
+              "walkthrough": "Volume uses vertical height: $V = \\frac{1}{3}\\pi(3^2)(4) = 12\\pi = 37.70$. Lateral area uses slant height $\\ell = \\sqrt{3^2 + 4^2} = 5$: $L = \\pi(3)(5) = 15\\pi = 47.12$."
             },
             {
               "label": "Frustum of a Pyramid or Right Circular Cone",
@@ -777,7 +854,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Total surface area:** Add both circular caps: $\\text{TSA} = \\pi(R + r)\\ell + \\pi R^2 + \\pi r^2$."
               ],
               "example": "Conical frustum with $R = 6\\text{ cm}, r = 3\\text{ cm}, h = 4\\text{ cm}$: slant height $\\ell = \\sqrt{4^2 + (6-3)^2} = 5\\text{ cm}$, volume $V = \\frac{\\pi(4)}{3}(36 + 9 + 18) = 84\\pi = 263.89\\text{ cm}^3$, lateral area $L = \\pi(9)(5) = 141.37\\text{ cm}^2$.",
-              "trap": "In $\\ell = \\sqrt{h^2 + (R - r)^2}$, subtract the radii $(R - r)$, NOT $(R + r)$!"
+              "trap": "In $\\ell = \\sqrt{h^2 + (R - r)^2}$, subtract the radii $(R - r)$, NOT $(R + r)$!",
+              "problem": "A conical frustum has $R = 6\\text{ cm}, r = 3\\text{ cm},$ and vertical height $h = 4\\text{ cm}$. Compute its volume and lateral surface area.",
+              "answer": "Volume **$84\\pi \\approx 263.89\\text{ cm}^3$**; lateral area **$45\\pi \\approx 141.37\\text{ cm}^2$**.",
+              "walkthrough": "Slant height $\\ell = \\sqrt{4^2 + (6 - 3)^2} = 5$. $V = \\frac{\\pi(4)}{3}(36 + 9 + 18) = 84\\pi$; $L = \\pi(6 + 3)(5) = 45\\pi$."
             },
             {
               "label": "Sphere, Spherical Zone & Spherical Segment",
@@ -807,7 +887,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Great-circle fact:** A sphere's surface area $4\\pi R^2$ equals exactly **4 times** the area of its equatorial great circle ($\\pi R^2$)."
               ],
               "example": "A spherical tank has diameter $4\\text{ m}$ ($R = 2\\text{ m}$). Full volume $= \\frac{4}{3}\\pi(2^3) = 33.51\\text{ m}^3$. Filled to depth $h = 1\\text{ m}$: wetted zone area $= 2\\pi(2)(1) = 12.57\\text{ m}^2$ and water volume $= \\frac{\\pi(1^2)}{3}(6 - 1) = 5.24\\text{ m}^3$.",
-              "trap": "Curved zone area $2\\pi R h$ does NOT include the flat circular top/bottom disk—add $\\pi a^2$ only if asked for total surface area of a solid cap!"
+              "trap": "Curved zone area $2\\pi R h$ does NOT include the flat circular top/bottom disk—add $\\pi a^2$ only if asked for total surface area of a solid cap!",
+              "problem": "A spherical tank of diameter $4\\text{ m}$ is filled to depth $h = 1\\text{ m}$. Find the wetted curved zone area and the water volume.",
+              "answer": "Zone area **$12.57\\text{ m}^2$** ($4\\pi$); water volume **$5.24\\text{ m}^3$** ($5\\pi/3$).",
+              "walkthrough": "Halve diameter first ($R = 2\\text{ m}$): $A_{\\text{zone}} = 2\\pi(2)(1) = 4\\pi = 12.57\\text{ m}^2$ and $V_{\\text{seg}} = \\frac{\\pi(1^2)}{3}(6 - 1) = \\frac{5\\pi}{3} = 5.24\\text{ m}^3$."
             },
             {
               "label": "Prismatoid Formula (Universal Volume Formula)",
@@ -836,7 +919,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Midsection warning:** $A_m$ is NOT $(A_1 + A_2)/2$—for a cone frustum, $r_m = (R + r)/2$ so $A_m = \\pi[(R+r)/2]^2$."
               ],
               "example": "An earthwork prismatoid has length $L = 6\\text{ m}$, end areas $A_1 = 10\\text{ m}^2$ and $A_2 = 26\\text{ m}^2$, and midsection area $A_m = 16\\text{ m}^2$: $V = \\frac{6}{6}(10 + 4(16) + 26) = 100\\text{ m}^3$.",
-              "trap": "Never assume $A_m$ is the average of $A_1$ and $A_2$—average the **linear dimensions** (radii or sides) first, then compute $A_m$!"
+              "trap": "Never assume $A_m$ is the average of $A_1$ and $A_2$—average the **linear dimensions** (radii or sides) first, then compute $A_m$!",
+              "problem": "An earthwork solid of length $L = 6\\text{ m}$ has end areas $A_1 = 10\\text{ m}^2, A_2 = 26\\text{ m}^2$ and midsection area $A_m = 16\\text{ m}^2$. Compute its exact volume.",
+              "answer": "**$100\\text{ m}^3$**",
+              "walkthrough": "Plug into $V = \\frac{L}{6}(A_1 + 4A_m + A_2) = \\frac{6}{6}(10 + 64 + 26) = 100\\text{ m}^3$."
             }
           ]
         }
@@ -876,7 +962,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Extension check:** Extending $3\\times$ its own length beyond $P_2$ = $1$ original length $+ 3$ extra lengths $= 4$ total lengths ($k = 4$)!"
               ],
               "example": "Segment from $P_1(-1, 4)$ to $P_2(2, -2)$ has $(\\Delta x, \\Delta y) = (3, -6)$, so $d = \\sqrt{9 + 36} = 6.71$. Extended **three times its own length** beyond $P_2$ ($k = 4$): $(-1 + 4(3),\\; 4 + 4(-6)) = (11, -20)$.",
-              "trap": "Extending a segment **$3\\times$ its own length** uses $k = 4$ from $P_1$ (or $P_2 + 3\\Delta$), NEVER $k = 3$ from $P_1$!"
+              "trap": "Extending a segment **$3\\times$ its own length** uses $k = 4$ from $P_1$ (or $P_2 + 3\\Delta$), NEVER $k = 3$ from $P_1$!",
+              "problem": "The directed segment from $P_1(-1, 4)$ to $P_2(2, -2)$ is extended **three times its own length** beyond $P_2$. Find the terminal coordinates.",
+              "answer": "**$(11, -20)$** ($k = 4$, NOT $k = 3$!)",
+              "walkthrough": "Step vector $(\\Delta x, \\Delta y) = (3, -6)$. Traveling $1$ original length plus $3$ extra lengths sets $k = 4$: $(-1 + 12,\\; 4 - 24) = (11, -20)$."
             },
             {
               "label": "Line Slope, Angle Between Lines & Point-to-Line Distance",
@@ -910,7 +999,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Line parallel/perpendicular to $Ax + By + C = 0$:** Parallel keeps $Ax + By = k$; perpendicular swaps and flips one sign to $Bx - Ay = k$."
               ],
               "example": "Acute angle between lines of slope $m_1 = 1$ and $m_2 = 3$: $\\tan\\theta = \\left|\\frac{3 - 1}{1 + 3}\\right| = 0.5 \\implies \\theta = 26.57^\\circ$. Distance from $(2, 1)$ to $3x + 4y - 20 = 0$: $d = \\frac{|6 + 4 - 20|}{\\sqrt{3^2 + 4^2}} = \\frac{10}{5} = 2.0$.",
-              "trap": "Before using $\\frac{|C_2 - C_1|}{\\sqrt{A^2+B^2}}$ for parallel lines, make sure BOTH lines have the exact same $A$ and $B$ (e.g., rewrite $6x - 4y + 2 = 0$ as $3x - 2y + 1 = 0$)!"
+              "trap": "Before using $\\frac{|C_2 - C_1|}{\\sqrt{A^2+B^2}}$ for parallel lines, make sure BOTH lines have the exact same $A$ and $B$ (e.g., rewrite $6x - 4y + 2 = 0$ as $3x - 2y + 1 = 0$)!",
+              "problem": "Find the acute angle between lines of slope $m_1 = 1$ and $m_2 = 3$, and the perpendicular distance from $(2, 1)$ to $3x + 4y - 20 = 0$.",
+              "answer": "**$26.57^\\circ$** and **$d = 2.0$**",
+              "walkthrough": "$\\tan\\theta = |\\frac{3 - 1}{1 + 3}| = 0.5 \\implies \\theta = 26.57^\\circ$. Distance $d = \\frac{|3(2) + 4(1) - 20|}{\\sqrt{9 + 16}} = \\frac{10}{5} = 2.0$."
             }
           ]
         },
@@ -951,7 +1043,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Vertex halfway check:** The vertex of ANY parabola sits exactly **midway** between its focus and directrix!"
               ],
               "example": "A circle centered at $(-2, 5)$ tangent to the $y$-axis has $r = |-2| = 2$: $(x + 2)^2 + (y - 5)^2 = 4 \\implies x^2 + y^2 + 4x - 10y + 25 = 0$. Parabola $y^2 = 12x$ has $4p = 12 \\implies p = 3$, focus $(3, 0)$, directrix $x = -3$, and $\\text{LR} = 12$.",
-              "trap": "Tangent to the **$y$-axis** means horizontal distance to $x = 0$, so $r = |h|$ (the $x$-coordinate of the center)—NOT $|k|$!"
+              "trap": "Tangent to the **$y$-axis** means horizontal distance to $x = 0$, so $r = |h|$ (the $x$-coordinate of the center)—NOT $|k|$!",
+              "problem": "Write the general equation of a circle centered at $(-2, 5)$ tangent to the **$y$-axis**, and find the focus and latus rectum of $y^2 = 12x$.",
+              "answer": "Circle: **$x^2 + y^2 + 4x - 10y + 25 = 0$** ($r = 2$); Parabola: focus **$(3, 0)$**, **$\\text{LR} = 12$**.",
+              "walkthrough": "Distance from $(-2, 5)$ to the $y$-axis ($x = 0$) is $r = |-2| = 2$, giving $(x+2)^2 + (y-5)^2 = 4$. In $y^2 = 12x$, $4p = 12 \\implies p = 3$."
             },
             {
               "label": "Ellipse & Hyperbola: Axes, Foci & Latus Rectum",
@@ -981,7 +1076,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Locus definitions:** Ellipse = **sum** of distances to foci is constant ($2a$); Hyperbola = **difference** of distances to foci is constant ($2a$)."
               ],
               "example": "Ellipse $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$ has $a=5, b=3, c = \\sqrt{25-9} = 4$, foci $(\\pm 4, 0)$, and $\\text{LR} = 2(9)/5 = 3.6$. Hyperbola $9y^2 - 4x^2 = 36 \\implies \\frac{y^2}{4} - \\frac{x^2}{9} = 1$ has $a=2, b=3$ (vertical!), so $c = \\sqrt{4+9} = \\sqrt{13}$ and foci $(0, \\pm\\sqrt{13})$.",
-              "trap": "In a hyperbola like $\\frac{y^2}{4} - \\frac{x^2}{9} = 1$, $a^2 = 4$ (under the POSITIVE term), NOT $9$! The positive term ALWAYS decides the focus axis."
+              "trap": "In a hyperbola like $\\frac{y^2}{4} - \\frac{x^2}{9} = 1$, $a^2 = 4$ (under the POSITIVE term), NOT $9$! The positive term ALWAYS decides the focus axis.",
+              "problem": "Find the foci of the hyperbola $9y^2 - 4x^2 = 36$, and explain why $a = 2$ (not $3$) here.",
+              "answer": "Foci **$(0, \\pm\\sqrt{13})$**; in a hyperbola, **$a^2$ always sits under the POSITIVE term** ($y^2/4$), even when $a < b$.",
+              "walkthrough": "Divide by $36$: $\\frac{y^2}{4} - \\frac{x^2}{9} = 1$ (vertical transverse axis), so $a^2 = 4, b^2 = 9, c = \\sqrt{4 + 9} = \\sqrt{13}$."
             },
             {
               "label": "General Conic Discriminant, Eccentricity & Directrix",
@@ -1011,7 +1109,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Equilateral (rectangular) hyperbola:** $a = b \\implies e = \\sqrt{2}$ and perpendicular asymptotes!"
               ],
               "example": "For the ellipse with $a = 5, c = 4$: eccentricity $e = 4/5 = 0.8$ (strictly between $0$ and $1$), and its directrices sit at $x = \\pm a/e = \\pm 5/0.8 = \\pm 6.25$.",
-              "trap": "Watch the sign of $B^2 - 4AC$ vs. quadratic roots: here **$B^2 - 4AC > 0$ is a HYPERBOLA**, `$= 0$` is a parabola, and `$< 0$` is an ellipse (circle if $A = C$ and $B = 0$)."
+              "trap": "Watch the sign of $B^2 - 4AC$ vs. quadratic roots: here **$B^2 - 4AC > 0$ is a HYPERBOLA**, `$= 0$` is a parabola, and `$< 0$` is an ellipse (circle if $A = C$ and $B = 0$).",
+              "problem": "For the ellipse $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$, find eccentricity $e$ and directrix equations $x = \\pm a/e$.",
+              "answer": "**$e = 0.8$**, directrices **$x = \\pm 6.25$**",
+              "walkthrough": "Here $a = 5, b = 3 \\implies c = 4$, so $e = c/a = 4/5 = 0.8$ and $a/e = 5/0.8 = 6.25$."
             },
             {
               "label": "3D Distance & Direction Cosines Identity",
@@ -1041,7 +1142,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Sphere in 3D:** $(x-h)^2 + (y-k)^2 + (z-l)^2 = R^2$."
               ],
               "example": "Distance from $(1, 2, 3)$ to $(4, 6, 3)$ is $\\sqrt{3^2 + 4^2 + 0^2} = 5$. If a 3D line makes $\\alpha = 60^\\circ$ and $\\beta = 45^\\circ$, then $\\cos^2\\gamma = 1 - (1/2)^2 - (\\sqrt{2}/2)^2 = 1/4 \\implies \\cos\\gamma = 1/2 \\implies \\gamma = 60^\\circ$ (acute).",
-              "trap": "The sum of the **squares** of the direction cosines equals **`1`**—NOT `0`, NOT `2`, and NOT the plain sum $\\cos\\alpha + \\cos\\beta + \\cos\\gamma$!"
+              "trap": "The sum of the **squares** of the direction cosines equals **`1`**—NOT `0`, NOT `2`, and NOT the plain sum $\\cos\\alpha + \\cos\\beta + \\cos\\gamma$!",
+              "problem": "A 3D line makes angles $\\alpha = 60^\\circ$ and $\\beta = 45^\\circ$ with the positive $x$- and $y$-axes. Find its acute angle $\\gamma$ with the $z$-axis.",
+              "answer": "**$\\gamma = 60^\\circ$**",
+              "walkthrough": "Use $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$: $\\cos^2\\gamma = 1 - (1/2)^2 - (\\sqrt{2}/2)^2 = 1/4 \\implies \\cos\\gamma = 1/2 \\implies \\gamma = 60^\\circ$."
             }
           ]
         },
@@ -1079,7 +1183,10 @@ window.REE_STUDY_GUIDES.push({
               "$e > 1$",
               "$x^2$ and $y^2$ have **opposite signs** (when $B = 0$); $c^2 = a^2 + b^2$."
             ]
-          ]
+          ],
+          "problem": "Classify $3x^2 - 2xy + 3y^2 - 8 = 0$ versus $x^2 + 4xy + 4y^2 - 5x = 0$ using the discriminant $B^2 - 4AC$.",
+          "answer": "First: **Ellipse** ($B^2 - 4AC = 4 - 36 = -32 < 0$); Second: **Parabola** ($B^2 - 4AC = 16 - 16 = 0$).",
+          "walkthrough": "Even when an $xy$ rotation term ($B \\ne 0$) is present, the sign of $B^2 - 4AC$ stays invariant: $<0$ ellipse, $=0$ parabola, $>0$ hyperbola."
         }
       ]
     },
@@ -1097,88 +1204,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Weekly Exam 1",
               "meaning": "**Mollweide's equations**—$\\frac{a-b}{c}=\\frac{\\sin\\frac{A-B}{2}}{\\cos\\frac{C}{2}}$ and $\\frac{a+b}{c}=\\frac{\\cos\\frac{A-B}{2}}{\\sin\\frac{C}{2}}$—tie **all six parts** ($a, b, c, A, B, C$) of a plane triangle together in one formula.",
               "application": "Surveying and geodesy computations use Mollweide's equations as a final single-pass audit after solving an oblique triangle: if any one side or angle has a rounding or sign slip, the left and right sides immediately disagree.",
-              "twist": "When a board question asks which equations check the **complete solution of a triangle by involving all six parts simultaneously**, pick **Mollweide's equations**—NOT Heron's formula (sides only), Euler's equations, or Napier's analogies (spherical)!"
+              "twist": "When a board question asks which equations check the **complete solution of a triangle by involving all six parts simultaneously**, pick **Mollweide's equations**—NOT Heron's formula (sides only), Euler's equations, or Napier's analogies (spherical)!",
+              "problem": "Which trigonometric check equations involve **all six parts** ($a, b, c, A, B, C$) of a plane triangle at once?",
+              "answer": "**Mollweide's equations** (unlike Law of Sines/Cosines which use only 4 parts, or Heron's which uses only 3 sides)."
             },
             {
               "term": "Fundamental Theorem of Algebra vs. Arithmetic",
               "tag": "Theorem Trap",
               "meaning": "The **Fundamental Theorem of Algebra** guarantees that every non-constant polynomial with real or complex coefficients has **at least one root in the complex plane** (and exactly $n$ roots counting multiplicity). By contrast, the **Fundamental Theorem of Arithmetic** states that every integer $> 1$ factors uniquely into prime numbers.",
               "application": "In control systems and circuit stability analysis, the Fundamental Theorem of Algebra guarantees that an $n$-th order characteristic polynomial always has exactly $n$ poles in the complex $s$-plane.",
-              "twist": "Excel Weekly Exam 1 tests the exact quote: 'any polynomial with real or complex coefficients has a root in the complex plane'—always pick **Fundamental Theorem of Algebra**, NOT Arithmetic or Number Theory!"
+              "twist": "Excel Weekly Exam 1 tests the exact quote: 'any polynomial with real or complex coefficients has a root in the complex plane'—always pick **Fundamental Theorem of Algebra**, NOT Arithmetic or Number Theory!",
+              "problem": "Which theorem guarantees every non-constant polynomial with real or complex coefficients has at least one complex root?",
+              "answer": "**Fundamental Theorem of Algebra** (Fundamental Theorem of Arithmetic is unique prime factorization of integers $> 1$)."
             },
             {
               "term": "Reciprocal Roots Shortcut (Swap A and C)",
               "tag": "Quadratic Speedhack",
               "meaning": "If $r_1$ and $r_2$ are the roots of $Ax^2 + Bx + C = 0$ (with $C \\ne 0$), replacing $x$ by $1/x$ and multiplying by $x^2$ immediately yields **$Cx^2 + Bx + A = 0$**, whose roots are exact reciprocals $1/r_1$ and $1/r_2$.",
               "application": "Lets you invert admittance/impedance quadratic roots in 3 seconds without ever computing messy radicals from the quadratic formula.",
-              "twist": "Watch the leading sign! For $2x^2 - 3x - 5 = 0$, swapping gives $-5x^2 - 3x + 2 = 0$; multiplying by $-1$ flips ALL signs to **$5x^2 + 3x - 2 = 0$** (the middle term flips from $-3x$ to $+3x$!)."
+              "twist": "Watch the leading sign! For $2x^2 - 3x - 5 = 0$, swapping gives $-5x^2 - 3x + 2 = 0$; multiplying by $-1$ flips ALL signs to **$5x^2 + 3x - 2 = 0$** (the middle term flips from $-3x$ to $+3x$!).",
+              "problem": "How do you write the quadratic equation with reciprocal roots $1/r_1, 1/r_2$ from $Ax^2 + Bx + C = 0$ ($C \\ne 0$) in 3 seconds?",
+              "answer": "Swap $A$ and $C$ to get **$Cx^2 + Bx + A = 0$** (if multiplying through by $-1$, remember to flip the sign of $B$ too!)."
             },
             {
               "term": "Binomial Expansion: Sum of Exponents (n) vs. Number of Terms (n + 1)",
               "tag": "Off-by-One Trap",
               "meaning": "In the expansion of $(x + y)^n$ for positive integer $n$, there are **$n + 1$ total terms**, while in **any single term** $C(n,k) x^{n-k} y^k$, the exponents of $x$ and $y$ always add up to **exact $n$**.",
               "application": "Quickly verifies algebra when expanding power-series approximations or binomial probability terms $(p + q)^n = 1$.",
-              "twist": "Students routinely confuse the two counts on timed tests: **number of terms $= n + 1$**, **sum of exponents in each single term $= n$**!"
+              "twist": "Students routinely confuse the two counts on timed tests: **number of terms $= n + 1$**, **sum of exponents in each single term $= n$**!",
+              "problem": "In $(x + y)^n$ (positive integer $n$), how many total terms appear, and what is the sum of the exponents in any **single** term?",
+              "answer": "**$n + 1$ total terms**; sum of exponents inside any single term is exactly **$n$**."
             },
             {
               "term": "Half-Angle Sign Rule, Even/Odd Parity & Dimensionless Trig",
               "tag": "Trig Concept Trio",
               "meaning": "Three rapid-fire trig facts: (1) all six trig functions are **dimensionless pure ratios** (no units); (2) only **cosine and secant** are **even** functions ($f(-x) = f(x)$), while sine, tangent, cosecant, and cotangent are **odd** ($f(-x) = -f(x)$); (3) the $\\pm$ sign in $\\sin(x/2)$ or $\\cos(x/2)$ depends strictly on the quadrant of **$x/2$**.",
               "application": "In AC Fourier analysis, even cosine waves correspond to symmetric waveforms ($f(-t)=f(t)$), while odd sine waves represent antisymmetric waveforms ($f(-t)=-f(t)$).",
-              "twist": "Never check the quadrant of $x$ for half-angle signs—if $x = 240^\\circ$ (QIII, negative sine), then $x/2 = 120^\\circ$ (QII, **positive** sine)!"
+              "twist": "Never check the quadrant of $x$ for half-angle signs—if $x = 240^\\circ$ (QIII, negative sine), then $x/2 = 120^\\circ$ (QII, **positive** sine)!",
+              "problem": "Which two trig functions are **even**, what units do trig functions carry, and what decides the $\\pm$ sign of $\\sin(x/2)$?",
+              "answer": "Only **cosine and secant** are even; all six are **dimensionless** pure ratios; the sign of $\\sin(x/2)$ depends on the quadrant of **$x/2$** (not $x$)."
             },
             {
               "term": "Triangle Centers & Circumscribed Equilateral Triangle",
               "tag": "Geometry Trap",
               "meaning": "Perpendicular bisectors meet at the **circumcenter**, angle bisectors at the **incenter**, medians at the **centroid**, and altitudes at the **orthocenter**. In an equilateral triangle, all four coincide at one point with $R = 2r$ and side $s = 2\\sqrt{3}\\,r$.",
               "application": "Finding the smallest triangular truss or conduit bracket that fits around a circular cable bundle of radius $r$ uses $s = 2\\sqrt{3}\\,r \\approx 3.464r$.",
-              "twist": "Read carefully whether the triangle is **circumscribed ABOUT** a circle (circle is INSIDE, radius is inradius $r$, so $s = 2\\sqrt{3}\\,r$) vs. **inscribed IN** a circle (circle is OUTSIDE, radius is circumradius $R$, so $s = \\sqrt{3}\\,R$)!"
+              "twist": "Read carefully whether the triangle is **circumscribed ABOUT** a circle (circle is INSIDE, radius is inradius $r$, so $s = 2\\sqrt{3}\\,r$) vs. **inscribed IN** a circle (circle is OUTSIDE, radius is circumradius $R$, so $s = \\sqrt{3}\\,R$)!",
+              "problem": "How does the side length $s$ of an equilateral triangle **circumscribed about** a circle of radius $r$ differ from one **inscribed in** a circle of radius $R$?",
+              "answer": "Circumscribed about circle (inradius $r$): **$s = 2\\sqrt{3}\\,r$**; inscribed in circle (circumradius $R$): **$s = \\sqrt{3}\\,R$** (and $R = 2r$)."
             },
             {
               "term": "Similar Figures Scaling Law (k, k², k³)",
               "tag": "Scaling Shortcut",
               "meaning": "Whenever ANY 2D or 3D shape is scaled uniformly without changing its angles, every length (side, height, perimeter, radius) scales by **$k$**, every area scales by **$k^2$**, and every volume scales by **$k^3$**.",
               "application": "If a triangle's area is cut exactly in **half** ($A_2/A_1 = 1/2$), every linear dimension—including its height—scales by $k = \\sqrt{1/2} = 1/\\sqrt{2} \\approx 0.7071$, NOT by $1/2$!",
-              "twist": "Forgetting the square root (or cube root for volume) is a top board trap: halving area multiplies height by $0.7071$, and increasing a cube's edge by $+1\\%$ raises its volume by $1.01^3 - 1 = +3.03\\%$, NOT $+1\\%$!"
+              "twist": "Forgetting the square root (or cube root for volume) is a top board trap: halving area multiplies height by $0.7071$, and increasing a cube's edge by $+1\\%$ raises its volume by $1.01^3 - 1 = +3.03\\%$, NOT $+1\\%$!",
+              "problem": "If a cube's edge grows by $+1\\%$, by what percent does its volume increase—and if a triangle's area is cut in half similarly, by what factor does its height scale?",
+              "answer": "Cube volume rises **$+3.03\\%$** ($1.01^3 - 1$); triangle height scales by **$1/\\sqrt{2} \\approx 0.7071$** (not $0.5$!)."
             },
             {
               "term": "Spherical Excess & Great Circles",
               "tag": "Spherical Trig",
               "meaning": "A **great circle** is the largest possible circle on a sphere (its plane cuts right through the sphere's center—like the Equator or any meridian). A spherical triangle bounded by three great-circle arcs always has an angle sum **greater than $180^\\circ$** (and less than $540^\\circ$); the overshoot $E = A + B + C - 180^\\circ$ is the **spherical excess**.",
               "application": "Used in long-distance geodesic surveying, satellite ground-track geometry, and great-circle aviation routes (the shortest path between two points on Earth).",
-              "twist": "A sphere's surface area ($4\\pi R^2$) is exactly **$4$ times** the area of its great circle ($\\pi R^2$)—and small circles (like latitude parallels other than the Equator) are NOT valid sides of a spherical triangle!"
+              "twist": "A sphere's surface area ($4\\pi R^2$) is exactly **$4$ times** the area of its great circle ($\\pi R^2$)—and small circles (like latitude parallels other than the Equator) are NOT valid sides of a spherical triangle!",
+              "problem": "What is the valid range of angle sum $A + B + C$ for a spherical triangle, and what ratio links a sphere's surface area to its great circle?",
+              "answer": "**$180^\\circ < A + B + C < 540^\\circ$** (overshoot above $180^\\circ$ is spherical excess $E$); sphere surface area $4\\pi R^2$ is **$4\\times$** its great circle ($\\pi R^2$)."
             },
             {
               "term": "Directrix vs. Asymptote & Transverse vs. Conjugate Axis",
               "tag": "Conic Vocabulary",
               "meaning": "The **directrix** is the fixed straight reference line paired with the **focus** to define a conic's eccentricity ($e = \\text{PF}/\\text{PD}$). In a hyperbola, the **transverse axis** (length $2a$) joins the two vertices and lies along the foci, while the **conjugate axis** (length $2b$) passes through the center **perpendicular** to the transverse axis. **Asymptotes** are diagonal guide lines the hyperbola approaches at infinity.",
               "application": "Parabolic dish antennas reflect incoming rays parallel to the axis straight to the focus; hyperbolic cooling towers and LORAN radio navigation rely on constant path-length difference ($2a$) between foci.",
-              "twist": "Weekly Exam 1 asks two classic definition pairs: fixed locus reference line $\\to$ **Directrix** (NOT asymptote!); segment of length $2b$ perpendicular to the transverse axis $\\to$ **Conjugate axis** (NOT minor axis—'minor' belongs to ellipses!)."
+              "twist": "Weekly Exam 1 asks two classic definition pairs: fixed locus reference line $\\to$ **Directrix** (NOT asymptote!); segment of length $2b$ perpendicular to the transverse axis $\\to$ **Conjugate axis** (NOT minor axis—'minor' belongs to ellipses!).",
+              "problem": "In a hyperbola, distinguish the **transverse axis** from the **conjugate axis**, and the **directrix** from an **asymptote**.",
+              "answer": "**Transverse** ($2a$) joins the vertices along the foci; **conjugate** ($2b$) is perpendicular through the center. **Directrix** defines eccentricity ($e = \\text{PF}/\\text{PD}$); **asymptotes** are diagonal boundary lines."
             },
             {
               "term": "Segment Extension Trap ('Extended k Times Its Own Length')",
               "tag": "Apr 2025 & WE1",
               "meaning": "When a directed segment from $P_1$ to $P_2$ is **extended $m$ times its own length** beyond $P_2$, you travel $1$ original length from $P_1$ to $P_2$, PLUS $m$ additional lengths beyond $P_2$, putting the terminal point at **$P = P_1 + (m + 1)(P_2 - P_1)$**.",
               "application": "Appeared verbatim on both Excel Weekly Exam 1 (Q40) and the April 2025 REE Math Board Exam (Q18): extending $(-1, 4) \\to (2, -2)$ three times its own length gives $k = 4 \\implies (11, -20)$.",
-              "twist": "Using $k = 3$ instead of $k = 4$ lands on $(8, -14)$—always check whether the wording says 'extended **to** 3 times its length' ($k = 3$) vs. 'extended **by** 3 times its own length' ($k = 4$)!"
+              "twist": "Using $k = 3$ instead of $k = 4$ lands on $(8, -14)$—always check whether the wording says 'extended **to** 3 times its length' ($k = 3$) vs. 'extended **by** 3 times its own length' ($k = 4$)!",
+              "problem": "Why does extending segment $P_1 P_2$ **by $3$ times its own length** beyond $P_2$ use factor $k = 4$ instead of $k = 3$ from $P_1$?",
+              "answer": "Because total travel from $P_1$ equals **$1$ original length plus $3$ extra lengths $= 4$ lengths**: $P = P_1 + 4(P_2 - P_1)$."
             },
             {
               "term": "Circle Tangent to Coordinate Axes",
               "tag": "Analytic Trap",
               "meaning": "A circle with center $(h, k)$ that just touches (is tangent to) the **$y$-axis** ($x = 0$) has horizontal radius **$r = |h|$**. If it is tangent to the **$x$-axis** ($y = 0$), its vertical radius is **$r = |k|$**. If tangent to both axes, $|h| = |k| = r$.",
               "application": "Instantly writes circle equations from clearances to vertical walls ($x = 0$) or horizontal floors ($y = 0$) in CAD and mechanical layout.",
-              "twist": "Students often grab the wrong coordinate! Sketch the center $(h, k)$: distance to the vertical $y$-axis is horizontal ($|h|$), so $(-2, 5)$ tangent to the $y$-axis has $r = 2$, NOT $r = 5$."
+              "twist": "Students often grab the wrong coordinate! Sketch the center $(h, k)$: distance to the vertical $y$-axis is horizontal ($|h|$), so $(-2, 5)$ tangent to the $y$-axis has $r = 2$, NOT $r = 5$.",
+              "problem": "A circle centered at $(-2, 5)$ is tangent to the **$y$-axis**. Is its radius $2$ or $5$?",
+              "answer": "**$r = 2$** ($r = |h|$ because horizontal distance to the vertical $y$-axis $x = 0$ equals $|x_{\\text{center}}|$)."
             },
             {
               "term": "3D Direction Cosines Sum of Squares (= 1)",
               "tag": "3D Analytic",
               "meaning": "For ANY straight line or nonzero vector in 3D space making angles $\\alpha, \\beta, \\gamma$ with the positive $x, y, z$ axes, the squares of its direction cosines ALWAYS add up to exact **$1$**: $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$.",
               "application": "Essential in 3D statics force decomposition ($F_x = F\\cos\\alpha$, $F_y = F\\cos\\beta$, $F_z = F\\cos\\gamma$) and 3D antenna beam steering.",
-              "twist": "Because $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$ (it is simply the 3D Pythagorean theorem divided by $d^2$!), a 3D line can NEVER make angles of $30^\\circ$ and $30^\\circ$ with two axes ($\\cos^2 30^\\circ + \\cos^2 30^\\circ = 1.5 > 1$ is impossible!)."
+              "twist": "Because $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$ (it is simply the 3D Pythagorean theorem divided by $d^2$!), a 3D line can NEVER make angles of $30^\\circ$ and $30^\\circ$ with two axes ($\\cos^2 30^\\circ + \\cos^2 30^\\circ = 1.5 > 1$ is impossible!).",
+              "problem": "Can a straight line in 3D space make $30^\\circ$ angles with both the $x$- and $y$-axes? Explain why or why not.",
+              "answer": "**No**—$\\cos^2 30^\\circ + \\cos^2 30^\\circ = 0.75 + 0.75 = 1.5 > 1$, violating $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

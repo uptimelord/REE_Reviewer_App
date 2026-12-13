@@ -1,12 +1,12 @@
 window.REE_BUILTIN_PACKS = window.REE_BUILTIN_PACKS || [];
 window.REE_BUILTIN_PACKS.push({
   "id": "board_apr2025_math",
-  "title": "April 2025 REE Math Board Exam (Reconstructed)",
-  "shortTitle": "April 2025 Math Board Exam",
+  "title": "April 2025 REE Math Practice (Examinee Recollection Reconstruction)",
+  "shortTitle": "Apr 2025 Math Practice (Recollection)",
   "subject": "Mathematics",
   "weekTag": "April 2025 Board Exam",
   "recommendedMinutes": 55,
-  "description": "All 37 Python-verified Mathematics items recovered from the complete, unblurred 27-page April 2025 REE Board Exam PDF (Pages 1–8), in exact page order, with OCR math repairs, full plain-English solutions, and corrected source-PDF answer-key errata.",
+  "description": "37 Python-verified Mathematics practice items reconstructed from examinee recollections of the April 2025 REE exam cycle (practice reconstruction, not an official PRC examination paper), with math repairs, plain-English solutions, and corrected source answer-key errata.",
   "questions": [
     {
       "id": "apr25m-01",
@@ -47,7 +47,7 @@ window.REE_BUILTIN_PACKS.push({
         "Jacobi always converges twice as fast as Gauss–Seidel on diagonally dominant systems."
       ],
       "answerIndex": 0,
-      "solution": "Both Jacobi and Gauss–Seidel solve linear systems $Ax = b$ by rewriting each row for its diagonal unknown. The defining difference is **when updates take effect**: Gauss–Seidel plugs newly solved values in **immediately**, which normally cuts the number of iterations roughly in half compared to Jacobi.",
+      "solution": "Both Jacobi and Gauss–Seidel solve linear systems $Ax = b$ by rewriting each row for its diagonal unknown. The defining difference is **when updates take effect**: Gauss–Seidel plugs newly solved values in **immediately** within the same pass, which often converges in fewer iterations than Jacobi (roughly half as many for many common symmetric positive-definite or consistently ordered 2-cyclic systems, though not universally faster for every matrix).",
       "calculatorTip": "Same algebra setup, different timing: **Jacobi = batch update**, **Gauss–Seidel = immediate update**.",
       "trap": "Note: The source PDF preserved only the recalled answer ('Updates immediately'); Choices B–D are standard distractors testing method roles and convergence speed.",
       "path": [

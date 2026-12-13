@@ -3,12 +3,12 @@ window.REE_STUDY_GUIDES.push({
   "id": "esas-09",
   "subject": "ESAS",
   "code": "ESAS 09",
-  "title": "Computer Programming & Logic Circuits",
-  "subtitle": "A complete beginner-to-board-exam guide: how computers run code, trace C programs, count in binary, simplify logic gates, and build memory circuits.",
-  "examTag": "Weekly Exam 5 · Sat, Dec 12",
-  "readMinutes": 20,
+  "title": "Computer Programming, Microprocessors & Logic Circuits",
+  "subtitle": "From C code tracing and binary arithmetic to Boolean algebra, Karnaugh maps, flip-flops, counters, and microprocessor architecture.",
+  "examTag": "PRC BEE Res. 40, s. 2024 · ESAS 09",
+  "readMinutes": 24,
   "practiceHash": "#/ESAS/Computer%20Programming%20%26%20Logic%20Circuits",
-  "intro": "This paper starts from zero—no programming or digital-electronics background assumed. Part 1 teaches how computers run programs and how to trace C code line by line. Part 2 teaches binary numbers, logic gates, Boolean algebra, Karnaugh maps, adders, flip-flops, and counters—with step-by-step solving methods, common exam twists, and worked examples for every topic.",
+  "intro": "Starts from the basics—no prior coding or digital-hardware background assumed. Part 1 covers how computers run code and trace C programs. Part 2 covers binary, logic gates, Karnaugh maps, adders, flip-flops, and counters. Part 3 deepens **Microprocessor Systems** (registers, Von Neumann vs. Harvard, interrupts vs. polling vs. DMA, memory bus sizing, and pipelining).",
   "sections": [
     {
       "id": "how-computers-work",
@@ -1067,8 +1067,231 @@ window.REE_STUDY_GUIDES.push({
       ]
     },
     {
+      "id": "microprocessor-systems",
+      "heading": "7. Microprocessor Systems & Computer Architecture",
+      "lead": "Understand how the CPU fetches instructions, talks to memory and peripherals, and speeds up execution via pipelining.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "CPU Building Blocks & Internal Registers (Decision Pair)",
+          "headers": [
+            "Unit / Register",
+            "Exact Job During Fetch–Decode–Execute"
+          ],
+          "rows": [
+            [
+              "**ALU** (Arithmetic Logic Unit)",
+              "Performs binary arithmetic (`+`, `-`) and bitwise logic (`AND`, `OR`, `XOR`, shifts)."
+            ],
+            [
+              "**Control Unit (CU)**",
+              "Decodes the binary opcode and generates timing/control signals across all buses."
+            ],
+            [
+              "**Program Counter (PC)**",
+              "Holds the **memory address of the NEXT instruction** to be fetched (updates on jumps/calls)."
+            ],
+            [
+              "**Instruction Register (IR)**",
+              "Holds the **current binary instruction opcode** actively being decoded."
+            ],
+            [
+              "**Stack Pointer (SP)**",
+              "Points to the **top of the RAM stack** storing subroutine/interrupt return addresses."
+            ],
+            [
+              "**Flag / Status Register**",
+              "Stores 1-bit ALU outcome flags (**Zero, Carry, Sign, Overflow**) tested by conditional branches."
+            ],
+            [
+              "**System Buses**",
+              "**Address bus** (unidirectional CPU $\\to$ memory), **Data bus** (bidirectional), **Control bus** (Read/Write/IRQ/Clock)."
+            ]
+          ],
+          "problem": "**Decision Pair (PC vs. IR vs. SP):** During an interrupt call inside a microcontroller, which register supplies the **next instruction address**, which holds the **opcode currently being decoded**, and which tracks where the **return address** is pushed in RAM?",
+          "answer": "**Program Counter (PC)** holds the next instruction address; **Instruction Register (IR)** holds the current opcode; **Stack Pointer (SP)** tracks the top of the return stack.",
+          "walkthrough": "Keep address vs. instruction separate: PC always holds an **address**, whereas IR holds the **instruction bits themselves**."
+        },
+        {
+          "type": "table",
+          "caption": "Von Neumann vs. Harvard Architecture (Decision Pair)",
+          "headers": [
+            "Architecture",
+            "Memory & Bus Layout",
+            "Strength & Trade-Off"
+          ],
+          "rows": [
+            [
+              "**Von Neumann**",
+              "**One shared memory** and **one shared bus** for both program instructions and data.",
+              "Simpler wiring, but suffers the **Von Neumann bottleneck** (cannot fetch code and read data in the same bus cycle)."
+            ],
+            [
+              "**Harvard**",
+              "**Separate instruction memory and data memory** with independent buses.",
+              "Fetches the next instruction **simultaneously** while reading/writing data—used in DSPs, PIC/AVR microcontrollers, and modern L1 I-cache/D-cache splits."
+            ]
+          ],
+          "problem": "**Decision Pair (Von Neumann vs. Harvard):** Why do real-time digital signal processors (DSPs) and microcontrollers favor **Harvard architecture** over classic **Von Neumann**?",
+          "answer": "**Harvard** separates instruction and data buses so the CPU can fetch instructions and access data **in the same clock cycle**, removing the Von Neumann shared-bus bottleneck.",
+          "walkthrough": "Modern desktop CPUs combine both: separate L1 Instruction and L1 Data caches (**Modified Harvard**) backed by unified main RAM (**Von Neumann**)."
+        },
+        {
+          "type": "table",
+          "caption": "Microprocessor I/O Transfers: Polling vs. Interrupts vs. DMA",
+          "headers": [
+            "I/O Method",
+            "How Data Moves",
+            "Best Use Case & Trade-Off"
+          ],
+          "rows": [
+            [
+              "**Polling** (Programmed I/O)",
+              "CPU loops continuously checking a peripheral status bit until ready.",
+              "Simplest code, but **wastes CPU cycles** waiting on slow peripherals."
+            ],
+            [
+              "**Interrupt-Driven I/O**",
+              "CPU runs main code until device asserts **IRQ**, jumping to an **ISR** (Interrupt Service Routine).",
+              "Efficient for sporadic events (keyboards, trip alarms, timers), still costs per-byte ISR overhead at high rates."
+            ],
+            [
+              "**DMA** (Direct Memory Access)",
+              "Dedicated DMA controller transfers entire data blocks **directly between peripheral and RAM**, bypassing the CPU.",
+              "Best for **high-speed bulk streams** (ADC fault recorders, disk/network bursts); CPU only sets up start/count and gets one completion interrupt."
+            ]
+          ],
+          "problem": "**Decision Pair (Polling vs. Interrupts vs. DMA):** A relay microcontroller handles (1) a rare push-button reset press and (2) a continuous $8\\text{ MB/s}$ waveform stream from an ADC to RAM. Which I/O method fits each task?",
+          "answer": "**Interrupt-driven I/O** for the rare push-button; **DMA** for the continuous $8\\text{ MB/s}$ ADC stream.",
+          "walkthrough": "Polling wastes cycles checking a rarely pressed button, while per-byte interrupts would overload the CPU at $8\\text{ MB/s}$—DMA offloads bulk RAM transfers cleanly."
+        },
+        {
+          "type": "concept",
+          "title": "Bus Sizing, Memory Bank Expansion, CPU Speed & Pipelining",
+          "body": "Four quantitative microprocessor formulas connect pin counts, chip arrays, clock speed, and pipeline speedup:",
+          "formulas": [
+            {
+              "label": "Address Bus Capacity ($n$-Bit Byte-Addressable CPU)",
+              "eq": "\\text{Max Locations} = 2^n \\quad (2^{10}=1\\text{ KiB},\\; 2^{20}=1\\text{ MiB},\\; 2^{30}=1\\text{ GiB})",
+              "vars": [
+                [
+                  "$n$",
+                  "number of address bus lines (bits)"
+                ],
+                [
+                  "$2^n$",
+                  "maximum directly addressable memory locations (bytes for byte-addressable CPU)"
+                ]
+              ],
+              "steps": [
+                "Express the exponent as a sum of $10$s plus a small remainder (e.g., $2^{24} = 2^4 \\times 2^{20} = 16\\text{ MiB}$).",
+                "To find required address pins $n$ for a target size, rewrite the size as $2^n$ (or take $\\lceil\\log_2 N\\rceil$)."
+              ],
+              "variations": [
+                "Word-addressable memory multiplies $2^n$ locations by the word width in bytes."
+              ],
+              "example": "A $24\\text{-bit}$ byte-addressable bus reaches $2^{24} = 2^4 \\times 2^{20} =$ **`16 MiB`**. Addressing $64\\text{ KiB} = 2^6 \\times 2^{10} = 2^{16}$ needs **`16` address lines**.",
+              "trap": "Adding 1 address line **doubles** addressable memory—it never adds linearly!",
+              "problem": "What maximum RAM can a **$24\\text{-bit}$** byte-addressable address bus reach—and how many address lines are needed to address **$64\\text{ KiB}$** directly?",
+              "answer": "**$16\\text{ MiB}$** for 24 bits; **$16$ address lines** for $64\\text{ KiB}$.",
+              "walkthrough": "$2^{24} = 2^4 \\times 2^{20} = 16\\text{ MiB}$. Conversely, $64\\text{ KiB} = 2^6 \\times 2^{10} = 2^{16}$, requiring $16$ address lines."
+            },
+            {
+              "label": "Memory Chip Bank Expansion (Depth $\\times$ Width)",
+              "eq": "N_{\\text{chips}} = \\left(\\frac{D_{\\text{target}}}{D_{\\text{chip}}}\\right) \\times \\left(\\frac{W_{\\text{target}}}{W_{\\text{chip}}}\\right)",
+              "vars": [
+                [
+                  "$D_{\\text{target}}, D_{\\text{chip}}$",
+                  "required and single-chip word depth (e.g., $64\\text{K}$ vs. $16\\text{K}$)"
+                ],
+                [
+                  "$W_{\\text{target}}, W_{\\text{chip}}$",
+                  "required and single-chip data bit width (e.g., $8\\text{-bit}$ vs. $4\\text{-bit}$)"
+                ]
+              ],
+              "steps": [
+                "Divide target depth by chip depth to get rows (decoded by top address lines).",
+                "Divide target bit width by chip bit width to get chips wired in parallel per row.",
+                "**Multiply** rows $\\times$ columns for total chips."
+              ],
+              "variations": [
+                "Number of decoder select inputs needed for $R$ depth rows is $\\lceil \\log_2 R \\rceil$."
+              ],
+              "example": "Building a $64\\text{K} \\times 8$ memory bank from $16\\text{K} \\times 4$ chips takes $(64/16) \\times (8/4) = 4 \\times 2 =$ **`8 chips`**.",
+              "trap": "Never ADD depth and width factors ($4 + 2 = 6$ is wrong)—memory arrays always **multiply**!",
+              "problem": "How many **$16\\text{K} \\times 4\\text{-bit}$** SRAM chips are required to assemble a **$64\\text{K} \\times 8\\text{-bit}$** memory bank?",
+              "answer": "**$8$ chips** ($4$ rows deep $\\times$ $2$ chips wide).",
+              "walkthrough": "Depth ratio $= 64\\text{K}/16\\text{K} = 4$; width ratio $= 8/4 = 2$. Total chips $= 4 \\times 2 = 8$."
+            },
+            {
+              "label": "CPU Execution Time & MIPS Performance",
+              "eq": "T_{\\text{exec}} = \\frac{\\text{IC} \\times \\text{CPI}}{f_{\\text{clk}}}, \\quad \\text{MIPS} = \\frac{f_{\\text{clk}}}{\\text{CPI} \\times 10^6}",
+              "vars": [
+                [
+                  "$\\text{IC}$",
+                  "total dynamic instruction count executed"
+                ],
+                [
+                  "$\\text{CPI}$",
+                  "average clock cycles per instruction"
+                ],
+                [
+                  "$f_{\\text{clk}}$",
+                  "CPU clock frequency in Hz"
+                ]
+              ],
+              "steps": [
+                "Multiply $\\text{IC} \\times \\text{CPI}$ to find total clock cycles.",
+                "Divide total clock cycles by clock frequency $f_{\\text{clk}}$ (in Hz) to get $T_{\\text{exec}}$ in seconds.",
+                "Divide $f_{\\text{clk}}$ (in MHz) by CPI to get throughput in MIPS."
+              ],
+              "variations": [
+                "Notice $\\text{IC} / (T_{\\text{exec}} \\times 10^6)$ gives the exact same MIPS."
+              ],
+              "example": "A $100\\text{ MHz}$ CPU executing $5 \\times 10^6$ instructions at $\\text{CPI} = 2.0$ takes $T_{\\text{exec}} = (5 \\times 10^6)(2.0)/(100 \\times 10^6) =$ **`0.10 s`** at **`50 MIPS`**.",
+              "trap": "Higher **CPI** means MORE cycles per instruction (slower!), so CPI multiplies $T_{\\text{exec}}$ and divides MIPS.",
+              "problem": "A **$100\\text{ MHz}$** processor executes **$5.0 \\times 10^6$ instructions** with an average **$\\text{CPI} = 2.0$**. Find total execution time **$T_{\\text{exec}}$** and **MIPS**.",
+              "answer": "**$T_{\\text{exec}} = 0.10\\text{ s}$** ($100\\text{ ms}$) and **$50\\text{ MIPS}$**.",
+              "walkthrough": "$T_{\\text{exec}} = (5\\times 10^6 \\times 2.0)/(100\\times 10^6) = 0.10\\text{ s}$; $\\text{MIPS} = 100 / 2.0 = 50\\text{ MIPS}$."
+            },
+            {
+              "label": "RISC vs. CISC & $k$-Stage Pipeline Cycles / Speedup",
+              "eq": "C_{\\text{piped}} = k + (N - 1), \\quad S = \\frac{k \\cdot N}{k + N - 1}",
+              "vars": [
+                [
+                  "$k$",
+                  "number of equal pipeline stages (e.g., Fetch, Decode, Execute, Writeback)"
+                ],
+                [
+                  "$N$",
+                  "total number of consecutive instructions executed"
+                ],
+                [
+                  "$S$",
+                  "pipeline speedup over an unpipelined CPU taking $k\\cdot N$ cycles"
+                ]
+              ],
+              "steps": [
+                "First instruction takes $k$ cycles to fill and finish; the remaining $(N - 1)$ instructions exit at 1 per clock cycle.",
+                "Compute unpipelined cycles $k \\cdot N$ and divide by $k + (N - 1)$ for speedup $S$."
+              ],
+              "variations": [
+                "**RISC** (fixed-length load/store instructions) pipelines cleanly, whereas **CISC** uses variable-length multi-cycle instructions.",
+                "Pipelining raises **throughput** (instructions/sec), NOT single-instruction latency—and real pipelines face **data, control (branch), and structural hazards**."
+              ],
+              "example": "A $4\\text{-stage}$ pipeline running $N = 50$ instructions takes $4 + 49 =$ **`53 cycles`** vs. $4 \\times 50 = 200$ unpipelined, giving speedup $S = 200/53 =$ **`3.77×`**.",
+              "trap": "Use $k + (N - 1)$, never $k + N$—verify on $N = 1$ instruction, which must take exactly $k$ cycles!",
+              "problem": "An ideal **$4\\text{-stage}$** pipelined CPU runs **$N = 50$ instructions** with zero stalls. How many clock cycles does it take versus unpipelined ($4$ cycles/instruction), and what is its speedup?",
+              "answer": "**$53$ cycles** (vs. $200$ unpipelined); speedup **$3.77\\times$**.",
+              "walkthrough": "$C_{\\text{piped}} = 4 + (50 - 1) = 53$ cycles; $S = (4 \\times 50) / 53 = 200 / 53 \\approx 3.77\\times$."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "deep-cuts",
-      "heading": "7. Deep-Cut Terms, Quirky Facts & Real-World Applications",
+      "heading": "8. Glossary & High-Frequency Exam Contrasts",
       "lead": "High-yield computer-architecture terms, hardware quirks, and real-world digital engineering facts that board exams love to slip into objective questions.",
       "blocks": [
         {

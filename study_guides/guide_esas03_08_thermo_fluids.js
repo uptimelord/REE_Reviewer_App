@@ -5,7 +5,7 @@ window.REE_STUDY_GUIDES.push({
   "code": "ESAS 03 & 08",
   "title": "Thermodynamics & Fluid Mechanics",
   "subtitle": "Plain-English mastery of temperature scales, laws of thermodynamics, all 5 ideal gas processes, entropy, Carnot/power cycles, heat transfer, hydrostatics, Bernoulli, Darcy–Weisbach, and pumps/turbines.",
-  "examTag": "ESAS Core Reference",
+  "examTag": "PRC BEE Res. 40, s. 2024 · ESAS 03 & 08",
   "readMinutes": 32,
   "practiceHash": "#/ESAS/Thermodynamics%20%26%20Fluid%20Mechanics",
   "intro": "Thermodynamics (ESAS 03) tracks how heat turns into mechanical work, while Fluid Mechanics (ESAS 08) tracks how liquids and gases push on tanks, flow through pipes, and spin hydro turbines. Every formula sits on its own clean card with everyday symbol explanations, step-by-step solving instructions, common exam variations, and Python-verified worked examples.",
@@ -49,7 +49,10 @@ window.REE_STUDY_GUIDES.push({
               "**Closed** (piston): energy crosses, NO mass. **Open** (turbine/pump): mass + energy cross. **Isolated**: neither crosses.",
               "Closed = Control Mass; Open = Control Volume (steady flow: $\\dot{m}_{\\text{in}} = \\dot{m}_{\\text{out}}$)."
             ]
-          ]
+          ],
+          "problem": "**Decision Pair (Closed vs. Open System & Zeroth vs. Second Law):** How does a **closed system** differ from an **open control volume**, and which law of thermodynamics defines temperature versus entropy direction?",
+          "answer": "Closed systems cross **energy only** (fixed mass); open systems cross **both mass and energy**. The **Zeroth Law** defines temperature; the **Second Law** sets entropy direction and caps engine efficiency.",
+          "walkthrough": "Remember also the boundary-work split: closed systems use $W = \\int P\\,dV$, while reversible steady-flow open machines use $w = -\\int v\\,dP$."
         },
         {
           "type": "concept",
@@ -84,7 +87,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Famous numerical crossovers:** Celsius and Fahrenheit match at **$-40^\\circ$**; Fahrenheit and Kelvin match at **$574.25$**!"
               ],
               "example": "Room temperature $68^\\circ\\text{F} \\to (68 - 32)(5/9) = 20^\\circ\\text{C} \\to 20 + 273.15 =$ **`293.15 K`**. Meanwhile, a temperature **rise** of $\\Delta T = 10^\\circ\\text{C}$ equals $10 \\times 1.8 =$ **`18 °R`** (NOT $477.67^\\circ\\text{R}$!).",
-              "trap": "Never add $+459.67$ or $+273.15$ to a temperature **change** $\\Delta T$! A $10^\\circ\\text{C}$ rise is $10\\text{ K}$ and $18^\\circ\\text{R}$."
+              "trap": "Never add $+459.67$ or $+273.15$ to a temperature **change** $\\Delta T$! A $10^\\circ\\text{C}$ rise is $10\\text{ K}$ and $18^\\circ\\text{R}$.",
+              "problem": "**Decision Pair (Point Temperature vs. Temperature Change):** Convert a room temperature of **$68^\\circ\\text{F}$** into Kelvin, AND convert a temperature **rise** of **$\\Delta T = 10^\\circ\\text{C}$** into Rankine ($^\\circ\\text{R}$).",
+              "answer": "**$293.15\\text{ K}$** for the point temperature; **$\\Delta T = 18^\\circ\\text{R}$** for the temperature rise.",
+              "walkthrough": "Point conversion adds the offset: $(68 - 32)(5/9) + 273.15 = 293.15\\text{ K}$. A temperature **difference** drops all offsets: $\\Delta T_{\\text{R}} = 1.8\\,\\Delta T_{\\text{C}} = 18^\\circ\\text{R}$."
             },
             {
               "label": "Closed-System First Law of Thermodynamics",
@@ -114,7 +120,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Adiabatic sealed process ($Q = 0$):** $\\Delta U = -W$ (expanding without heat cools the gas; compressing without heat warms it)."
               ],
               "example": "A piston gas absorbs $Q = 600\\text{ J}$ of heat and expands to do $W = 250\\text{ J}$ of work on its surroundings: $\\Delta U = 600 - 250 =$ **`+350 J`**. (If instead $320\\text{ J}$ of work is done **ON** the gas and $\\Delta U = +560\\text{ J}$, then $W = -320\\text{ J} \\implies Q = 560 + (-320) =$ **`240 J` absorbed**.)",
-              "trap": "Always read whether work is done **BY** the gas or **ON** the gas! Compressing a gas adds energy to it, so it raises $\\Delta U$."
+              "trap": "Always read whether work is done **BY** the gas or **ON** the gas! Compressing a gas adds energy to it, so it raises $\\Delta U$.",
+              "problem": "A gas inside a piston absorbs **$Q = 600\\text{ J}$** and expands doing **$W = 250\\text{ J}$** of work. Find $\\Delta U$. What if instead $320\\text{ J}$ of work is done **ON** the gas and $\\Delta U = +560\\text{ J}$?",
+              "answer": "Case 1: **$\\Delta U = +350\\text{ J}$**. Case 2: **$Q = +240\\text{ J}$ absorbed**.",
+              "walkthrough": "Sign rule: work BY gas is $+W$, work ON gas is $-W$. Case 1: $\\Delta U = 600 - 250 = +350\\text{ J}$. Case 2: $Q = \\Delta U + W = 560 + (-320) = +240\\text{ J}$."
             },
             {
               "label": "Steady-Flow Energy Equation (SFEE — Open Systems)",
@@ -148,7 +157,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Throttling Valve ($q = 0, w_s = 0, \\Delta\\text{KE} \\approx 0$):** Enthalpy stays constant ($h_1 = h_2$, **isenthalpic**) while pressure drops sharply."
               ],
               "example": "Steam enters an insulated nozzle slowly and drops in enthalpy by $h_1 - h_2 = 50\\text{ kJ/kg} = 50{,}000\\text{ J/kg}$: exit velocity is $v_2 = \\sqrt{2(50{,}000)} =$ **`316.23 m/s`**.",
-              "trap": "Forgetting the **$1{,}000$** factor between kJ/kg and $\\text{m}^2/\\text{s}^2$ (J/kg) makes nozzle speed off by $\\sqrt{1000} \\approx 31.6\\times$!"
+              "trap": "Forgetting the **$1{,}000$** factor between kJ/kg and $\\text{m}^2/\\text{s}^2$ (J/kg) makes nozzle speed off by $\\sqrt{1000} \\approx 31.6\\times$!",
+              "problem": "Steam enters a well-insulated nozzle at negligible inlet speed and drops in enthalpy by **$h_1 - h_2 = 50\\text{ kJ/kg}$**. Find the exit steam velocity $v_2$.",
+              "answer": "**$316.2\\text{ m/s}$**.",
+              "walkthrough": "Convert enthalpy drop to **J/kg** first ($50{,}000\\text{ J/kg}$!): $v_2 = \\sqrt{2(50{,}000)} = 316.23\\text{ m/s}$."
             }
           ]
         },
@@ -189,7 +201,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Freezing releases heat:** Turning liquid water into ice **evolves (releases)** latent heat $m L_f$ to the surroundings."
               ],
               "example": "Turning $0.1\\text{ kg}$ of water at $20^\\circ\\text{C}$ completely into steam at $100^\\circ\\text{C}$ takes $Q_s = 0.1(4.186)(80) = 33.49\\text{ kJ}$ to reach boiling, plus $Q_L = 0.1(2{,}260) = 226.0\\text{ kJ}$ to boil $\\to$ total **`259.49 kJ`**.",
-              "trap": "Never use $Q = mc\\Delta T$ straight across a boiling or melting point! Always check whether the heat runs out mid-boil (leaving $T$ stuck at $100^\\circ\\text{C}$)."
+              "trap": "Never use $Q = mc\\Delta T$ straight across a boiling or melting point! Always check whether the heat runs out mid-boil (leaving $T$ stuck at $100^\\circ\\text{C}$).",
+              "problem": "How much total heat turns **$0.10\\text{ kg}$** of liquid water at **$20^\\circ\\text{C}$** completely into dry steam at **$100^\\circ\\text{C}$** ($c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$, $h_{fg} = 2{,}260\\text{ kJ/kg}$)?",
+              "answer": "**$259.5\\text{ kJ}$**.",
+              "walkthrough": "Sum sensible heat to $100^\\circ\\text{C}$ ($0.10 \\times 4.186 \\times 80 = 33.49\\text{ kJ}$) plus latent heat ($0.10 \\times 2{,}260 = 226.0\\text{ kJ}$) $= 259.49\\text{ kJ}$."
             },
             {
               "label": "Linear & Volume Thermal Expansion",
@@ -222,7 +237,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Liquid thermometer rise:** $\\Delta h = \\Delta V / A_{\\text{tube}} = \\beta V_0 \\Delta T / A_{\\text{tube}}$ (ignoring glass expansion).",
                 "**Apparent liquid expansion:** Because the glass flask also expands, $\\beta_{\\text{apparent}} = \\beta_{\\text{liquid}} - \\beta_{\\text{container}}$."
               ],
-              "example": "A $30.0\\text{ m}$ steel bridge beam ($\\alpha = 1.2 \\times 10^{-5}/^\\circ\\text{C}$) warms from $15^\\circ\\text{C}$ to $35^\\circ\\text{C}$ ($\\Delta T = 20^\\circ\\text{C}$): $\\Delta L = (1.2 \\times 10^{-5})(30.0)(20) = 0.0072\\text{ m} =$ **`7.2 mm`**."
+              "example": "A $30.0\\text{ m}$ steel bridge beam ($\\alpha = 1.2 \\times 10^{-5}/^\\circ\\text{C}$) warms from $15^\\circ\\text{C}$ to $35^\\circ\\text{C}$ ($\\Delta T = 20^\\circ\\text{C}$): $\\Delta L = (1.2 \\times 10^{-5})(30.0)(20) = 0.0072\\text{ m} =$ **`7.2 mm`**.",
+              "problem": "A **$30.0\\text{ m}$** steel bridge girder ($\\alpha = 1.2 \\times 10^{-5}/^\\circ\\text{C}$) warms from **$15^\\circ\\text{C}$** to **$35^\\circ\\text{C}$**. Find its free thermal expansion $\\Delta L$.",
+              "answer": "**$7.2\\text{ mm}$**.",
+              "walkthrough": "$\\Delta L = \\alpha L_0 \\Delta T = (1.2\\times 10^{-5})(30.0)(20) = 0.0072\\text{ m} = 7.2\\text{ mm}$."
             },
             {
               "label": "Ideal Gas Specific Heats ($c_p$, $c_v$, $R$, $k$)",
@@ -255,7 +273,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Air reference values (memorize!):** $R = 0.287$, $c_v = 0.718$, $c_p = 1.005\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.40$.",
                 "**Gas density & state check:** $P v = R T$ and $P V = m R T$ (with $P$ in kPa, $V$ in $\\text{m}^3$, $T$ in K)."
               ],
-              "example": "For dry air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$): $c_v = 0.287 / (1.4 - 1) =$ **`0.7175 kJ/(kg·K)`**, and $c_p = 1.4(0.7175) =$ **`1.0045 kJ/(kg·K)`** (check: $1.0045 - 0.7175 = 0.287 = R$!)."
+              "example": "For dry air ($R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$, $k = 1.4$): $c_v = 0.287 / (1.4 - 1) =$ **`0.7175 kJ/(kg·K)`**, and $c_p = 1.4(0.7175) =$ **`1.0045 kJ/(kg·K)`** (check: $1.0045 - 0.7175 = 0.287 = R$!).",
+              "problem": "Dry air has gas constant **$R = 0.287\\text{ kJ/(kg}\\cdot\\text{K)}$** and specific heat ratio **$k = 1.40$**. Compute $c_v$ and $c_p$.",
+              "answer": "**$c_v = 0.7175\\text{ kJ/(kg}\\cdot\\text{K)}$** and **$c_p = 1.0045\\text{ kJ/(kg}\\cdot\\text{K)}$**.",
+              "walkthrough": "$c_v = R/(k - 1) = 0.287/0.40 = 0.7175$; $c_p = k\\,c_v = 1.4(0.7175) = 1.0045$ (check: $c_p - c_v = 0.287 = R$)."
             }
           ]
         }
@@ -268,7 +289,7 @@ window.REE_STUDY_GUIDES.push({
       "blocks": [
         {
           "type": "table",
-          "caption": "Master Cheat-Sheet of All 5 Ideal Gas Processes ($PV^n = C$)",
+          "caption": "Summary of the 5 Ideal Gas Processes ($PV^n = C$)",
           "headers": [
             "Process",
             "Fixed Property & $n$",
@@ -312,7 +333,10 @@ window.REE_STUDY_GUIDES.push({
               "$(P_1 V_1 - P_2 V_2)/(n-1)$",
               "$m c_n \\Delta T = \\Delta U + W$"
             ]
-          ]
+          ],
+          "problem": "**Decision Pair (Adiabatic vs. Isentropic):** A high-pressure gas passes adiabatically ($Q = 0$) through a throttling expansion valve with zero shaft work. Is this process **isentropic** ($\\Delta S = 0$)?",
+          "answer": "**No**—throttling is **isenthalpic** ($h_1 = h_2$) and **irreversible**, so entropy **increases** ($\\Delta S > 0$). Only a **reversible** adiabatic process is isentropic!",
+          "walkthrough": "Every isentropic process with $Q=0$ is adiabatic, but an irreversible adiabatic process (throttling, friction) always generates entropy ($\\Delta S > 0$)."
         },
         {
           "type": "concept",
@@ -350,7 +374,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fraction of heat going to work:** $W/Q = R/c_p = (k-1)/k$ (for air, $28.6\\%$ becomes work and $71.4\\%$ raises $\\Delta U$).",
                 "**Entropy change:** $\\Delta S = m c_p \\ln(T_2/T_1) = m c_p \\ln(V_2/V_1)$."
               ],
-              "example": "Gas in a weighted piston at constant $P = 200\\text{ kPa}$ expands from $V_1 = 0.10\\text{ m}^3$ to $V_2 = 0.35\\text{ m}^3$: work done by the gas is $W = 200(0.35 - 0.10) =$ **`50.0 kJ`**."
+              "example": "Gas in a weighted piston at constant $P = 200\\text{ kPa}$ expands from $V_1 = 0.10\\text{ m}^3$ to $V_2 = 0.35\\text{ m}^3$: work done by the gas is $W = 200(0.35 - 0.10) =$ **`50.0 kJ`**.",
+              "problem": "Gas inside a piston expands at constant pressure **$P = 200\\text{ kPa}$** from **$0.10\\text{ m}^3$** to **$0.35\\text{ m}^3$**. Compute boundary work $W$.",
+              "answer": "**$50.0\\text{ kJ}$**.",
+              "walkthrough": "$W = P(V_2 - V_1) = 200(0.35 - 0.10) = 50.0\\text{ kJ}$."
             },
             {
               "label": "Process 2: Isochoric / Isometric (Constant Volume, $n = \\infty$)",
@@ -383,7 +410,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Entropy change:** $\\Delta S = m c_v \\ln(T_2/T_1) = m c_v \\ln(P_2/P_1)$.",
                 "**$P$–$V$ graph:** Vertical straight line (zero area under the curve $\\implies W = 0$)."
               ],
-              "example": "Heating $2.0\\text{ kg}$ of air ($c_v = 0.718\\text{ kJ/(kg}\\cdot\\text{K)}$) inside a rigid tank by $\\Delta T = 100\\text{ K}$ produces $W =$ **`0 kJ`** and requires $Q = \\Delta U = 2.0(0.718)(100) =$ **`143.6 kJ`**."
+              "example": "Heating $2.0\\text{ kg}$ of air ($c_v = 0.718\\text{ kJ/(kg}\\cdot\\text{K)}$) inside a rigid tank by $\\Delta T = 100\\text{ K}$ produces $W =$ **`0 kJ`** and requires $Q = \\Delta U = 2.0(0.718)(100) =$ **`143.6 kJ`**.",
+              "problem": "Heating **$2.0\\text{ kg}$** of air ($c_v = 0.718\\text{ kJ/(kg}\\cdot\\text{K)}$) inside a rigid sealed tank by **$\\Delta T = 100\\text{ K}$** produces what work $W$ and requires what heat $Q$?",
+              "answer": "**$W = 0\\text{ kJ}$** and **$Q = 143.6\\text{ kJ}$**.",
+              "walkthrough": "A rigid vessel has $dV = 0 \\implies W = 0$, so $Q = \\Delta U = m c_v \\Delta T = 2.0(0.718)(100) = 143.6\\text{ kJ}$."
             },
             {
               "label": "Process 3: Isothermal (Constant Temperature, $n = 1$)",
@@ -417,7 +447,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Entropy change:** Simply $\\Delta S = Q / T = m R \\ln(V_2 / V_1)$."
               ],
               "example": "An ideal gas at $P_1 = 400\\text{ kPa}$, $V_1 = 0.20\\text{ m}^3$ expands isothermally to $V_2 = 0.40\\text{ m}^3$: $W = Q = (400)(0.20)\\ln(0.40/0.20) = 80\\ln 2 =$ **`55.45 kJ`**, while $\\Delta U =$ **`0 kJ`**.",
-              "trap": "Never press base-10 `log` instead of natural log `ln`—and remember $V_2/V_1 = P_1/P_2$ (compression gives negative work)."
+              "trap": "Never press base-10 `log` instead of natural log `ln`—and remember $V_2/V_1 = P_1/P_2$ (compression gives negative work).",
+              "problem": "An ideal gas at **$P_1 = 400\\text{ kPa}$**, **$V_1 = 0.20\\text{ m}^3$** expands **isothermally** to **$V_2 = 0.40\\text{ m}^3$**. Find $W$, $Q$, and $\\Delta U$.",
+              "answer": "**$W = Q = 55.45\\text{ kJ}$** and **$\\Delta U = 0\\text{ kJ}$**.",
+              "walkthrough": "For an ideal gas at constant $T$, $\\Delta U = 0$, so $Q = W = P_1 V_1 \\ln(V_2/V_1) = 80\\ln 2 = 55.45\\text{ kJ}$."
             },
             {
               "label": "Process 4: Isentropic / Reversible Adiabatic ($n = k$)",
@@ -451,7 +484,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Open steady-flow (compressor/turbine):** Ideal shaft work is $w_s = \\dfrac{k}{k - 1} R (T_1 - T_2) = h_1 - h_2$ (extra factor of $k$!)."
               ],
               "example": "Air ($k = 1.4$) at $T_1 = 300\\text{ K}$ is compressed isentropically across a pressure ratio $P_2 / P_1 = 8$: $T_2 = 300 \\times 8^{(1.4 - 1)/1.4} = 300 \\times 8^{0.2857} =$ **`543.43 K`**.",
-              "trap": "Don't mix up the exponent! $(k-1)/k$ goes with **$P_2/P_1$**, while $(k-1)$ alone goes with **$V_1/V_2$** (notice $V_1$ is on TOP!)."
+              "trap": "Don't mix up the exponent! $(k-1)/k$ goes with **$P_2/P_1$**, while $(k-1)$ alone goes with **$V_1/V_2$** (notice $V_1$ is on TOP!).",
+              "problem": "Air ($k = 1.4$) at **$T_1 = 300\\text{ K}$** is compressed **isentropically** across a pressure ratio **$P_2/P_1 = 8$**. Find final temperature $T_2$.",
+              "answer": "**$543.4\\text{ K}$**.",
+              "walkthrough": "$T_2 = T_1 (P_2/P_1)^{(k-1)/k} = 300 \\times 8^{0.4/1.4} = 543.43\\text{ K}$."
             },
             {
               "label": "Process 5: Polytropic Process ($PV^n = C$)",
@@ -480,7 +516,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Real-world compressors:** Water-cooled air compressors run polytropically with $1 < n < k$ (typically $n \\approx 1.25$–$1.35$) to save work compared to adiabatic compression.",
                 "**Open steady-flow polytropic work:** Multiply closed work by $n$: $W_{\\text{sf}} = \\dfrac{n}{n - 1}(P_1 V_1 - P_2 V_2)$."
               ],
-              "example": "Gas at $P_1 = 100\\text{ kPa}, V_1 = 0.5\\text{ m}^3$ is compressed polytropically ($n = 1.3$) to $V_2 = 0.2\\text{ m}^3$: $P_2 = 100(0.5/0.2)^{1.3} = 329.10\\text{ kPa}$, and $W = [100(0.5) - 329.10(0.2)] / (1.3 - 1) =$ **`-52.73 kJ`** (minus = work done ON gas)."
+              "example": "Gas at $P_1 = 100\\text{ kPa}, V_1 = 0.5\\text{ m}^3$ is compressed polytropically ($n = 1.3$) to $V_2 = 0.2\\text{ m}^3$: $P_2 = 100(0.5/0.2)^{1.3} = 329.10\\text{ kPa}$, and $W = [100(0.5) - 329.10(0.2)] / (1.3 - 1) =$ **`-52.73 kJ`** (minus = work done ON gas).",
+              "problem": "A gas at **$P_1 = 100\\text{ kPa}$**, **$V_1 = 0.50\\text{ m}^3$** is compressed polytropically ($n = 1.3$) to **$V_2 = 0.20\\text{ m}^3$**. Find $P_2$ and closed-system work $W$.",
+              "answer": "**$P_2 = 329.1\\text{ kPa}$**; **$W = -52.7\\text{ kJ}$** (work done ON gas).",
+              "walkthrough": "$P_2 = 100(0.5/0.2)^{1.3} = 329.10\\text{ kPa}$; $W = (P_1 V_1 - P_2 V_2)/(n - 1) = (50 - 65.82)/0.3 = -52.73\\text{ kJ}$."
             },
             {
               "label": "Entropy Change ($\\Delta S$) — Phase Change, Heating & Ideal Gas",
@@ -510,7 +549,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Area on a $T$–$S$ diagram:** Just as area under $P$–$V$ is work $W$, area under a reversible $T$–$S$ curve is heat $Q$!"
               ],
               "example": "Warming $1.0\\text{ kg}$ of liquid water ($c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$) from its ice point ($273.15\\text{ K}$) to its steam point ($373.15\\text{ K}$): $\\Delta S = (1.0)(4.186)\\ln(373.15 / 273.15) =$ **`1.31 kJ/K`**.",
-              "trap": "Plugging $0^\\circ\\text{C}$ and $100^\\circ\\text{C}$ into $\\ln(T_2/T_1)$ divides by zero! Always convert to **Kelvin** first."
+              "trap": "Plugging $0^\\circ\\text{C}$ and $100^\\circ\\text{C}$ into $\\ln(T_2/T_1)$ divides by zero! Always convert to **Kelvin** first.",
+              "problem": "Compute the entropy increase $\\Delta S$ when **$1.0\\text{ kg}$** of liquid water ($c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$) warms from **$0^\\circ\\text{C}$** to **$100^\\circ\\text{C}$**.",
+              "answer": "**$1.31\\text{ kJ/K}$**.",
+              "walkthrough": "Convert to Kelvin ($273.15\\text{ K} \\to 373.15\\text{ K}$): $\\Delta S = m c \\ln(T_2/T_1) = 4.186\\ln(373.15/273.15) = 1.31\\text{ kJ/K}$."
             }
           ]
         }
@@ -555,7 +597,10 @@ window.REE_STUDY_GUIDES.push({
               "Boiler ($P=C$) / Condenser ($P=C$)",
               "Uses 2-phase water/steam: Pump $\\to$ Boiler $\\to$ Turbine $\\to$ Condenser."
             ]
-          ]
+          ],
+          "problem": "Match each real-world machine to its ideal thermodynamic cycle: (1) spark-ignition gasoline engine, (2) gas-turbine power plant, and (3) coal/geothermal steam power plant.",
+          "answer": "(1) **Otto** (constant-volume heat addition); (2) **Brayton** (constant-pressure heat addition); (3) **Rankine** (vapor power cycle with boiler, turbine, condenser, pump).",
+          "walkthrough": "Diesel adds heat at constant pressure (compression ignition); Rankine operates across liquid–vapor phase changes rather than an ideal gas."
         },
         {
           "type": "concept",
@@ -590,7 +635,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Carnot cycle composition:** Consists of **2 isothermal** + **2 isentropic (reversible adiabatic)** processes—a simple rectangle on a $T$–$S$ diagram!"
               ],
               "example": "A Carnot engine operates between $T_H = 600\\text{ K}$ and $T_L = 300\\text{ K}$ and absorbs $Q_H = 800\\text{ J}$: $\\eta_{\\text{Carnot}} = 1 - 300/600 =$ **`50%`**, so work per cycle is $W = 0.50(800) =$ **`400 J`**.",
-              "trap": "Never plug Celsius into $1 - T_L/T_H$! Between $27^\\circ\\text{C}$ ($300\\text{ K}$) and $327^\\circ\\text{C}$ ($600\\text{ K}$), Carnot efficiency is $50\\%$, NOT $1 - 27/327 = 91.7\\%$!"
+              "trap": "Never plug Celsius into $1 - T_L/T_H$! Between $27^\\circ\\text{C}$ ($300\\text{ K}$) and $327^\\circ\\text{C}$ ($600\\text{ K}$), Carnot efficiency is $50\\%$, NOT $1 - 27/327 = 91.7\\%$!",
+              "problem": "A Carnot engine operates between **$T_H = 600\\text{ K}$** and **$T_L = 300\\text{ K}$**, absorbing **$Q_H = 800\\text{ J}$** per cycle. Find its efficiency and work output.",
+              "answer": "**$\\eta = 50\\%$** and **$W = 400\\text{ J}$**.",
+              "walkthrough": "$\\eta_{\\text{Carnot}} = 1 - T_L/T_H = 1 - 300/600 = 50\\%$; $W = 0.50(800) = 400\\text{ J}$."
             },
             {
               "label": "Refrigerator & Heat Pump COP (Carnot Limits)",
@@ -624,7 +672,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Carnot Heat Pump:** $\\text{COP}_{HP,\\max} = \\dfrac{T_H}{T_H - T_L} = \\dfrac{1}{\\eta_{\\text{Carnot}}}$."
               ],
               "example": "A Carnot freezer keeps food at $T_L = -3^\\circ\\text{C}$ ($270\\text{ K}$) inside a $T_H = 27^\\circ\\text{C}$ ($300\\text{ K}$) room: $\\text{COP}_R = 270 / (300 - 270) =$ **`9.0`**. Run as a heat pump between the same temperatures, $\\text{COP}_{HP} = 9.0 + 1 =$ **`10.0`**.",
-              "trap": "Remember **$\\text{COP}_{HP} = \\text{COP}_R + 1$**—students often mix up whether the numerator is $T_L$ (fridge) or $T_H$ (heat pump)."
+              "trap": "Remember **$\\text{COP}_{HP} = \\text{COP}_R + 1$**—students often mix up whether the numerator is $T_L$ (fridge) or $T_H$ (heat pump).",
+              "problem": "**Decision Pair (Refrigerator vs. Heat Pump):** A reversible machine operates between **$-3^\\circ\\text{C}$** ($270\\text{ K}$) and **$27^\\circ\\text{C}$** ($300\\text{ K}$). Compute its Carnot $\\text{COP}$ as a **refrigerator** versus as a **heat pump**.",
+              "answer": "**$\\text{COP}_R = 9.0$** and **$\\text{COP}_{\\text{HP}} = 10.0$**.",
+              "walkthrough": "$\\text{COP}_R = T_L/(T_H - T_L) = 270/30 = 9.0$. A heat pump always adds $+1$ because compressor input work also exits as useful heat: $\\text{COP}_{\\text{HP}} = 9.0 + 1 = 10.0$."
             },
             {
               "label": "Air-Standard Otto & Brayton Cycle Efficiencies",
@@ -653,7 +704,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Rankine steam efficiency:** $\\eta_{\\text{Rankine}} = \\dfrac{w_{\\text{turb}} - w_{\\text{pump}}}{q_{\\text{boiler}}} = \\dfrac{(h_3 - h_4) - (h_2 - h_1)}{h_3 - h_2}$ (pump work $w_p \\approx v_f(P_2 - P_1)$ is tiny compared to turbine work!).",
                 "**Brayton back-work ratio:** Gas turbines consume $40\\%$–$60\\%$ of turbine power just to drive their own air compressor, unlike Rankine steam plants where pump power is $< 2\\%$."
               ],
-              "example": "An ideal Otto engine with compression ratio $r = 8$ and air ($k = 1.4$) achieves $\\eta_{\\text{Otto}} = 1 - 1 / 8^{0.4} = 1 - 1 / 2.2974 =$ **`56.47%`**."
+              "example": "An ideal Otto engine with compression ratio $r = 8$ and air ($k = 1.4$) achieves $\\eta_{\\text{Otto}} = 1 - 1 / 8^{0.4} = 1 - 1 / 2.2974 =$ **`56.47%`**.",
+              "problem": "Find the ideal thermal efficiency of an air-standard **Otto cycle** ($k = 1.4$) with compression ratio **$r = 8$**.",
+              "answer": "**$56.5\\%$**.",
+              "walkthrough": "$\\eta_{\\text{Otto}} = 1 - r^{-(k-1)} = 1 - 8^{-0.4} = 56.47\\%$."
             }
           ]
         },
@@ -693,7 +747,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Thermal resistance per unit area ($R$-value):** Building insulation quotes $R'' = L / k$ so $\\dot{Q} = A\\Delta T / R''$.",
                 "**Temperature gradient:** $\\Delta T / L$ is the temperature drop per meter of wall thickness."
               ],
-              "example": "Heat flows through a $L = 0.20\\text{ m}$ thick concrete wall ($k = 0.8\\text{ W/(m}\\cdot\\text{K)}$, $A = 10\\text{ m}^2$) with $\\Delta T = 20^\\circ\\text{C}$ across it: $\\dot{Q} = (0.8)(10)(20) / 0.20 =$ **`800 W`**."
+              "example": "Heat flows through a $L = 0.20\\text{ m}$ thick concrete wall ($k = 0.8\\text{ W/(m}\\cdot\\text{K)}$, $A = 10\\text{ m}^2$) with $\\Delta T = 20^\\circ\\text{C}$ across it: $\\dot{Q} = (0.8)(10)(20) / 0.20 =$ **`800 W`**.",
+              "problem": "Heat conducts through a **$0.20\\text{ m}$** thick concrete wall ($k = 0.80\\text{ W/(m}\\cdot\\text{K)}$, $A = 10\\text{ m}^2$) with **$\\Delta T = 20^\\circ\\text{C}$** across it. Find heat flow rate $\\dot{Q}$.",
+              "answer": "**$800\\text{ W}$**.",
+              "walkthrough": "$\\dot{Q} = k A \\Delta T / L = (0.80)(10)(20)/0.20 = 800\\text{ W}$."
             },
             {
               "label": "Convection Heat Transfer (Newton's Law of Cooling)",
@@ -726,7 +783,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Convective thermal resistance:** $R_{\\text{conv}} = 1 / (h A)$—adds cleanly in series with wall conduction $L/(kA)$!",
                 "**Cooling fins / heatsinks:** Fins work by massively increasing surface area $A$ on motor frames, transformers, and power electronics."
               ],
-              "example": "A hot $80^\\circ\\text{C}$ switchgear enclosure ($A = 2.0\\text{ m}^2$) cooled by $30^\\circ\\text{C}$ air with $h = 25\\text{ W/(m}^2\\cdot\\text{K)}$ sheds $\\dot{Q} = 25(2.0)(80 - 30) =$ **`2,500 W`** (`2.5 kW`)."
+              "example": "A hot $80^\\circ\\text{C}$ switchgear enclosure ($A = 2.0\\text{ m}^2$) cooled by $30^\\circ\\text{C}$ air with $h = 25\\text{ W/(m}^2\\cdot\\text{K)}$ sheds $\\dot{Q} = 25(2.0)(80 - 30) =$ **`2,500 W`** (`2.5 kW`).",
+              "problem": "An **$80^\\circ\\text{C}$** switchgear cabinet ($A = 2.0\\text{ m}^2$) loses heat to **$30^\\circ\\text{C}$** air with convection coefficient **$h = 25\\text{ W/(m}^2\\cdot\\text{K)}$**. Find convective heat loss $\\dot{Q}$.",
+              "answer": "**$2.50\\text{ kW}$** ($2{,}500\\text{ W}$).",
+              "walkthrough": "$\\dot{Q} = h A (T_s - T_\\infty) = 25(2.0)(80 - 30) = 2{,}500\\text{ W}$."
             },
             {
               "label": "Thermal Radiation (Stefan–Boltzmann Law)",
@@ -760,7 +820,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Vacuum travel:** Radiation is the ONLY heat-transfer mode that needs zero medium (works through outer space)."
               ],
               "example": "A $1.0\\text{ m}^2$ heater panel ($\\varepsilon = 0.90$) at $T = 500\\text{ K}$ in a $300\\text{ K}$ room radiates net power $\\dot{Q}_{\\text{net}} = 0.9(5.67 \\times 10^{-8})(1.0)(500^4 - 300^4) =$ **`2,776.0 W`**.",
-              "trap": "Two deadly radiation traps: (1) forgetting to convert $^\\circ\\text{C} \\to \\text{K}$, and (2) writing $(T - T_{\\text{surr}})^4$ instead of $T^4 - T_{\\text{surr}}^4$!"
+              "trap": "Two deadly radiation traps: (1) forgetting to convert $^\\circ\\text{C} \\to \\text{K}$, and (2) writing $(T - T_{\\text{surr}})^4$ instead of $T^4 - T_{\\text{surr}}^4$!",
+              "problem": "A **$1.0\\text{ m}^2$** panel ($\\varepsilon = 0.90$) at **$500\\text{ K}$** radiates to **$300\\text{ K}$** surroundings ($\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$). Find net radiated power.",
+              "answer": "**$2{,}776\\text{ W}$**.",
+              "walkthrough": "Always raise absolute Kelvin temperatures to the 4th power separately: $\\dot{Q} = 0.90(5.67\\times 10^{-8})(1.0)(500^4 - 300^4) = 2{,}776.0\\text{ W}$."
             }
           ]
         }
@@ -807,7 +870,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Specific volume ($v_s$):** Reciprocal of density: $v_s = 1 / \\rho$ ($\\text{m}^3/\\text{kg}$).",
                 "**Water $4^\\circ\\text{C}$ anomaly:** Pure liquid water reaches its **maximum density** ($1{,}000\\text{ kg/m}^3$) at **$4^\\circ\\text{C}$** (which is why ice floats!)."
               ],
-              "example": "Squeezing a liquid from $1{,}000\\text{ cm}^3$ down to $995\\text{ cm}^3$ by raising pressure from $1\\text{ MPa}$ to $2\\text{ MPa}$ ($\\Delta P = 1\\text{ MPa}$) gives $K = -1 / (-5 / 1{,}000) =$ **`200 MPa`**."
+              "example": "Squeezing a liquid from $1{,}000\\text{ cm}^3$ down to $995\\text{ cm}^3$ by raising pressure from $1\\text{ MPa}$ to $2\\text{ MPa}$ ($\\Delta P = 1\\text{ MPa}$) gives $K = -1 / (-5 / 1{,}000) =$ **`200 MPa`**.",
+              "problem": "Raising pressure on a liquid by **$\\Delta P = 1.0\\text{ MPa}$** compresses its volume from **$1{,}000\\text{ cm}^3$** to **$995\\text{ cm}^3$**. Compute its **Bulk Modulus ($K$)**.",
+              "answer": "**$200\\text{ MPa}$**.",
+              "walkthrough": "$K = -\\Delta P / (\\Delta V / V) = -1.0 / (-5/1{,}000) = 200\\text{ MPa}$."
             },
             {
               "label": "Dynamic Viscosity ($\\mu$) vs. Kinematic Viscosity ($\\nu$)",
@@ -840,7 +906,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Ideal vs. Real fluid:** An ideal fluid has **zero viscosity** ($\\mu = 0$) and is incompressible; a real fluid has finite viscosity and non-uniform velocity profile across a pipe.",
                 "**Newtonian fluid:** Water, air, and mineral oil have constant $\\mu$ regardless of shear rate ($\\tau$ vs. $du/dy$ is a straight line through the origin)."
               ],
-              "example": "Water at $20^\\circ\\text{C}$ has dynamic viscosity $\\mu = 1.0 \\times 10^{-3}\\text{ Pa}\\cdot\\text{s}$ and density $\\rho = 1{,}000\\text{ kg/m}^3$, so its kinematic viscosity is $\\nu = 1.0 \\times 10^{-3} / 1{,}000 =$ **`1.0 × 10⁻⁶ m²/s`**."
+              "example": "Water at $20^\\circ\\text{C}$ has dynamic viscosity $\\mu = 1.0 \\times 10^{-3}\\text{ Pa}\\cdot\\text{s}$ and density $\\rho = 1{,}000\\text{ kg/m}^3$, so its kinematic viscosity is $\\nu = 1.0 \\times 10^{-3} / 1{,}000 =$ **`1.0 × 10⁻⁶ m²/s`**.",
+              "problem": "Water at $20^\\circ\\text{C}$ has dynamic viscosity **$\\mu = 1.0 \\times 10^{-3}\\text{ Pa}\\cdot\\text{s}$** and density **$\\rho = 1{,}000\\text{ kg/m}^3$**. Find its kinematic viscosity $\\nu$.",
+              "answer": "**$1.0 \\times 10^{-6}\\text{ m}^2/\\text{s}$** ($1\\text{ cSt}$).",
+              "walkthrough": "$\\nu = \\mu / \\rho = 10^{-3} / 1{,}000 = 1.0 \\times 10^{-6}\\text{ m}^2/\\text{s}$."
             }
           ]
         },
@@ -881,7 +950,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Hydrostatic paradox:** Two tanks of totally different shapes (wide cone vs. skinny tube) filled to the same depth $h$ have the **EXACT same bottom pressure**."
               ],
               "example": "An open tank holds $2.8\\text{ m}$ of kerosene ($\\gamma = 8.0\\text{ kN/m}^3$) floating on $5.7\\text{ m}$ of water ($\\gamma = 9.81\\text{ kN/m}^3$): bottom gauge pressure is $P = (8.0)(2.8) + (9.81)(5.7) = 22.40 + 55.92 =$ **`78.32 kPa`**.",
-              "trap": "Never add a vacuum gauge reading to $P_{\\text{atm}}$! 'Vacuum' means **below** atmospheric pressure, so always **subtract** it."
+              "trap": "Never add a vacuum gauge reading to $P_{\\text{atm}}$! 'Vacuum' means **below** atmospheric pressure, so always **subtract** it.",
+              "problem": "An open tank holds **$2.8\\text{ m}$** of kerosene ($\\gamma = 8.0\\text{ kN/m}^3$) floating above **$5.7\\text{ m}$** of water ($\\gamma = 9.81\\text{ kN/m}^3$). Find bottom gauge pressure.",
+              "answer": "**$78.32\\text{ kPa}$**.",
+              "walkthrough": "Sum each vertical layer's $\\gamma h$: $(8.0)(2.8) + (9.81)(5.7) = 22.40 + 55.92 = 78.32\\text{ kPa}$."
             },
             {
               "label": "Pascal's Law (Hydraulic Press) & Center of Pressure",
@@ -914,7 +986,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Vertical circle flush with surface (diameter $d$):** $h_{cg} = d/2, I_{cg} = \\pi d^4/64 \\implies h_{cp} = \\tfrac{d}{2} + \\tfrac{d}{8} =$ **`5d/8`** (classic Excel Fluids Q10!).",
                 "**Inclined submerged plane (angle $\\theta$):** Replace $h$ with slant distance $y$ measured along the plane from the free surface: $y_{cp} = y_{cg} + I_{cg}/(y_{cg}A)$."
               ],
-              "example": "In a hydraulic lift with $A_1 = 5\\text{ cm}^2$ and $A_2 = 250\\text{ cm}^2$, pushing with $F_1 = 100\\text{ N}$ lifts $F_2 = 100(250/5) =$ **`5,000 N`**. Meanwhile, for a vertical circular gate of diameter $d$ touching the water surface, the center of pressure sits at depth **`5d/8`** (`0.625 d`)."
+              "example": "In a hydraulic lift with $A_1 = 5\\text{ cm}^2$ and $A_2 = 250\\text{ cm}^2$, pushing with $F_1 = 100\\text{ N}$ lifts $F_2 = 100(250/5) =$ **`5,000 N`**. Meanwhile, for a vertical circular gate of diameter $d$ touching the water surface, the center of pressure sits at depth **`5d/8`** (`0.625 d`).",
+              "problem": "A hydraulic lift has piston areas **$A_1 = 5\\text{ cm}^2$** and **$A_2 = 250\\text{ cm}^2$**. What load $F_2$ is lifted by pushing with **$F_1 = 100\\text{ N}$**—and where is the center of pressure on a vertical circular gate of diameter $d$ touching the water surface?",
+              "answer": "**$5{,}000\\text{ N}$**; center of pressure sits at depth **$5d/8$** ($0.625\\,d$).",
+              "walkthrough": "$F_2 = F_1(A_2/A_1) = 100(250/5) = 5{,}000\\text{ N}$. For a vertical circle touching the free surface, $h_p = \\bar{h} + I_c/(\\bar{h}A) = d/2 + d/8 = 5d/8$."
             },
             {
               "label": "Archimedes' Principle & Floating Fraction",
@@ -948,7 +1023,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Stability of a floating ship:** Stable when the **metacenter ($M$)** lies **above** the center of gravity ($G$), i.e., metacentric height $\\text{GM} > 0$."
               ],
               "example": "An iceberg ($\\text{SG} = 0.922$) floats in seawater ($\\text{SG} = 1.03$): submerged fraction $= 0.922 / 1.03 = 89.51\\%$, so its **exposed** volume above water is $100\\% - 89.51\\% =$ **`10.49%`** ($\\approx 10.5\\%$).",
-              "trap": "Read carefully whether the problem asks for **submerged %** (`89.5%`) or **exposed %** (`10.5%`), and NEVER plug object density into $F_B = \\rho_f g V_{\\text{sub}}$!"
+              "trap": "Read carefully whether the problem asks for **submerged %** (`89.5%`) or **exposed %** (`10.5%`), and NEVER plug object density into $F_B = \\rho_f g V_{\\text{sub}}$!",
+              "problem": "An iceberg ($\\text{SG} = 0.922$) floats in seawater ($\\text{SG} = 1.03$). What percentage of its volume sticks **above** the water surface?",
+              "answer": "**$10.5\\%$** ($10.49\\%$) exposed above water.",
+              "walkthrough": "Submerged fraction $= \\text{SG}_{\\text{ice}}/\\text{SG}_{\\text{sea}} = 0.922/1.03 = 89.51\\%$, leaving $100\\% - 89.51\\% = 10.49\\%$ above water."
             }
           ]
         }
@@ -996,7 +1074,10 @@ window.REE_STUDY_GUIDES.push({
                 "**US units (gpm to ft/s):** Divide gpm by $60 \\times 7.48 = 448.8$ to get $\\text{ft}^3/\\text{s}$ (cfs), then divide by $A$ in $\\text{ft}^2$ (convert inches $\\div 12$!)."
               ],
               "example": "Water flows at $v_1 = 2.0\\text{ m/s}$ through a $d_1 = 100\\text{ mm}$ pipe that narrows to $d_2 = 50\\text{ mm}$: $v_2 = 2.0 \\times (100/50)^2 = 2.0 \\times 4 =$ **`8.0 m/s`**.",
-              "trap": "The #1 Continuity mistake: forgetting to **SQUARE** the diameter ratio! Cutting pipe diameter in half makes water go **$4\\times$ faster**, not $2\\times$!"
+              "trap": "The #1 Continuity mistake: forgetting to **SQUARE** the diameter ratio! Cutting pipe diameter in half makes water go **$4\\times$ faster**, not $2\\times$!",
+              "problem": "Water flows at **$2.0\\text{ m/s}$** through a **$100\\text{ mm}$** diameter pipe that contracts to **$50\\text{ mm}$**. Find exit velocity $v_2$.",
+              "answer": "**$8.0\\text{ m/s}$**.",
+              "walkthrough": "Pipe area scales as $d^2$, so halving diameter quadruples speed: $v_2 = 2.0(100/50)^2 = 8.0\\text{ m/s}$."
             },
             {
               "label": "Bernoulli's Equation (Energy Conservation Along a Streamline)",
@@ -1030,7 +1111,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Pitot tube (stagnation point, $v_2 = 0$):** Measures airspeed/water speed directly via $v = \\sqrt{2(P_{\\text{stag}} - P_{\\text{static}})/\\rho}$."
               ],
               "example": "Water ($\\rho = 1{,}000\\text{ kg/m}^3$) in a horizontal reducer speeds up from $v_1 = 2\\text{ m/s}$ ($P_1 = 200\\text{ kPa}$) to $v_2 = 8\\text{ m/s}$: $P_2 = 200 - \\tfrac{1}{2}(1.0)(8^2 - 2^2) = 200 - 30 =$ **`170 kPa`**.",
-              "trap": "When using the pressure form in **kPa**, remember $\\tfrac{1}{2}\\rho v^2$ gives **Pascals**—divide by $1{,}000$ before subtracting from kPa!"
+              "trap": "When using the pressure form in **kPa**, remember $\\tfrac{1}{2}\\rho v^2$ gives **Pascals**—divide by $1{,}000$ before subtracting from kPa!",
+              "problem": "Water ($\\rho = 1{,}000\\text{ kg/m}^3$) in a horizontal reducer speeds up from **$2\\text{ m/s}$** ($P_1 = 200\\text{ kPa}$) to **$8\\text{ m/s}$**. Find static pressure $P_2$.",
+              "answer": "**$170\\text{ kPa}$**.",
+              "walkthrough": "$P_2 = P_1 - \\tfrac{1}{2}\\rho(v_2^2 - v_1^2) = 200 - 0.5(1.0)(64 - 4) = 200 - 30 = 170\\text{ kPa}$."
             },
             {
               "label": "Torricelli's Theorem (Tank Orifice Speed & Flow)",
@@ -1063,7 +1147,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Horizontal jet range (projectile link):** A jet shooting horizontally from height $y$ above the floor travels $x = v\\sqrt{2y/g} = 2\\sqrt{hy}$ (maximum range when the hole is halfway down, $h = H/2$!).",
                 "**Vena contracta:** The stream narrows slightly just outside a sharp-edged hole ($A_{\\text{jet}} = C_c A_o$, typically $C_c \\approx 0.62$)."
               ],
-              "example": "Water pours from a smooth ideal orifice ($C_v = 1$) located $h = 5.0\\text{ m}$ below the surface of a wide open tank: exit jet velocity is $v = \\sqrt{2(9.81)(5.0)} = \\sqrt{98.1} =$ **`9.90 m/s`**."
+              "example": "Water pours from a smooth ideal orifice ($C_v = 1$) located $h = 5.0\\text{ m}$ below the surface of a wide open tank: exit jet velocity is $v = \\sqrt{2(9.81)(5.0)} = \\sqrt{98.1} =$ **`9.90 m/s`**.",
+              "problem": "Water discharges from an ideal orifice ($C_v = 1$) situated **$h = 5.0\\text{ m}$** below the free surface of a wide open tank. Find jet velocity $v$.",
+              "answer": "**$9.90\\text{ m/s}$**.",
+              "walkthrough": "$v = \\sqrt{2gh} = \\sqrt{2(9.81)(5.0)} = 9.90\\text{ m/s}$."
             },
             {
               "label": "Reynolds Number ($Re$) & Darcy–Weisbach Head Loss ($h_f$)",
@@ -1097,7 +1184,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Minor losses (valves, elbows):** $h_m = K_L \\dfrac{v^2}{2g}$ (added to $h_f$ for total head loss $h_L$)."
               ],
               "example": "Water ($\\nu = 10^{-6}\\text{ m}^2/\\text{s}$) flows at $v = 2.0\\text{ m/s}$ in a $D = 0.10\\text{ m}$, $L = 50\\text{ m}$ pipe ($f = 0.02$): $Re = (2.0)(0.10)/10^{-6} =$ **`200,000` (turbulent)**, and $h_f = 0.02(50/0.10)(2^2 / 19.62) =$ **`2.04 m`**.",
-              "trap": "Watch **Darcy $f$** vs. **Fanning $f_F$**: $f_{\\text{Darcy}} = 4 f_{\\text{Fanning}}$! Standard ESAS / Moody charts always use Darcy $f$ with $h_f = f(L/D)(v^2/2g)$."
+              "trap": "Watch **Darcy $f$** vs. **Fanning $f_F$**: $f_{\\text{Darcy}} = 4 f_{\\text{Fanning}}$! Standard ESAS / Moody charts always use Darcy $f$ with $h_f = f(L/D)(v^2/2g)$.",
+              "problem": "Water ($\\nu = 10^{-6}\\text{ m}^2/\\text{s}$) flows at **$2.0\\text{ m/s}$** in a **$0.10\\text{ m}$** diameter, **$50\\text{ m}$** long pipe ($f = 0.02$). Find Reynolds number $Re$, flow regime, and friction head loss $h_f$.",
+              "answer": "**$Re = 200{,}000$ (turbulent)**; **$h_f = 2.04\\text{ m}$**.",
+              "walkthrough": "$Re = vD/\\nu = 2.0(0.10)/10^{-6} = 200{,}000 > 4{,}000$ (turbulent); $h_f = f(L/D)(v^2/2g) = 0.02(500)(4/19.62) = 2.04\\text{ m}$."
             },
             {
               "label": "Hydraulic Power, Pumps & Turbines",
@@ -1131,7 +1221,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Horsepower conversion:** $1\\text{ hp} = 746\\text{ W} = 0.746\\text{ kW} = 550\\text{ ft}\\cdot\\text{lb/s}$."
               ],
               "example": "A pump lifts $Q = 0.05\\text{ m}^3/\\text{s}$ of water through $H = 20\\text{ m}$ at $\\eta_{\\text{pump}} = 80\\%$: water power $P_w = (9.81)(0.05)(20) =$ **`9.81 kW`**, so required shaft power is $9.81 / 0.80 =$ **`12.26 kW`**.",
-              "trap": "Never multiply a pump by $\\eta$ or divide a turbine by $\\eta$! Always do a 1-second sanity check: losses make pumps need **MORE** input and turbines give **LESS** output."
+              "trap": "Never multiply a pump by $\\eta$ or divide a turbine by $\\eta$! Always do a 1-second sanity check: losses make pumps need **MORE** input and turbines give **LESS** output.",
+              "problem": "**Decision Pair (Pump vs. Turbine Efficiency):** A pump lifts **$Q = 0.05\\text{ m}^3/\\text{s}$** of water across **$H = 20\\text{ m}$** at **$\\eta = 80\\%$**. Compute water power and required motor shaft power.",
+              "answer": "Water power **$9.81\\text{ kW}$**; required shaft input **$12.26\\text{ kW}$**.",
+              "walkthrough": "$P_w = \\gamma Q H = 9.81(0.05)(20) = 9.81\\text{ kW}$. For a **pump**, divide by $\\eta$ ($9.81/0.80 = 12.26\\text{ kW}$); for a **turbine**, multiply by $\\eta$!"
             }
           ]
         },
@@ -1169,18 +1262,21 @@ window.REE_STUDY_GUIDES.push({
               "General high-flow, medium-head",
               "Cooling-water loops, building boosters, fire pumps"
             ]
-          ]
+          ],
+          "problem": "**Decision Pair (Hydro Turbine Selection):** Site A is a mountain dam with **$450\\text{ m}$ head** and low flow; Site B is a wide river barrage with **$12\\text{ m}$ head** and huge flow. Which hydro turbine fits each site?",
+          "answer": "Site A uses a **Pelton** impulse wheel (very high head, low flow); Site B uses a **Kaplan / Propeller** axial-flow reaction turbine (low head, huge flow).",
+          "walkthrough": "**Francis** radial-flow turbines bridge the middle (medium head, medium flow). Watch for **cavitation** whenever local static pressure drops below the liquid's vapor pressure."
         }
       ]
     },
     {
       "id": "deep-cuts",
-      "heading": "6. Deep-Cut Terms, Quirky Facts & Real-World Applications",
+      "heading": "6. Glossary & High-Frequency Exam Contrasts",
       "lead": "Twelve high-yield conceptual traps straight out of Excel's Thermodynamics & Fluid Mechanics exams that you can answer in 5 seconds without touching a calculator.",
       "blocks": [
         {
           "type": "deepcuts",
-          "title": "12 Must-Know Thermodynamics & Fluid Mechanics Deep Cuts",
+          "title": "Thermodynamics & Fluid Mechanics Glossary",
           "intro": "Each card turns a board-exam conceptual favorite into plain everyday English, links it to real engineering hardware, and points out the exact trap to dodge.",
           "items": [
             {
@@ -1188,88 +1284,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Thermo Scales",
               "meaning": "Celsius and Fahrenheit cross at **$-40^\\circ$** ($-40^\\circ\\text{C} = -40^\\circ\\text{F}$). Fahrenheit and Kelvin cross at **$574.59$** (or **$574.25$** using $+273$). Meanwhile, Celsius and Kelvin NEVER cross because they stay $273.15$ apart forever—and for any **temperature change** $\\Delta T$, $1^\\circ\\text{C} = 1\\text{ K} = 1.8^\\circ\\text{F} = 1.8^\\circ\\text{R}$.",
               "application": "Engineers reading mixed US/SI equipment datasheets convert temperature rises (like transformer winding rise of $65^\\circ\\text{C} = 117^\\circ\\text{F}$) without accidentally adding $32^\\circ\\text{F}$.",
-              "twist": "Excel's Thermo exam literally asks where Fahrenheit and Kelvin agree numerically—memorize **`574`** (`574.59` exact / `574.25` with $+273$), NOT `-40` (that's Celsius = Fahrenheit)!"
+              "twist": "Excel's Thermo exam literally asks where Fahrenheit and Kelvin agree numerically—memorize **`574`** (`574.59` exact / `574.25` with $+273$), NOT `-40` (that's Celsius = Fahrenheit)!",
+              "problem": "At what numerical temperature do Celsius and Fahrenheit read the same value, and why do you drop $+273.15$ when converting $\\Delta T$?",
+              "answer": "They match at **$-40^\\circ$** ($-40^\\circ\\text{C} = -40^\\circ\\text{F}$). Additive offsets cancel when subtracting $T_2 - T_1$, so $\\Delta T_{\\text{K}} = \\Delta T_{\\text{C}}$ and $\\Delta T_{\\text{R}} = 1.8\\,\\Delta T_{\\text{C}}$."
             },
             {
               "term": "Throttling (Isenthalpic Expansion) & The Joule–Thomson Effect",
               "tag": "Open Systems",
               "meaning": "**Throttling** forces a high-pressure fluid through a narrow valve or porous plug with no heat added ($Q = 0$) and no shaft work ($W = 0$), keeping **enthalpy constant ($h_1 = h_2$)** while pressure drops sharply. The **Joule–Thomson coefficient** $\\mu_{JT} = (\\partial T / \\partial P)_h$ measures how much a real gas cools (or warms) per unit pressure drop.",
               "application": "Every home air conditioner and refrigerator uses a throttling capillary tube or expansion valve right before the evaporator to drop refrigerant pressure and temperature instantly with zero moving parts.",
-              "twist": "For an **ideal gas**, enthalpy depends ONLY on $T$, so throttling produces $\\Delta T = 0$! Only **real gases** cool upon throttling (below their inversion temperature)—and throttling is **highly irreversible** ($\\Delta S > 0$, NEVER isentropic!)."
+              "twist": "For an **ideal gas**, enthalpy depends ONLY on $T$, so throttling produces $\\Delta T = 0$! Only **real gases** cool upon throttling (below their inversion temperature)—and throttling is **highly irreversible** ($\\Delta S > 0$, NEVER isentropic!).",
+              "problem": "What stays constant during ideal throttling through a valve, and what happens to entropy?",
+              "answer": "**Enthalpy stays constant** ($h_1 = h_2$), while **entropy increases** ($\\Delta S > 0$) because throttling is irreversible."
             },
             {
               "term": "Phase-Change Trap: Why Boiling Water Stays Stuck at $100^\\circ\\text{C}$",
               "tag": "Calorimetry",
               "meaning": "While ice is melting ($0^\\circ\\text{C}$) or liquid water is boiling ($100^\\circ\\text{C}$ at $1\\text{ atm}$), ALL incoming heat goes into breaking intermolecular bonds (**latent heat**), NOT speeding up molecules—so the thermometer stays completely flat until the entire phase change finishes.",
               "application": "Steam boilers hold a steady saturation temperature inside the drum while absorbing massive heat to turn water into dry steam; emergency fire sprinklers rely on water's huge $L_v = 2{,}260\\text{ kJ/kg}$ to soak up fire heat.",
-              "twist": "Classic Excel Thermo Q19 trap: giving $100\\text{ g}$ of $20^\\circ\\text{C}$ water $100\\text{ kJ}$ of heat! It takes $33.5\\text{ kJ}$ to reach $100^\\circ\\text{C}$ and $226\\text{ kJ}$ more to boil completely—so $100\\text{ kJ}$ only boils part of it, leaving the final temperature right at **`100°C`** (NOT $259^\\circ\\text{C}$!)."
+              "twist": "Classic Excel Thermo Q19 trap: giving $100\\text{ g}$ of $20^\\circ\\text{C}$ water $100\\text{ kJ}$ of heat! It takes $33.5\\text{ kJ}$ to reach $100^\\circ\\text{C}$ and $226\\text{ kJ}$ more to boil completely—so $100\\text{ kJ}$ only boils part of it, leaving the final temperature right at **`100°C`** (NOT $259^\\circ\\text{C}$!).",
+              "problem": "Why does boiling water at $1\\text{ atm}$ stay fixed at $100^\\circ\\text{C}$ even while heat continues entering?",
+              "answer": "Added thermal energy goes entirely into **latent heat of vaporization ($h_{fg}$)** to break liquid intermolecular bonds rather than raising kinetic temperature."
             },
             {
               "term": "Molecular RMS Speed ($v_{\\text{rms}} \\propto \\sqrt{T}$) & Kelvin Trap",
               "tag": "Kinetic Theory",
               "meaning": "According to Kinetic Gas Theory, average translational kinetic energy of a gas molecule depends **ONLY on absolute Kelvin temperature** ($KE_{\\text{avg}} = \\tfrac{3}{2} k_B T$), so root-mean-square speed scales as $v_{\\text{rms}} = \\sqrt{3 R T / M} \\propto \\sqrt{T(\\text{K})}$.",
               "application": "Explains why hydrogen and helium escape Earth's upper atmosphere over time and sets the speed of sound in gases ($c = \\sqrt{k R T}$), which rises on hot days.",
-              "twist": "Excel Thermo Q6 classic: raising helium from $-73^\\circ\\text{C}$ ($200\\text{ K}$) to $527^\\circ\\text{C}$ ($800\\text{ K}$) multiplies Kelvin temperature by **$4\\times$**, so $v_{\\text{rms}}$ increases by $\\sqrt{4} =$ **`2x`** (NOT $4\\times$!)."
+              "twist": "Excel Thermo Q6 classic: raising helium from $-73^\\circ\\text{C}$ ($200\\text{ K}$) to $527^\\circ\\text{C}$ ($800\\text{ K}$) multiplies Kelvin temperature by **$4\\times$**, so $v_{\\text{rms}}$ increases by $\\sqrt{4} =$ **`2x`** (NOT $4\\times$!).",
+              "problem": "If absolute gas temperature in Kelvin quadruples ($4T$), by what factor does molecular rms speed increase?",
+              "answer": "By **$2\\times$** ($v_{\\text{rms}} \\propto \\sqrt{T}$—always convert to Kelvin first!)."
             },
             {
               "term": "Bimetallic Strip Bending & Why Cold Metal Feels Colder Than Wood",
               "tag": "Heat Transfer",
               "meaning": "A **bimetallic strip** bonds two metals with different thermal expansion coefficients ($\\alpha$): when heated, the higher-$\\alpha$ metal stretches longer on the outside, forcing the strip to curve **toward the lower-$\\alpha$ metal** (on the inside). Meanwhile, cold steel feels much colder than wood at the exact same room temperature because steel has a far higher **thermal conductivity $k$**, pulling heat out of your skin rapidly.",
               "application": "Bimetallic strips act as automatic thermal overload trips inside molded-case circuit breakers (MCCBs) and mechanical thermostats without needing any electronic board.",
-              "twist": "When **heated**, the lower-$\\alpha$ metal (e.g., iron vs. brass/zinc) sits on the **INSIDE** of the curve; when **cooled**, it flips to the outside! And cold steel sticks to wet skin faster than wood purely because of high **thermal conductivity $k$** (NOT higher specific heat!)."
+              "twist": "When **heated**, the lower-$\\alpha$ metal (e.g., iron vs. brass/zinc) sits on the **INSIDE** of the curve; when **cooled**, it flips to the outside! And cold steel sticks to wet skin faster than wood purely because of high **thermal conductivity $k$** (NOT higher specific heat!).",
+              "problem": "Which way does a heated bimetallic strip bend, and why does room-temperature steel feel colder than wood?",
+              "answer": "It bends **toward the lower-$\\alpha$ metal** (higher-$\\alpha$ metal stretches longer on the outside). Steel has far higher thermal conductivity $k$, pulling heat out of your hand rapidly."
             },
             {
               "term": "Thermo Pioneers & Perpetual Motion Machines (PMM1 vs. PMM2)",
               "tag": "Thermo Trivia",
               "meaning": "**Sadi Carnot** (1824) is the 'Father of Thermodynamics'; **James Prescott Joule** coined 'thermodynamics'; **Thomas Young** coined 'energy'; **Gustav Kirchhoff** introduced 'Black Body'. A **PMM1** (1st kind) claims to create work out of nothing (violates **1st Law**); a **PMM2** (2nd kind) claims to turn $100\\%$ of heat from a single warm ocean into cyclic work with zero cold sink (violates **2nd Law**).",
               "application": "Saves engineers from wasting money on impossible 'free-energy' or '100% heat-recovery' pitches by instantly checking energy balance (1st Law) and Carnot ceiling (2nd Law).",
-              "twist": "An engine that outputs work AND rejects heat with **zero heat input** violates the **1st Law** (PMM1); an engine that takes heat from ONE reservoir and converts $100\\%$ into work with zero exhaust violates the **2nd Law** (PMM2)."
+              "twist": "An engine that outputs work AND rejects heat with **zero heat input** violates the **1st Law** (PMM1); an engine that takes heat from ONE reservoir and converts $100\\%$ into work with zero exhaust violates the **2nd Law** (PMM2).",
+              "problem": "Distinguish a Perpetual Motion Machine of the First Kind (PMM1) from the Second Kind (PMM2).",
+              "answer": "**PMM1** creates energy from nothing (violates **1st Law**); **PMM2** converts 100% of heat from a single reservoir into work with zero waste heat (violates **2nd Law**)."
             },
             {
               "term": "Fluid Pressure Is Normal Stress Only & The Hydrostatic Paradox",
               "tag": "Fluid Statics",
               "meaning": "A static fluid cannot sustain sideways **shear stress**—the slightest sideways push makes it flow! Therefore fluid pressure is purely a **normal (compressive)** stress acting perpendicular to every surface, equal in all directions at a point, and increasing linearly with depth **regardless of container shape** (**hydrostatic paradox**).",
               "application": "Dam thickness depends ONLY on reservoir water **depth** $h$, NOT on how many kilometers long the lake stretches behind the dam wall.",
-              "twist": "Excel Fluids Q1 asks what is **NOT** a characteristic of fluid pressure: **'It is a shear stress'**—pressure is ALWAYS normal, never shear!"
+              "twist": "Excel Fluids Q1 asks what is **NOT** a characteristic of fluid pressure: **'It is a shear stress'**—pressure is ALWAYS normal, never shear!",
+              "problem": "What is the Hydrostatic Paradox regarding bottom pressure in differently shaped open tanks of equal depth?",
+              "answer": "Bottom fluid pressure $P = \\gamma h$ depends **only on vertical depth $h$ and fluid specific weight $\\gamma$**, completely independent of tank shape or total water volume."
             },
             {
               "term": "EGL vs. HGL & What a Piezometer Tube Measures",
               "tag": "Pipe Energy",
               "meaning": "Along a flowing pipe, the **Hydraulic Grade Line (HGL)** marks the height water would rise inside an open vertical **piezometer tube** ($P/\\gamma + z$). The **Energy Grade Line (EGL)** sits higher by the **velocity head** ($P/\\gamma + v^2/(2g) + z$). The vertical gap between EGL and HGL is ALWAYS the **kinetic energy head $v^2/(2g)$**.",
               "application": "Civil and plant engineers plot the HGL along municipal water mains and penstocks: anywhere the pipe rises ABOVE the HGL, internal pressure drops below atmospheric (sub-atmospheric suction risk!).",
-              "twist": "Two fast Excel Fluids questions: (1) Piezometer water levels trace the **Hydraulic Grade Line (HGL)**; (2) $\\text{EGL} - \\text{HGL} =$ **kinetic energy (velocity head)**—and without a pump, the EGL ALWAYS slopes downward in the flow direction due to friction!"
+              "twist": "Two fast Excel Fluids questions: (1) Piezometer water levels trace the **Hydraulic Grade Line (HGL)**; (2) $\\text{EGL} - \\text{HGL} =$ **kinetic energy (velocity head)**—and without a pump, the EGL ALWAYS slopes downward in the flow direction due to friction!",
+              "problem": "How do the Energy Grade Line (EGL) and Hydraulic Grade Line (HGL) differ vertically, and what does a piezometer measure?",
+              "answer": "**EGL** sits above **HGL** by exactly the velocity head **$v^2/(2g)$**. A piezometer reads static pressure head ($P/\\gamma$), reaching up to the **HGL**."
             },
             {
               "term": "Cavitation in Pumps & Hydro Turbines (Vapor Pressure Rule)",
               "tag": "Fluid Machines",
               "meaning": "**Cavitation** happens when local static liquid pressure drops **below the fluid's vapor pressure**, causing cold liquid to flash-boil into vapor bubbles. When those bubbles sweep into a high-pressure zone, they implode violently like microscopic hammers, pitting and destroying metal impellers.",
               "application": "Pump designers keep available **NPSH** (Net Positive Suction Head) safely above the pump's required NPSH by mounting pumps low near the sump and keeping suction pipes short and wide.",
-              "twist": "Cavitation is NOT rust, welding defects, or trapped air—it is strictly **static fluid pressure falling below vapor pressure**! Hot water cavitates much more easily because its vapor pressure is much higher."
+              "twist": "Cavitation is NOT rust, welding defects, or trapped air—it is strictly **static fluid pressure falling below vapor pressure**! Hot water cavitates much more easily because its vapor pressure is much higher.",
+              "problem": "Under what exact pressure condition does **cavitation** begin inside a pump or hydro turbine?",
+              "answer": "Whenever local static liquid pressure drops **below the liquid's vapor pressure ($P_v$)**, forming vapor bubbles that violently implode downstream."
             },
             {
               "term": "Moody Diagram & Why Laminar Friction Ignores Wall Roughness",
               "tag": "Pipe Friction",
               "meaning": "The **Moody diagram** plots the Darcy friction factor $f$ against Reynolds number $Re$ and relative pipe roughness $\\varepsilon / D$ for BOTH laminar and turbulent flows. In **laminar** flow ($Re < 2{,}100$), fluid glides smoothly over wall bumps so $f = 64/Re$ is completely **independent of wall roughness**.",
               "application": "Used to size industrial piping, fire mains, and cooling-water headers—and tells you whether polishing pipe walls actually saves pumping power (it helps in turbulent flow, NOT in laminar oil flow!).",
-              "twist": "Don't confuse engineering charts! **Moody diagram** = pipe friction factor $f$ vs. $Re$; **Mollier diagram** = steam enthalpy vs. entropy ($h$–$s$); **Psychrometric chart** = moist air humidity!"
+              "twist": "Don't confuse engineering charts! **Moody diagram** = pipe friction factor $f$ vs. $Re$; **Mollier diagram** = steam enthalpy vs. entropy ($h$–$s$); **Psychrometric chart** = moist air humidity!",
+              "problem": "For **laminar** pipe flow ($Re < 2{,}100$), how does friction factor $f$ depend on pipe wall roughness?",
+              "answer": "It is **completely independent of wall roughness**—strictly $f = 64 / Re$."
             },
             {
               "term": "Floating Cork in a Partial Vacuum & Center of Pressure ($5d/8$)",
               "tag": "Hydrostatics Twist",
               "meaning": "A cork floating in water is pushed up by water buoyancy AND slightly by the **air** above the water. Pumping air out to create a **partial vacuum** removes that tiny upward air buoyancy, so the cork **sinks slightly deeper** into the water to displace extra water weight! Separately, on a submerged vertical gate, deeper water pushes harder, pulling the **center of pressure** below the centroid (for a vertical circle flush with the surface, $h_{cp} = 5d/8$).",
               "application": "Precision laboratory hydrometers correct for air buoyancy, and dam sluice-gate engineers anchor hinges near $h_{cp}$ rather than $h_{cg}$ to balance opening torque.",
-              "twist": "Excel Fluids Q15 is a famous stunner: pulling a vacuum over floating cork makes it **sink somewhat** (NOT rise or stay put!), because removing dense air above eliminates the small upward air buoyant force."
+              "twist": "Excel Fluids Q15 is a famous stunner: pulling a vacuum over floating cork makes it **sink somewhat** (NOT rise or stay put!), because removing dense air above eliminates the small upward air buoyant force.",
+              "problem": "What happens to a cork floating in a sealed jar of water if air above the water is pumped out to vacuum?",
+              "answer": "The cork sinks slightly **deeper** (or stays nearly unchanged; removing air buoyancy above slightly increases submerged depth since air also gave tiny upward buoyancy)."
             },
             {
               "term": "Choosing Hydro Turbines: Pelton vs. Francis vs. Kaplan (Axial Flow)",
               "tag": "Hydro Power",
               "meaning": "Hydroelectric plants match turbine geometry to water head and flow: **Pelton** (impulse wheel, very high head, low flow), **Francis** (mixed radial-axial reaction, medium head), and **Kaplan / Propeller** (**axial-flow** reaction where water flows parallel to the shaft, low head, huge flow).",
               "application": "Philippine hydro facilities use Pelton wheels on steep mountain drops, Francis turbines on major storage dams, and Kaplan axial-flow turbines on wide low-head rivers.",
-              "twist": "Remember the axial-flow pair: **Propeller** (fixed blades) and **Kaplan** (adjustable pitch blades) are **axial-flow** turbines for **low head, high discharge**—and **specific speed $N_s$** increases in the order **Pelton < Francis < Kaplan**!"
+              "twist": "Remember the axial-flow pair: **Propeller** (fixed blades) and **Kaplan** (adjustable pitch blades) are **axial-flow** turbines for **low head, high discharge**—and **specific speed $N_s$** increases in the order **Pelton < Francis < Kaplan**!",
+              "problem": "Match Pelton, Francis, and Kaplan turbines to their head regimes.",
+              "answer": "**Pelton** = very high head (impulse); **Francis** = medium head (mixed reaction); **Kaplan** = low head, high flow (axial reaction)."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

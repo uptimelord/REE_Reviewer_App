@@ -1,12 +1,12 @@
 window.REE_BUILTIN_PACKS = window.REE_BUILTIN_PACKS || [];
 window.REE_BUILTIN_PACKS.push({
   "id": "board_apr2025_ee",
-  "title": "April 2025 REE EE Professional Board Exam (Reconstructed)",
-  "shortTitle": "April 2025 EE Board Exam",
+  "title": "April 2025 REE EE Professional Practice (Examinee Recollection Reconstruction)",
+  "shortTitle": "Apr 2025 EE Practice (Recollection)",
   "subject": "EE Professional Subjects",
   "weekTag": "April 2025 Board Exam",
   "recommendedMinutes": 85,
-  "description": "59 Python-verified EE Professional Subjects items reconstructed from Pages 14–27 of the complete April 2025 REE Board Exam PDF, covering Circuits, Electromagnetism, Machines & Transformers, Power Systems & Protection, Illumination, Power Plants, PEC/RA 9136, and Communications/Electronics.",
+  "description": "59 Python-verified EE Professional Subjects practice items reconstructed from examinee recollections of the April 2025 REE exam cycle (practice reconstruction, not an official PRC examination paper), covering Circuits, Electromagnetism, Machines & Transformers, Power Systems & Protection, Illumination, Power Plants, PEC/RA 9136, and Communications/Electronics.",
   "questions": [
     {
       "id": "apr25ee-01",

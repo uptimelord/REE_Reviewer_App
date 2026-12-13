@@ -1,11 +1,11 @@
 {
   "id": "board_apr2025_esas",
-  "title": "April 2025 REE ESAS Board Exam (Reconstructed)",
-  "shortTitle": "April 2025 ESAS Board Exam",
+  "title": "April 2025 REE ESAS Practice (Examinee Recollection Reconstruction)",
+  "shortTitle": "Apr 2025 ESAS Practice (Recollection)",
   "subject": "ESAS",
   "weekTag": "April 2025 Board Exam",
   "recommendedMinutes": 35,
-  "description": "25 Python-verified ESAS items reconstructed from Pages 8–14 of the complete April 2025 REE Board Exam PDF, covering Thermodynamics, Fluids, Computer Fundamentals/Fortran, Engineering Economics, Safety/Management, Materials, and EE Laws (R.A. 7920 / R.A. 9136 / PEC).",
+  "description": "25 Python-verified ESAS practice items reconstructed from examinee recollections of the April 2025 REE exam cycle (practice reconstruction, not an official PRC examination paper), covering Thermodynamics, Fluids, Computer Fundamentals/Fortran, Engineering Economics, Safety/Management, Materials, and EE Laws (R.A. 7920 / R.A. 9136 / PEC).",
   "questions": [
     {
       "id": "apr25e-01",

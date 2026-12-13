@@ -5,7 +5,7 @@ window.REE_STUDY_GUIDES.push({
   "code": "ESAS 04 & 05",
   "title": "Engineering Mechanics & Strength of Materials",
   "subtitle": "Plain-English guide to Statics (forces, moments, trusses, friction, centroids, inertia), Dynamics (kinematics, projectiles, curves, energy, impact, rotation), and Strength of Materials (stress, strain, thermal, pressure vessels, torsion, beams, Mohr's circle, buckling).",
-  "examTag": "ESAS Core Reference",
+  "examTag": "PRC BEE Res. 40, s. 2024 · ESAS 04 & 05",
   "readMinutes": 34,
   "practiceHash": "#/ESAS/Engineering%20Mechanics%20%26%20Strength%20of%20Materials",
   "intro": "Engineering Mechanics (ESAS 04) tells you what forces and motions act on structures and machines, while Strength of Materials (ESAS 05) tells you whether those metal shafts, beams, pipes, and columns bend, stretch, twist, or snap under those loads. Every formula sits on its own crisp, zero-scroll card with plain-English symbol keys, step-by-step solving rules, exam variations, and Python-verified worked examples.",
@@ -49,7 +49,10 @@ window.REE_STUDY_GUIDES.push({
               "Single load **$w L / 2$** at **$L/3$ from thick end**",
               "Area of a triangle ($\\tfrac{1}{2} w L$) at its 1/3 centroid!"
             ]
-          ]
+          ],
+          "problem": "How many unknown reaction components act at a **roller**, a **pin/hinge**, and a **fixed cantilever wall** in 2D statics—and where does the resultant of a triangular load act?",
+          "answer": "**Roller = 1** (normal only), **Pin = 2** ($R_x, R_y$), **Fixed wall = 3** ($R_x, R_y, M$). A triangular load's resultant ($\\frac{1}{2}wL$) acts **$L/3$ from the tall end**.",
+          "walkthrough": "Counting unknown reactions immediately tells you whether the 3 planar equilibrium equations ($\\sum F_x, \\sum F_y, \\sum M = 0$) are sufficient (statically determinate)."
         },
         {
           "type": "concept",
@@ -83,7 +86,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Famous $120^\\circ$ shortcut (Excel Mech1 Q40):** Two equal forces ($F_1 = F_2 = F$) produce a resultant equal to $F$ ($R = F$) at **$\\theta = 120^\\circ$**!",
                 "**Equilibrant force:** The single force that cancels all others has the **same magnitude $R$** but points **$180^\\circ$ opposite**."
               ],
-              "example": "Two equal $100\\text{ N}$ guy wires pull a pole at $\\theta = 120^\\circ$ apart: $R = \\sqrt{100^2 + 100^2 + 2(100)(100)(-0.5)} = \\sqrt{10{,}000} =$ **`100 N`**."
+              "example": "Two equal $100\\text{ N}$ guy wires pull a pole at $\\theta = 120^\\circ$ apart: $R = \\sqrt{100^2 + 100^2 + 2(100)(100)(-0.5)} = \\sqrt{10{,}000} =$ **`100 N`**.",
+              "problem": "Two equal **$100\\text{ N}$** guy-wire tensions pull a pole at **$120^\\circ$** apart. Find the magnitude of their resultant force $R$.",
+              "answer": "**$100\\text{ N}$**.",
+              "walkthrough": "$R = \\sqrt{100^2 + 100^2 + 2(100)(100)\\cos 120^\\circ} = \\sqrt{10{,}000} = 100\\text{ N}$ (equal forces at $120^\\circ$ always produce $R = F$!)."
             },
             {
               "label": "Moment of a Force & Varignon's Theorem",
@@ -116,7 +122,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Force couple:** Two equal, opposite, parallel forces separated by distance $d$ create a pure twist $M = F d$ that is the **same about EVERY point** (free vector!).",
                 "**3D cross product:** $\\vec{M}_O = \\vec{r} \\times \\vec{F}$ (order matters—position vector $\\vec{r}$ ALWAYS comes first!)."
               ],
-              "example": "An $80\\text{ N}$ force pulls at $30^\\circ$ above a $2.0\\text{ m}$ horizontal wrench: the horizontal part passes through the bolt ($M = 0$), while the vertical part $F_y = 80\\sin 30^\\circ = 40\\text{ N}$ gives $M = 40 \\times 2.0 =$ **`80 N·m`**."
+              "example": "An $80\\text{ N}$ force pulls at $30^\\circ$ above a $2.0\\text{ m}$ horizontal wrench: the horizontal part passes through the bolt ($M = 0$), while the vertical part $F_y = 80\\sin 30^\\circ = 40\\text{ N}$ gives $M = 40 \\times 2.0 =$ **`80 N·m`**.",
+              "problem": "An **$80\\text{ N}$** force pulls at **$30^\\circ$** above the handle of a **$2.0\\text{ m}$** horizontal wrench. Use Varignon's Theorem to find torque about the bolt.",
+              "answer": "**$80\\text{ N}\\cdot\\text{m}$**.",
+              "walkthrough": "Only the perpendicular component $F_y = 80\\sin 30^\\circ = 40\\text{ N}$ creates moment: $M = 40(2.0) = 80\\text{ N}\\cdot\\text{m}$."
             },
             {
               "label": "2D Rigid-Body Equilibrium & Lami's Theorem",
@@ -145,7 +154,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Method of Joints (Trusses):** Treat each pin joint as a particle ($\\sum F_x = 0, \\sum F_y = 0$); start at a joint with at most **2 unknown bars**.",
                 "**Method of Sections (Trusses):** Slice right through the target bar (cutting at most **3 bars**) and take moments about where the other two cut bars intersect!"
               ],
-              "example": "A $6.0\\text{ m}$ simply supported beam carries a $1{,}200\\text{ N}$ load $2.0\\text{ m}$ from pin $A$: taking $\\sum M_A = 0$ gives $R_B(6) = 1{,}200(2) \\implies R_B =$ **`400 N`**, and $\\sum F_y = 0 \\implies R_A = 1{,}200 - 400 =$ **`800 N`**."
+              "example": "A $6.0\\text{ m}$ simply supported beam carries a $1{,}200\\text{ N}$ load $2.0\\text{ m}$ from pin $A$: taking $\\sum M_A = 0$ gives $R_B(6) = 1{,}200(2) \\implies R_B =$ **`400 N`**, and $\\sum F_y = 0 \\implies R_A = 1{,}200 - 400 =$ **`800 N`**.",
+              "problem": "A **$6.0\\text{ m}$** simply supported beam carries a **$1{,}200\\text{ N}$** point load located **$2.0\\text{ m}$** from left pin $A$. Find vertical support reactions $R_A$ and $R_B$.",
+              "answer": "**$R_A = 800\\text{ N}$** and **$R_B = 400\\text{ N}$**.",
+              "walkthrough": "$\\sum M_A = 0 \\implies 6 R_B = 1{,}200(2) \\implies R_B = 400\\text{ N}$; then $\\sum F_y = 0 \\implies R_A = 1{,}200 - 400 = 800\\text{ N}$."
             },
             {
               "label": "Static Friction, Kinetic Friction & Angle of Repose",
@@ -179,7 +191,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Sliding down a ramp at constant speed:** $\\mu_k = \\tan\\theta$ directly."
               ],
               "example": "A $100\\text{ kg}$ crate ($\\mu_s = 0.4$) sits on a flat floor: max static friction is $f_{s,\\max} = 0.4(100)(9.81) = 392.4\\text{ N}$. If you push sideways with only $250\\text{ N}$, the crate stays still and actual static friction is **`250 N`** (NOT $392.4\\text{ N}$!).",
-              "trap": "Classic Excel Mech1 Q8/Q26 trap: plugging $f_s = \\mu_s N$ automatically when the block is NOT about to slip! Always test $P$ against $\\mu_s N$ first."
+              "trap": "Classic Excel Mech1 Q8/Q26 trap: plugging $f_s = \\mu_s N$ automatically when the block is NOT about to slip! Always test $P$ against $\\mu_s N$ first.",
+              "problem": "**Decision Pair (Static Equilibrium vs. Impending Motion):** A **$100\\text{ kg}$** crate ($\\mu_s = 0.40$) rests on a flat floor and is pushed sideways with **$250\\text{ N}$**. What is the actual friction force acting on the crate?",
+              "answer": "**$250\\text{ N}$** (NOT $392.4\\text{ N}$!).",
+              "walkthrough": "Check max static limit first: $f_{s,\\max} = 0.40(100)(9.81) = 392.4\\text{ N}$. Since $250\\text{ N} < 392.4\\text{ N}$, the crate stays at rest and friction simply matches the applied $250\\text{ N}$."
             },
             {
               "label": "Belt & Capstan Friction",
@@ -213,7 +228,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Exponential growth magic:** Even a modest $\\mu = 0.2$ wrapped $1.5$ turns ($3\\pi\\text{ rad}$) multiplies holding force by $6.59\\times$!"
               ],
               "example": "A rope wraps $1.5$ full turns ($\\theta = 1.5 \\times 2\\pi = 3\\pi\\text{ rad}$) around a peg ($\\mu_s = 0.20$): $e^{0.20 \\times 3\\pi} =$ **`6.59`**, so weight $W$ stays at rest for **`0.152 W ≤ P ≤ 6.59 W`**.",
-              "trap": "NEVER plug degrees (like $180$ or $540$) into $e^{\\mu\\theta}$! Entering $e^{0.2 \\times 540}$ overflows your calculator—ALWAYS convert $\\theta$ to **radians**."
+              "trap": "NEVER plug degrees (like $180$ or $540$) into $e^{\\mu\\theta}$! Entering $e^{0.2 \\times 540}$ overflows your calculator—ALWAYS convert $\\theta$ to **radians**.",
+              "problem": "A rope wraps **$1.5$ full turns** ($\\theta = 3\\pi\\text{ rad}$) around a fixed post ($\\mu_s = 0.20$). Find the holding ratio $e^{\\mu\\theta}$ and the safe pull range $P$ to keep weight $W$ stationary.",
+              "answer": "Ratio **$6.59$**; safe range **$0.152\\,W \\le P \\le 6.59\\,W$**.",
+              "walkthrough": "$e^{0.20(3\\pi)} = e^{1.885} = 6.59$; pull can be as small as $W/6.59 = 0.152\\,W$ to prevent lowering, or up to $6.59\\,W$ before lifting."
             }
           ]
         },
@@ -249,7 +267,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Semicircle (radius $r$):** Centroid sits **$\\dfrac{4r}{3\\pi}$** (`0.4244 r`) above the flat diameter.",
                 "**Trapezoid (parallel bases $b_1$ bottom, $b_2$ top, height $h$):** $\\bar{y} = \\dfrac{h}{3}\\left(\\dfrac{b_1 + 2 b_2}{b_1 + b_2}\\right)$ measured from base $b_1$!"
               ],
-              "example": "A trapezoid has longer base $b_1 = 4\\text{ m}$, top base $b_2 = 2\\text{ m}$, and height $h = 3\\text{ m}$: measured from the longer base, $\\bar{y} = \\tfrac{3}{3}\\cdot\\dfrac{4 + 2(2)}{4 + 2} = \\dfrac{8}{6} =$ **`1.33 m`**."
+              "example": "A trapezoid has longer base $b_1 = 4\\text{ m}$, top base $b_2 = 2\\text{ m}$, and height $h = 3\\text{ m}$: measured from the longer base, $\\bar{y} = \\tfrac{3}{3}\\cdot\\dfrac{4 + 2(2)}{4 + 2} = \\dfrac{8}{6} =$ **`1.33 m`**.",
+              "problem": "Find the vertical centroid height $\\bar{y}$ (measured from the longer base) of a trapezoid with bottom base **$b_1 = 4\\text{ m}$**, top base **$b_2 = 2\\text{ m}$**, and height **$h = 3\\text{ m}$**.",
+              "answer": "**$1.33\\text{ m}$**.",
+              "walkthrough": "$\\bar{y} = \\frac{h}{3}\\cdot\\frac{b_1 + 2b_2}{b_1 + b_2} = \\frac{3}{3}\\cdot\\frac{4 + 4}{6} = 8/6 = 1.33\\text{ m}$."
             },
             {
               "label": "Area Moment of Inertia of Basic Cross-Sections",
@@ -283,7 +304,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Radius of gyration ($r_g$):** $r_g = \\sqrt{I / A}$ (used to calculate column slenderness!)."
               ],
               "example": "A $b = 6\\text{ cm}$ wide by $h = 10\\text{ cm}$ tall rectangle has $I_x = 6(10^3)/12 =$ **`500 cm⁴`**. A $D = 10\\text{ cm}$ solid circle has $I = \\pi(10^4)/64 =$ **`490.87 cm⁴`**.",
-              "trap": "Never mix up $b$ and $h$! Turning a $2\\times 10$ plank flat instead of upright slashes its bending stiffness by $(10/2)^2 = 25\\times$."
+              "trap": "Never mix up $b$ and $h$! Turning a $2\\times 10$ plank flat instead of upright slashes its bending stiffness by $(10/2)^2 = 25\\times$.",
+              "problem": "Compute the centroidal moment of inertia $I_x$ of a **$6\\text{ cm} \\times 10\\text{ cm}$** vertical rectangle, and compare it with a **$D = 10\\text{ cm}$** solid circular section.",
+              "answer": "Rectangle: **$500\\text{ cm}^4$**; Circle: **$490.9\\text{ cm}^4$**.",
+              "walkthrough": "Rectangle: $I_x = bh^3/12 = 6(10^3)/12 = 500\\text{ cm}^4$. Circle: $I = \\pi D^4/64 = \\pi(10^4)/64 = 490.87\\text{ cm}^4$."
             },
             {
               "label": "Parallel-Axis Theorem (Transfer Formula)",
@@ -317,7 +341,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Checking rectangle base formula:** $I_{\\text{base}} = \\tfrac{1}{12}bh^3 + (bh)(h/2)^2 = \\tfrac{1}{3}bh^3$."
               ],
               "example": "Shifting the $6\\text{ cm} \\times 10\\text{ cm}$ rectangle ($I_c = 500\\text{ cm}^4$, $A = 60\\text{ cm}^2$) by $d = 5\\text{ cm}$ down to its base gives $I_{\\text{base}} = 500 + 60(5^2) =$ **`2,000 cm⁴`**.",
-              "trap": "You can NEVER jump directly between two non-centroidal axes with $I_2 = I_1 + Ad^2$! Always go through the centroid $I_c$ first."
+              "trap": "You can NEVER jump directly between two non-centroidal axes with $I_2 = I_1 + Ad^2$! Always go through the centroid $I_c$ first.",
+              "problem": "Shift the **$6\\text{ cm} \\times 10\\text{ cm}$** rectangle ($I_c = 500\\text{ cm}^4$, $A = 60\\text{ cm}^2$) by **$d = 5\\text{ cm}$** down to its base edge. Find $I_{\\text{base}}$.",
+              "answer": "**$2{,}000\\text{ cm}^4$**.",
+              "walkthrough": "$I_{\\text{base}} = I_c + Ad^2 = 500 + 60(5^2) = 500 + 1{,}500 = 2{,}000\\text{ cm}^4$ (matches $bh^3/3$!)."
             }
           ]
         }
@@ -360,7 +387,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Displacement vs. Distance:** Throw a rock $10\\text{ m}$ up from a $30\\text{ m}$ cliff to the base below: total distance $= 50\\text{ m}$, but net **displacement** $= 30\\text{ m}$ downward (Excel Mech2 Q3!).",
                 "**Motion graphs:** Slope of $x$–$t$ = velocity; slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement."
               ],
-              "example": "A car at $v_0 = 10\\text{ m/s}$ accelerates uniformly at $a = 2\\text{ m/s}^2$ for $t = 4\\text{ s}$: final speed $v = 10 + 2(4) =$ **`18 m/s`** and distance $s = 10(4) + \\tfrac{1}{2}(2)(4^2) =$ **`56 m`**."
+              "example": "A car at $v_0 = 10\\text{ m/s}$ accelerates uniformly at $a = 2\\text{ m/s}^2$ for $t = 4\\text{ s}$: final speed $v = 10 + 2(4) =$ **`18 m/s`** and distance $s = 10(4) + \\tfrac{1}{2}(2)(4^2) =$ **`56 m`**.",
+              "problem": "A vehicle moving at **$10\\text{ m/s}$** accelerates uniformly at **$2.0\\text{ m/s}^2$** for **$4.0\\text{ s}$**. Find final speed $v$ and distance $s$.",
+              "answer": "**$v = 18\\text{ m/s}$** and **$s = 56\\text{ m}$**.",
+              "walkthrough": "$v = 10 + 2(4) = 18\\text{ m/s}$; $s = 10(4) + \\tfrac{1}{2}(2)(4^2) = 40 + 16 = 56\\text{ m}$."
             },
             {
               "label": "Projectile Motion (Parabolic Trajectory)",
@@ -390,7 +420,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Path equation (no $t$):** $y = x\\tan\\theta - \\dfrac{g x^2}{2 v_0^2 \\cos^2\\theta}$."
               ],
               "example": "A projectile launches on level ground at $v_0 = 40\\text{ m/s}$ and $\\theta = 30^\\circ$ ($g = 9.81\\text{ m/s}^2$): flight time $T =$ **`4.08 s`**, peak height $H =$ **`20.39 m`**, and range $R =$ **`141.25 m`**.",
-              "trap": "At the top peak of a parabolic trajectory, $v_y = 0$, NOT total speed ($v = v_0\\cos\\theta$)! And acceleration is STILL **$g$ downward**, NEVER zero!"
+              "trap": "At the top peak of a parabolic trajectory, $v_y = 0$, NOT total speed ($v = v_0\\cos\\theta$)! And acceleration is STILL **$g$ downward**, NEVER zero!",
+              "problem": "A projectile launches over level ground at **$v_0 = 40\\text{ m/s}$** and **$\\theta = 30^\\circ$** ($g = 9.81\\text{ m/s}^2$). Find flight time $T$, peak height $H$, and range $R$.",
+              "answer": "**$T = 4.08\\text{ s}$**, **$H = 20.4\\text{ m}$**, **$R = 141.3\\text{ m}$**.",
+              "walkthrough": "$T = 2(40)\\sin 30^\\circ / 9.81 = 4.08\\text{ s}$; $H = (20)^2/(2\\times 9.81) = 20.39\\text{ m}$; $R = 40^2\\sin 60^\\circ / 9.81 = 141.25\\text{ m}$."
             },
             {
               "label": "Curvilinear Motion, Centripetal Acceleration & Banked Curves",
@@ -423,7 +456,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Whirling string in horizontal circle:** Max speed before snapping tension $T_{\\max}$ is $v_{\\max} = \\sqrt{T_{\\max} r / m}$.",
                 "**Changing speed on a curve:** Total acceleration magnitude combines both perpendicular pieces: $a = \\sqrt{a_t^2 + a_n^2}$."
               ],
-              "example": "A vehicle rounds a $r = 60\\text{ m}$ curve at $v = 20\\text{ m/s}$: inward acceleration is $a_n = 20^2 / 60 =$ **`6.67 m/s²`**, and the ideal friction-free bank angle is $\\theta = \\arctan(400 / (9.81 \\times 60)) =$ **`34.20°`**."
+              "example": "A vehicle rounds a $r = 60\\text{ m}$ curve at $v = 20\\text{ m/s}$: inward acceleration is $a_n = 20^2 / 60 =$ **`6.67 m/s²`**, and the ideal friction-free bank angle is $\\theta = \\arctan(400 / (9.81 \\times 60)) =$ **`34.20°`**.",
+              "problem": "A car rounds a **$r = 60\\text{ m}$** curve at **$v = 20\\text{ m/s}$**. Compute inward normal acceleration $a_n$ and the ideal frictionless banking angle $\\theta$.",
+              "answer": "**$a_n = 6.67\\text{ m/s}^2$** and **$\\theta = 34.2^\\circ$**.",
+              "walkthrough": "$a_n = v^2/r = 400/60 = 6.67\\text{ m/s}^2$; $\\tan\\theta = v^2/(gr) = 6.67/9.81 \\implies \\theta = 34.20^\\circ$."
             }
           ]
         },
@@ -463,7 +499,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Rough incline sliding down:** $a = g(\\sin\\theta - \\mu_k \\cos\\theta)$.",
                 "**Newton's 2nd Law in momentum form (Excel Mech1 Q17):** 'Rate of change of momentum is directly proportional to the impressed force' ($F = dp/dt$ — **Law of Acceleration**)."
               ],
-              "example": "A $20\\text{ kg}$ crate sliding on a floor ($\\mu_k = 0.30$) is pulled horizontally by $90\\text{ N}$: kinetic friction is $f_k = 0.30(20)(9.81) = 58.86\\text{ N}$, so $a = (90 - 58.86)/20 =$ **`1.56 m/s²`**."
+              "example": "A $20\\text{ kg}$ crate sliding on a floor ($\\mu_k = 0.30$) is pulled horizontally by $90\\text{ N}$: kinetic friction is $f_k = 0.30(20)(9.81) = 58.86\\text{ N}$, so $a = (90 - 58.86)/20 =$ **`1.56 m/s²`**.",
+              "problem": "A **$20\\text{ kg}$** crate slides on a floor ($\\mu_k = 0.30$) under a **$90\\text{ N}$** horizontal pull. Compute its acceleration $a$.",
+              "answer": "**$1.56\\text{ m/s}^2$**.",
+              "walkthrough": "Kinetic friction $f_k = 0.30(20)(9.81) = 58.86\\text{ N}$; $a = (90 - 58.86)/20 = 1.56\\text{ m/s}^2$."
             },
             {
               "label": "Work–Energy Theorem & Conservation of Mechanical Energy",
@@ -492,7 +531,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Frictionless slide down any curved ramp:** Mass cancels out, giving $v = \\sqrt{2 g h}$ regardless of ramp curvature!",
                 "**Power:** Instantaneous mechanical power is $P = F v$ (force times speed along motion)."
               ],
-              "example": "A $5\\text{ kg}$ block released from rest slides down a smooth curved ramp dropping $h = 5.0\\text{ m}$ vertically: $mgh = \\tfrac{1}{2}mv^2 \\implies v = \\sqrt{2(9.81)(5.0)} =$ **`9.90 m/s`**."
+              "example": "A $5\\text{ kg}$ block released from rest slides down a smooth curved ramp dropping $h = 5.0\\text{ m}$ vertically: $mgh = \\tfrac{1}{2}mv^2 \\implies v = \\sqrt{2(9.81)(5.0)} =$ **`9.90 m/s`**.",
+              "problem": "A **$5.0\\text{ kg}$** block starts from rest and slides down a frictionless curved ramp dropping **$h = 5.0\\text{ m}$** vertically. Find its bottom speed $v$.",
+              "answer": "**$9.90\\text{ m/s}$**.",
+              "walkthrough": "$mgh = \\tfrac{1}{2}mv^2 \\implies v = \\sqrt{2gh} = \\sqrt{2(9.81)(5.0)} = 9.90\\text{ m/s}$ (independent of mass or curve shape!)."
             },
             {
               "label": "Impulse–Momentum & Conservation of Momentum",
@@ -522,7 +564,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Recoil / Explosion from rest:** Initial momentum $= 0$, so $m_1 v_1 + m_2 v_2 = 0$."
               ],
               "example": "A $0.5\\text{ kg}$ ball flying at $+20\\text{ m/s}$ hits a wall and rebounds at $-15\\text{ m/s}$ during $\\Delta t = 0.01\\text{ s}$: $J = 0.5(-15 - 20) =$ **`-17.5 N·s`**, giving average wall force $17.5 / 0.01 =$ **`1,750 N`**.",
-              "trap": "Never forget the minus sign on a bouncing velocity! Subtracting $20 - 15 = 5$ instead of $-15 - 20 = -35$ misses the true impact force by $7\\times$!"
+              "trap": "Never forget the minus sign on a bouncing velocity! Subtracting $20 - 15 = 5$ instead of $-15 - 20 = -35$ misses the true impact force by $7\\times$!",
+              "problem": "A **$0.50\\text{ kg}$** ball traveling at **$+20\\text{ m/s}$** strikes a wall and rebounds at **$-15\\text{ m/s}$** during **$\\Delta t = 0.01\\text{ s}$**. Compute impulse $J$ and average impact force.",
+              "answer": "**$J = -17.5\\text{ N}\\cdot\\text{s}$**; average force **$1{,}750\\text{ N}$**.",
+              "walkthrough": "Watch direction signs! $\\Delta v = -15 - 20 = -35\\text{ m/s} \\implies J = 0.50(-35) = -17.5\\text{ N}\\cdot\\text{s}$; $F_{\\text{avg}} = 17.5/0.01 = 1{,}750\\text{ N}$."
             },
             {
               "label": "Coefficient of Restitution ($e$) — Impact & Bouncing",
@@ -555,7 +600,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Perfectly inelastic / plastic ($e = 0$):** Separation speed $= 0$ (objects stick together).",
                 "**Total distance traveled by bouncing ball:** $D_{\\text{tot}} = h_0\\left(\\dfrac{1 + e^2}{1 - e^2}\\right)$ (geometric series shortcut!)."
               ],
-              "example": "A rubber ball ($e = 0.80$) is dropped from $h_0 = 4.0\\text{ m}$ onto a concrete floor: after $n = 2$ bounces, it rebounds to $h_2 = (0.80)^{2(2)}(4.0) = 0.4096 \\times 4.0 =$ **`1.64 m`**."
+              "example": "A rubber ball ($e = 0.80$) is dropped from $h_0 = 4.0\\text{ m}$ onto a concrete floor: after $n = 2$ bounces, it rebounds to $h_2 = (0.80)^{2(2)}(4.0) = 0.4096 \\times 4.0 =$ **`1.64 m`**.",
+              "problem": "A rubber ball ($e = 0.80$) drops from **$h_0 = 4.0\\text{ m}$** onto concrete. What height does it reach after its **2nd bounce** ($h_2$)?",
+              "answer": "**$1.64\\text{ m}$**.",
+              "walkthrough": "Each bounce multiplies height by $e^2$, so after $n=2$ bounces $h_2 = e^{2n} h_0 = (0.80)^4(4.0) = 1.64\\text{ m}$."
             },
             {
               "label": "Rotational Kinematics & Kinetics (Torque & Power)",
@@ -588,7 +636,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Uniform slender rod of length $L$:** About center $I_c = \\tfrac{1}{12} m L^2$; about one end $I_{\\text{end}} = \\tfrac{1}{3} m L^2$.",
                 "**Rolling without slipping:** Total $KE = \\tfrac{1}{2} m v^2 + \\tfrac{1}{2} I \\omega^2$ with $v = R\\omega$ (solid cylinder beats hollow hoop down a ramp because it has smaller $I$!)."
               ],
-              "example": "A generator rotor ($I = 4.0\\text{ kg}\\cdot\\text{m}^2$) spins up from rest to $\\omega = 10\\text{ rad/s}$ in $t = 5\\text{ s}$: $\\alpha = 10/5 =$ **`2.0 rad/s²`**, torque $\\tau = 4(2) =$ **`8.0 N·m`**, and peak power $P = 8(10) =$ **`80 W`**."
+              "example": "A generator rotor ($I = 4.0\\text{ kg}\\cdot\\text{m}^2$) spins up from rest to $\\omega = 10\\text{ rad/s}$ in $t = 5\\text{ s}$: $\\alpha = 10/5 =$ **`2.0 rad/s²`**, torque $\\tau = 4(2) =$ **`8.0 N·m`**, and peak power $P = 8(10) =$ **`80 W`**.",
+              "problem": "A generator rotor ($I = 4.0\\text{ kg}\\cdot\\text{m}^2$) accelerates uniformly from rest to **$\\omega = 10\\text{ rad/s}$** in **$5.0\\text{ s}$**. Find angular acceleration $\\alpha$, torque $\\tau$, and peak power $P$.",
+              "answer": "**$\\alpha = 2.0\\text{ rad/s}^2$**, **$\\tau = 8.0\\text{ N}\\cdot\\text{m}$**, **$P = 80\\text{ W}$**.",
+              "walkthrough": "$\\alpha = 10/5 = 2.0\\text{ rad/s}^2$; $\\tau = I\\alpha = 8.0\\text{ N}\\cdot\\text{m}$; $P = \\tau\\omega = 8.0(10) = 80\\text{ W}$."
             }
           ]
         }
@@ -635,7 +686,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Hollow column sizing (Excel Str Q8):** $A = \\tfrac{\\pi}{4}(D^2 - d^2) \\ge P / \\sigma_{\\text{allow}}$—solve for inner diameter $d$.",
                 "**Allowable design rule:** Whenever TWO limits exist (e.g., max stress AND max elongation), compute required diameter from BOTH and pick the **LARGER** diameter!"
               ],
-              "example": "A steel punch rated to $\\sigma_c = 800\\text{ MPa}$ punches a hole through a $t = 10\\text{ mm}$ plate ($\\tau_u = 350\\text{ MPa}$): minimum safe hole diameter is $d_{\\min} = 4(10)(350) / 800 =$ **`17.5 mm`**."
+              "example": "A steel punch rated to $\\sigma_c = 800\\text{ MPa}$ punches a hole through a $t = 10\\text{ mm}$ plate ($\\tau_u = 350\\text{ MPa}$): minimum safe hole diameter is $d_{\\min} = 4(10)(350) / 800 =$ **`17.5 mm`**.",
+              "problem": "A steel punch rated to **$\\sigma_c = 800\\text{ MPa}$** punches a hole through a **$t = 10\\text{ mm}$** plate ($\\tau_u = 350\\text{ MPa}$). Find the minimum safe hole diameter $d_{\\min}$.",
+              "answer": "**$17.5\\text{ mm}$**.",
+              "walkthrough": "Equate punch crushing force ($\\sigma_c \\cdot \\frac{\\pi}{4}d^2$) to plate punching shear ($\\tau_u \\cdot \\pi d t$): $d_{\\min} = 4 t \\tau_u / \\sigma_c = 4(10)(350)/800 = 17.5\\text{ mm}$."
             },
             {
               "label": "Hooke's Law, Axial Deformation & Hanging-Rod Self-Weight",
@@ -668,7 +722,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Self-weight diameter independence:** Notice $\\delta_{\\text{self}} = \\rho g L^2 / (2 E)$ does NOT depend on cross-sectional area $A$—and equals half the stretch of weight $W$ hung at the bottom tip!",
                 "**Proportional limit vs. Yield point:** Hooke's law ($\\sigma = E\\varepsilon$) strictly holds only inside the linear elastic region up to the proportional limit."
               ],
-              "example": "A $20\\text{ m}$ hanging steel rod ($d = 300\\text{ mm}$, $\\rho = 7{,}850\\text{ kg/m}^3$, $E = 200\\text{ GPa}$) holds $P = 10\\text{ kN}$: self-weight stretch $= 7{,}850(9.81)(20^2)/(2 \\times 200\\times 10^9) = 0.077\\text{ mm}$, load stretch $= 0.014\\text{ mm} \\to$ total **`0.091 mm`**."
+              "example": "A $20\\text{ m}$ hanging steel rod ($d = 300\\text{ mm}$, $\\rho = 7{,}850\\text{ kg/m}^3$, $E = 200\\text{ GPa}$) holds $P = 10\\text{ kN}$: self-weight stretch $= 7{,}850(9.81)(20^2)/(2 \\times 200\\times 10^9) = 0.077\\text{ mm}$, load stretch $= 0.014\\text{ mm} \\to$ total **`0.091 mm`**.",
+              "problem": "A **$20\\text{ m}$** vertical steel rod ($d = 300\\text{ mm}$, $\\rho = 7{,}850\\text{ kg/m}^3$, $E = 200\\text{ GPa}$) supports a **$10\\text{ kN}$** end load. Find total elongation including self-weight.",
+              "answer": "**$0.091\\text{ mm}$** ($0.077\\text{ mm}$ self-weight + $0.014\\text{ mm}$ end load).",
+              "walkthrough": "Self-weight stretches half as much as an equal end load: $\\delta_{\\text{self}} = \\rho g L^2/(2E) = 0.077\\text{ mm}$, plus $\\delta_P = PL/(AE) = 0.014\\text{ mm} \\to 0.091\\text{ mm}$."
             },
             {
               "label": "Thermal Expansion & Constrained Thermal Stress",
@@ -702,7 +759,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Why railroad tracks & busbars use expansion joints:** Giving room for $\\delta_T$ prevents giant compressive thermal stresses from buckling rails in summer heat."
               ],
               "example": "Abutting steel railroad rails ($\\alpha = 11.7 \\times 10^{-6}/^\\circ\\text{C}$, $E = 200{,}000\\text{ MPa}$) with zero expansion gap warm by $\\Delta T = 20^\\circ\\text{C}$: $\\sigma_T = (200{,}000)(11.7 \\times 10^{-6})(20) =$ **`46.8 MPa` (compression)**.",
-              "trap": "Constrained **heating** causes **COMPRESSIVE** stress (not tensile!), and **free** heating causes **ZERO** stress (classic Excel Str Q23!)."
+              "trap": "Constrained **heating** causes **COMPRESSIVE** stress (not tensile!), and **free** heating causes **ZERO** stress (classic Excel Str Q23!).",
+              "problem": "Abutting steel rails ($\\alpha = 11.7 \\times 10^{-6}/^\\circ\\text{C}$, $E = 200\\text{ GPa}$) with zero expansion gap warm by **$\\Delta T = +20^\\circ\\text{C}$**. Find the thermal stress magnitude and sign.",
+              "answer": "**$46.8\\text{ MPa}$ compressive**.",
+              "walkthrough": "$\\sigma_T = E\\alpha\\Delta T = (200{,}000)(11.7\\times 10^{-6})(20) = 46.8\\text{ MPa}$ (blocked heating always induces compression)."
             },
             {
               "label": "Poisson's Ratio ($\\nu$) & Elastic Constants ($E, G, K$)",
@@ -735,7 +795,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Physical bounds on $\\nu$:** For ordinary isotropic solids, $0 \\le \\nu < 0.5$ (cork $\\approx 0$, steel $\\approx 0.30$, rubber $\\approx 0.50$).",
                 "**Volume strain under uniaxial tension:** $\\Delta V / V = \\varepsilon_{\\text{long}}(1 - 2\\nu)$."
               ],
-              "example": "For a metal with $E = 200\\text{ GPa}$ and $\\nu = 0.25$: shear modulus $G = 200 / [2(1.25)] =$ **`80 GPa`**, and bulk modulus $K = 200 / [3(0.50)] =$ **`133.33 GPa`**."
+              "example": "For a metal with $E = 200\\text{ GPa}$ and $\\nu = 0.25$: shear modulus $G = 200 / [2(1.25)] =$ **`80 GPa`**, and bulk modulus $K = 200 / [3(0.50)] =$ **`133.33 GPa`**.",
+              "problem": "A metal has **$E = 200\\text{ GPa}$** and Poisson's ratio **$\\nu = 0.25$**. Compute its shear modulus $G$ and bulk modulus $K$.",
+              "answer": "**$G = 80\\text{ GPa}$** and **$K = 133.3\\text{ GPa}$**.",
+              "walkthrough": "$G = E/[2(1+\\nu)] = 200/2.5 = 80\\text{ GPa}$; $K = E/[3(1-2\\nu)] = 200/1.5 = 133.33\\text{ GPa}$."
             },
             {
               "label": "Thin-Walled Pressure Vessels (Hoop vs. Longitudinal Stress)",
@@ -769,7 +832,10 @@ window.REE_STUDY_GUIDES.push({
                 "**With riveted/welded joint efficiency $\\eta_j$:** Divide allowable stress by joint efficiency: $t = \\dfrac{p d}{2 \\sigma_{\\text{allow}} \\eta_j}$."
               ],
               "example": "A cylindrical tank with mean radius $r = 100\\text{ mm}$ ($d = 200\\text{ mm}$) and wall thickness $t = 10\\text{ mm}$ holds $p = 5\\text{ MPa}$: hoop stress $\\sigma_h = 5(200)/[2(10)] =$ **`50 MPa`**, while longitudinal stress is half that, **`25 MPa`**.",
-              "trap": "Never confuse **radius $r$** with **diameter $d$** in $pd/(2t)$ vs. $pr/t$—and never design a cylinder using $pd/(4t)$ unless specifically asked for longitudinal stress!"
+              "trap": "Never confuse **radius $r$** with **diameter $d$** in $pd/(2t)$ vs. $pr/t$—and never design a cylinder using $pd/(4t)$ unless specifically asked for longitudinal stress!",
+              "problem": "**Decision Pair (Hoop vs. Longitudinal Stress):** A thin-walled cylindrical tank ($d = 200\\text{ mm}$, wall thickness $t = 10\\text{ mm}$) holds internal pressure **$p = 5.0\\text{ MPa}$**. Compute both hoop stress $\\sigma_h$ and longitudinal stress $\\sigma_l$—and state which seam fails first.",
+              "answer": "**$\\sigma_h = 50\\text{ MPa}$**, **$\\sigma_l = 25\\text{ MPa}$**; the **longitudinal seam** splits first because hoop stress is $2\\times$ larger.",
+              "walkthrough": "$\\sigma_h = pd/(2t) = 5(200)/20 = 50\\text{ MPa}$; $\\sigma_l = pd/(4t) = 25\\text{ MPa}$ (same formula as a thin sphere!)."
             }
           ]
         }
@@ -816,7 +882,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Zero stress at center:** Inside a solid shaft, shear stress rises linearly from $0$ at the core to $\\tau_{\\max}$ at the outer rim ($\\tau = Tr/J$): removing the lazy core saves mass with little strength loss!",
                 "**Combined stress + twist problem (Excel Str Q10/Q12):** Eliminate $T$ by combining $\\tau = Tr/J$ and $\\theta = TL/(JG)$ into $\\tau = \\dfrac{G r \\theta}{L} = \\dfrac{G d \\theta}{2 L}$!"
               ],
-              "example": "Applying $T = 1\\text{ kN}\\cdot\\text{m}$ ($1{,}000\\text{ N}\\cdot\\text{m}$) to a $d = 40\\text{ mm}$ ($0.04\\text{ m}$) solid shaft induces $\\tau_{\\max} = 16(1{,}000) / [\\pi(0.04^3)] =$ **`79.58 MPa`** ($7.96 \\times 10^7\\text{ N/m}^2$)."
+              "example": "Applying $T = 1\\text{ kN}\\cdot\\text{m}$ ($1{,}000\\text{ N}\\cdot\\text{m}$) to a $d = 40\\text{ mm}$ ($0.04\\text{ m}$) solid shaft induces $\\tau_{\\max} = 16(1{,}000) / [\\pi(0.04^3)] =$ **`79.58 MPa`** ($7.96 \\times 10^7\\text{ N/m}^2$).",
+              "problem": "Applying torque **$T = 1.0\\text{ kN}\\cdot\\text{m}$** to a **$d = 40\\text{ mm}$** solid shaft produces what maximum torsional shear stress $\\tau_{\\max}$?",
+              "answer": "**$79.6\\text{ MPa}$**.",
+              "walkthrough": "$\\tau_{\\max} = 16T / (\\pi d^3) = 16(1{,}000)/[\\pi(0.04^3)] = 79.58\\text{ MPa}$."
             },
             {
               "label": "Angle of Twist ($\\theta$) & Shaft Power–Torque Link",
@@ -846,7 +915,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Dual-criterion shaft design:** Compute $d$ from shear stress ($\\tau_{\\max}$) AND from twist ($\\theta_{\\max}$), then pick the **LARGER** $d$!"
               ],
               "example": "Continuing the $d = 40\\text{ mm}$, $L = 3.0\\text{ m}$ shaft ($G = 80\\text{ GPa}$, $T = 1{,}000\\text{ N}\\cdot\\text{m}$): $J = \\pi(0.04^4)/32 = 2.513 \\times 10^{-7}\\text{ m}^4$, so $\\theta = 3{,}000 / (2.513 \\times 10^{-7} \\times 80 \\times 10^9) = 0.1492\\text{ rad} =$ **`8.55°`**.",
-              "trap": "Plugging degrees straight into $\\theta = TL/(JG)$ without $\\times \\pi/180$ makes the answer off by a huge factor of **$57.3\\times$**!"
+              "trap": "Plugging degrees straight into $\\theta = TL/(JG)$ without $\\times \\pi/180$ makes the answer off by a huge factor of **$57.3\\times$**!",
+              "problem": "For the same **$d = 40\\text{ mm}$**, **$L = 3.0\\text{ m}$** steel shaft ($G = 80\\text{ GPa}$, $T = 1.0\\text{ kN}\\cdot\\text{m}$), find the angle of twist $\\theta$ in degrees.",
+              "answer": "**$8.55^\\circ$** ($0.1492\\text{ rad}$).",
+              "walkthrough": "$J = \\pi(0.04^4)/32 = 2.513\\times 10^{-7}\\text{ m}^4$; $\\theta = TL/(JG) = 3{,}000/(2.513\\times 10^{-7} \\times 80\\times 10^9) = 0.1492\\text{ rad} = 8.55^\\circ$."
             },
             {
               "label": "Close-Coiled Helical Spring Deflection",
@@ -879,7 +951,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Springs in parallel vs. series:** Parallel springs add stiffness ($k_{\\text{eq}} = k_1 + k_2$); series springs add flexibility ($1/k_{\\text{eq}} = 1/k_1 + 1/k_2$).",
                 "**Cutting a spring in half:** Cutting $n$ in half makes the remaining half **TWICE as stiff** ($2k$)!"
               ],
-              "example": "A spring with $n = 25$ turns of $d = 15\\text{ mm}$ wire ($R = 100\\text{ mm}$, $G = 83\\text{ GPa}$) under $P = 1.5\\text{ kN}$ stretches $\\delta = 64(1{,}500)(0.10^3)(25) / [(83\\times 10^9)(0.015^4)] =$ **`571.2 mm`**."
+              "example": "A spring with $n = 25$ turns of $d = 15\\text{ mm}$ wire ($R = 100\\text{ mm}$, $G = 83\\text{ GPa}$) under $P = 1.5\\text{ kN}$ stretches $\\delta = 64(1{,}500)(0.10^3)(25) / [(83\\times 10^9)(0.015^4)] =$ **`571.2 mm`**.",
+              "problem": "A steel helical spring ($n = 25$ coils, wire $d = 15\\text{ mm}$, coil radius $R = 100\\text{ mm}$, $G = 83\\text{ GPa}$) carries **$P = 1.5\\text{ kN}$**. Compute axial deflection $\\delta$.",
+              "answer": "**$571.2\\text{ mm}$**.",
+              "walkthrough": "$\\delta = 64 P R^3 n / (G d^4) = 64(1{,}500)(0.10^3)(25)/[(83\\times 10^9)(0.015^4)] = 0.5712\\text{ m} = 571.2\\text{ mm}$."
             }
           ]
         },
@@ -915,7 +990,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Point of inflection (contraflexure):** Spot on a beam where bending moment $M = 0$ and curvature flips from smiling (sagging) to frowning (hogging).",
                 "**Unsymmetric beams (e.g., T-beam):** Distances $c_{\\text{top}}$ and $c_{\\text{bot}}$ differ—check BOTH outer fibers!"
               ],
-              "example": "A rectangular beam ($b = 100\\text{ mm}$, $h = 200\\text{ mm}$) carries $M = 40\\text{ kN}\\cdot\\text{m}$: $S = (0.10)(0.20^2)/6 = 6.667 \\times 10^{-4}\\text{ m}^3$, so $\\sigma_{\\max} = 40{,}000 / (6.667 \\times 10^{-4}) =$ **`60.0 MPa`**."
+              "example": "A rectangular beam ($b = 100\\text{ mm}$, $h = 200\\text{ mm}$) carries $M = 40\\text{ kN}\\cdot\\text{m}$: $S = (0.10)(0.20^2)/6 = 6.667 \\times 10^{-4}\\text{ m}^3$, so $\\sigma_{\\max} = 40{,}000 / (6.667 \\times 10^{-4}) =$ **`60.0 MPa`**.",
+              "problem": "A **$100\\text{ mm} \\times 200\\text{ mm}$** rectangular beam resists bending moment **$M = 40\\text{ kN}\\cdot\\text{m}$**. Find maximum bending stress $\\sigma_{\\max}$ and its location.",
+              "answer": "**$60.0\\text{ MPa}$** at the **outer top and bottom edges**.",
+              "walkthrough": "$S = bh^2/6 = (0.10)(0.20^2)/6 = 6.667\\times 10^{-4}\\text{ m}^3$; $\\sigma_{\\max} = M/S = 40{,}000/(6.667\\times 10^{-4}) = 60.0\\text{ MPa}$ (bending is zero at the neutral axis!)."
             },
             {
               "label": "Transverse Shear Stress in Beams",
@@ -948,7 +1026,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Horizontal shear flow ($q$):** $q = V Q / I$ (N/m)—used to space nails/bolts holding built-up wooden or steel beams together!",
                 "**Thin-walled tube:** $\\tau_{\\max} \\approx 2 V / A$ at the neutral axis."
               ],
-              "example": "A rectangular beam ($b = 100\\text{ mm}$, $h = 200\\text{ mm}$, $A = 0.02\\text{ m}^2$) resists vertical shear $V = 60\\text{ kN}$: max shear stress at the neutral axis is $\\tau_{\\max} = 1.5(60{,}000) / 0.02 =$ **`4.5 MPa`** (50% higher than average shear $3.0\\text{ MPa}$!)."
+              "example": "A rectangular beam ($b = 100\\text{ mm}$, $h = 200\\text{ mm}$, $A = 0.02\\text{ m}^2$) resists vertical shear $V = 60\\text{ kN}$: max shear stress at the neutral axis is $\\tau_{\\max} = 1.5(60{,}000) / 0.02 =$ **`4.5 MPa`** (50% higher than average shear $3.0\\text{ MPa}$!).",
+              "problem": "**Decision Pair (Bending vs. Shear Location):** The same **$100\\text{ mm} \\times 200\\text{ mm}$** beam carries vertical shear **$V = 60\\text{ kN}$**. Compute $\\tau_{\\max}$ and state where it peaks.",
+              "answer": "**$4.5\\text{ MPa}$** at the **neutral axis** (opposite from bending!).",
+              "walkthrough": "For a rectangle, $\\tau_{\\max} = 1.5(V/A) = 1.5(60{,}000/0.02) = 4.5\\text{ MPa}$ at the neutral axis (and drops to $0$ at outer top/bottom edges)."
             },
             {
               "label": "Mohr's Circle — Principal Stresses & Max In-Plane Shear",
@@ -981,7 +1062,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Pure shear ($\\sigma_x = \\sigma_y = 0, \\tau_{xy} = \\tau_0$):** Circle centers at $0$ with $\\sigma_1 = +\\tau_0, \\sigma_2 = -\\tau_0$ at $45^\\circ$ (why brittle chalk twisted in torsion snaps on a **$45^\\circ$ helix**!).",
                 "**Absolute 3D max shear:** If $\\sigma_1$ and $\\sigma_2$ share the SAME sign (both positive or both negative), include $\\sigma_3 = 0$: $\\tau_{\\text{abs}} = \\max(|\\sigma_1|/2, |\\sigma_2|/2, R)$!"
               ],
-              "example": "A steel bracket experiences $\\sigma_x = 80\\text{ MPa}$, $\\sigma_y = 20\\text{ MPa}$, $\\tau_{xy} = 40\\text{ MPa}$: center $C = 50\\text{ MPa}$ and radius $R = \\sqrt{30^2 + 40^2} =$ **`50 MPa`** ($\\tau_{\\max}$), giving principal stresses $\\sigma_1 =$ **`100 MPa`** and $\\sigma_2 =$ **`0 MPa`**."
+              "example": "A steel bracket experiences $\\sigma_x = 80\\text{ MPa}$, $\\sigma_y = 20\\text{ MPa}$, $\\tau_{xy} = 40\\text{ MPa}$: center $C = 50\\text{ MPa}$ and radius $R = \\sqrt{30^2 + 40^2} =$ **`50 MPa`** ($\\tau_{\\max}$), giving principal stresses $\\sigma_1 =$ **`100 MPa`** and $\\sigma_2 =$ **`0 MPa`**.",
+              "problem": "A stressed bracket has **$\\sigma_x = 80\\text{ MPa}$**, **$\\sigma_y = 20\\text{ MPa}$**, and **$\\tau_{xy} = 40\\text{ MPa}$**. Find principal stresses $\\sigma_1, \\sigma_2$ and max in-plane shear $\\tau_{\\max}$.",
+              "answer": "**$\\sigma_1 = 100\\text{ MPa}$**, **$\\sigma_2 = 0\\text{ MPa}$**, **$\\tau_{\\max} = 50\\text{ MPa}$**.",
+              "walkthrough": "Center $C = (80+20)/2 = 50\\text{ MPa}$; radius $R = \\tau_{\\max} = \\sqrt{30^2 + 40^2} = 50\\text{ MPa}$; $\\sigma_{1,2} = 50 \\pm 50$."
             },
             {
               "label": "Euler Column Buckling Load & Slenderness Ratio",
@@ -1015,7 +1099,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Why high-strength steel doesn't help long columns:** Because $E \\approx 200\\text{ GPa}$ is virtually identical for mild and high-strength steel, Euler buckling load barely changes!"
               ],
               "example": "A pinned-pinned ($K = 1.0$) steel column of length $L = 4.0\\text{ m}$ ($E = 200\\text{ GPa}$, $I_{\\min} = 2.0 \\times 10^{-6}\\text{ m}^4$) buckles at $P_{cr} = \\pi^2(200 \\times 10^9)(2.0 \\times 10^{-6}) / 4.0^2 =$ **`246.74 kN`**.",
-              "trap": "Two fatal buckling traps: (1) using $I_{\\max}$ instead of **$I_{\\min}$**, and (2) forgetting to **square** $K$ inside $L_e^2 = (K L)^2$!"
+              "trap": "Two fatal buckling traps: (1) using $I_{\\max}$ instead of **$I_{\\min}$**, and (2) forgetting to **square** $K$ inside $L_e^2 = (K L)^2$!",
+              "problem": "Find the critical Euler buckling load $P_{cr}$ of a **$4.0\\text{ m}$** pinned-pinned ($K = 1.0$) steel column with $E = 200\\text{ GPa}$ and $I_{\\min} = 2.0 \\times 10^{-6}\\text{ m}^4$.",
+              "answer": "**$246.7\\text{ kN}$**.",
+              "walkthrough": "$P_{cr} = \\pi^2 E I_{\\min} / (KL)^2 = \\pi^2(200\\times 10^9)(2.0\\times 10^{-6})/16 = 246.74\\text{ kN}$ (always use the weak-axis $I_{\\min}$!)."
             }
           ]
         },
@@ -1053,18 +1140,21 @@ window.REE_STUDY_GUIDES.push({
               "$2 L$",
               "**$1/4\\times$ (weakest!)**"
             ]
-          ]
+          ],
+          "problem": "**Decision Pair (Euler Column End Conditions):** Compared to a pinned–pinned column ($K = 1.0$), by what exact factor does the critical buckling load change if both ends are **fixed–fixed** ($K = 0.5$) versus **fixed–free cantilever** ($K = 2.0$)?",
+          "answer": "**Fixed–fixed** is **$4\\times$ stronger** ($1/0.5^2$); **fixed–free** drops to **$1/4$ as strong** ($1/2^2$).",
+          "walkthrough": "Because $P_{cr} \\propto 1/(KL)^2$, halving effective length quadruples buckling strength while doubling effective length cuts buckling strength by $4\\times$."
         }
       ]
     },
     {
       "id": "deep-cuts",
-      "heading": "5. Deep-Cut Terms, Quirky Facts & Real-World Applications",
+      "heading": "5. Glossary & High-Frequency Exam Contrasts",
       "lead": "Twelve high-yield Statics, Dynamics, and Strength of Materials conceptual twists pulled directly from Excel's review banks and board exams.",
       "blocks": [
         {
           "type": "deepcuts",
-          "title": "12 Must-Know Mechanics & Strength of Materials Deep Cuts",
+          "title": "Mechanics & Strength of Materials Glossary",
           "intro": "Each card turns a classic exam pitfall into plain everyday intuition, links it to real engineering practice, and highlights the exact board-exam twist.",
           "items": [
             {
@@ -1072,88 +1162,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Statics / Trusses",
               "meaning": "**Rule 1:** If ONLY **two non-collinear** bars meet at an unloaded joint (no external load or support reaction there), **BOTH bars carry ZERO force**. **Rule 2:** If **three** bars meet at an unloaded joint and **two lie in a straight line**, the third angled bar carries **ZERO force** (while the two straight bars share equal force).",
               "application": "Transmission-tower and roof-truss designers still keep zero-force members in place to prevent compression chords from buckling and to handle wind gusts coming from unexpected angles.",
-              "twist": "Never waste 5 minutes writing $\\sum F_x, \\sum F_y$ for an entire truss before checking unloaded joints—canceling zero-force members first often collapses a scary truss down to 3 bars!"
+              "twist": "Never waste 5 minutes writing $\\sum F_x, \\sum F_y$ for an entire truss before checking unloaded joints—canceling zero-force members first often collapses a scary truss down to 3 bars!",
+              "problem": "State the two instant visual rules for identifying **zero-force members** in a loaded truss.",
+              "answer": "(1) Two non-collinear unloaded members at a joint $\\to$ **both are zero**; (2) Three members with two collinear and no load at the joint $\\to$ **the third angled member is zero**."
             },
             {
               "term": "Static Friction Is Self-Adjusting — NOT Automatically $\\mu_s N$!",
               "tag": "Friction Trap",
               "meaning": "The formula $\\mu_s N$ gives ONLY the **maximum ceiling (limiting friction)** right before motion starts. Whenever the applied push is smaller than $\\mu_s N$, static friction matches the push **exactly** ($f_s = P$) and nothing moves!",
               "application": "Explains why a parked substation transformer doesn't slide backward under static friction on a flat pad—friction only pushes as hard as needed to resist an actual lateral push.",
-              "twist": "Excel Mech1 Q8, Q26 & Mech2 Q23 test this exact trap repeatedly: on a $100\\text{ kg}$ crate ($\\mu_s = 0.4 \\implies f_{s,\\max} = 392.4\\text{ N}$), a $250\\text{ N}$ push yields **$250\\text{ N}$** of static friction, NOT $392.4\\text{ N}$!"
+              "twist": "Excel Mech1 Q8, Q26 & Mech2 Q23 test this exact trap repeatedly: on a $100\\text{ kg}$ crate ($\\mu_s = 0.4 \\implies f_{s,\\max} = 392.4\\text{ N}$), a $250\\text{ N}$ push yields **$250\\text{ N}$** of static friction, NOT $392.4\\text{ N}$!",
+              "problem": "Why is it wrong to plug $f_s = \\mu_s N$ automatically for a stationary block on a floor?",
+              "answer": "Because $\\mu_s N$ is only the **maximum limit** right before slipping—actual static friction self-adjusts to equal the applied push whenever $P < \\mu_s N$."
             },
             {
               "term": "Why Friction Ignores Contact Area & The Leaning Ladder Shortcut ($\\mu = 0.5\\cot\\theta$)",
               "tag": "Statics Classic",
               "meaning": "Dry Coulomb friction ($f = \\mu N$) depends ONLY on surface roughness ($\\mu$) and normal force ($N$)—it is **completely independent of apparent contact area**. Separately, a uniform ladder leaning at angle $\\theta$ against a **smooth** vertical wall needs minimum floor friction **$\\mu_{\\min} = \\tfrac{1}{2}\\cot\\theta$** to keep from slipping!",
               "application": "Safety rules require setting utility extension ladders at roughly $75^\\circ$ (4-to-1 ratio) so $\\tfrac{1}{2}\\cot 75^\\circ \\approx 0.13$, staying well below the floor's grip even on smooth concrete.",
-              "twist": "Two favorite Excel Mech1 items: (1) Friction is **independent** of contact area (and $\\mu_s / \\mu_k > 1$ always!); (2) Ladder against a smooth wall $\\implies \\mu = \\mathbf{0.5\\cot\\theta}$ (and if the ground is smooth while the wall is rough, wall friction pushes **UPWARD**!)."
+              "twist": "Two favorite Excel Mech1 items: (1) Friction is **independent** of contact area (and $\\mu_s / \\mu_k > 1$ always!); (2) Ladder against a smooth wall $\\implies \\mu = \\mathbf{0.5\\cot\\theta}$ (and if the ground is smooth while the wall is rough, wall friction pushes **UPWARD**!).",
+              "problem": "Does dry friction depend on contact surface area, and what is the minimum friction $\\mu$ for a uniform ladder leaning at angle $\\theta$ against a smooth wall?",
+              "answer": "Dry friction is **independent of contact area** ($f = \\mu N$). Minimum floor friction for a uniform ladder against a frictionless wall is **$\\mu = 0.5\\cot\\theta$**."
             },
             {
               "term": "Principle of Transmissibility (Rigid Bodies Only!) & Support Counts",
               "tag": "Statics Foundations",
               "meaning": "The **Principle of Transmissibility** says sliding a force anywhere along its **same line of action** does not change the external equilibrium or motion of a **RIGID** body. Meanwhile, 2D supports lock in exact reaction counts: roller = `1`, pin/hinge = `2`, fixed/cantilever = `3`.",
               "application": "Lets structural engineers slide external cable pulls straight to convenient grid intersections when solving whole-truss support reactions.",
-              "twist": "Transmissibility fails for **internal stresses (Strength of Materials)**! Pulling a bar from the back vs. pushing from the front along the same line gives the same external motion, yet flips internal stress from **tension** to **compression**!"
+              "twist": "Transmissibility fails for **internal stresses (Strength of Materials)**! Pulling a bar from the back vs. pushing from the front along the same line gives the same external motion, yet flips internal stress from **tension** to **compression**!",
+              "problem": "When does the Principle of Transmissibility apply, and when does it fail?",
+              "answer": "It applies to **external reactions on rigid bodies** (sliding a force along its line of action), but **fails** for internal stresses or deformable-body elongation."
             },
             {
               "term": "Projectile Peak Traps: Speed $\\neq 0$, Acceleration $= g$ Downward",
               "tag": "Dynamics Trap",
               "meaning": "At the very top of a parabolic flight launched at angle $\\theta$, only the **vertical velocity** hits zero ($v_y = 0$). The object is STILL flying sideways at $v = v_0\\cos\\theta$, and gravity NEVER turns off—its acceleration at the peak is STILL **$g$ straight downward**!",
               "application": "Used in analyzing water-jet fire monitors, ballistic relays, and overhead cable-launch trajectories.",
-              "twist": "Excel Mech2 Q17 & Q18 punish students who pick 'acceleration = 0 at the top' or 'speed = 0 at the top'—only a ball thrown **straight vertically ($90^\\circ$)** has zero speed at the peak, and even then $a = g$ downward!"
+              "twist": "Excel Mech2 Q17 & Q18 punish students who pick 'acceleration = 0 at the top' or 'speed = 0 at the top'—only a ball thrown **straight vertically ($90^\\circ$)** has zero speed at the peak, and even then $a = g$ downward!",
+              "problem": "At the highest point of a parabolic projectile's trajectory, what are its speed and acceleration?",
+              "answer": "Horizontal speed $v_x = v_0\\cos\\theta \\ne 0$ (only $v_y = 0$), and acceleration stays **$g = 9.81\\text{ m/s}^2$ downward**."
             },
             {
               "term": "Constant Speed $\\neq$ Zero Acceleration (Circular Path Twist)",
               "tag": "Kinematics",
               "meaning": "Velocity is a **vector** (speed + direction). Driving at a steady $60\\text{ km/h}$ around a circular roundabout keeps **speed** constant, yet the **direction** keeps turning—producing nonzero inward centripetal acceleration $a_n = v^2/r$! Only **zero acceleration** guarantees constant velocity (and constant speed in a straight line).",
               "application": "Explains why rotating turbine blades and generator rotor windings experience huge centrifugal stresses even when spinning at a perfectly constant $1{,}800\\text{ RPM}$.",
-              "twist": "Excel Mech2 Q15 & Q16 trap: 'If speed is constant, acceleration MUST be zero' is **FALSE** (uniform circular motion has $a = v^2/r \\ne 0$!), whereas 'If acceleration is zero, speed MUST be constant' is **TRUE**!"
+              "twist": "Excel Mech2 Q15 & Q16 trap: 'If speed is constant, acceleration MUST be zero' is **FALSE** (uniform circular motion has $a = v^2/r \\ne 0$!), whereas 'If acceleration is zero, speed MUST be constant' is **TRUE**!",
+              "problem": "Can an object move at constant speed and still have non-zero acceleration?",
+              "answer": "**Yes**—any curved path changes velocity direction continuously, creating inward centripetal acceleration $a_n = v^2/r$."
             },
             {
               "term": "Free Thermal Expansion = ZERO Stress; Blocked Heating = Compression",
               "tag": "Thermal Stress",
               "meaning": "Heating a metal bar makes it **want** to grow by $\\delta_T = \\alpha L \\Delta T$. If nothing stops it (free end, expansion joint, sliding bearing), it simply gets longer with **ZERO internal stress**. Stress ($\\sigma_T = E\\alpha\\Delta T$) appears **ONLY** when walls or clamps block that natural growth!",
               "application": "Long copper busbars in high-current switchboards use flexible braided shunts, and steel bridges sit on roller rockers purely to keep thermal stress at zero.",
-              "twist": "Excel Str Q23's exact wrong-statement trap: 'If a material expands freely due to heating, it will develop thermal stresses' — **FALSE!** Free expansion = **zero** thermal stress; constrained **heating** = **compressive** stress; constrained **cooling** = **tensile** stress."
+              "twist": "Excel Str Q23's exact wrong-statement trap: 'If a material expands freely due to heating, it will develop thermal stresses' — **FALSE!** Free expansion = **zero** thermal stress; constrained **heating** = **compressive** stress; constrained **cooling** = **tensile** stress.",
+              "problem": "Contrast heating a freely expanding metal bar versus heating a rigidly clamped bar.",
+              "answer": "Free expansion produces **zero thermal stress** (only strain $\\alpha\\Delta T$); clamped heating blocks expansion and induces **compressive stress $\\sigma = -E\\alpha\\Delta T$**."
             },
             {
               "term": "Hanging Rod Self-Weight Elongation (Half the End-Load Rule)",
               "tag": "Axial Stress",
               "meaning": "In a uniform vertical rod hanging from a ceiling under its own weight $W$, the bottom tip supports $0$ weight while the top ceiling slice supports the full $W$—so the average axial load along the rod is **$W/2$**, producing half the stretch of hanging $W$ at the bottom tip ($\\delta = WL/(2AE) = \\rho g L^2/(2E)$).",
               "application": "Governs vertical stretch in deep mine hoist cables, tall suspension-bridge hangers, and vertical riser busducts.",
-              "twist": "Excel Str Q23 confirms TWO true facts about a hanging rod: (1) stress grows linearly from $0$ at the bottom to $\\rho g L$ at the top; (2) self-weight elongation equals that of **HALF its weight** hung at the bottom end!"
+              "twist": "Excel Str Q23 confirms TWO true facts about a hanging rod: (1) stress grows linearly from $0$ at the bottom to $\\rho g L$ at the top; (2) self-weight elongation equals that of **HALF its weight** hung at the bottom end!",
+              "problem": "Why does a hanging uniform rod stretch half as much under its own weight $W$ as under an equal end load $W$?",
+              "answer": "Internal tension varies linearly from $W$ at the top to $0$ at the bottom (average force $W/2$), so $\\delta_{\\text{self}} = WL/(2AE)$."
             },
             {
               "term": "Punching Shear ($A_s = \\pi d t$) vs. Punch Crushing ($A_c = \\tfrac{\\pi}{4}d^2$)",
               "tag": "Simple Stress",
               "meaning": "When a steel cylinder punches a round hole of diameter $d$ through a metal plate of thickness $t$, the **punch body** feels **compressive** stress across its circular face ($A_c = \\tfrac{\\pi}{4}d^2$), while the **plate** fails in **shear** around the cylindrical wall of the punched slug ($A_s = \\pi d t$ — circumference times thickness!).",
               "application": "Used daily in sheet-metal fabrication of electrical panelboards and busbar bolt-hole punching dies.",
-              "twist": "Students constantly swap the two areas! Remember: the slug pops out along its **side wall** (perimeter $\\pi d \\times t$), whereas the punch stem carries axial compression on its **end circle** ($\\tfrac{\\pi}{4}d^2$)."
+              "twist": "Students constantly swap the two areas! Remember: the slug pops out along its **side wall** (perimeter $\\pi d \\times t$), whereas the punch stem carries axial compression on its **end circle** ($\\tfrac{\\pi}{4}d^2$).",
+              "problem": "Contrast the stressed area for punch **crushing** versus plate **punching shear**.",
+              "answer": "Punch crushing acts on the circular cross-section **$A_c = \\frac{\\pi}{4}d^2$**; plate punching shear acts around the cylindrical wall **$A_s = \\pi d t$**."
             },
             {
               "term": "Why Cylindrical Tanks Split Lengthwise (Hoop = 2× Longitudinal)",
               "tag": "Pressure Vessels",
               "meaning": "Inside a thin pressurized pipe or boiler cylinder, circumferential **hoop stress** ($\\sigma_h = pd/(2t)$) is **EXACTLY TWICE** the lengthwise **longitudinal stress** ($\\sigma_L = pd/(4t)$). When overpressurized, the cylinder rips open along a **longitudinal (lengthwise) seam**—never cleanly around the middle!",
               "application": "Explains why steel penstocks and welded gas pipelines inspect longitudinal weld seams far more strictly than circumferential butt welds, and why boilers need twice the hoop reinforcement.",
-              "twist": "Never use $pd/(4t)$ to find the maximum allowable pressure of a cylinder (unless explicitly told a circumferential seam is weaker than half the plate strength)—always use **$\\sigma_h = pd/(2t)$**!"
+              "twist": "Never use $pd/(4t)$ to find the maximum allowable pressure of a cylinder (unless explicitly told a circumferential seam is weaker than half the plate strength)—always use **$\\sigma_h = pd/(2t)$**!",
+              "problem": "Why do over-pressurized cylindrical tanks split lengthwise along the cylinder rather than popping the end caps off?",
+              "answer": "Circumferential hoop stress ($pd/2t$) is **$2\\times$ larger** than longitudinal stress ($pd/4t$)."
             },
             {
               "term": "Beam Bending vs. Transverse Shear Peaks (Opposite Locations!)",
               "tag": "Beam Theory",
               "meaning": "Inside a loaded horizontal beam, **bending normal stress** ($\\sigma = My/I$) is **$0$ at the neutral axis** and hits **MAXIMUM at the outer top & bottom edges**. Meanwhile, **transverse shear stress** ($\\tau = VQ/(Ib)$) does the exact opposite: **$0$ at the outer top & bottom edges** and **MAXIMUM right at the neutral axis**!",
               "application": "That is why steel **I-beams** put thick wide flanges at the top and bottom (to fight peak bending $\\sigma$) and a thin vertical web through the middle (to carry peak shear $\\tau$ efficiently).",
-              "twist": "On a rectangular timber beam, maximum shear is **$1.5\\times$** average shear ($3V/(2A)$), NOT $V/A$—and on a solid circular shaft in bending, maximum transverse shear is **$4V/(3A)$** at the centerline!"
+              "twist": "On a rectangular timber beam, maximum shear is **$1.5\\times$** average shear ($3V/(2A)$), NOT $V/A$—and on a solid circular shaft in bending, maximum transverse shear is **$4V/(3A)$** at the centerline!",
+              "problem": "Where in a rectangular beam cross-section do bending stress and transverse shear stress each reach their maximum?",
+              "answer": "**Bending** peaks at the **outer top/bottom fibers** ($0$ at neutral axis); **transverse shear** peaks at the **neutral axis** ($0$ at outer fibers)."
             },
             {
               "term": "Mohr's Circle Principal Planes (Zero Shear) & Weak-Axis Buckling ($I_{\\min}$)",
               "tag": "Failure Criteria",
               "meaning": "On the two **principal planes** found at the left and right tips of Mohr's circle ($\\sigma_1, \\sigma_2$), **shear stress is ALWAYS ZERO**—and maximum in-plane shear acts on planes rotated **$45^\\circ$ physically** ($90^\\circ$ on Mohr's circle) away from the principal planes. Separately, an unbraced slender column ALWAYS buckles about its **weakest axis ($I_{\\min}$)**.",
               "application": "Explains why brittle cast-iron shafts twisted in pure torsion fracture cleanly on a $45^\\circ$ spiral (maximum principal tension), whereas ductile steel shafts shear flat across $90^\\circ$ (maximum shear).",
-              "twist": "Two rapid-fire checks: (1) Angles on Mohr's circle are **$2\\theta$** (double the real physical angle); (2) An unbraced rectangular $50\\times 100\\text{ mm}$ column ALWAYS buckles using $I_{\\min} = \\tfrac{1}{12}(100)(50^3)$, NOT $\\tfrac{1}{12}(50)(100^3)$!"
+              "twist": "Two rapid-fire checks: (1) Angles on Mohr's circle are **$2\\theta$** (double the real physical angle); (2) An unbraced rectangular $50\\times 100\\text{ mm}$ column ALWAYS buckles using $I_{\\min} = \\tfrac{1}{12}(100)(50^3)$, NOT $\\tfrac{1}{12}(50)(100^3)$!",
+              "problem": "What is the shear stress on Mohr's Circle principal planes, and which moment of inertia governs column buckling?",
+              "answer": "Shear stress is **zero** on principal planes; an unbraced column always buckles about its **weak axis ($I_{\\min}$)**."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

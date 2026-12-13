@@ -32,6 +32,9 @@
     guides: [],
     currentGuide: null,
     guideObserver: null,
+    guideLayout: "notebook",
+    guidePage: 0,
+    notebook: null,
     guideSize: "normal",
     guideMode: "problem",
     guideHideSolutions: false,
@@ -312,15 +315,105 @@
     state.packs = Array.from(byId.values());
   }
 
+  function remapChoiceIdx(qId, idx) {
+    if (idx === null || idx === undefined) return idx;
+    const n = Number(idx);
+    const remaps = window.REE_CHOICE_REMAPS_V1;
+    const perm = remaps && remaps[qId];
+    if (Array.isArray(perm) && n >= 0 && n < perm.length) return perm[n];
+    return n;
+  }
+
+  function migrateSessionChoiceRemaps(sess) {
+    if (!sess || typeof sess !== "object") return false;
+    if (sess.choiceRemapV1) return false;
+    if (!Array.isArray(sess.items) || sess.items.length === 0) {
+      sess.choiceRemapV1 = 1;
+      return false;
+    }
+    const alreadyV2 = sess.items.some((it) => it && Number(it.v) >= 2);
+    let changed = false;
+    if (!alreadyV2) {
+      for (const it of sess.items) {
+        if (!it || !it.id) continue;
+        if (it.choice !== null && it.choice !== undefined) {
+          const next = remapChoiceIdx(it.id, it.choice);
+          if (next !== it.choice) {
+            it.choice = next;
+            changed = true;
+          }
+        }
+        it.v = 2;
+      }
+    }
+    sess.choiceRemapV1 = 1;
+    return changed;
+  }
+
+  function migrateProgressChoiceRemaps(prog, opts) {
+    if (!prog || typeof prog !== "object") return false;
+    const fromCloud = Boolean(opts && opts.fromCloud);
+    let changed = false;
+    const remaps = window.REE_CHOICE_REMAPS_V1;
+
+    if (Array.isArray(prog.sessions)) {
+      for (const sess of prog.sessions) {
+        if (migrateSessionChoiceRemaps(sess)) changed = true;
+      }
+    }
+
+    if (prog.questions && typeof prog.questions === "object" && remaps) {
+      if (!fromCloud && !prog.choiceRemapV1) {
+        for (const [qId, rec] of Object.entries(prog.questions)) {
+          if (!rec || rec.lastChoice === null || rec.lastChoice === undefined) continue;
+          const next = remapChoiceIdx(qId, rec.lastChoice);
+          if (next !== rec.lastChoice) {
+            rec.lastChoice = next;
+            changed = true;
+          }
+        }
+      } else if (fromCloud) {
+        // Cloud D1 omits top-level choiceRemapV1; only fix unmistakable pre-overhaul records without double-remapping.
+        const qAns = new Map();
+        for (const pack of state.packs) {
+          for (const q of pack.questions) {
+            if (!qAns.has(q.id)) qAns.set(q.id, q.answerIndex);
+          }
+        }
+        for (const [qId, rec] of Object.entries(prog.questions)) {
+          if (!rec || rec.lastChoice === null || rec.lastChoice === undefined) continue;
+          const ans = qAns.get(qId);
+          if (ans !== undefined && rec.lastCorrect === true && Number(rec.lastChoice) !== ans) {
+            const next = remapChoiceIdx(qId, rec.lastChoice);
+            if (next === ans) {
+              rec.lastChoice = next;
+              changed = true;
+            }
+          }
+        }
+      }
+    }
+
+    if (!prog.choiceRemapV1) {
+      prog.choiceRemapV1 = 1;
+      changed = true;
+    }
+    return changed;
+  }
+
   function loadProgress() {
     const saved = safeGet(STORAGE_PROGRESS, null);
     if (saved && saved.questions && typeof saved.questions === "object") {
       state.progress = {
         questions: saved.questions,
-        sessions: Array.isArray(saved.sessions) ? saved.sessions : []
+        sessions: Array.isArray(saved.sessions) ? saved.sessions : [],
+        ...(saved.choiceRemapV1 ? { choiceRemapV1: saved.choiceRemapV1 } : {})
       };
+      if (migrateProgressChoiceRemaps(state.progress)) {
+        safeSet(STORAGE_PROGRESS, state.progress);
+      }
     } else {
-      state.progress = { questions: {}, sessions: [] };
+      state.progress = { questions: {}, sessions: [], choiceRemapV1: 1 };
     }
   }
 
@@ -394,6 +487,8 @@
     "DC Machines, Transformers & AC Machinery": "ee-06-07",
     "Apparatus, Protection & ETDS": "ee-08-09",
     "Illumination, PEC & Power Laws": "ee-10",
+    "Instrumentation, Feedback Control & Research Methods": "ee-ic-ctrl-res",
+    "Electronics, Industrial Electronics & Communications": "ee-elec-comms",
     "Thermodynamics & Fluid Mechanics": "esas-03-08",
     "Engineering Mechanics & Strength of Materials": "esas-04-05",
     "EE Laws, Safety, Management & Material Science": "esas-09-10",
@@ -402,6 +497,8 @@
     "Differential Equations, Advanced & Discrete Math": "math-08-10"
   };
   const EXTRA_TOPIC_ORDER = [
+    "Cold Mixed Drills (No Hints)",
+    "G-Forms Past Boards & Terms",
     "Past Board Exams (2024–2026)",
     "Telegram Terms & Anki Bank",
     "Telegram Preboards & High-Yield Terms"
@@ -418,6 +515,8 @@
   function loadAllGuides() {
     state.guides = Array.isArray(window.REE_STUDY_GUIDES) ? window.REE_STUDY_GUIDES : [];
     try {
+      const layout = localStorage.getItem("ree_guide_layout");
+      if (layout === "continuous" || layout === "single") state.guideLayout = layout;
       const savedSize = localStorage.getItem("ree_guide_size");
       if (savedSize === "normal" || savedSize === "large") state.guideSize = savedSize;
       const savedMode = localStorage.getItem("ree_guide_mode");
@@ -672,7 +771,7 @@
         location.replace("#/");
         return;
       }
-      disconnectGuideObserver();
+      disconnectGuideReader();
       syncTopNav("study");
       showView("practice");
       return;
@@ -700,7 +799,7 @@
       return;
     }
 
-    disconnectGuideObserver();
+    disconnectGuideReader();
     state.currentGuide = null;
     state.returnHash = h;
     syncTopNav("study");
@@ -1558,6 +1657,9 @@
   }
 
   function openSavedSessionResult(sess) {
+    if (migrateSessionChoiceRemaps(sess)) {
+      safeSet(STORAGE_PROGRESS, state.progress);
+    }
     const qById = new Map();
     for (const pack of state.packs) {
       for (const q of pack.questions) {
@@ -1769,7 +1871,9 @@
   }
 
   // -------------------- Study Guides (Rendered Paper) --------------------
-  function disconnectGuideObserver() {
+  function disconnectGuideReader() {
+    state.notebook?.destroy();
+    state.notebook = null;
     if (state.guideObserver) {
       state.guideObserver.disconnect();
       state.guideObserver = null;
@@ -1798,14 +1902,18 @@
       });
     }
     if (hideBtn) {
-      const showHide = supportsProblem && state.guideMode === "problem";
+      const problems = supportsProblem && state.guideMode === "problem";
+      const showHide = problems || guide.sections.some(section =>
+        section.blocks.some(block => block.example || block.formulas?.some(f => f.example))
+      );
       hideBtn.hidden = !showHide;
       hideBtn.setAttribute("aria-pressed", String(state.guideHideSolutions));
-      hideBtn.textContent = state.guideHideSolutions ? "Show solutions" : "Hide solutions";
+      hideBtn.textContent = `${state.guideHideSolutions ? "Show" : "Hide"} ${problems ? "solutions" : "examples"}`;
     }
   }
 
   function applyGuideMode(mode) {
+    if (mode === state.guideMode) return;
     state.guideMode = mode === "reference" ? "reference" : "problem";
     try { localStorage.setItem("ree_guide_mode", state.guideMode); } catch (_) {}
     if (state.currentGuide) {
@@ -1821,80 +1929,104 @@
   }
 
   function renderGuidesIndex() {
-    disconnectGuideObserver();
+    disconnectGuideReader();
     state.currentGuide = null;
     document.getElementById("guides-index").hidden = false;
     document.getElementById("guides-reader").hidden = true;
 
-    const bySubject = new Map();
-    for (const g of state.guides) {
-      if (!bySubject.has(g.subject)) bySubject.set(g.subject, []);
-      bySubject.get(g.subject).push(g);
-    }
-
-    const subjNames = Array.from(bySubject.keys()).sort((a, b) => {
-      const ia = GUIDE_SUBJECT_ORDER.indexOf(a);
-      const ib = GUIDE_SUBJECT_ORDER.indexOf(b);
-      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-    });
-
-    document.getElementById("guides-meta").textContent =
-      `${plural(state.guides.length, "rendered paper")} across ${plural(subjNames.length, "subject")} — every topic preserved, written in plain English.`;
-
+    const filters = document.getElementById("guide-filters");
+    const query = document.getElementById("guide-query");
     const body = document.getElementById("guides-list-body");
-    body.replaceChildren();
+    const subjects = [...new Set(state.guides.map(g => g.subject))].sort(
+      (a, b) => GUIDE_SUBJECT_ORDER.indexOf(a) - GUIDE_SUBJECT_ORDER.indexOf(b)
+    );
+    const entries = state.guides.map(g => ({
+      guide: g,
+      keywords: [g.title, g.subject, g.code, g.subtitle, ...g.sections.flatMap(section => [
+        section.heading, ...section.blocks.flatMap(block => [
+          block.title, block.caption, ...(block.formulas || []).map(f => f.label),
+          ...(block.items || []).map(item => item.term)
+        ])
+      ])].join(" ").toLowerCase()
+    }));
 
-    for (const subj of subjNames) {
-      const guides = bySubject.get(subj);
-      const full = SUBJECT_FULL[subj];
-      body.appendChild(listLabel(subj, full && full !== subj ? full : null));
-      const list = rowList();
-      for (const g of guides) {
-        const a = document.createElement("a");
-        a.className = "row";
-        a.href = `#/guides/${encodeURIComponent(g.id)}`;
-        const codeLabel = g.problemFirst ? `${g.code || "Guide"} · Problem-First` : g.code;
-        a.appendChild(rowMain(g.title, codeLabel, g.subtitle));
-        const meta = document.createElement("span");
-        meta.className = "row-pct";
-        meta.textContent = `~${g.readMinutes || 8} min`;
-        const chev = document.createElement("span");
-        chev.className = "row-chevron";
-        chev.setAttribute("aria-hidden", "true");
-        chev.textContent = "›";
-        a.append(meta, chev);
-        list.appendChild(a);
+    function updateLibrary() {
+      const subject = filters.querySelector('[aria-pressed="true"]').value;
+      const terms = query.value.trim().toLowerCase().split(/\s+/);
+      const matches = entries.filter(({ guide, keywords }) =>
+        (!subject || guide.subject === subject) && terms.every(term => keywords.includes(term))
+      );
+      document.getElementById("guides-meta").textContent = matches.length === entries.length
+        ? `${plural(entries.length, "guide")} across ${plural(subjects.length, "subject")}`
+        : `${matches.length} of ${entries.length} guides`;
+      body.replaceChildren();
+      if (!matches.length) {
+        body.textContent = "No guides found. Try another topic or choose All subjects.";
+        return;
       }
-      body.appendChild(list);
+      for (const name of subjects) {
+        const group = matches.filter(entry => entry.guide.subject === name);
+        if (!group.length) continue;
+        const section = document.createElement("section");
+        section.dataset.subject = name;
+        const heading = document.createElement("h2");
+        heading.textContent = name;
+        const grid = document.createElement("div");
+        grid.className = "guide-grid";
+        for (const { guide } of group) grid.append(buildGuideTile(guide));
+        section.append(heading, grid);
+        body.append(section);
+      }
     }
+
+    if (!filters.childElementCount) {
+      for (const subject of ["", ...subjects]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.value = subject;
+        button.textContent = subject || "All subjects";
+        button.setAttribute("aria-pressed", String(!subject));
+        button.onclick = () => {
+          for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
+          updateLibrary();
+        };
+        filters.append(button);
+      }
+      query.oninput = updateLibrary;
+    }
+    updateLibrary();
+  }
+
+  function buildGuideTile(guide) {
+    const tile = document.getElementById("guide-tile").content.firstElementChild.cloneNode(true);
+    tile.href = `#/guides/${encodeURIComponent(guide.id)}`;
+    tile.querySelector(".tile-code").textContent = guide.code || guide.subject;
+    tile.querySelector("h3").textContent = guide.title;
+    tile.querySelector(".tile-description").textContent = guide.subtitle;
+    tile.querySelector(".tile-info").textContent = guideStats(guide);
+    return tile;
+  }
+
+  function guideStats(guide) {
+    return [plural(guide.sections.length, "section"), guide.readMinutes && `${guide.readMinutes} min read`]
+      .filter(Boolean).join(" · ");
   }
 
   function renderGuidePaper(guideId) {
-    disconnectGuideObserver();
+    disconnectGuideReader();
     const guide = state.guides.find((g) => g.id === guideId);
     if (!guide) {
       location.replace("#/guides");
       return;
     }
+    if (guide !== state.currentGuide) {
+      state.guidePage = 0;
+      document.getElementById("btn-guide-options").setAttribute("aria-expanded", "false");
+    }
     state.currentGuide = guide;
 
     document.getElementById("guides-index").hidden = true;
     document.getElementById("guides-reader").hidden = false;
-
-    // Breadcrumbs: Study Guides / <Title>
-    const ol = document.querySelector("#guide-crumbs ol");
-    ol.replaceChildren();
-    const addCrumb = (label, href, current) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = href;
-      a.textContent = label;
-      if (current) a.setAttribute("aria-current", "page");
-      li.appendChild(a);
-      ol.appendChild(li);
-    };
-    addCrumb("Study Guides", "#/guides", false);
-    addCrumb(guide.code ? `${guide.code}: ${guide.title}` : guide.title, `#/guides/${encodeURIComponent(guide.id)}`, true);
 
     // Practice cross-link
     const pracBtn = document.getElementById("btn-guide-practice");
@@ -1907,9 +2039,28 @@
 
     // Build rendered paper content
     const paper = document.getElementById("guide-paper");
+    document.getElementById("guide-layout").value = state.guideLayout;
     paper.replaceChildren();
     syncGuideModeToolbar(guide);
     buildGuidePaperContent(paper, guide, { forPrint: false });
+    const notes = Array.from(paper.querySelectorAll(".gp-notes"));
+    const notesBtn = document.getElementById("btn-guide-notes");
+    notesBtn.hidden = !notes.length;
+    const syncNotesButton = () => {
+      const label = notes.every(note => note.open) ? "Collapse all notes" : "Expand all notes";
+      if (notesBtn.textContent !== label) notesBtn.textContent = label;
+    };
+    notesBtn.onclick = () => {
+      const expand = notes.some(note => !note.open);
+      for (const note of notes) note.open = expand;
+      syncNotesButton();
+    };
+    for (const note of notes) {
+      note.addEventListener("toggle", () => {
+        if (note.isConnected) syncNotesButton();
+      });
+    }
+    syncNotesButton();
     applyGuideSize(state.guideSize);
 
     // Build desktop sticky TOC + narrow-screen collapsible TOC
@@ -1931,30 +2082,30 @@
       const jumpTo = () => {
         const el = document.getElementById(targetId);
         if (!el) return;
+        mobDetails.open = false;
+        if (state.notebook) {
+          state.notebook.goToSection(el);
+          el.focus({ preventScroll: true });
+          return;
+        }
         el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
         el.focus({ preventScroll: true });
-        mobDetails.open = false;
       };
 
-      const li1 = document.createElement("li");
-      const b1 = document.createElement("button");
-      b1.type = "button";
-      b1.className = "guide-toc-btn";
-      b1.dataset.target = targetId;
-      renderInline(b1, sec.heading);
-      b1.addEventListener("click", jumpTo);
-      li1.appendChild(b1);
-      tocList.appendChild(li1);
-      tocButtons.push(b1);
-
-      const li2 = document.createElement("li");
-      const b2 = document.createElement("button");
-      b2.type = "button";
-      b2.className = "guide-toc-btn";
-      renderInline(b2, sec.heading);
-      b2.addEventListener("click", jumpTo);
-      li2.appendChild(b2);
-      mobList.appendChild(li2);
+      for (const list of [tocList, mobList]) {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "guide-toc-btn";
+        button.dataset.target = targetId;
+        const label = document.createElement("span");
+        renderInline(label, sec.heading);
+        button.append(label);
+        button.addEventListener("click", jumpTo);
+        li.append(button);
+        list.append(li);
+        tocButtons.push(button);
+      }
     }
 
     const setActiveToc = (targetId) => {
@@ -1967,7 +2118,18 @@
     };
     if (secEls.length > 0) setActiveToc(secEls[0].id);
 
-    if ("IntersectionObserver" in window && secEls.length > 0) {
+    if (state.guideLayout !== "continuous") {
+      state.notebook = window.createGuideNotebook(paper, {
+        start: state.guidePage,
+        allowSpread: state.guideLayout === "notebook",
+        code: guide.code || guide.subject,
+        reducedMotion,
+        onChange(index, section) {
+          state.guidePage = index;
+          setActiveToc(section.id);
+        }
+      });
+    } else if ("IntersectionObserver" in window && secEls.length > 0) {
       state.guideObserver = new IntersectionObserver(
         (entries) => {
           const visible = entries.filter((e) => e.isIntersecting);
@@ -1985,10 +2147,13 @@
   function buildGuidePaperContent(container, guide, { forPrint }) {
     const useProblemFirst = Boolean(guide.problemFirst) && state.guideMode === "problem";
     const blockCtx = {
+      forPrint,
       problemFirst: useProblemFirst,
-      hideSolutions: !forPrint && useProblemFirst && state.guideHideSolutions,
+      hideSolutions: !forPrint && state.guideHideSolutions,
       counter: { n: 0 }
     };
+
+    const buildGuideBlock = createGuideBlocks(blockCtx);
 
     // Masthead
     const head = document.createElement("header");
@@ -1997,9 +2162,11 @@
     const kicker = document.createElement("div");
     kicker.className = "gp-kicker";
     const leftK = document.createElement("span");
-    leftK.textContent = [guide.subject, guide.code].filter(Boolean).join(" · ");
+    leftK.textContent = guide.code?.startsWith(guide.subject + " ")
+      ? guide.code
+      : [guide.subject, guide.code].filter(Boolean).join(" · ");
     const rightK = document.createElement("span");
-    rightK.textContent = useProblemFirst
+    rightK.textContent = !forPrint ? guideStats(guide) : useProblemFirst
       ? "Problem-First Study Guide · Solved Examples + Formulas"
       : (guide.examTag || "REE Board Exam Study Guide");
     kicker.append(leftK, rightK);
@@ -2012,12 +2179,22 @@
     intro.className = "gp-intro";
     renderInline(
       intro,
-      useProblemFirst
+      !forPrint ? (guide.subtitle || guide.intro || "") : useProblemFirst
         ? "Every topic starts with a **real board-style Sample Problem** first—followed immediately by its **Answer, Step-by-Step Solution, Formula, Concept Explanation, and Exam Trap**. Switch to **Formula Sheet** anytime in the toolbar for a compact reference view."
         : (guide.intro || guide.subtitle || "")
     );
 
     head.append(kicker, h1, intro);
+    if (!forPrint && guide.intro && guide.subtitle && guide.intro !== guide.subtitle) {
+      const overview = document.createElement("details");
+      overview.className = "gp-overview";
+      const summary = document.createElement("summary");
+      summary.textContent = "About this guide";
+      const description = document.createElement("p");
+      renderInline(description, guide.intro);
+      overview.append(summary, description);
+      head.append(overview);
+    }
     container.appendChild(head);
 
     // Sections
@@ -2051,7 +2228,7 @@
         const blocksWrap = document.createElement("div");
         blocksWrap.className = "gp-sec-blocks";
         for (const blk of blocks) {
-          blocksWrap.appendChild(buildGuideBlock(blk, blockCtx));
+          blocksWrap.appendChild(buildGuideBlock(blk));
         }
         secEl.appendChild(blocksWrap);
       }
@@ -2092,7 +2269,7 @@
     container.appendChild(foot);
   }
 
-  function buildGuideBlock(blk, ctx) {
+  function createGuideBlocks(ctx) {
     const pf = Boolean(ctx && ctx.problemFirst);
     const hideSol = Boolean(ctx && ctx.hideSolutions);
 
@@ -2116,9 +2293,11 @@
     const buildNoteBox = (kindClass, prefix, text) => {
       const note = document.createElement("div");
       note.className = `gp-note ${kindClass}`;
-      const lbl = document.createElement("strong");
-      lbl.textContent = prefix;
-      note.appendChild(lbl);
+      if (prefix) {
+        const lbl = document.createElement("strong");
+        lbl.textContent = prefix;
+        note.appendChild(lbl);
+      }
       renderInline(note, text);
       return note;
     };
@@ -2132,6 +2311,15 @@
       return pre;
     };
 
+    function disclosure(className, label, ...content) {
+      const details = document.createElement("details");
+      details.className = className;
+      const summary = document.createElement("summary");
+      summary.textContent = label;
+      details.append(summary, ...content);
+      return details;
+    }
+
     const wrapProblemCard = ({ topic, problem, problemCode, answer, walkthrough, explainLabel, explainNodes }) => {
       ctx.counter.n += 1;
       const numStr = String(ctx.counter.n).padStart(2, "0");
@@ -2142,12 +2330,12 @@
       const pBox = document.createElement("div");
       pBox.className = "gp-prob-box";
 
-      const meta = document.createElement("div");
+      const meta = document.createElement("h3");
       meta.className = "gp-prob-meta";
-      const numPill = document.createElement("span");
-      numPill.className = "gp-prob-num";
-      numPill.textContent = `Problem ${numStr}`;
-      meta.appendChild(numPill);
+      const number = document.createElement("span");
+      number.className = "gp-prob-num";
+      number.textContent = `Problem ${numStr}`;
+      meta.appendChild(number);
 
       if (topic) {
         const tSpan = document.createElement("span");
@@ -2167,58 +2355,40 @@
       }
       card.appendChild(pBox);
 
-      const explainWrap = document.createElement("div");
-      explainWrap.className = "gp-prob-explain";
+      const solution = document.createElement("div");
+      solution.className = "gp-prob-explain";
+      const answerBlock = document.createElement("div");
+      answerBlock.className = "gp-sol-band";
+      if (answer) {
+        const line = document.createElement("p");
+        line.className = "gp-sol-answer";
+        const label = document.createElement("strong");
+        label.textContent = "Answer: ";
+        line.append(label);
+        renderInline(line, answer);
+        answerBlock.append(line);
+      }
 
-      if (answer || walkthrough) {
-        const solBand = document.createElement("div");
-        solBand.className = "gp-sol-band";
-        if (answer) {
-          const ansP = document.createElement("p");
-          ansP.className = "gp-sol-answer";
-          const lbl = document.createElement("strong");
-          lbl.textContent = "Answer: ";
-          ansP.appendChild(lbl);
-          renderInline(ansP, answer);
-          solBand.appendChild(ansP);
+      const notes = document.createElement("div");
+      notes.className = "gp-explain-body";
+      if (walkthrough) {
+        const walk = document.createElement("div");
+        walk.className = "gp-sol-walk";
+        for (const line of String(walkthrough).split(/\n+/)) {
+          if (line.trim()) walk.append(inline("p", "", line.trim()));
         }
-        if (walkthrough) {
-          const walkDiv = document.createElement("div");
-          walkDiv.className = "gp-sol-walk";
-          const walkLines = String(walkthrough).split(/\n+/).map((ln) => ln.trim()).filter(Boolean);
-          for (const ln of walkLines) {
-            const p = document.createElement("p");
-            renderInline(p, ln);
-            walkDiv.appendChild(p);
-          }
-          solBand.appendChild(walkDiv);
-        }
-        explainWrap.appendChild(solBand);
+        // Keep the walkthrough beside the answer on printed pages.
+        (ctx.forPrint ? answerBlock : notes).append(walk);
       }
-
-      if (explainNodes && explainNodes.length) {
-        const expBody = document.createElement("div");
-        expBody.className = "gp-explain-body";
-        const expHead = document.createElement("div");
-        expHead.className = "gp-explain-head";
-        expHead.textContent = explainLabel || "Concept & Formula Explanation";
-        expBody.appendChild(expHead);
-        for (const n of explainNodes) expBody.appendChild(n);
-        explainWrap.appendChild(expBody);
+      if (answerBlock.childElementCount) solution.append(answerBlock);
+      if (explainNodes?.length) {
+        if (ctx.forPrint) notes.append(inline("div", "gp-explain-head", explainLabel));
+        notes.append(...explainNodes);
       }
-
-      if (hideSol) {
-        const det = document.createElement("details");
-        det.className = "gp-sol-details";
-        const sum = document.createElement("summary");
-        sum.className = "gp-sol-summary";
-        sum.textContent = "Show answer, solution & concept explanation";
-        det.append(sum, explainWrap);
-        card.appendChild(det);
-      } else {
-        card.appendChild(explainWrap);
+      if (notes.childElementCount) {
+        solution.append(ctx.forPrint || hideSol ? notes : disclosure("gp-notes", explainLabel, notes));
       }
-
+      card.append(hideSol ? disclosure("gp-sol-details", "Answer and explanation", solution) : solution);
       return card;
     };
 
@@ -2230,7 +2400,7 @@
       );
     };
 
-    if (blk.type === "alert") {
+    function alertBlock(blk) {
       const box = document.createElement("aside");
       box.className = "gp-alert";
       if (blk.title) {
@@ -2257,10 +2427,10 @@
       return box;
     }
 
-    if (blk.type === "table") {
+    function tableBlock(blk) {
       const wrap = document.createElement("div");
       wrap.className = "gp-table-block";
-      if (blk.caption) {
+      if (blk.caption && !(pf && blk.problem)) {
         const cap = document.createElement("h3");
         cap.className = "gp-h3";
         renderInline(cap, blk.caption);
@@ -2316,28 +2486,21 @@
         wrap.appendChild(nt);
       }
       if (pf && blk.problem) {
-        const explainNodes = [scroll];
-        if (Array.isArray(blk.vars) && blk.vars.length) explainNodes.push(buildVarKey(blk.vars));
-        if (blk.note) {
-          const nt = document.createElement("p");
-          nt.className = "gp-table-note";
-          renderInline(nt, blk.note);
-          explainNodes.push(nt);
-        }
+        const explainNodes = Array.from(wrap.children);
         return wrapProblemCard({
           topic: blk.caption || "Reference Comparison",
           problem: blk.problem,
           problemCode: blk.problemCode,
           answer: blk.answer,
           walkthrough: blk.walkthrough,
-          explainLabel: "Concept & Reference Table",
+          explainLabel: "Explanation and reference table",
           explainNodes
         });
       }
       return wrap;
     }
 
-    if (blk.type === "deepcuts") {
+    function deepcutsBlock(blk) {
       const wrap = document.createElement("div");
       wrap.className = "gp-deepcuts";
       if (blk.title) {
@@ -2382,7 +2545,7 @@
               topic: item.tag ? `${item.tag} · ${item.term}` : item.term,
               problem: item.problem,
               answer: item.answer,
-              explainLabel: "Concept, Real-World Use & Exam Twist",
+              explainLabel: "Explanation and exam tips",
               explainNodes: [rows]
             })
           );
@@ -2411,268 +2574,96 @@
       return wrap;
     }
 
-    // Problem-First rendering for "concept" blocks
-    if (pf && Array.isArray(blk.formulas) && blk.formulas.some((f) => f.problem)) {
-      const wrap = document.createElement("div");
-      wrap.className = "gp-concept";
-      if (blk.title || blk.body) {
-        const cHead = document.createElement("div");
-        cHead.className = "gp-concept-head";
-        if (blk.title) {
-          const h3 = document.createElement("h3");
-          h3.className = "gp-h3";
-          renderInline(h3, blk.title);
-          cHead.appendChild(h3);
-        }
-        if (blk.body) {
-          const p = document.createElement("p");
-          p.className = "gp-body";
-          renderInline(p, blk.body);
-          cHead.appendChild(p);
-        }
-        wrap.appendChild(cHead);
-      }
-      const stack = document.createElement("div");
-      stack.className = "gp-fcards";
-      for (const fItem of blk.formulas) {
-        const fcard = document.createElement("div");
-        fcard.className = "gp-fcard";
-        if (fItem.label) {
-          const fl = document.createElement("div");
-          fl.className = "gp-formula-label";
-          renderInline(fl, fItem.label);
-          fcard.appendChild(fl);
-        }
-        if (fItem.eq) {
-          const strip = document.createElement("div");
-          strip.className = "gp-formula";
-          renderMathNode(strip, fItem.eq, true);
-          fcard.appendChild(strip);
-        }
-        if (Array.isArray(fItem.vars) && fItem.vars.length) {
-          fcard.appendChild(buildVarKey(fItem.vars));
-        }
-        if (Array.isArray(fItem.steps) && fItem.steps.length) {
-          fcard.appendChild(buildSubList("How to solve", fItem.steps, true));
-        }
-        if (Array.isArray(fItem.variations) && fItem.variations.length) {
-          fcard.appendChild(buildSubList("Common variations", fItem.variations, false));
-        }
-        if (fItem.trap) {
-          fcard.appendChild(buildNoteBox("gp-trap", "Watch out: ", fItem.trap));
-        }
-
-        if (fItem.problem) {
-          stack.appendChild(
-            wrapProblemCard({
-              topic: fItem.label || blk.title,
-              problem: fItem.problem,
-              problemCode: fItem.problemCode,
-              answer: fItem.answer,
-              walkthrough: fItem.walkthrough,
-              explainLabel: "Formula & Step-by-Step Method",
-              explainNodes: [fcard]
-            })
-          );
-        } else {
-          if (fItem.example) {
-            fcard.appendChild(buildNoteBox("gp-example", "Worked example: ", fItem.example));
-          }
-          stack.appendChild(fcard);
-        }
-      }
-      wrap.appendChild(stack);
-      if (Array.isArray(blk.bullets) && blk.bullets.length) {
-        const ul = document.createElement("ul");
-        ul.className = "gp-list";
-        for (const item of blk.bullets) {
-          const li = document.createElement("li");
-          renderInline(li, item);
-          ul.appendChild(li);
-        }
-        wrap.appendChild(ul);
-      }
-      return wrap;
+    function inline(tag, className, value) {
+      const node = document.createElement(tag);
+      node.className = className;
+      renderInline(node, value);
+      return node;
     }
 
-    if (pf && blk.problem) {
-      const explainNodes = [];
-      if (blk.body) {
-        const p = document.createElement("p");
-        p.className = "gp-body";
-        renderInline(p, blk.body);
-        explainNodes.push(p);
+    function appendMethod(parent, item, includeExample) {
+      // Keep equations and examples visible when skimming. A problem already
+      // has its own disclosure, and print always gets the full method inline.
+      const foldMethod = !ctx.forPrint && includeExample && (item.eq || item.formula || item.formula2);
+      const method = foldMethod ? document.createElement("div") : parent;
+      if (item.steps?.length) method.append(buildSubList("How to solve", item.steps, true));
+      if (item.variations?.length) method.append(buildSubList("Common variations", item.variations, false));
+      if (item.bullets?.length) {
+        const list = document.createElement("ul");
+        list.className = "gp-list";
+        for (const bullet of item.bullets) list.append(inline("li", "", bullet));
+        method.append(list);
       }
-      if (blk.formula || blk.formula2) {
-        const fcard = document.createElement("div");
-        fcard.className = "gp-fcard";
-        for (const fKey of ["formula", "formula2"]) {
-          if (blk[fKey]) {
-            const strip = document.createElement("div");
-            strip.className = "gp-formula";
-            renderMathNode(strip, blk[fKey], true);
-            fcard.appendChild(strip);
-          }
-        }
-        if (Array.isArray(blk.vars) && blk.vars.length) {
-          fcard.appendChild(buildVarKey(blk.vars));
-        }
-        explainNodes.push(fcard);
+      if (includeExample && item.example) {
+        const example = buildNoteBox("gp-example", hideSol ? "" : "Worked example: ", item.example);
+        parent.append(hideSol ? disclosure("gp-example-toggle", "Worked example", example) : example);
       }
-      if (blk.code && !blk.problemCode) {
-        explainNodes.push(buildCodePre(blk.code));
+      if (item.trap) method.append(buildNoteBox("gp-trap", "Watch out: ", item.trap));
+      if (foldMethod && method.childElementCount) {
+        method.className = "gp-explain-body";
+        parent.append(disclosure("gp-notes", "Steps and exam notes", method));
       }
-      if (Array.isArray(blk.steps) && blk.steps.length) {
-        explainNodes.push(buildSubList("How to solve", blk.steps, true));
+    }
+
+    function formulaCard(item, equations) {
+      const card = document.createElement("div");
+      card.className = "gp-fcard";
+      if (item.label) card.append(inline("div", "gp-formula-label", item.label));
+      for (const equation of equations.filter(Boolean)) {
+        const strip = document.createElement("div");
+        strip.className = "gp-formula";
+        renderMathNode(strip, equation, true);
+        card.append(strip);
       }
-      if (Array.isArray(blk.variations) && blk.variations.length) {
-        explainNodes.push(buildSubList("Common variations", blk.variations, false));
-      }
-      if (Array.isArray(blk.bullets) && blk.bullets.length) {
-        const ul = document.createElement("ul");
-        ul.className = "gp-list";
-        for (const item of blk.bullets) {
-          const li = document.createElement("li");
-          renderInline(li, item);
-          ul.appendChild(li);
-        }
-        explainNodes.push(ul);
-      }
-      if (blk.trap) {
-        explainNodes.push(buildNoteBox("gp-trap", "Watch out: ", blk.trap));
-      }
+      if (item.vars?.length) card.append(buildVarKey(item.vars));
+      return card;
+    }
+
+    function formulaBlock(item, title) {
+      const card = formulaCard(item, [item.eq]);
+      const problem = pf && item.problem;
+      appendMethod(card, item, !problem);
+      if (!problem) return card;
       return wrapProblemCard({
-        topic: blk.title,
-        problem: blk.problem,
-        problemCode: blk.problemCode,
-        answer: blk.answer,
-        walkthrough: blk.walkthrough,
-        explainLabel: "Concept, Method & Exam Traps",
-        explainNodes
+        ...item, topic: item.label || title,
+        explainLabel: "Steps and formula", explainNodes: [card]
       });
     }
 
-    // Default: "concept" block
-    const card = document.createElement("div");
-    card.className = "gp-concept";
-
-    if (blk.title || blk.body) {
-      const cHead = document.createElement("div");
-      cHead.className = "gp-concept-head";
-      if (blk.title) {
-        const h3 = document.createElement("h3");
-        h3.className = "gp-h3";
-        renderInline(h3, blk.title);
-        cHead.appendChild(h3);
+    function conceptBlock(blk) {
+      const card = document.createElement("div");
+      card.className = "gp-concept";
+      const problem = pf && blk.problem && !blk.formulas?.some(item => item.problem);
+      if (problem) {
+        if (blk.body) card.append(inline("p", "gp-body", blk.body));
+      } else if (blk.title || blk.body) {
+        const head = document.createElement("div");
+        head.className = "gp-concept-head";
+        if (blk.title) head.append(inline("h3", "gp-h3", blk.title));
+        if (blk.body) head.append(inline("p", "gp-body", blk.body));
+        card.append(head);
       }
-      if (blk.body) {
-        const p = document.createElement("p");
-        p.className = "gp-body";
-        renderInline(p, blk.body);
-        cHead.appendChild(p);
+      if (blk.formula || blk.formula2) card.append(formulaCard(blk, [blk.formula, blk.formula2]));
+      if (blk.formulas?.length) {
+        const stack = document.createElement("div");
+        stack.className = "gp-fcards";
+        for (const item of blk.formulas) stack.append(formulaBlock(item, blk.title));
+        card.append(stack);
       }
-      card.appendChild(cHead);
+      if (!blk.formula && !blk.formula2 && blk.vars?.length) card.append(buildVarKey(blk.vars));
+      if (blk.code && !(problem && blk.problemCode)) card.append(buildCodePre(blk.code));
+      appendMethod(card, blk, !problem);
+      if (!problem) return card;
+      return wrapProblemCard({
+        ...blk, topic: blk.title, explainLabel: "Explanation and notes",
+        explainNodes: Array.from(card.children)
+      });
     }
 
-    // Backwards-compatible single/paired formula card
-    if (blk.formula || blk.formula2) {
-      const fcard = document.createElement("div");
-      fcard.className = "gp-fcard";
-      for (const fKey of ["formula", "formula2"]) {
-        if (blk[fKey]) {
-          const strip = document.createElement("div");
-          strip.className = "gp-formula";
-          renderMathNode(strip, blk[fKey], true);
-          fcard.appendChild(strip);
-        }
-      }
-      if (Array.isArray(blk.vars) && blk.vars.length) {
-        fcard.appendChild(buildVarKey(blk.vars));
-      }
-      card.appendChild(fcard);
-    }
-
-    // Self-contained per-formula cards (.gp-fcard)
-    if (Array.isArray(blk.formulas) && blk.formulas.length) {
-      const stack = document.createElement("div");
-      stack.className = "gp-fcards";
-      for (const fItem of blk.formulas) {
-        const fcard = document.createElement("div");
-        fcard.className = "gp-fcard";
-
-        if (fItem.label) {
-          const fl = document.createElement("div");
-          fl.className = "gp-formula-label";
-          renderInline(fl, fItem.label);
-          fcard.appendChild(fl);
-        }
-        if (fItem.eq) {
-          const strip = document.createElement("div");
-          strip.className = "gp-formula";
-          renderMathNode(strip, fItem.eq, true);
-          fcard.appendChild(strip);
-        }
-        if (Array.isArray(fItem.vars) && fItem.vars.length) {
-          fcard.appendChild(buildVarKey(fItem.vars));
-        }
-        if (Array.isArray(fItem.steps) && fItem.steps.length) {
-          fcard.appendChild(buildSubList("How to solve", fItem.steps, true));
-        }
-        if (Array.isArray(fItem.variations) && fItem.variations.length) {
-          fcard.appendChild(buildSubList("Common variations", fItem.variations, false));
-        }
-        if (fItem.example) {
-          fcard.appendChild(buildNoteBox("gp-example", "Worked example: ", fItem.example));
-        }
-        if (fItem.trap) {
-          fcard.appendChild(buildNoteBox("gp-trap", "Watch out: ", fItem.trap));
-        }
-
-        stack.appendChild(fcard);
-      }
-      card.appendChild(stack);
-      if (!(blk.formula || blk.formula2) && Array.isArray(blk.vars) && blk.vars.length) {
-        card.appendChild(buildVarKey(blk.vars));
-      }
-    }
-
-    if (blk.code) {
-      const pre = document.createElement("pre");
-      pre.className = "gp-code";
-      const code = document.createElement("code");
-      code.textContent = blk.code;
-      pre.appendChild(code);
-      card.appendChild(pre);
-    }
-
-    if (Array.isArray(blk.steps) && blk.steps.length) {
-      card.appendChild(buildSubList("How to solve", blk.steps, true));
-    }
-
-    if (Array.isArray(blk.variations) && blk.variations.length) {
-      card.appendChild(buildSubList("Common variations", blk.variations, false));
-    }
-
-    if (Array.isArray(blk.bullets) && blk.bullets.length) {
-      const ul = document.createElement("ul");
-      ul.className = "gp-list";
-      for (const item of blk.bullets) {
-        const li = document.createElement("li");
-        renderInline(li, item);
-        ul.appendChild(li);
-      }
-      card.appendChild(ul);
-    }
-
-    if (blk.example) {
-      card.appendChild(buildNoteBox("gp-example", "Worked example: ", blk.example));
-    }
-
-    if (blk.trap) {
-      card.appendChild(buildNoteBox("gp-trap", "Watch out: ", blk.trap));
-    }
-
-    return card;
+    const blocks = new Map([
+      ["alert", alertBlock], ["table", tableBlock], ["deepcuts", deepcutsBlock], ["concept", conceptBlock]
+    ]);
+    return block => (blocks.get(block.type) || conceptBlock)(block);
   }
 
   function buildVarKey(vars) {
@@ -3088,10 +3079,12 @@
       score: correctCount,
       total,
       durationSec: s.elapsedSec,
+      choiceRemapV1: 1,
       items: s.questions.map((q, i) => ({
         id: q.id,
         choice: s.answers[i],
-        correct: s.answers[i] === q.answerIndex
+        correct: s.answers[i] === q.answerIndex,
+        v: 2
       }))
     });
     state.progress.sessions = state.progress.sessions.slice(0, 100);
@@ -4262,6 +4255,15 @@
     });
 
     // Study Guide reader controls
+    document.getElementById("guide-layout").addEventListener("change", (event) => {
+      state.guideLayout = event.target.value;
+      try { localStorage.setItem("ree_guide_layout", state.guideLayout); } catch (_) {}
+      if (state.currentGuide) renderGuidePaper(state.currentGuide.id);
+    });
+    const guideOptions = document.getElementById("btn-guide-options");
+    guideOptions.addEventListener("click", () => {
+      guideOptions.setAttribute("aria-expanded", String(guideOptions.getAttribute("aria-expanded") !== "true"));
+    });
     document.querySelectorAll("[data-guide-mode]").forEach((btn) => {
       btn.addEventListener("click", () => applyGuideMode(btn.dataset.guideMode));
     });
@@ -4390,8 +4392,10 @@
           if (!parsed || typeof parsed.questions !== "object") throw new Error("Bad format");
           state.progress = {
             questions: parsed.questions,
-            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : []
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            ...(parsed.choiceRemapV1 ? { choiceRemapV1: parsed.choiceRemapV1 } : {})
           };
+          migrateProgressChoiceRemaps(state.progress);
           saveProgress({ syncImmediate: true });
           refreshStudy();
           showToast("Progress backup restored!");
@@ -4405,7 +4409,7 @@
 
     document.getElementById("btn-reset-progress").addEventListener("click", () => {
       if (!window.confirm("Reset all progress? Your uploaded question sets will stay.")) return;
-      state.progress = { questions: {}, sessions: [] };
+      state.progress = { questions: {}, sessions: [], choiceRemapV1: 1 };
       saveProgress({ skipCloud: true });
       if (state.cloud.dbBound && state.cloud.syncKey) {
         syncWithCloud("reset", { silent: true });
@@ -4627,6 +4631,7 @@
           questions: data.progress.questions || {},
           sessions: Array.isArray(data.progress.sessions) ? data.progress.sessions : []
         };
+        migrateProgressChoiceRemaps(state.progress, { fromCloud: true });
         saveProgress({ skipCloud: true });
       }
 

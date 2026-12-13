@@ -4,11 +4,11 @@ window.REE_STUDY_GUIDES.push({
   "subject": "Mathematics",
   "code": "Numerical",
   "title": "Numerical Methods",
-  "subtitle": "How computers solve equations, linear systems, curves, derivatives, integrals, and differential equations step by step when exact algebra isn't possible.",
+  "subtitle": "Root-finding, linear systems, interpolation, numerical integration, and ODE solvers—with method selection, convergence conditions, error tradeoffs, and failure cases.",
   "examTag": "Mathematics Reference",
-  "readMinutes": 21,
-  "practiceHash": "#/Mathematics",
-  "intro": "Real engineering equations rarely factor neatly by hand. **Numerical Methods** are smart step-by-step recipes that let a calculator or computer zoom in on an answer to any accuracy you want. This paper teaches all six parts of Numerical Methods from scratch—with one clean formula card, general steps, common twists, and a worked example for every single method.",
+  "readMinutes": 27,
+  "practiceHash": "#/Mathematics/Numerical%20Methods",
+  "intro": "Numerical Methods makes up 15% of REE Mathematics. Knowing which solver fits the problem, when it is guaranteed to converge, and how it fails matters just as much as cranking out iterations. Every page starts with a check problem and unfolds the exact formula, convergence rule, and trap.",
   "sections": [
     {
       "id": "num-errors",
@@ -52,7 +52,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Step-size tradeoff:** Shrinking step size $h$ lowers **truncation error**, but too-tiny $h$ makes **round-off error** spike!"
               ],
               "example": "Exact length is $10.00\\text{ cm}$ and a numerical model gives $9.95\\text{ cm}$: $E_t = 10.00 - 9.95 = 0.05\\text{ cm}$, and $\\varepsilon_t = |0.05 / 10.00| \\times 100\\% = 0.50\\%$.",
-              "trap": "Always divide by **$x_{\\text{true}}$** in the denominator—never divide by $x_{\\text{approx}}$!"
+              "trap": "Always divide by **$x_{\\text{true}}$** in the denominator—never divide by $x_{\\text{approx}}$!",
+              "problem": "An exact wire length is $10.00\\text{ cm}$ and a numerical model predicts $9.95\\text{ cm}$. Find true error $E_t$ and true percent relative error $\\varepsilon_t$.",
+              "answer": "**$E_t = 0.05\\text{ cm}$**, **$\\varepsilon_t = 0.50\\%$**",
+              "walkthrough": "Subtract $E_t = 10.00 - 9.95 = 0.05\\text{ cm}$, then divide by the **exact** value $10.00$: $\\varepsilon_t = |0.05/10.00| \\times 100\\% = 0.50\\%$."
             },
             {
               "label": "Approximate Relative Error & Scarborough Stopping Rule",
@@ -86,7 +89,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Zero-root fallback:** If $x_{\\text{new}}$ approaches `0`, check absolute change $|x_{\\text{new}} - x_{\\text{old}}|$ instead so you do not divide by `0`."
               ],
               "example": "For $n = 3$ significant figures, cutoff $\\varepsilon_s = 0.5 \\times 10^{2-3}\\% = 0.05\\%$. If $x_{\\text{old}} = 1.4167$ and $x_{\\text{new}} = 1.4142$, then $\\varepsilon_a = |1.4142 - 1.4167|/1.4142 \\times 100\\% = 0.177\\% > 0.05\\%$—so run one more step!",
-              "trap": "Always divide by **$x_{\\text{new}}$** (your latest guess), NOT $x_{\\text{old}}$!"
+              "trap": "Always divide by **$x_{\\text{new}}$** (your latest guess), NOT $x_{\\text{old}}$!",
+              "problem": "You need $n = 3$ guaranteed significant figures. Compute Scarborough's cutoff $\\varepsilon_s$, then check whether iterates $x_{\\text{old}} = 1.4167$ and $x_{\\text{new}} = 1.4142$ can stop.",
+              "answer": "**$\\varepsilon_s = 0.05\\%$**, **$\\varepsilon_a = 0.177\\%$** $\\implies$ **Keep iterating** ($0.177\\% > 0.05\\%$).",
+              "walkthrough": "Cutoff $\\varepsilon_s = 0.5 \\times 10^{2-3}\\% = 0.05\\%$. Approximate error divides by $x_{\\text{new}}$: $\\varepsilon_a = |1.4142 - 1.4167|/1.4142 \\times 100\\% = 0.177\\% > 0.05\\%$."
             }
           ],
           "bullets": [
@@ -139,7 +145,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Multiple roots:** If a curve touches zero without crossing (like $x^2 = 0$), Bisection cannot bracket it."
               ],
               "example": "Solve $f(x) = x^2 - 2 = 0$ on $[1, 2]$ ($f(1)=-1, f(2)=+2$): midpoint $x_r = 1.5$ gives $f(1.5) = +0.25 > 0$, so the new bracket is $[1, 1.5]$. To guarantee $E_{\\max} \\le 0.01$ from width $1$, you need $k \\ge \\log_2(1/0.01) = 6.64 \\implies 7$ steps ($E_{\\max} = 0.0078$).",
-              "trap": "Always verify opposite signs $f(x_l)f(x_u) < 0$ first—if both ends have the same sign, the bracket fails!"
+              "trap": "Always verify opposite signs $f(x_l)f(x_u) < 0$ first—if both ends have the same sign, the bracket fails!",
+              "problem": "Using Bisection on $[1, 3]$ (initial width $2$), what is the **minimum number of iterations** $k$ needed to guarantee bracket error $\\le 10^{-3}$?",
+              "answer": "**$11$ iterations** (since $\\log_2(2 / 10^{-3}) = \\log_2(2000) \\approx 10.97 \\implies 11$).",
+              "walkthrough": "Set $(x_u - x_l)/2^k \\le 10^{-3} \\implies 2^k \\ge 2000$. Because $2^{10} = 1024 < 2000 < 2048 = 2^{11}$, you must round **up** to $k = 11$ iterations."
             },
             {
               "label": "False Position Method (Regula Falsi)",
@@ -169,7 +178,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Speed vs. Bisection:** Usually much faster than Bisection on gently curved functions, while staying safely bracketed."
               ],
               "example": "For $f(x) = x^2 - 2$ on $[1, 2]$ ($f(1) = -1, f(2) = 2$): $x_r = 2 - \\dfrac{2(1 - 2)}{-1 - 2} = 2 - \\dfrac{-2}{-3} = 1.3333$ (closer to $\\sqrt{2} = 1.4142$ than Bisection's $1.5$!).",
-              "trap": "When a curve bends sharply on one side, one endpoint can get pinned and False Position can crawl even slower than Bisection!"
+              "trap": "When a curve bends sharply on one side, one endpoint can get pinned and False Position can crawl even slower than Bisection!",
+              "problem": "Apply one False Position step to $f(x) = x^2 - 2$ on $[1, 2]$ ($f(1) = -1, f(2) = +2$), and name the classic failure case where False Position becomes slower than Bisection.",
+              "answer": "**$x_r = 1.3333$**; False Position **stalls (pins one endpoint)** on strongly curved functions.",
+              "walkthrough": "$x_r = 2 - \\frac{2(1 - 2)}{-1 - 2} = 2 - \\frac{2}{3} = 1.3333$. If $f(x)$ curves sharply, one bracket end never moves and convergence crawls linearly with a large factor."
             }
           ]
         },
@@ -210,7 +222,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Convergence speed:** Linear (error shrinks by roughly factor $|g'(x)|$ each turn)."
               ],
               "example": "Solve $e^{-x} - x = 0$ as $x = g(x) = e^{-x}$ from $x_0 = 0$: $x_1 = e^0 = 1.0$, $x_2 = e^{-1} = 0.3679$. Because $|g'(x)| = e^{-x} < 1$ near the root ($0.5671$), it converges cleanly.",
-              "trap": "If $|g'(x)| \\ge 1$ near the root, your guesses will spiral AWAY from the answer—always check $|g'(x)| < 1$!"
+              "trap": "If $|g'(x)| \\ge 1$ near the root, your guesses will spiral AWAY from the answer—always check $|g'(x)| < 1$!",
+              "problem": "For $e^{-x} - x = 0$ rearranged as $x = g(x) = e^{-x}$, compute $x_1$ and $x_2$ from $x_0 = 0$, and verify the local convergence test $|g'(x)| < 1$ near the root $0.5671$.",
+              "answer": "**$x_1 = 1.0$, $x_2 = 0.3679$**; converges (oscillating) because $g'(0.5671) = -e^{-0.5671} = -0.5671$ has **$|g'| < 1$**.",
+              "walkthrough": "$x_1 = e^0 = 1$, $x_2 = e^{-1} = 0.3679$. Since $-1 < g'(r) < 0$, the iterates zigzag smoothly into the root. Had $|g'(r)| > 1$, they would spiral outward."
             },
             {
               "label": "2. Newton-Raphson Method (Quadratic Convergence)",
@@ -244,7 +259,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fast calculator trick:** Store $x_0$ as `Ans`, type `Ans - f(Ans)/f'(Ans)`, and press `=` repeatedly!"
               ],
               "example": "Find $\\sqrt{2}$ ($f(x) = x^2 - 2$, $f'(x) = 2x$) from $x_0 = 1.5$: $x_1 = 1.5 - (1.5^2 - 2)/(2 \\times 1.5) = 1.4167$ (already close to $1.4142$ in just 1 step!).",
-              "trap": "Newton-Raphson blows up if $f'(x_i) = 0$ (flat horizontal tangent $\\to$ divide by zero!), near inflection points, or with a poor starting guess."
+              "trap": "Newton-Raphson blows up if $f'(x_i) = 0$ (flat horizontal tangent $\\to$ divide by zero!), near inflection points, or with a poor starting guess.",
+              "problem": "Run one Newton-Raphson step on $f(x) = x^2 - 2 = 0$ starting from $x_0 = 1.5$, and list three cases where Newton-Raphson fails or loses quadratic speed.",
+              "answer": "**$x_1 = 1.4167$**; fails/degrades at **$f'(x) = 0$** (divide by zero), **inflection points / cycles** (overshoot/oscillation), and **multiple roots** (drops to linear).",
+              "walkthrough": "With $f'(x) = 2x$, $x_1 = 1.5 - (1.5^2 - 2)/(2 \\times 1.5) = 1.5 - 0.25/3 = 1.4167$ (true $\\sqrt{2} = 1.4142$). Near flat tangents or inflections, the tangent shoots off the root."
             },
             {
               "label": "3. Secant Method (No Derivative Needed)",
@@ -278,9 +296,57 @@ window.REE_STUDY_GUIDES.push({
                 "**Key difference vs. False Position:** Identical formula, EXCEPT Secant always drops the oldest point without checking signs."
               ],
               "example": "Solve $f(x) = x^2 - 2 = 0$ with $x_0 = 1.0$ ($f=-1$) and $x_1 = 1.5$ ($f=0.25$): $x_2 = 1.5 - \\dfrac{0.25(1.0 - 1.5)}{-1 - 0.25} = 1.5 - 0.1 = 1.4000$.",
-              "trap": "Because Secant does NOT keep the root trapped between opposite signs, bad starting points can cause it to diverge—if $f(x_{i-1}) \\approx f(x_i)$, you risk dividing by zero!"
+              "trap": "Because Secant does NOT keep the root trapped between opposite signs, bad starting points can cause it to diverge—if $f(x_{i-1}) \\approx f(x_i)$, you risk dividing by zero!",
+              "problem": "Run one Secant step on $f(x) = x^2 - 2 = 0$ from $x_0 = 1.0$ ($f=-1$) and $x_1 = 1.5$ ($f=0.25$), and state its main practical advantage over Newton-Raphson.",
+              "answer": "**$x_2 = 1.4000$**; main advantage: **requires no analytical derivative $f'(x)$** while still achieving superlinear order $\\phi \\approx 1.618$.",
+              "walkthrough": "$x_2 = 1.5 - \\frac{0.25(1.0 - 1.5)}{-1 - 0.25} = 1.5 - 0.1 = 1.4000$. Unlike False Position, Secant always keeps the two newest points without checking sign changes."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Root-Finding Method Selector: Speed, Inputs & Classic Failure Cases",
+          "headers": [
+            "Method",
+            "Inputs & Convergence Order",
+            "Guaranteed?",
+            "Main Failure Case / When to Switch"
+          ],
+          "rows": [
+            [
+              "**Bisection**",
+              "Sign-changing bracket $[x_l, x_u]$; Linear ($p = 1$, halves width each step).",
+              "Yes (continuous, $f(x_l)f(x_u)<0$)",
+              "Slow; cannot bracket even-multiplicity tangent roots like $(x - 2)^2 = 0$ where sign never flips."
+            ],
+            [
+              "**False Position**",
+              "Sign-changing bracket; Linear (often faster than Bisection).",
+              "Yes (bracketed)",
+              "**Endpoint stalling** on strongly convex/concave curves—one endpoint stays pinned while the other crawls."
+            ],
+            [
+              "**Newton-Raphson**",
+              "1 guess $x_0$ + analytical $f'(x)$; **Quadratic ($p = 2$)** near simple root.",
+              "No (open)",
+              "Fails if $f'(x) = 0$ (divide by zero), overshoots near inflection points, oscillates in cycles, or slows to linear at multiple roots."
+            ],
+            [
+              "**Secant**",
+              "2 guesses $x_0, x_1$, **no $f'(x)$**; Superlinear ($p \\approx 1.618$).",
+              "No (open)",
+              "Best when $f'(x)$ is messy/unavailable; can diverge or suffer $f(x_i) \\approx f(x_{i-1})$ cancellation."
+            ],
+            [
+              "**Fixed-Point**",
+              "1 guess $x_0$, $x = g(x)$; Linear with factor $|g'(r)|$.",
+              "Only if $|g'(x)| < 1$",
+              "Spirals outward whenever $|g'(r)| > 1$—rearrange $f(x) = 0$ into a gentler $g(x)$."
+            ]
+          ],
+          "problem": "Why might an engineer choose **Secant** over **Newton-Raphson**, and why might they fall back to **Bisection** instead of either?",
+          "answer": "Choose **Secant** when $f'(x)$ is costly or unavailable (retaining $\\phi \\approx 1.618$ superlinear speed); fall back to **Bisection** when reliability matters most because a sign-changing bracket on a continuous curve is **guaranteed to converge**.",
+          "walkthrough": "Open methods (Newton-Raphson and Secant) are much faster near a simple root, but both can diverge from poor initial guesses or flat slopes. Bisection trades speed for guaranteed bracketed convergence."
         }
       ]
     },
@@ -330,7 +396,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Cholesky ($A = L L^T$):** Cuts work in half for symmetric positive-definite matrices (like power-grid conductance matrices)."
               ],
               "example": "Given $L = \\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix}$, $U = \\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}$, $b = \\begin{bmatrix}5 \\\\ 16\\end{bmatrix}$: forward solve $y_1 = 5$, $2(5) + y_2 = 16 \\implies y_2 = 6$; back solve $3x_2 = 6 \\implies x_2 = 2.0$, $2x_1 + 2 = 5 \\implies x_1 = 1.5$.",
-              "trap": "Always apply **partial pivoting** (swapping the largest-magnitude entry onto the diagonal) during elimination to avoid divide-by-zero and cut round-off error!"
+              "trap": "Always apply **partial pivoting** (swapping the largest-magnitude entry onto the diagonal) during elimination to avoid divide-by-zero and cut round-off error!",
+              "problem": "Given $L = \\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix}$, $U = \\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}$, and $b = \\begin{bmatrix}5 \\\\ 16\\end{bmatrix}$, solve $Ax = b$ via $Ly = b$ then $Ux = y$, and explain why LU beats repeated Gaussian elimination for multiple load vectors $b$.",
+              "answer": "**$x_1 = 1.5,\\; x_2 = 2.0$**; you factor $A = LU$ **once** ($O(n^3)$) and reuse it in $O(n^2)$ for every new $b$.",
+              "walkthrough": "Forward solve $Ly = b$: $y_1 = 5$, $2(5) + y_2 = 16 \\implies y_2 = 6$. Back solve $Ux = y$: $3x_2 = 6 \\implies x_2 = 2.0$, $2x_1 + 2 = 5 \\implies x_1 = 1.5$."
             },
             {
               "label": "Least-Squares Normal Equations (Overdetermined Systems m > n)",
@@ -364,7 +433,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Weighted Least Squares:** Insert diagonal weight matrix $W$ to trust accurate sensors more: $A^T W A x = A^T W b$."
               ],
               "example": "Three noisy readings of one unknown constant voltage $x$ give $x \\approx 10, 12, 14$: $A = [1, 1, 1]^T$, $b = [10, 12, 14]^T \\implies A^T A = [3]$ and $A^T b = [36]$, so $x = 36/3 = 12.0\\text{ V}$ (the plain average!).",
-              "trap": "Never try to invert rectangular matrix $A$ directly—you MUST multiply by $A^T$ first so $A^T A$ becomes square!"
+              "trap": "Never try to invert rectangular matrix $A$ directly—you MUST multiply by $A^T$ first so $A^T A$ becomes square!",
+              "problem": "Three noisy measurements of one constant voltage $x$ give $10, 12, 14\\text{ V}$. Set up $A^T A x = A^T b$ and find the least-squares estimate $x$.",
+              "answer": "**$x = 12.0\\text{ V}$** (minimizes sum of squared residuals $\\|Ax - b\\|^2$).",
+              "walkthrough": "With $A = [1, 1, 1]^T$ and $b = [10, 12, 14]^T$, $A^T A = [3]$ and $A^T b = [36]$, giving $x = 36/3 = 12.0\\text{ V}$."
             }
           ],
           "bullets": [
@@ -379,20 +451,20 @@ window.REE_STUDY_GUIDES.push({
           "body": "For huge mostly-zero matrices (like a 500-bus power grid), guessing an answer and refining row by row is far faster than elimination. **Jacobi** calculates all new values using ONLY the **previous** turn's numbers. **Gauss-Seidel** plugs in each newly updated variable **immediately** on the very same turn—so it converges faster and uses half the memory!",
           "formulas": [
             {
-              "label": "Strict Diagonal Dominance (Guarantees Jacobi & Gauss-Seidel Converge)",
-              "eq": "|a_{ii}| > \\sum_{j \\ne i} |a_{ij}| \\quad (\\text{every row } i)",
+              "label": "Iterative Convergence: Spectral Radius ρ(T) < 1 vs. Sufficient Guarantees",
+              "eq": "\\begin{aligned} \\text{Exact (Necessary \\& Sufficient):} &\\quad \\rho(T) < 1 \\\\ \\text{Sufficient Guarantee 1 (SDD):} &\\quad |a_{ii}| > \\sum_{j \\ne i} |a_{ij}| \\\\ \\text{Sufficient Guarantee 2 (GS):} &\\quad A \\text{ Symmetric Positive Definite (SPD)} \\end{aligned}",
               "vars": [
                 [
-                  "$a_{ii}$",
-                  "diagonal coefficient in row $i$ (must strictly outweigh all other coefficients in its row)"
+                  "$\\rho(T) < 1$",
+                  "spectral radius (largest $|\\lambda_i|$ of iteration matrix $T$): **exact necessary and sufficient** condition for convergence from any starting guess"
                 ],
                 [
-                  "$a_{ij}$",
-                  "off-diagonal coefficients in row $i$ ($j \\ne i$)"
+                  "$|a_{ii}| > \\sum_{j \\ne i}|a_{ij}|$",
+                  "strict diagonal dominance (SDD): **sufficient** guarantee for BOTH Jacobi and Gauss-Seidel"
                 ],
                 [
-                  "$i, j$",
-                  "row and column index numbers"
+                  "SPD ($A = A^T, x^T A x > 0$)",
+                  "Symmetric Positive Definite: **sufficient** guarantee for Gauss-Seidel (Ostrowski–Reich theorem) and SOR ($0 < \\lambda < 2$)"
                 ]
               ],
               "steps": [
@@ -401,12 +473,15 @@ window.REE_STUDY_GUIDES.push({
                 "If $|a_{ii}|$ is strictly larger in every row, rearrange each row to solve for its diagonal unknown and iterate!"
               ],
               "variations": [
-                "**Row swapping:** If a system fails the test at first, swap equations so the biggest coefficient in each row sits on the diagonal!",
-                "**Sufficient, not required:** Passing guarantees convergence; failing means it **might** diverge (not guaranteed to fail).",
-                "**Jacobi vs. Gauss-Seidel:** Jacobi uses only old values from the previous round; Gauss-Seidel uses each brand-new value right away."
+                "**Sufficient vs. Necessary trap:** Failing strict diagonal dominance does NOT prove divergence—check whether $A$ is SPD or compute $\\rho(T) < 1$ (or swap rows first!).",
+                "**Row swapping:** Reordering equations to put the largest coefficient in each row on the diagonal often creates strict diagonal dominance in seconds.",
+                "**Jacobi vs. Gauss-Seidel:** Jacobi uses only old values from the previous round; Gauss-Seidel substitutes each brand-new value immediately."
               ],
               "example": "System $5x_1 - x_2 = 9$ and $x_1 + 4x_2 = 10$: Row 1 has $|5| > |-1|$ and Row 2 has $|4| > |1|$ (strictly dominant!). One Gauss-Seidel step from $(0, 0)$: $x_1 = (9 + 0)/5 = 1.8$, then immediately use $1.8$ for $x_2 = (10 - 1.8)/4 = 2.05$.",
-              "trap": "Always check diagonal dominance BEFORE iterating—swapping two rows takes 5 seconds and often turns a diverging mess into fast convergence!"
+              "trap": "Never claim strict diagonal dominance is **necessary** for Gauss-Seidel—both SDD and SPD are **sufficient guarantees**, while **$\\rho(T_{\\text{GS}}) < 1$** is the true necessary-and-sufficient criterion!",
+              "problem": "Check whether $5x_1 - x_2 = 9$ and $x_1 + 4x_2 = 10$ is strictly diagonally dominant, run **one Gauss-Seidel step** from $(0, 0)$, and state the **exact necessary-and-sufficient** convergence condition.",
+              "answer": "Yes ($|5|>|-1|, |4|>|1|$); **$x_1^{(1)} = 1.8,\\; x_2^{(1)} = 2.05$**; exact necessary-and-sufficient condition is spectral radius **$\\rho(T_{\\text{GS}}) < 1$** (strict diagonal dominance and SPD are **sufficient** guarantees).",
+              "walkthrough": "Row 1 gives $x_1 = (9 + 0)/5 = 1.8$. Gauss-Seidel plugs $x_1 = 1.8$ immediately into Row 2: $x_2 = (10 - 1.8)/4 = 2.05$. Strict diagonal dominance (and SPD by Ostrowski–Reich) each guarantee $\\rho(T_{\\text{GS}}) < 1$, though neither is strictly required."
             },
             {
               "label": "Successive Over-Relaxation (SOR)",
@@ -440,7 +515,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Over-relaxation ($1 < \\lambda < 2$):** Extrapolates past the Gauss-Seidel step to speed up an already-converging system."
               ],
               "example": "If $x_1^{\\text{old}} = 1.0$, fresh Gauss-Seidel gives $x_1^{\\text{GS}} = 1.8$, and over-relaxation uses $\\lambda = 1.25$: $x_1^{\\text{new}} = 1.25(1.8) + (1 - 1.25)(1.0) = 2.25 - 0.25 = 2.0$.",
-              "trap": "Never pick $\\lambda \\ge 2$ or $\\lambda \\le 0$—SOR is mathematically guaranteed to diverge outside $0 < \\lambda < 2$!"
+              "trap": "Never pick $\\lambda \\ge 2$ or $\\lambda \\le 0$—SOR is mathematically guaranteed to diverge outside $0 < \\lambda < 2$!",
+              "problem": "With $x_1^{\\text{old}} = 1.0$, fresh Gauss-Seidel value $x_1^{\\text{GS}} = 1.8$, and relaxation weight $\\lambda = 1.25$, compute $x_1^{\\text{new}}$, and state the valid range of $\\lambda$.",
+              "answer": "**$x_1^{\\text{new}} = 2.0$**; SOR requires **$0 < \\lambda < 2$** ($<1$ under-relaxation to stabilize; $>1$ over-relaxation to accelerate).",
+              "walkthrough": "Blend $x_1^{\\text{new}} = 1.25(1.8) + (1 - 1.25)(1.0) = 2.25 - 0.25 = 2.0$. Outside $0 < \\lambda < 2$, SOR is guaranteed to diverge."
             }
           ]
         }
@@ -488,7 +566,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Semi-log plot check:** Exponential data looks like a straight line on semi-log paper (`ln y` vs. `x`)."
               ],
               "example": "Points $(0, 2)$ and $(2, 5.4366)$ give $\\ln y = 0.6931$ and $1.6931$. Slope $b = (1.6931 - 0.6931)/(2 - 0) = 0.5$, intercept $A_0 = 0.6931 \\implies a = e^{0.6931} = 2.0$, giving $y = 2 e^{0.5x}$.",
-              "trap": "The straight-line intercept $A_0$ equals **$\\ln a$**, NOT $a$—never forget to take $a = e^{A_0}$ at the end!"
+              "trap": "The straight-line intercept $A_0$ equals **$\\ln a$**, NOT $a$—never forget to take $a = e^{A_0}$ at the end!",
+              "problem": "Fit $y = a e^{bx}$ through $(0, 2)$ and $(2, 5.4366)$ by transforming to $\\ln y = \\ln a + bx$.",
+              "answer": "**$y = 2 e^{0.5x}$** ($a = 2.0,\\; b = 0.5$)",
+              "walkthrough": "Take logs: $\\ln(2) = 0.6931$ and $\\ln(5.4366) = 1.6931$. Slope $b = (1.6931 - 0.6931)/2 = 0.5$; intercept $A_0 = 0.6931 \\implies a = e^{0.6931} = 2.0$."
             },
             {
               "label": "Power-Law Model Linearization (y = a x^b)",
@@ -522,7 +603,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Log-log plot check:** Power-law data plots straight when BOTH axes are logarithmic."
               ],
               "example": "Points $(1, 3)$ and $(4, 24)$ give $(\\ln x, \\ln y) = (0,\\; 1.0986)$ and $(1.3863,\\; 3.1781)$. Slope $b = (3.1781 - 1.0986)/1.3863 = 1.5$ and $a = e^{1.0986} = 3.0 \\implies y = 3 x^{1.5}$.",
-              "trap": "Never include $x = 0$ or negative readings in a log transform—$\\ln(0)$ is undefined!"
+              "trap": "Never include $x = 0$ or negative readings in a log transform—$\\ln(0)$ is undefined!",
+              "problem": "Fit $y = a x^b$ through $(1, 3)$ and $(4, 24)$ using $\\ln y = \\ln a + b \\ln x$.",
+              "answer": "**$y = 3 x^{1.5}$** ($a = 3.0,\\; b = 1.5$)",
+              "walkthrough": "Transform both coordinates: $(\\ln 1, \\ln 3) = (0, 1.0986)$ and $(\\ln 4, \\ln 24) = (1.3863, 3.1781)$. Slope $b = (3.1781 - 1.0986)/1.3863 = 1.5$, and $a = e^{1.0986} = 3.0$."
             }
           ]
         },
@@ -563,7 +647,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Unequal spacing:** Works smoothly even when $x$-values are NOT equally spaced!"
               ],
               "example": "Estimate $f(2)$ from $(1, 1)$ and $(4, 16)$: $L_0(2) = (2 - 4)/(1 - 4) = 2/3$, $L_1(2) = (2 - 1)/(4 - 1) = 1/3 \\implies P_1(2) = (2/3)(1) + (1/3)(16) = 6.0$.",
-              "trap": "Instant check: your Lagrange weights $L_i(x)$ MUST ALWAYS add up to `1.0` at every $x$ ($2/3 + 1/3 = 1$)!"
+              "trap": "Instant check: your Lagrange weights $L_i(x)$ MUST ALWAYS add up to `1.0` at every $x$ ($2/3 + 1/3 = 1$)!",
+              "problem": "Estimate $f(2)$ by linear Lagrange interpolation from $(1, 1)$ and $(4, 16)$, and check that the weights $L_0(2) + L_1(2)$ sum to $1$.",
+              "answer": "**$P_1(2) = 6.0$** ($L_0 = 2/3,\\; L_1 = 1/3$, sum $= 1$).",
+              "walkthrough": "$L_0(2) = (2 - 4)/(1 - 4) = 2/3$ and $L_1(2) = (2 - 1)/(4 - 1) = 1/3$. Then $P_1(2) = (2/3)(1) + (1/3)(16) = 18/3 = 6.0$."
             },
             {
               "label": "Newton's Divided-Difference Interpolation",
@@ -597,7 +684,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Unique answer:** Newton and Lagrange ALWAYS produce the exact same value $P_n(x)$ for the same points."
               ],
               "example": "From $(1, 1), (2, 4), (4, 16)$: $b_0 = 1$, $b_1 = (4-1)/(2-1) = 3$, $f[2,4] = (16-4)/(4-2) = 6$, and $b_2 = (6 - 3)/(4 - 1) = 1$. At $x = 3$: $P_2(3) = 1 + 3(3 - 1) + 1(3 - 1)(3 - 2) = 9.0$ (exact for $x^2$!).",
-              "trap": "For 2nd and higher divided differences, divide by the **outermost** $x$-span ($x_2 - x_0$), NOT adjacent points!"
+              "trap": "For 2nd and higher divided differences, divide by the **outermost** $x$-span ($x_2 - x_0$), NOT adjacent points!",
+              "problem": "Build Newton's quadratic divided-difference polynomial through $(1,1), (2,4), (4,16)$ and evaluate $P_2(3)$.",
+              "answer": "**$P_2(3) = 9.0$** ($b_0 = 1,\\; b_1 = 3,\\; b_2 = 1$).",
+              "walkthrough": "First differences: $f[1,2] = 3$, $f[2,4] = (16-4)/2 = 6$. Second difference: $b_2 = (6 - 3)/(4 - 1) = 1$. Thus $P_2(3) = 1 + 3(3-1) + 1(3-1)(3-2) = 9.0$."
             }
           ],
           "bullets": [
@@ -648,7 +738,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Interior points:** Whenever both left and right points exist, prefer Central Difference for $O(h^2)$ accuracy."
               ],
               "example": "For $f(x) = x^2$ at $x = 3$ with $h = 0.1$: Forward $f'(3) \\approx (3.1^2 - 3.0^2)/0.1 = 6.1$; Backward $f'(3) \\approx (3.0^2 - 2.9^2)/0.1 = 5.9$ (exact is $6.0$).",
-              "trap": "Always subtract **right minus left**—reversing the order flips the sign of your slope!"
+              "trap": "Always subtract **right minus left**—reversing the order flips the sign of your slope!",
+              "problem": "For $f(x) = x^2$ at $x = 3$ with $h = 0.1$, compute the Forward and Backward $O(h)$ derivative estimates and compare with exact $f'(3) = 6.0$.",
+              "answer": "**Forward $= 6.1$**, **Backward $= 5.9$** (both carry $O(h)$ error of $\\pm 0.1$).",
+              "walkthrough": "Forward: $(3.1^2 - 3.0^2)/0.1 = 0.61/0.1 = 6.1$. Backward: $(3.0^2 - 2.9^2)/0.1 = 0.59/0.1 = 5.9$."
             },
             {
               "label": "Central First Derivative — Higher Accuracy O(h²)",
@@ -682,7 +775,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Average of Forward & Backward:** Central difference is literally the exact average of Forward and Backward slopes."
               ],
               "example": "For $f(x) = x^2$ at $x = 3$ with $h = 0.1$: Central $f'(3) \\approx (3.1^2 - 2.9^2)/(2 \\times 0.1) = (9.61 - 8.41)/0.2 = 6.0$ (exact!).",
-              "trap": "Do NOT forget the **`2`** in $2h$—dividing by $h$ alone doubles your answer!"
+              "trap": "Do NOT forget the **`2`** in $2h$—dividing by $h$ alone doubles your answer!",
+              "problem": "Compute the Central Difference $O(h^2)$ estimate of $f'(3)$ for $f(x) = x^2$ with $h = 0.1$, and explain why it cancels the leading error term.",
+              "answer": "**$6.0$** (exact for quadratics; symmetric $\\pm h$ points cancel the $f''(x)h$ term!).",
+              "walkthrough": "Central difference: $(3.1^2 - 2.9^2)/(2 \\times 0.1) = (9.61 - 8.41)/0.2 = 6.0$. Halving $h$ cuts Central error by $4\\times$ instead of $2\\times$."
             },
             {
               "label": "Central Second Derivative — Accuracy O(h²)",
@@ -712,7 +808,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Noise sensitivity:** Because $h^2$ is tiny, measurement noise or round-off error blows up fast if $h$ is too small!"
               ],
               "example": "For $f(x) = x^2$ at $x = 3$ with $h = 0.1$: $f''(3) \\approx (9.61 - 2(9.00) + 8.41)/(0.1^2) = 0.02 / 0.01 = 2.0$ (exact!).",
-              "trap": "The denominator is **$h^2$** (NOT $2h$), and the center value $f(x_i)$ is multiplied by **$-2$**!"
+              "trap": "The denominator is **$h^2$** (NOT $2h$), and the center value $f(x_i)$ is multiplied by **$-2$**!",
+              "problem": "Estimate $f''(3)$ for $f(x) = x^2$ using $h = 0.1$ and the 3-point central formula.",
+              "answer": "**$2.0$** (exact).",
+              "walkthrough": "$\\frac{f(3.1) - 2f(3.0) + f(2.9)}{0.1^2} = \\frac{9.61 - 18.00 + 8.41}{0.01} = \\frac{0.02}{0.01} = 2.0$."
             }
           ]
         },
@@ -753,7 +852,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Error scaling:** Global error is $O(h^2)$—doubling $n$ cuts error by **$4\\times$** (exact for straight lines)."
               ],
               "example": "Integrate $x^2$ from $0$ to $2$ with $n = 2$ ($h = 1$): heights are $f_0 = 0, f_1 = 1, f_2 = 4 \\implies I \\approx (1/2)[0 + 2(1) + 4] = 3.0$ (exact is $8/3 = 2.667$).",
-              "trap": "Only the **interior** points $f_1 \\dots f_{n-1}$ get doubled—never multiply endpoints $f_0$ and $f_n$ by `2`!"
+              "trap": "Only the **interior** points $f_1 \\dots f_{n-1}$ get doubled—never multiply endpoints $f_0$ and $f_n$ by `2`!",
+              "problem": "Estimate $\\int_0^2 x^2\\,dx$ using the Composite Trapezoidal Rule with $n = 2$ ($h = 1$), and state whether it overestimates or underestimates a concave-up curve.",
+              "answer": "**$3.0$** (exact is $8/3 = 2.667$); **overestimates** concave-up curves ($f'' > 0$) because chords sit above the curve.",
+              "walkthrough": "Heights are $f_0 = 0, f_1 = 1, f_2 = 4$: $I \\approx \\frac{1}{2}[0 + 2(1) + 4] = 3.0$. Error $E_T = -\\frac{b-a}{12}h^2 f''(\\xi) = -\\frac{2}{12}(1)(2) = -1/3$."
             },
             {
               "label": "2. Composite Simpson's 1/3 Rule (n MUST Be Even, Error O(h⁴))",
@@ -791,7 +893,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Error scaling:** Global error is $O(h^4)$—doubling $n$ slashes error by **$16\\times$**!"
               ],
               "example": "Integrate $x^3$ from $0$ to $2$ with $n = 2$ ($h = 1$): $I \\approx (1/3)[0^3 + 4(1^3) + 2^3] = (1/3)(12) = 4.0$—matches the exact calculus integral!",
-              "trap": "Never apply Simpson's 1/3 alone when $n$ is odd—and remember $n$ counts **intervals (gaps)**, which is always `1` less than the number of table points!"
+              "trap": "Never apply Simpson's 1/3 alone when $n$ is odd—and remember $n$ counts **intervals (gaps)**, which is always `1` less than the number of table points!",
+              "problem": "Estimate $\\int_0^2 x^3\\,dx$ using Simpson's 1/3 Rule with $n = 2$ ($h = 1$), and explain why $n$ must be even.",
+              "answer": "**$4.0$** (exact for all cubics!); $n$ must be **even** because each parabolic arc spans a pair of $2$ panels.",
+              "walkthrough": "Apply `1 - 4 - 1` weights to $f = [0, 1, 8]$: $I \\approx \\frac{1}{3}[0 + 4(1) + 8] = 4.0$. Its $O(h^4)$ error vanishes for degree $\\le 3$ polynomials because $f^{(4)} = 0$."
             },
             {
               "label": "3. Simpson's 3/8 Rule (3 Panels or Multiple of 3, Error O(h⁴))",
@@ -821,7 +926,49 @@ window.REE_STUDY_GUIDES.push({
                 "**Same order as 1/3:** Both Simpson rules are $O(h^4)$ and exact for all cubics."
               ],
               "example": "Integrate $x^3$ from $0$ to $3$ with $n = 3$ ($h = 1$): $f = [0, 1, 8, 27] \\implies I \\approx \\frac{3(1)}{8}[0 + 3(1) + 3(8) + 27] = \\frac{3}{8}(54) = 20.25$ (exact integral $3^4/4 = 20.25$!).",
-              "trap": "Watch the front fraction: it is **$3h/8$** (NOT $h/3$), and BOTH inner heights $f_1, f_2$ get multiplied by `3`!"
+              "trap": "Watch the front fraction: it is **$3h/8$** (NOT $h/3$), and BOTH inner heights $f_1, f_2$ get multiplied by `3`!",
+              "problem": "Estimate $\\int_0^3 x^3\\,dx$ with Simpson's 3/8 Rule using $n = 3$ ($h = 1$), and explain how to combine 1/3 and 3/8 when $n = 5$.",
+              "answer": "**$20.25$** (exact); for $n = 5$, run **1/3 on 2 panels + 3/8 on 3 panels** to keep $O(h^4)$ accuracy across all 5 panels.",
+              "walkthrough": "Apply `1 - 3 - 3 - 1` to $f = [0, 1, 8, 27]$: $I \\approx \\frac{3(1)}{8}[0 + 3(1) + 3(8) + 27] = \\frac{3}{8}(54) = 20.25$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Midpoint vs. Trapezoidal Error Comparison & Romberg Integration",
+          "body": "Two major board-exam insights connect all Newton-Cotes quadrature rules: (1) the **Midpoint Rule** is roughly **twice as accurate** as the Trapezoidal Rule with the **opposite error sign**, and (2) **Romberg Integration** combines coarse and fine Trapezoidal runs to cancel error orders automatically.",
+          "formulas": [
+            {
+              "label": "Midpoint vs. Trapezoidal Error Factor (-1/2 vs. 1) & Romberg",
+              "eq": "\\begin{aligned} E_M &= +\\frac{b - a}{24} h^2 f''(\\xi_M), \\quad E_T = -\\frac{b - a}{12} h^2 f''(\\xi_T) \\\\ E_M &\\approx -\\frac{1}{2} E_T \\implies S_{2n} = \\frac{2}{3} M_n + \\frac{1}{3} T_n \\\\ I_{j,k} &= \\frac{4^{k-1} I_{j+1,k-1} - I_{j,k-1}}{4^{k-1} - 1} \\quad (\\text{Romberg}) \\end{aligned}",
+              "vars": [
+                [
+                  "$E_M, E_T$",
+                  "exact global errors of Composite Midpoint ($M_n$) and Composite Trapezoidal ($T_n$) rules"
+                ],
+                [
+                  "$-1/2$ factor",
+                  "Midpoint error has **half the magnitude** and **opposite sign** of Trapezoidal error (for smooth curves)"
+                ],
+                [
+                  "$I_{j,k}$",
+                  "Romberg extrapolated integral: $k = 2$ uses $\\frac{4}{3}T(h/2) - \\frac{1}{3}T(h)$ to jump from $O(h^2)$ to $O(h^4)$ (Simpson's 1/3!)"
+                ]
+              ],
+              "steps": [
+                "To compare Midpoint vs. Trapezoidal at the same step size $h$, remember $|E_M| \\approx \\frac{1}{2}|E_T|$ with opposite sign (on concave-up $f'' > 0$, Trapezoidal **overestimates** while Midpoint **underestimates**!).",
+                "For one level of Romberg ($O(h^2) \\to O(h^4)$), take $T(h)$ and $T(h/2)$ and compute $\\frac{4}{3}T(h/2) - \\frac{1}{3}T(h)$.",
+                "For the next Romberg level ($O(h^4) \\to O(h^6)$), combine two $O(h^4)$ values via $\\frac{16}{15}I_{\\text{fine}} - \\frac{1}{15}I_{\\text{coarse}}$."
+              ],
+              "variations": [
+                "**Why Simpson's 1/3 works:** Weighting Midpoint by $2/3$ and Trapezoidal by $1/3$ cancels the $h^2 f''$ term identically!",
+                "**Order-by-order Romberg multipliers:** $k=2$: $(4, 1)/3$; $k=3$: $(16, 1)/15$; $k=4$: $(64, 1)/63$."
+              ],
+              "example": "For $\\int_0^2 x^2\\,dx = 8/3$ with $n = 2$ ($h = 1$): Trapezoidal gives $T_2 = 3.00$ ($E_T = -1/3$), Midpoint ($x = 0.5, 1.5$) gives $M_2 = 2.50$ ($E_M = +1/6 = -\\frac{1}{2}E_T$). Romberg from $T_1 = 4.0$ and $T_2 = 3.0$ gives $\\frac{4}{3}(3.0) - \\frac{1}{3}(4.0) = 8/3$ (exact!).",
+              "trap": "Students often think Trapezoidal beats Midpoint because it evaluates two endpoints—in reality, **Midpoint has HALF the error** of Trapezoidal for the same panel width $h$!",
+              "problem": "For $\\int_0^2 x^2\\,dx$ (exact $= 8/3$) with $n = 2$ ($h = 1$), compute both the **Midpoint** estimate $M_2$ and **Trapezoidal** estimate $T_2$, compare their errors $E_M / E_T$, and apply one Romberg step to $T_1 = 4.0$ and $T_2 = 3.0$.",
+              "answer": "**$M_2 = 2.50$** ($E_M = +1/6$), **$T_2 = 3.00$** ($E_T = -1/3$), ratio **$E_M / E_T = -1/2$**, Romberg $= \\mathbf{8/3}$ (exact).",
+              "walkthrough": "Midpoints at $0.5, 1.5$ give $M_2 = 1(0.25 + 2.25) = 2.50$, underestimating by $1/6$, while $T_2 = 3.00$ overestimates by $1/3$ (twice as big, opposite sign!). Romberg $\\frac{4}{3}(3.0) - \\frac{1}{3}(4.0) = 8/3$ cancels the $O(h^2)$ error cleanly."
             }
           ]
         }
@@ -869,7 +1016,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Direction of drift:** Underestimates curves bending upward (convex) and overestimates curves bending downward (concave)."
               ],
               "example": "Solve $dy/dx = y$ from $(0, 1)$ with $h = 0.1$: slope $f(0, 1) = 1$, so $y(0.1) \\approx 1 + 0.1(1) = 1.1000$ (close to exact $e^{0.1} = 1.1052$).",
-              "trap": "Euler assumes the starting slope never changes across the step—use small $h$ or upgrade to Heun/RK4 for curved solutions!"
+              "trap": "Euler assumes the starting slope never changes across the step—use small $h$ or upgrade to Heun/RK4 for curved solutions!",
+              "problem": "Solve $dy/dx = y$ with $y(0) = 1$ using one Euler step of $h = 0.1$. Also state the stability step limit of Forward Euler on stiff decay $y' = -50y$.",
+              "answer": "**$y(0.1) \\approx 1.1000$** (exact $1.1052$); for $y' = -50y$, Forward Euler requires **$h \\le 2/50 = 0.04$** or oscillations explode.",
+              "walkthrough": "Euler step: $y_1 = 1 + 0.1(1) = 1.1000$. On $y' = \\lambda y$ ($\\lambda < 0$), $y_{i+1} = (1 + h\\lambda)y_i$ stays bounded only when $|1 + h\\lambda| \\le 1 \\implies h \\le 2/|\\lambda|$."
             },
             {
               "label": "2. Heun's Method (2nd-Order RK2 Predictor-Corrector — Global O(h²))",
@@ -903,7 +1053,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Accuracy jump:** Global error is $O(h^2)$—halving $h$ cuts final error by **$4\\times$**!"
               ],
               "example": "Solve $dy/dx = y$ from $(0, 1)$ with $h = 0.1$: predictor $y^0 = 1 + 0.1(1) = 1.1$; end slope $f(0.1, 1.1) = 1.1$; corrector $y(0.1) \\approx 1 + \\frac{0.1}{2}(1.0 + 1.1) = 1.1050$ (exact $e^{0.1} = 1.1052$!).",
-              "trap": "Evaluate the second slope at **$x_{i+1} = x_i + h$** and **$y^0$**—forgetting to advance $x$ when $f(x, y)$ contains $x$ ruins the corrector!"
+              "trap": "Evaluate the second slope at **$x_{i+1} = x_i + h$** and **$y^0$**—forgetting to advance $x$ when $f(x, y)$ contains $x$ ruins the corrector!",
+              "problem": "Solve $dy/dx = y$ from $(0, 1)$ with $h = 0.1$ using one Heun (RK2) step.",
+              "answer": "**$y(0.1) \\approx 1.1050$** (cuts Euler's error by more than $25\\times$!).",
+              "walkthrough": "Predictor: $y^0 = 1 + 0.1(1) = 1.1$. Average start slope ($1.0$) and end slope ($1.1$): $y_1 = 1 + \\frac{0.1}{2}(1.0 + 1.1) = 1.1050$."
             },
             {
               "label": "3. Classical 4th-Order Runge-Kutta (RK4 — Global Error O(h⁴))",
@@ -941,8 +1094,22 @@ window.REE_STUDY_GUIDES.push({
                 "**2nd-order ODEs (like RLC circuits):** Split $y''$ into two 1st-order ODEs ($y' = z$, $z' = \\dots$) and compute $k_1..k_4$ for both together at each sub-step."
               ],
               "example": "Solve $dy/dx = y$ from $(0, 1)$ with $h = 0.1$: $k_1 = 1$, $k_2 = 1.05$, $k_3 = 1.0525$, $k_4 = 1.10525 \\implies y(0.1) = 1 + \\frac{0.1}{6}(1 + 2.1 + 2.105 + 1.10525) = 1.105171$, matching exact $e^{0.1} = 1.105171$ to 6 decimals!",
-              "trap": "Compute $k_1 \\to k_2 \\to k_3 \\to k_4$ strictly in order, and watch the half-step **$h/2$** in $k_2, k_3$ versus the full step **$h$** in $k_4$!"
+              "trap": "Compute $k_1 \\to k_2 \\to k_3 \\to k_4$ strictly in order, and watch the half-step **$h/2$** in $k_2, k_3$ versus the full step **$h$** in $k_4$!",
+              "problem": "For $dy/dx = y$ from $(0, 1)$ with $h = 0.1$, compute the four RK4 slopes $k_1, k_2, k_3, k_4$ and $y(0.1)$.",
+              "answer": "**$k_1 = 1, k_2 = 1.05, k_3 = 1.0525, k_4 = 1.10525$** $\\implies$ **$y(0.1) = 1.105171$** (accurate to 6 decimals!).",
+              "walkthrough": "Weighted slope average: $y_1 = 1 + \\frac{0.1}{6}(1 + 2(1.05) + 2(1.0525) + 1.10525) = 1.105171$, matching $e^{0.1}$ to 6 decimal places."
             }
+          ]
+        },
+        {
+          "type": "alert",
+          "title": "Choosing an ODE Solver: Accuracy Order vs. Step-Size Stability",
+          "body": "Higher-order explicit methods cut truncation error sharply, yet **every explicit method** has a finite stability limit on stiff decaying equations ($y' = \\lambda y, \\lambda < 0$):",
+          "bullets": [
+            "**Euler (RK1):** Global error $O(h)$; halving $h$ cuts error $2\\times$. Stable on $y' = \\lambda y$ only for $|1 + h\\lambda| \\le 1$ ($h \\le 2/|\\lambda|$).",
+            "**Heun / Midpoint (RK2):** Global error $O(h^2)$; halving $h$ cuts error $4\\times$ with 2 slope evaluations per step.",
+            "**Classical RK4:** Global error $O(h^4)$; halving $h$ cuts error $16\\times$ with 4 slope evaluations—best general workhorse for non-stiff ODEs.",
+            "**Stiff ODEs (fast + slow timescales):** Switch to an **implicit** method (like Backward Euler, unconditionally stable for all $h > 0$ when $\\lambda < 0$) rather than shrinking $h$ to microseconds."
           ]
         }
       ]
@@ -961,81 +1128,104 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Apr 2025 Board",
               "meaning": "Both solve large linear systems $Ax = b$ by refining guesses row by row. **Jacobi** holds all old values frozen from the previous pass until every unknown has been recomputed, then updates them together. **Gauss–Seidel** plugs each brand-new variable **immediately** into the next equations inside the very same pass—so it typically converges faster and needs only half the storage.",
               "application": "In large multi-bus AC power-flow studies, Gauss–Seidel became a classic iterative solver because each bus voltage immediately uses the freshest updated voltages of its connected neighbors.",
-              "twist": "Tested on the **April 2025 REE Math Board Exam**: **Gauss–Seidel updates each variable immediately inside the same pass**, whereas **Jacobi** waits until the full pass finishes! (Bonus fact: Jacobi is easier to parallelize on multi-core processors because every row reads only old values.)"
+              "twist": "Tested on the **April 2025 REE Math Board Exam**: **Gauss–Seidel updates each variable immediately inside the same pass**, whereas **Jacobi** waits until the full pass finishes! (Bonus fact: Jacobi is easier to parallelize on multi-core processors because every row reads only old values.)",
+              "problem": "How do **Gauss–Seidel** and **Jacobi** differ inside a single iteration sweep of $Ax = b$, and which one usually converges faster versus parallelizes more easily?",
+              "answer": "**Gauss–Seidel** substitutes each updated variable **immediately** inside the same pass (typically ~2× faster); **Jacobi** uses only old values from the previous pass (slower, but trivially parallelizable)."
             },
             {
               "term": "Gaussian Elimination Is NOT a Root-Finding Method",
               "tag": "Apr 2025 Board",
               "meaning": "**Gaussian Elimination** is a **direct solver for linear systems $Ax = b$**—it eliminates variables below the diagonal and back-substitutes to get the exact unknowns in a fixed number of steps. **Root-finding methods** (Bisection, False Position, Fixed-Point, Newton–Raphson, Secant) iteratively locate where a nonlinear curve crosses zero ($f(x) = 0$).",
               "application": "An engineer uses **Gaussian elimination** (or LU factoring) to solve a linear DC resistive mesh network in one direct pass, but switches to **Bisection** or **Newton–Raphson** to solve a nonlinear diode circuit equation like $I_s(e^{V/V_T} - 1) + V/R = V_s/R$.",
-              "twist": "Directly tested on the **April 2025 REE Math Board Exam**: when asked which choice is **NOT** a root-finding method for $f(x) = 0$, eliminate **Gaussian Elimination** immediately—it solves linear $Ax = b$, not nonlinear roots!"
+              "twist": "Directly tested on the **April 2025 REE Math Board Exam**: when asked which choice is **NOT** a root-finding method for $f(x) = 0$, eliminate **Gaussian Elimination** immediately—it solves linear $Ax = b$, not nonlinear roots!",
+              "problem": "Among Bisection, Secant, Newton–Raphson, and Gaussian Elimination, which one is **NOT** a root-finding method for $f(x) = 0$—and what does it actually solve?",
+              "answer": "**Gaussian Elimination**—it is a **direct solver for linear systems $Ax = b$**, not an iterative solver for nonlinear roots $f(x) = 0$."
             },
             {
               "term": "Newton–Raphson Differentiability Requirement & Failure Modes",
               "tag": "Apr 2025 Board",
               "meaning": "Because Newton–Raphson rides the tangent slope $x_{i+1} = x_i - f(x_i)/f'(x_i)$, the function $f(x)$ MUST be **differentiable** with a nonzero slope ($f'(x) \\ne 0$) near the root. Near flat peaks or valleys ($f'(x) \\approx 0$), inflection points, sharp corners, or poor starting guesses, the tangent line shoots far away or bounces in an endless loop.",
               "application": "Modern power-grid simulators rely on multivariate Newton–Raphson for blazing-fast quadratic convergence in 3–5 iterations—yet near voltage collapse (where the power-voltage curve flattens and its slope nears zero), standard Newton–Raphson diverges unless damped.",
-              "twist": "Tested on the **April 2025 REE Math Board Exam**: Newton–Raphson requires **$f(x)$ to be differentiable** with $f'(x) \\ne 0$. If the derivative is unavailable, messy, or near zero, switch to the **Secant Method** or a safe **Bracketing** method!"
+              "twist": "Tested on the **April 2025 REE Math Board Exam**: Newton–Raphson requires **$f(x)$ to be differentiable** with $f'(x) \\ne 0$. If the derivative is unavailable, messy, or near zero, switch to the **Secant Method** or a safe **Bracketing** method!",
+              "problem": "What smoothness condition does Newton–Raphson require near a root, and what happens if an iterate lands where $f'(x_i) = 0$?",
+              "answer": "$f(x)$ must be **differentiable with $f'(x) \\ne 0$** near the root; landing at $f'(x_i) = 0$ causes **division by zero** (horizontal tangent) so the update fails."
             },
             {
               "term": "Bracketing (Closed) vs. Open Root-Finding Methods",
               "tag": "Root Finding",
               "meaning": "**Bracketing (closed) methods** (Bisection, False Position) start with two endpoints of opposite signs ($f(x_l)f(x_u) < 0$) that trap the root inside—they are **guaranteed to converge** on any continuous function, though slowly. **Open methods** (Fixed-Point, Newton–Raphson, Secant) leap forward without trapping the root—they converge much faster (quadratic for Newton) near the answer, **but can diverge**.",
               "application": "Production math libraries (like MATLAB `fzero` and SciPy's Brent solver) blend both: they take fast open secant/quadratic leaps whenever safe and automatically fall back to Bisection if a step threatens to escape the bracket.",
-              "twist": "Exam contrast: **Bisection** = guaranteed convergence (slow, linear); **Newton–Raphson** = fastest convergence (quadratic, can diverge). Watch the tangent-touching trap: if a curve merely kisses zero without changing sign (like $f(x) = (x - 3)^2$), bracketing cannot trap it!"
+              "twist": "Exam contrast: **Bisection** = guaranteed convergence (slow, linear); **Newton–Raphson** = fastest convergence (quadratic, can diverge). Watch the tangent-touching trap: if a curve merely kisses zero without changing sign (like $f(x) = (x - 3)^2$), bracketing cannot trap it!",
+              "problem": "Compare **Bracketing** (Bisection, False Position) vs. **Open** (Newton–Raphson, Secant) methods on guaranteed convergence and speed, and give a case where Bracketing fails.",
+              "answer": "**Bracketing** is guaranteed to converge on continuous sign-changing brackets but converges linearly; **Open** methods are faster (superlinear/quadratic) but can diverge. Bracketing fails on tangent roots like $(x - 3)^2 = 0$ where $f(x)$ never changes sign."
             },
             {
               "term": "Overdetermined Linear Systems ($Ax = b$, $m > n$) $\\to$ Method of Least Squares",
               "tag": "DE / Adv Math",
               "meaning": "When you have **more equations than unknowns** ($m > n$, an **overdetermined system**), noisy measurements almost never satisfy every equation simultaneously. Instead of throwing away extra readings, the **Method of Least Squares** builds the square normal equations $A^T A x = A^T b$ to find the single best-fit solution minimizing total squared error $\\|Ax - b\\|^2$.",
               "application": "Featured in the **DE / Adv Math Weekly Exam (Q48)**: an automated sensor array taking $20$ slightly noisy measurements to determine $4$ unknown system parameters produces an overdetermined linear system—**Least Squares** fuses all $20$ readings so random sensor errors average out.",
-              "twist": "Never try to invert a tall rectangular matrix $A$ directly, and do NOT discard extra sensor equations just to make $A$ square—multiply on the left by $A^T$ to solve $(A^T A)x = A^T b$!"
+              "twist": "Never try to invert a tall rectangular matrix $A$ directly, and do NOT discard extra sensor equations just to make $A$ square—multiply on the left by $A^T$ to solve $(A^T A)x = A^T b$!",
+              "problem": "An automated sensor array gives $20$ noisy linear equations for $4$ unknown circuit parameters ($m > n$). Why can't you invert $A$, and what equation gives the best-fit estimate?",
+              "answer": "Rectangular $A$ has no inverse; form the square **normal equations** **$A^T A x = A^T b$** (**Method of Least Squares**) to minimize $\\|Ax - b\\|^2$."
             },
             {
               "term": "Truncation Error vs. Round-Off Error Tradeoff",
               "tag": "Error Tradeoff",
               "meaning": "**Truncation error** comes from chopping off an infinite math process early (like dropping higher Taylor-series terms with step size $h$). **Round-off error** comes from computers storing only finite decimal digits. Shrinking step size $h$ lowers truncation error, **but** shrinking $h$ too far forces subtracting nearly equal numbers (**subtractive cancellation**), causing computer round-off error to blow up!",
               "application": "When approximating a derivative as $[f(x+h) - f(x)]/h$ on a computer, reducing $h$ down to roughly $10^{-8}$ improves accuracy, but pushing $h$ down to $10^{-15}$ wrecks the result in pure floating-point rounding noise.",
-              "twist": "Total error versus step size $h$ forms a **U-shaped curve** with an optimal nonzero $h$! Never pick an answer claiming 'making $h$ infinitely small always drives total computer error to zero.'"
+              "twist": "Total error versus step size $h$ forms a **U-shaped curve** with an optimal nonzero $h$! Never pick an answer claiming 'making $h$ infinitely small always drives total computer error to zero.'",
+              "problem": "Why does shrinking step size $h$ down to $10^{-15}$ in a finite-difference derivative make total computer error **worse** instead of zero?",
+              "answer": "Smaller $h$ lowers **truncation error**, but tiny $h$ subtracts nearly identical floating-point numbers (**subtractive cancellation**), causing **round-off error** to blow up (U-shaped total error curve)."
             },
             {
               "term": "Condition Number & Ill-Conditioned Matrices",
               "tag": "Matrix Stability",
               "meaning": "A matrix's **condition number** $\\kappa(A) = \\|A\\|\\,\\|A^{-1}\\|$ measures how strongly a linear system magnifies tiny input noise. A well-conditioned system has $\\kappa(A)$ near `1`; an **ill-conditioned** matrix has a massive $\\kappa(A)$ (like $10^6$), meaning its equations are nearly parallel so a tiny `0.1%` measurement wobble causes huge swings in the computed answer $x$.",
               "application": "In substation state estimation and multi-sensor calibration, poorly positioned meters create an ill-conditioned matrix that turns tiny millivolt noise into wildly wrong bus estimates—engineers fix it by adding redundant well-placed meters or mathematical regularization.",
-              "twist": "A tiny determinant alone does **NOT** prove ill-conditioning—scaling the $4 \\times 4$ identity matrix by $0.01$ makes $\\det = 10^{-8}$ even though its condition number is a rock-solid $\\kappa = 1$! Always inspect scaled equations or the condition number itself."
+              "twist": "A tiny determinant alone does **NOT** prove ill-conditioning—scaling the $5 \\times 5$ identity matrix by $0.1$ makes $\\det = 10^{-5}$ even though its condition number is a rock-solid $\\kappa = 1$! Always inspect scaled equations or the condition number itself.",
+              "problem": "Does a tiny determinant ($\\det A = 10^{-5}$) automatically prove a matrix is **ill-conditioned**? What actually measures sensitivity to input noise?",
+              "answer": "**No** (scaling $I_5$ by $0.1$ gives $\\det = 10^{-5}$ yet perfect $\\kappa = 1$!). Sensitivity is measured by the **condition number $\\kappa(A) = \\|A\\|\\,\\|A^{-1}\\|$**."
             },
             {
-              "term": "Strict Diagonal Dominance",
+              "term": "Strict Diagonal Dominance, SPD & Spectral Radius ρ(T) < 1",
               "tag": "Linear Systems",
-              "meaning": "A square matrix is **strictly diagonally dominant** if, in **every row**, the absolute value of the diagonal number is strictly larger than the sum of absolute values of all other entries in that row ($|a_{ii}| > \\sum_{j \\ne i} |a_{ij}|$). Meeting this check **guarantees** both Jacobi and Gauss–Seidel will converge from ANY starting guess.",
+              "meaning": "The exact **necessary and sufficient** condition for Jacobi or Gauss–Seidel to converge from any initial guess is spectral radius **$\\rho(T) < 1$**. Because computing eigenvalues of $T$ is expensive, engineers check quick **sufficient guarantees**: **strict diagonal dominance** ($|a_{ii}| > \\sum_{j \\ne i} |a_{ij}|$ in every row, guarantees both Jacobi and Gauss–Seidel) or **symmetric positive definiteness (SPD)** (guarantees Gauss–Seidel by the Ostrowski–Reich theorem).",
               "application": "In DC nodal analysis of resistive grids with paths to ground, each node's diagonal self-conductance equals the sum of all branch conductances attached to it—naturally producing diagonally dominant matrices where iterative solvers converge smoothly.",
-              "twist": "Strict diagonal dominance is a **sufficient**, NOT necessary, condition: failing the test means iteration **might** diverge (not guaranteed to fail). Always check if **swapping two rows** puts the largest coefficients on the diagonal before iterating!"
+              "twist": "Never confuse a **sufficient guarantee** with a **necessary requirement**: failing strict diagonal dominance does NOT prove divergence—a non-dominant SPD matrix still converges under Gauss–Seidel, and swapping rows often creates dominance immediately!",
+              "problem": "For Gauss–Seidel on $Ax = b$, distinguish the **exact necessary-and-sufficient** convergence condition from the two classic **sufficient** matrix checks.",
+              "answer": "**Necessary & sufficient:** spectral radius **$\\rho(T_{\\text{GS}}) < 1$**. **Sufficient guarantees (not required):** **strict diagonal dominance** OR **symmetric positive definite (SPD)**."
             },
             {
               "term": "Cubic Splines vs. High-Degree Polynomials (Runge's Phenomenon)",
               "tag": "Interpolation",
               "meaning": "Forcing one single high-degree polynomial (say degree 10 through 11 equally spaced points) to hit every data point often triggers wild up-and-down oscillations near the ends—called **Runge's Phenomenon**. **Cubic splines** prevent this by linking short, smooth degree-3 curves between neighboring points so heights, slopes ($f'$), and curvatures ($f''$) match smoothly at every joint.",
               "application": "Transformer $B$–$H$ magnetization lookup tables, steam tables, and robotic motion paths all use **cubic splines** instead of giant Lagrange polynomials so intermediate readings stay smooth and physically sensible.",
-              "twist": "Adding more equally spaced points does **NOT** always improve a single high-degree interpolating polynomial! When a board question asks how to eliminate wild edge wiggles across many table points, pick **cubic splines**!"
+              "twist": "Adding more equally spaced points does **NOT** always improve a single high-degree interpolating polynomial! When a board question asks how to eliminate wild edge wiggles across many table points, pick **cubic splines**!",
+              "problem": "Why does fitting one degree-10 polynomial through 11 equally spaced points often backfire near the interval edges, and what interpolation method fixes it?",
+              "answer": "High-degree equal-spaced polynomials trigger wild edge oscillations (**Runge's Phenomenon**); switch to **piecewise cubic splines** ($C^2$ smooth degree-3 pieces)."
             },
             {
               "term": "Fourth-Order Runge–Kutta (RK4) Core Concept",
               "tag": "DE / Adv Math",
               "meaning": "Plain Euler's method trusts only the starting slope across step $h$, so it drifts quickly on curved solutions. **Classical RK4** computes **four slope estimates** across the step—start ($k_1$), two refined midpoint slopes ($k_2, k_3$ with double weight), and end ($k_4$)—and takes their weighted average $(k_1 + 2k_2 + 2k_3 + k_4)/6$ to hit **$O(h^4)$ global accuracy** without ever differentiating $f(x, y)$!",
               "application": "Featured in the **DE / Adv Math Weekly Exam (Q41)**: RK4 is the go-to workhorse for simulating motor startup, RLC circuits, and flight dynamics because halving step size $h$ slashes global error by **$16\\times$** using only plain evaluations of $f(x, y)$.",
-              "twist": "RK4 matches 4th-order Taylor-series accuracy **WITHOUT needing higher symbolic derivatives** ($f'', f'''$)! Bonus connection: whenever $f(x, y)$ depends only on $x$, RK4 simplifies directly to **Simpson's 1/3 Rule**."
+              "twist": "RK4 matches 4th-order Taylor-series accuracy **WITHOUT needing higher symbolic derivatives** ($f'', f'''$)! Bonus connection: whenever $f(x, y)$ depends only on $x$, RK4 simplifies directly to **Simpson's 1/3 Rule**.",
+              "problem": "How does **Classical RK4** achieve $O(h^4)$ global accuracy without needing symbolic higher derivatives ($f'', f'''$), and what quadrature rule does it reduce to when $f(x, y)$ depends only on $x$?",
+              "answer": "It averages **4 slope evaluations** $(k_1 + 2k_2 + 2k_3 + k_4)/6$ across the step; when $f$ depends only on $x$, $k_2 = k_3$ and RK4 collapses identically to **Simpson's 1/3 Rule**."
             },
             {
               "term": "Explicit vs. Implicit ODE Methods & Stiff Systems",
               "tag": "ODE Solvers",
               "meaning": "**Explicit methods** (Forward Euler, standard RK4) calculate the next height $y_{i+1}$ straight from known step-$i$ values. **Implicit methods** (like Backward Euler, $y_{i+1} = y_i + h f(x_{i+1}, y_{i+1})$) include unknown $y_{i+1}$ on the right side too—costing an extra solve per step in exchange for huge stability. A **stiff ODE** mixes very fast decaying transients with slow overall motion.",
               "application": "Simulating a fast RC snubber or switching MOSFET circuit (microsecond spike riding on a 60 Hz power wave) is a classic **stiff** problem: explicit Euler explodes into giant oscillations unless step size $h$ stays tiny (below the microsecond time constant), while implicit solvers (like Backward Euler or SPICE's Gear/trapezoidal solvers) march cleanly with big steps.",
-              "twist": "Memorize the engineering rule: **Explicit = cheap per step, conditionally stable** (tiny $h$ forced on stiff circuits); **Implicit = solves an equation per step, stays stable on stiff ODEs** even at large $h$!"
+              "twist": "Memorize the engineering rule: **Explicit = cheap per step, conditionally stable** (tiny $h$ forced on stiff circuits); **Implicit = solves an equation per step, stays stable on stiff ODEs** even at large $h$!",
+              "problem": "Why do circuit simulators use **implicit** ODE solvers (like Backward Euler) instead of explicit Forward Euler on **stiff** switching circuits?",
+              "answer": "Explicit solvers are only **conditionally stable** and must shrink $h$ below the fastest microsecond decay mode, whereas **implicit** solvers stay stable at much larger step sizes."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

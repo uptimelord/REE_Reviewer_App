@@ -1,0 +1,452 @@
+/* Ruled notebook pages. Keep the notebook chrome out of printed guides. */
+@media screen {
+  html:has(#view-guides.is-active #guides-reader:not([hidden]) .is-notebook) {
+    overscroll-behavior-x: none;
+  }
+  .is-notebook .guide-leaves {
+    isolation: isolate;
+    position: relative;
+    overflow: clip;
+    border-radius: 3px 9px 0 0;
+  }
+  .guide-layout {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    color: var(--text);
+    font-size: .86rem;
+  }
+  .guide-layout select {
+    border: 0;
+    padding: .4rem 0;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    color: inherit;
+    background: var(--bg);
+  }
+  .guide-book { min-width: 0; }
+  #guides-reader:has(.is-notebook) { max-width: 1130px; }
+  #guides-reader:has(.is-notebook) .guide-toolbar {
+    border: none;
+    margin-bottom: .75rem;
+  }
+  #guides-reader:has(.is-notebook) .guide-shell { gap: clamp(2rem, 4vw, 3.25rem); }
+  #guides-reader:has(.is-notebook) .guide-toc { padding-top: .75rem; }
+  .guide-toc-btn[data-page] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .6rem;
+    align-items: baseline;
+  }
+  .guide-toc-btn[data-page]::after {
+    content: attr(data-page);
+    font-family: Georgia, serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .is-notebook {
+    --leaf: light-dark(#fffef8, #1a1a1a);
+    --spine: light-dark(rgb(49 39 20 / 13%), rgb(0 0 0 / 40%));
+    --crease: light-dark(rgb(70 56 33 / 3%), rgb(0 0 0 / 10%));
+    --edge: light-dark(#dcd8ca, #343434);
+    --ruling: light-dark(rgb(79 116 155 / 6.5%), rgb(255 255 255 / 2.4%));
+    --margin-ink: light-dark(rgb(185 92 78 / 36%), rgb(200 155 143 / 19%));
+    --pen: light-dark(#273238, #d4d4d4);
+    --gutter: 4.35rem;
+    --inset: 1.65rem;
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--edge);
+    border-radius: 3px 9px 9px 3px;
+    background: var(--leaf);
+    box-shadow: 1px 3px 0 -1px var(--leaf), 1px 3px 0 var(--edge),
+      2px 6px 0 -1px var(--leaf), 2px 6px 0 var(--edge),
+      1px 12px 22px -8px light-dark(rgb(40 34 20 / 16%), rgb(0 0 0 / 33%));
+    scroll-margin-top: calc(var(--topbar-h) + 1rem);
+  }
+
+  .book-page, .guide-pages {
+    --margin-line: linear-gradient(to right, transparent var(--gutter),
+      var(--margin-ink) var(--gutter) calc(var(--gutter) + 1px), transparent 0);
+  }
+
+  /* Wire loops and punch holes stay fixed while the paper turns. */
+  .is-notebook:not(.is-spread)::before,
+  .is-spread .guide-leaves::before {
+    content: "";
+    position: absolute;
+    top: 1.1rem;
+    bottom: 1rem;
+    left: -.85rem;
+    width: 2.1rem;
+    z-index: 4;
+    mask-image: linear-gradient(light-dark(black, rgb(0 0 0 / 46%)) 0 0);
+    background: url("notebook-ring.svg") center top / 100% auto repeat-y;
+    pointer-events: none;
+  }
+  .is-notebook .book-page {
+    --paper-ink: var(--pen);
+    --paper-muted: light-dark(#626764, #ababab);
+    --paper-edge: var(--edge);
+    position: relative;
+    z-index: 1;
+    max-width: none;
+    min-height: clamp(30rem, calc(100svh - 16rem), 46rem);
+    padding: 1.6rem clamp(1.75rem, 4vw, 3.25rem) 2rem calc(var(--gutter) + var(--inset));
+    border-radius: 3px 9px 0 0;
+    background: var(--margin-line),
+      linear-gradient(to right, light-dark(rgb(85 67 32 / 6%), rgb(0 0 0 / 24%)), transparent 1.45rem),
+      repeating-linear-gradient(to bottom, transparent 0 calc(1.75rem - 1px), var(--ruling) calc(1.75rem - 1px) 1.75rem),
+      var(--leaf);
+    transform-origin: left center;
+    backface-visibility: hidden;
+  }
+  /* Both resting pages composite against the same opaque base. This keeps
+     Edge from smoothing the type differently on the two sides of the spine. */
+  .is-notebook .book-page:not(.turning-leaf, .turn-in, .turn-out) {
+    background-color: light-dark(var(--leaf), rgb(26 26 26 / 98%));
+  }
+  .is-notebook .turning-leaf {
+    position: absolute;
+    inset: 0 0 auto;
+    pointer-events: none;
+    box-shadow: 8px 0 14px light-dark(rgb(38 34 27 / 10%), rgb(0 0 0 / 35%));
+  }
+  .is-notebook .gp-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .35rem 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.35rem;
+  }
+  .is-notebook .gp-kicker {
+    margin: 0;
+    align-self: center;
+    font-size: .82rem;
+  }
+  .is-notebook .gp-title {
+    grid-column: 1 / -1;
+    font-size: 1.32rem;
+    letter-spacing: -.02em;
+  }
+  .is-notebook .gp-overview {
+    margin: 0;
+    grid-row: 1;
+    grid-column: 2;
+    font-size: .92rem;
+  }
+  .is-notebook .gp-overview[open] {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .is-notebook .gp-intro { grid-column: 1 / -1; }
+  .is-notebook .gp-h2 { font-size: 1.42em; }
+  .is-notebook .gp-sec,
+  .is-notebook :is(.gp-prob-card, .gp-fcard, .gp-dc-card) {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .is-notebook .gp-sol-band {
+    border: 0;
+    padding: 0;
+  }
+  .is-notebook .gp-sec { gap: 1.55rem; }
+  .is-notebook .gp-fcards { margin-top: .35rem; }
+  .is-notebook .gp-lead { color: var(--paper-muted); }
+  .is-notebook .gp-sol-walk { color: var(--paper-muted); }
+  .is-notebook .gp-prob-num { font-weight: 600; }
+  .is-notebook .gp-prob-topic { font-size: 1.04em; }
+  .is-notebook .gp-note { border-left-color: var(--edge); }
+  .is-notebook .gp-foot { margin-top: 1.8rem; }
+
+  /* Ink cues use shape as well as color. The main reading column stays plain. */
+  .is-notebook :is(.gp-prob-meta, .gp-sol-band, .gp-concept-head, .gp-fcard, .gp-dc-head,
+                   .gp-explain-body > .gp-body, .gp-table-block, .gp-explain-body > .gp-table-wrap) {
+    position: relative;
+  }
+  .is-notebook :is(.gp-prob-meta, .gp-sol-band, .gp-concept-head, .gp-fcard, .gp-dc-head,
+                   .gp-explain-body > .gp-body, .gp-table-block)::before {
+    position: absolute;
+    top: .06rem;
+    right: calc(100% + var(--inset));
+    width: calc(var(--gutter) - 1.1rem);
+    text-align: center;
+    font: italic 1.2rem/1.35 Georgia, serif;
+    pointer-events: none;
+  }
+  .is-notebook .gp-prob-meta::before {
+    content: "Q" / "";
+    color: light-dark(#455f75, #92aeba);
+  }
+  .is-notebook .gp-sol-band::before {
+    content: "A" / "";
+    color: light-dark(#4c6b58, #9eb6a5);
+  }
+  .is-notebook .gp-fcard::before {
+    content: "ƒx" / "";
+    color: light-dark(#665677, #b5aabe);
+  }
+  .is-notebook .gp-explain-body > .gp-body { overflow: visible; }
+  .is-notebook :is(.gp-concept-head, .gp-dc-head, .gp-explain-body > .gp-body, .gp-table-block)::before {
+    content: "";
+    height: 1.45rem;
+    background: light-dark(#846443, #bda889);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8H9Zm0 3h6m-5 3h4M10 9l2 2 2-2m-2 2v5'/%3E%3C/svg%3E") center / 1.12rem no-repeat;
+  }
+
+  .guide-pages {
+    position: sticky;
+    z-index: 3;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: .65rem 2rem .65rem calc(var(--gutter) + var(--inset));
+    background: var(--margin-line), var(--leaf);
+    border-top: 1px solid var(--edge);
+    border-radius: 0 0 9px 3px;
+    color: var(--pen);
+    font-size: .9rem;
+  }
+  .guide-pages > button {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: .55rem;
+    padding: .5rem 0;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    border: none;
+    color: inherit;
+    background: transparent;
+  }
+  .guide-pages > button:last-child { justify-self: end; }
+  .guide-pages button span { font-size: 1.25rem; line-height: 1; }
+  .guide-pages button:disabled { cursor: default; opacity: .42; }
+  .guide-pages button:enabled:hover, .page-picker:hover {
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+  }
+  .page-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem .45rem;
+    font-family: Georgia, serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .page-picker::after {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-.1rem) rotate(45deg);
+  }
+  .page-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .page-picker:focus-within { outline: 2px solid var(--pen); outline-offset: 1px; }
+}
+
+@media screen and (max-width: 1100px) {
+  #btn-guide-print { display: none; } /* The app bar also prints the current guide. */
+}
+@media screen and (max-width: 1000px) {
+  #guides-reader:has(.is-notebook) { max-width: 49rem; }
+  #guides-reader:has(.is-notebook) .guide-toolbar { margin-bottom: 0; }
+  .is-notebook { scroll-margin-top: calc(var(--topbar-h) + 3.7rem); margin-left: .65rem; }
+  .guide-toc-mobile { margin-bottom: 1.1rem; }
+  #btn-guide-print { display: inline-flex; }
+}
+@media screen and (max-width: 640px) {
+  .guide-toolbar { gap: .25rem; }
+  .guide-toolbar .link-back, .guide-layout, #btn-guide-options { font-size: .81rem; }
+  #btn-guide-options { padding-inline: 0; }
+  .guide-layout svg { display: none; }
+  .is-notebook {
+    --gutter: 2.25rem;
+    --inset: .8rem;
+    margin: 0 -.55rem 0 -.15rem;
+  }
+  .is-notebook:not(.is-spread)::before,
+  .is-spread .guide-leaves::before { left: -.61rem; width: 1.2rem; }
+  .is-notebook .book-page { padding: 1rem .9rem 1.6rem calc(var(--gutter) + var(--inset)); }
+  .is-notebook .gp-head { gap: .35rem; margin-bottom: 1.2rem; }
+  .is-notebook .gp-title { font-size: 1.13rem; }
+  .is-notebook .gp-h2 { font-size: 1.23em; }
+  .is-notebook .gp-kicker { font-size: .75rem; }
+  .is-notebook .gp-overview { grid-column: 1 / -1; grid-row: auto; }
+  .is-notebook .gp-overview summary { padding: .15rem 0; }
+  .is-notebook .gp-sec { gap: 1.2rem; }
+  .is-notebook .gp-prob-meta { gap: .25rem; }
+  .is-notebook .gp-prob-prompt { font-size: 1em; }
+  .is-notebook :is(.gp-prob-meta, .gp-sol-band, .gp-concept-head, .gp-fcard, .gp-dc-head,
+                   .gp-explain-body > .gp-body, .gp-table-block)::before {
+    width: 1.65rem;
+    font-size: 1rem;
+  }
+  .guide-pages { padding: .4rem .8rem .4rem calc(var(--gutter) + .65rem); font-size: .82rem; }
+  .guide-pages > button { gap: .28rem; }
+}
+@media screen and (max-width: 375px) {
+  .guide-layout select, .guide-toolbar .link-back, #btn-guide-options { font-size: .75rem; }
+  .guide-pages > button { font-size: 0; gap: 0; padding-inline: .3rem; }
+}
+
+@media screen {
+  .is-notebook .guide-paper {
+    position: relative;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-running {
+    display: flex;
+    align-items: baseline;
+    gap: .7rem;
+    margin-bottom: 1.55rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--edge);
+    color: var(--paper-muted);
+    font-size: .85rem;
+    line-height: 1.5;
+  }
+  .page-running > span:first-child { font-weight: 600; }
+  .section-return {
+    color: inherit;
+    font: inherit;
+    background: none;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+  }
+  .section-return::before { content: "·"; margin-right: .7rem; }
+  .section-return:hover { text-decoration: underline; text-underline-offset: .2rem; }
+  .page-folio {
+    margin-left: auto;
+    font: italic 1rem Georgia, serif;
+    color: var(--pen);
+  }
+  .gp-head + .page-running { display: none; }
+  .page-tools {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  #guide-contents {
+    font: inherit;
+    background: none;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+    padding: .5rem 0;
+  }
+  .is-notebook .turning-leaf { z-index: 2; height: 100%; }
+  .is-notebook :is(.turn-in, .turn-out) {
+    z-index: 3;
+    box-shadow: 0 0 22px light-dark(rgb(39 35 25 / 20%), rgb(0 0 0 / 42%));
+  }
+
+  /* A spread replaces the sidebar with a contents page inside the cover. */
+  .main-content:has(#view-guides.is-active .is-spread) { max-width: 1380px; }
+  #guides-reader:has(.is-spread) { max-width: none; }
+  #guides-reader:has(.is-spread) .guide-shell { grid-template-columns: minmax(0,1fr); }
+  .is-spread {
+    --gutter: 3rem;
+    --inset: 1.3rem;
+    border-radius: 10px;
+  }
+  .is-spread .guide-leaves { border-radius: 10px 10px 0 0; }
+  .is-spread .guide-paper { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .is-spread .guide-leaves::before {
+    width: 3.2rem;
+    left: calc(50% - 1.6rem);
+    top: .65rem;
+    bottom: .65rem;
+    background-image: url("notebook-binding.svg");
+  }
+  .is-spread .book-page {
+    --shade: linear-gradient(to left, var(--spine), var(--crease) .75rem, transparent 2.2rem);
+    padding: 1.75rem 2.5rem 2rem calc(var(--gutter) + var(--inset));
+    border-radius: 0;
+    background: var(--margin-line), var(--shade),
+      repeating-linear-gradient(to bottom, transparent 0 calc(1.75rem - 1px), var(--ruling) calc(1.75rem - 1px) 1.75rem),
+      var(--leaf);
+  }
+  .is-spread .left-page {
+    transform-origin: right center;
+    border-right: 1px solid var(--edge);
+  }
+  .is-spread .right-page {
+    --gutter: 4.2rem;
+    --shade: linear-gradient(to right, var(--spine), var(--crease) .75rem, transparent 2.2rem);
+    padding-right: 2rem;
+  }
+  .is-spread .turning-leaf { width: 50%; }
+  .is-spread .turning-leaf.right-page { left: 50%; }
+  .is-spread .book-page:not(.turning-leaf) { min-width: 0; }
+  .is-spread .left-page .page-folio { order: -1; margin: 0 auto 0 0; }
+  .is-spread .page-running { margin-bottom: 1.5rem; }
+  .is-spread .guide-pages { padding-inline: 2rem; background: var(--leaf); border-radius: 0 0 9px 9px; }
+  .is-spread .book-cover {
+    padding: 2.1rem 3.1rem 1.7rem;
+    background: var(--shade), var(--leaf);
+  }
+  .is-spread .book-cover .gp-head { display: block; margin-bottom: .65rem; }
+  .is-spread .book-cover .gp-title {
+    font: normal clamp(1.8rem, 2.5vw, 2.25rem)/1.16 Georgia, serif;
+    margin-top: .8rem;
+    letter-spacing: -.035em;
+  }
+  .is-spread .book-cover .gp-intro {
+    font-size: .94em;
+    line-height: 1.6;
+    margin-top: .65rem;
+  }
+  .is-spread .book-cover .gp-overview { margin-top: .4rem; }
+  .is-spread .guide-toc {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .is-spread .guide-toc-title { margin-bottom: .45rem; font: 1.3rem Georgia, serif; }
+  .is-spread .guide-toc ol { border: 0; }
+  .is-spread .guide-toc-btn {
+    margin: 0;
+    padding: .5rem 0;
+    border: 0;
+    gap: 1.2rem;
+    font-size: .9rem;
+    color: var(--pen);
+  }
+  .is-spread .guide-toc-btn:hover span { text-decoration: underline; text-underline-offset: .15rem; }
+  .is-spread .guide-toc li + li { border-top: 1px dotted var(--edge); }
+  .is-spread .gp-foot { flex-direction: column; align-items: start; }
+  .is-spread .book-end .gp-foot { margin-top: 0; border: none; }
+  .is-spread .gp-prob-topic { font-size: 1.02em; }
+  .is-spread .gp-prob-meta { flex-direction: column; align-items: stretch; gap: .3rem; }
+  .is-spread .gp-h2 { font-size: 1.36em; }
+  .is-spread .gp-dc-row { grid-template-columns: 1fr; gap: .1rem; }
+  .is-spread .gp-dc-rows { gap: .9rem; }
+  .is-spread .gp-table th, .is-spread .gp-table td { padding: .5rem .55rem; }
+  .is-spread :is(.gp-prob-meta, .gp-sol-band, .gp-concept-head, .gp-fcard, .gp-dc-head,
+                  .gp-explain-body > .gp-body, .gp-table-block)::before {
+    width: 2.8rem;
+  }
+  .is-spread .right-page :is(.gp-prob-meta, .gp-sol-band, .gp-concept-head, .gp-fcard, .gp-dc-head,
+                  .gp-explain-body > .gp-body, .gp-table-block)::before {
+    width: 2.55rem;
+  }
+}

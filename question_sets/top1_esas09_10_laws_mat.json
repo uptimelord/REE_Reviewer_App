@@ -19,14 +19,14 @@
       "sourceTag": "R.A. 7920 Secs. 19 & 21",
       "prompt": "An REE board examinee earns the following subject ratings: **Mathematics = $46\\%$**, **ESAS = $78\\%$**, and **EE Professional Subjects = $80\\%$**. Under **R.A. 7920 Sections 19 and 21**, what is the examinee's weighted general average and official exam status?",
       "choices": [
-        "$68.0\\%$ — Failed; must retake all three subjects",
-        "$70.9\\%$ — Passed unconditionally because the general average exceeds $70\\%$",
-        "$70.9\\%$ — Conditional; must retake Mathematics only within 2 years and score at least $70\\%$",
+        "$68.0\\%$ — Failed outright; must retake all three board exam subjects on the next schedule",
+        "$70.9\\%$ — Passed unconditionally because the weighted general average already exceeds $70\\%$",
+        "$70.9\\%$ — Conditional; retake Mathematics only (Sec. 21; PRC 2-yr window) with $\\ge 70\\%$",
         "$70.9\\%$ — Conditional; must retake Mathematics only within 1 year and score at least $50\\%$"
       ],
       "answerIndex": 2,
-      "solution": "Apply the exact statutory REE subject weights from **R.A. 7920** (**Math $25\\%$**, **ESAS $30\\%$**, **EE $45\\%$**):\n\n$$G = 0.25(46) + 0.30(78) + 0.45(80) = 11.5 + 23.4 + 36.0 = 70.9\\%$$\n\nTo pass outright, **Section 19** requires BOTH a general average of **$\\ge 70\\%$** AND **no single subject below $50\\%$**. Because the general average is $70.9\\% \\ge 70\\%$ while Mathematics fell below $50\\%$ ($46\\%$), **Section 21 (Reexamination of Failed Subjects)** grants a **removal examination** in **Mathematics only**, which must be passed within **2 years** with a score of at least **$70\\%$**.",
-      "calculatorTip": "Type `0.25*46 + 0.30*78 + 0.45*80` directly to get `70.9`. Remember: 25/30/45 weights, 50% subject floor, 2-year window, 70% removal passing score.",
+      "solution": "Apply the exact statutory REE subject weights from **R.A. 7920** (**Math $25\\%$**, **ESAS $30\\%$**, **EE $45\\%$**):\n\n$$G = 0.25(46) + 0.30(78) + 0.45(80) = 11.5 + 23.4 + 36.0 = 70.9\\%$$\n\nTo pass outright, **Section 19** requires BOTH a general average of **$\\ge 70\\%$** AND **no single subject below $50\\%$**. Because the general average is $70.9\\% \\ge 70\\%$ while Mathematics fell below $50\\%$ ($46\\%$), **Section 21 (Reexamination of Failed Subjects)** allows the examinee to retake **Mathematics only** (**any number of times** under the verbatim Sec. 21 text; administered under PRC's **2-year** conditional removal filing window) and earn at least **$70\\%$** in the repeated subject.",
+      "calculatorTip": "Type `0.25*46 + 0.30*78 + 0.45*80 = 70.9`. Remember: 25/30/45 weights, 50% subject floor, 70% removal passing score (Sec. 21 text allows any number of retakes; PRC administers a 2-year filing window).",
       "trap": "Choice A mistakenly uses an unweighted average (`68.0%`); Choice B ignores the 50% subject floor; Choice D confuses the 50% floor with the 70% required score on a removal retake.",
       "path": [
         "ESAS",
@@ -67,13 +67,13 @@
       "sourceTag": "R.A. 7920 Secs. 26, 31 & 32",
       "prompt": "A licensed **Registered Electrical Engineer (REE)** with 7 years of industrial substation experience prepares, signs, and stamps electrical layout plans for a small **$250\\text{ kVA}$, $230\\text{ V}$** warehouse for building-permit filing. Under **R.A. 7920**, how is this action classified?",
       "choices": [
-        "Legal, because $250\\text{ kVA}$ and $230\\text{ V}$ are small low-voltage ratings",
-        "Legal, because the REE already has more than 4 years of active electrical practice",
-        "Illegal, because only a licensed PEE holds the sole authority to sign and seal electrical plans regardless of kVA or voltage",
-        "Legal, provided a Registered Master Electrician (RME) co-signs the wiring sheets"
+        "Legal, because $250\\text{ kVA}$ and $230\\text{ V}$ fall within the low-voltage small-building allowance",
+        "Legal, because the REE already has more than 4 years of verified active electrical engineering practice",
+        "Illegal, because only a licensed PEE may sign and seal electrical plans at any kVA or voltage",
+        "Legal, provided a Registered Master Electrician (RME) co-signs and certifies all wiring sheets"
       ],
       "answerIndex": 2,
-      "solution": "Under **R.A. 7920 Section 31(1)** and **Section 26 (Seal of PEE)**, a **Professional Electrical Engineer (PEE)** holds the **sole authority** to sign and affix a seal on electrical plans, designs, specifications, valuations, and estimates—regardless of how small the kVA or voltage is.\n\nAn REE with 4+ years of active practice is **eligible to apply** for PEE registration (Section 16), but cannot exercise PEE sealing privileges until actually registered and licensed as a PEE. Signing electrical design plans without a PEE license violates **Section 32**.",
+      "solution": "Under **R.A. 7920 Section 31(1)** and **Section 26 (Seal of PEE)**, a **Professional Electrical Engineer (PEE)** holds the **sole authority** to sign and affix a seal on electrical plans, designs, specifications, valuations, and estimates—regardless of how small the kVA or voltage is.\n\nAn REE with 4+ years of active practice is **eligible to apply** for PEE registration (Section 16), but cannot exercise PEE sealing privileges until actually registered and licensed as a PEE. Signing electrical design plans without a PEE license violates **Section 32**.\n\nNote: Even under **PRC BEE Res. No. 07, s. 2025** (which authorizes an optional adjacent QR code during a 1-year trial), the mandatory PEE dry seal under Sec. 26 remains the exclusive primary legal feature.",
       "calculatorTip": "Golden rule of R.A. 7920: **Design & Seal Plans = PEE ONLY**. **Supervise Installation/O&M (any V/kVA) = PEE or REE**.",
       "trap": "Many examinees assume small low-voltage plans can be signed by an REE or RME—under R.A. 7920, sealing electrical plans is ALWAYS exclusive to a PEE.",
       "path": [
@@ -91,10 +91,10 @@
       "sourceTag": "R.A. 7920 Secs. 3, 5, 6, 9 & 39",
       "prompt": "Which of the following statements about the **Board of Electrical Engineering (PRBEE)** under **R.A. 7920** is **CORRECT**?",
       "choices": [
-        "A Board member must be at least 35 years old, have practiced EE for at least 10 years, serve a 3-year term (reappointable once), and the PRC Commissioner acts as Executive Officer.",
-        "The Board consists of 1 Chairman and 4 Members who must be at least 40 years old and serve a single non-renewable 6-year term.",
-        "The Chairman of the Board serves as its Executive Officer, while the Chief Legal Officer of PRC serves as its statutory legal adviser.",
-        "A Board member may simultaneously serve as Dean of an Electrical Engineering college while sitting on the Board."
+        "Members must be at least 35 years old with 10 years practice, serve a 3-year term (reappointable once), with the PRC Commissioner as Executive Officer.",
+        "The Board consists of 1 Chairman and 4 Members who must be at least 40 years old, have 15 years practice, and serve one non-renewable 6-year term.",
+        "The Chairman of the Board serves as its statutory Executive Officer, while the Chief Legal Officer of the PRC acts as the Board's official legal adviser.",
+        "A Board member may simultaneously serve as Dean or faculty member of an Electrical Engineering college while holding an active PRBEE appointment."
       ],
       "answerIndex": 0,
       "solution": "Verify every statutory provision in **R.A. 7920**:\n\n- **Composition (Sec. 3):** 1 Chairman + **2 Members** (3 total), appointed by the President.\n- **Qualifications (Sec. 5):** Natural-born Filipino, 5 consecutive years PH residence, **at least 35 years old**, BSEE, PEE with **at least 10 years** of practice, and **NOT** a school official/faculty for at least **3 years** prior to appointment.\n- **Term (Sec. 6):** **3 years**, reappointable for a second term.\n- **Executive Officer (Sec. 9):** The **PRC Commissioner**.\n- **Legal Adviser (Sec. 39):** The **Secretary of Justice** (or assistant).",
@@ -139,9 +139,9 @@
       "sourceTag": "R.A. 7920 Secs. 16, 17 & 18",
       "prompt": "Compare the statutory age and experience rules under **R.A. 7920 Sections 16–18**. Which applicant is **LEGALLY QUALIFIED** to apply for the stated credential?",
       "choices": [
-        "A 20-year-old BSEE graduate applying for the REE licensure examination",
+        "A 20-year-old BSEE graduate with one year of industry training applying for the REE licensure examination",
         "A licensed REE with 3 years of active practice since REE registration applying for PEE registration",
-        "A 19-year-old high school graduate with 5 years of verified electrical apprenticeship applying for the RME examination",
+        "A 19-year-old high school graduate with 5 years of electrical apprenticeship applying for the RME exam",
         "A 17-year-old graduate of a 2-year electrician course with 2 years of apprenticeship applying for the RME examination"
       ],
       "answerIndex": 2,
@@ -163,10 +163,10 @@
       "sourceTag": "R.A. 7920 Secs. 29, 30 & 40",
       "prompt": "Under **R.A. 7920 Section 40 (Penalty Clause)**, what is the statutory penalty for practicing electrical engineering without a valid license or signing electrical plans on behalf of a PEE—and under **Section 29**, how many days does a respondent have to appeal a Board revocation decision to the PRC?",
       "choices": [
-        "Fine of ₱10,000 to ₱50,000 or imprisonment of 6 months to 5 years (or both); 15 days to appeal to PRC",
+        "Fine of ₱10,000–₱50,000 or 6 months–5 years imprisonment (or both); 15 days to appeal to PRC",
         "Fine of ₱50,000 to ₱200,000 or imprisonment of 1 year to 6 years (or both); 30 days to appeal to PRC",
         "Fine of ₱5,000 to ₱25,000 or imprisonment of 3 months to 3 years (or both); 15 days to appeal to PRC",
-        "Fine of ₱10,000 to ₱50,000 only (no imprisonment); 10 days to appeal to PRC"
+        "Fine of ₱10,000 to ₱50,000 only with no imprisonment penalty; 10 days to appeal to PRC"
       ],
       "answerIndex": 0,
       "solution": "**R.A. 7920 Section 40** classifies any violation of the Act as a misdemeanor punishable upon conviction by:\n\n- Fine of **not less than ₱10,000 nor more than ₱50,000**, OR\n- Imprisonment of **not less than 6 months nor more than 5 years**, OR\n- **Both** fine and imprisonment at the discretion of the court.\n\nUnder **Section 29**, a Board decision of suspension or revocation becomes final and executory unless appealed to the PRC Commission within **15 days** from receipt (afterward appealable to the **Court of Appeals**). Under **Section 30**, re-issuance of a revoked certificate may be entertained after **1 year**.",
@@ -187,9 +187,9 @@
       "sourceTag": "R.A. 7920 Secs. 35, 38 & R.A. 10912",
       "prompt": "Why does **R.A. 7920 Section 35** prohibit issuing an electrical engineering license to a **corporation**, and what governs whether a foreign electrical engineer may sit for the Philippine licensure exam under **Section 38**?",
       "choices": [
-        "EE practice is a personal, individual qualification; foreign admission requires foreign reciprocity (the foreign country must grant Filipinos equal practice rights)",
-        "Corporations must first apply through the SEC for a PEE corporate seal; foreign admission requires only a DOLE alien employment permit",
-        "Only 100% foreign-owned corporations are barred; foreign engineers are automatically admitted after 5 years of Philippine residence",
+        "EE practice is a personal qualification; foreign admission requires reciprocity granting Filipinos equal rights",
+        "Corporations must first apply through the SEC for a PEE corporate seal; foreign admission needs only a DOLE work permit",
+        "Only 100% foreign-owned corporations are barred; foreign engineers qualify automatically after 5 years of Philippine residence",
         "Corporations may be licensed if at least 25% of directors are RMEs; foreign admission is decided exclusively by IIEE"
       ],
       "answerIndex": 0,
@@ -259,10 +259,10 @@
       "sourceTag": "OSH Standards / NFPA Fire Classes",
       "prompt": "Smoke and flames erupt inside an **energized $480\\text{ V}$ motor control center (MCC)** while the main feeder breaker is still closed. Which fire classification applies, and what extinguishing agent is safe to discharge?",
       "choices": [
-        "Class A — pressurized water mist to cool the copper busbars",
-        "Class B — aqueous film-forming foam (AFFF) to blanket the cabinet",
-        "Class D — wet chemical potassium acetate spray",
-        "Class C — non-conductive $\\text{CO}_2$ or dry chemical agent (never water or conductive foam)"
+        "Class A — pressurized water mist applied to cool the overheated copper busbars",
+        "Class B — aqueous film-forming foam (AFFF) sprayed to blanket the steel cabinet",
+        "Class D — wet chemical potassium acetate spray directed across the panel interior",
+        "Class C — non-conductive $\\text{CO}_2$ or dry chemical extinguishing agent"
       ],
       "answerIndex": 3,
       "solution": "Fires involving **energized electrical equipment** belong to **Class C**.\n\n- You MUST use a **non-conductive** extinguishing agent such as **carbon dioxide ($\\text{CO}_2$)**, clean agent (Halotron/FM-200), or dry chemical.\n- **Water** (Class A) and conductive **foam** (Class B) can conduct high voltage directly back to the operator causing fatal electrocution.\n- Once the circuit is positively de-energized, the remaining burning insulation behaves like a Class A or B fire.",
@@ -283,9 +283,9 @@
       "sourceTag": "OSH Standards & Hazard Control",
       "prompt": "An industrial plant replaces a flammable solvent used for cleaning motor windings with a **non-flammable water-based degreaser**. In the standard **Hierarchy of Controls**, what control level is this—and which level is always the **LEAST effective** (last line of defense)?",
       "choices": [
-        "Engineering Control; Administrative Controls are least effective",
-        "Administrative Control; Engineering Controls are least effective",
-        "Elimination; Substitution is least effective",
+        "Engineering Control; Administrative Controls are the least effective tier",
+        "Administrative Control; Engineering Controls are the least effective tier",
+        "Elimination; Substitution is the least effective tier in the hierarchy",
         "Substitution; Personal Protective Equipment (PPE) is least effective"
       ],
       "answerIndex": 3,
@@ -307,10 +307,10 @@
       "sourceTag": "OSH Standards / GHS SDS",
       "prompt": "During overhead switchgear installation, a heavy torque wrench slips from an electrician's pouch and crashes onto the concrete floor two meters beside a technician, causing **zero injuries and zero equipment damage**. Under OSH terminology, how is this event classified—and what document must be consulted before handling insulating transformer oil?",
       "choices": [
-        "Accident; Material Safety Data Sheet (MSDS/SDS)",
-        "Near-miss Incident; Material Safety Data Sheet (MSDS/SDS)",
-        "Routine hazard; Bill of Materials (BOM)",
-        "Near-miss Incident; Lockout/Tagout (LOTO) Certificate"
+        "Recordable accident; Material Safety Data Sheet (MSDS/SDS)",
+        "Near-miss incident; Safety Data Sheet (MSDS/SDS)",
+        "Routine workplace hazard; Electrical Bill of Materials (BOM)",
+        "Near-miss incident; Lockout/Tagout (LOTO) Clearance Certificate"
       ],
       "answerIndex": 1,
       "solution": "- **Incident (Near-Miss):** An unplanned, undesired event that **could have** resulted in injury or damage, yet fortunately caused **no injury and no property damage**. Safety teams still investigate near-misses to fix root causes (like missing tool lanyards) before a real **accident** occurs.\n- **MSDS / SDS (Material Safety Data Sheet / Safety Data Sheet):** The standardized 16-section chemical reference supplied by manufacturers detailing physical/health hazards, safe handling, PPE, spill response, and emergency first-aid procedures for hazardous substances such as transformer oil or battery acid.",
@@ -409,7 +409,7 @@
         "$a = 0.512\\text{ nm}$, $n = 4$, $\\text{CN} = 12$"
       ],
       "answerIndex": 2,
-      "solution": "In a **Face-Centered Cubic (FCC)** unit cell:\n\n- **Atoms per cell:** $n = 8(1/8) + 6(1/2) = 4$ atoms.\\n- **Coordination number:** $\\text{CN} = 12$ nearest neighbors.\\n- **Touching direction:** Atoms touch along the **face diagonal** ($a\\sqrt{2} = 4R$), giving:\n\n$$a = \\frac{4R}{\\sqrt{2}} = 2\\sqrt{2}\\,R = 2\\sqrt{2}(0.128\\text{ nm}) \\approx 0.3620\\text{ nm}$$",
+      "solution": "In a **Face-Centered Cubic (FCC)** unit cell:\n\n- **Atoms per cell:** $n = 8(1/8) + 6(1/2) = 4$ atoms.\n- **Coordination number:** $\\text{CN} = 12$ nearest neighbors.\n- **Touching direction:** Atoms touch along the **face diagonal** ($a\\sqrt{2} = 4R$), giving:\n\n$$a = \\frac{4R}{\\sqrt{2}} = 2\\sqrt{2}\\,R = 2\\sqrt{2}(0.128\\text{ nm}) \\approx 0.3620\\text{ nm}$$",
       "calculatorTip": "Key in `4 * 0.128 / sqrt(2) = 0.3620`. Memorize FCC = `(n=4, CN=12, 4R/sqrt(2))` and BCC = `(n=2, CN=8, 4R/sqrt(3))`.",
       "trap": "Choice B uses the BCC body-diagonal formula $4R/\\sqrt{3} = 0.296\\text{ nm}$; Choice D forgets to divide $4R$ by $\\sqrt{2}$.",
       "path": [
@@ -595,10 +595,10 @@
       "sourceTag": "Excel Material Science Q31–Q39",
       "prompt": "A medium-carbon steel shaft ($0.60\\%\\text{ C}$) is heated above $727^\\circ\\text{C}$ into the FCC **austenite** region, **rapidly quenched** in water, and then reheated to **$400^\\circ\\text{C}$** for one hour before cooling. What phase forms during the water quench, and what is the purpose of the $400^\\circ\\text{C}$ reheating step?",
       "choices": [
-        "Pearlite forms during quenching; reheating is normalizing to increase carbon content",
-        "Martensite forms via a diffusionless transformation during quenching; reheating is tempering to restore toughness and reduce brittleness",
-        "Ferrite forms during quenching; reheating is annealing to turn steel into cast iron",
-        "Cementite forms during quenching; reheating is case hardening to melt grain boundaries"
+        "Pearlite forms during rapid water quenching; reheating is normalizing to raise surface carbon content",
+        "Martensite forms via diffusionless quenching; reheating is tempering to restore toughness",
+        "Ferrite forms during rapid water quenching; reheating is full annealing to convert steel to cast iron",
+        "Cementite forms during rapid water quenching; reheating is case hardening to refine grain boundaries"
       ],
       "answerIndex": 1,
       "solution": "- **Quenching** cools FCC austenite so rapidly that carbon atoms have **no time to diffuse**, triggering a **diffusionless (martensitic) transformation** into super-hard, brittle **BCT Martensite**.\n- Because as-quenched martensite can shatter under shock, **Tempering** reheats it to an intermediate temperature ($250^\\circ\\text{C}\\text{–}650^\\circ\\text{C}$) so fine carbides precipitate—sacrificing a small amount of hardness to gain huge **toughness and ductility**.\n- Remember also: **Steel** has $< 2.11\\%\\text{ C}$, while **Cast Iron** has $> 2.11\\%\\text{ C}$; slow furnace cooling (**annealing**) or air cooling (**normalizing**) transforms austenite into layered **pearlite** (ferrite + cementite).",
@@ -619,10 +619,10 @@
       "sourceTag": "Excel Material Science Notes",
       "prompt": "Cast-resin dry-type power transformers encapsulate their copper windings in cured **epoxy resin** (a **thermosetting polymer**) rather than polyethylene (a **thermoplastic**). Why can cured epoxy **NOT** be melted and reshaped when reheated?",
       "choices": [
-        "Epoxy is composed purely of metallic ions bonded by free electrons",
-        "Epoxy is a naturally occurring crystalline ceramic with a melting point above $3{,}000^\\circ\\text{C}$",
-        "Epoxy consists only of weak van der Waals bonds that freeze permanently at room temperature",
-        "Epoxy chains are locked into a rigid 3D network of strong covalent cross-links that char/decompose before melting"
+        "Epoxy is composed purely of tightly packed metallic ions held together by free valence electrons",
+        "Epoxy is a naturally occurring crystalline ceramic whose melting point exceeds $3{,}000^\\circ\\text{C}$",
+        "Epoxy consists only of weak van der Waals bonds that freeze permanently once cooled to room temperature",
+        "Epoxy chains form a rigid 3D covalent cross-linked network that chars before melting"
       ],
       "answerIndex": 3,
       "solution": "- **Thermoplastics** (PE, PP, PVC, Nylon, PEEK, PLA) have separate linear/branched polymer chains held together by weak secondary (van der Waals) forces—heating softens those weak attractions so they **melt and can be recycled**.\n- **Thermosets** (epoxy, phenolic/Bakelite, melamine) form dense **3D covalent cross-links** during curing. Those strong primary bonds hold the whole piece together like one giant molecule—so instead of softening when overheated, a thermoset stays rigid until it eventually **chars/decomposes**.",
@@ -715,10 +715,10 @@
       "sourceTag": "Excel Material Science Q7 & Q23",
       "prompt": "A galvanized steel transmission-tower leg (coated with **Zinc**) and a tin-plated steel bracket (coated with **Tin**) both suffer deep scratches exposing the bare steel underneath to salty coastal air. What happens at each scratch—and which alloying element makes **stainless steel** corrosion-resistant?",
       "choices": [
-        "Zinc still protects the exposed steel as a sacrificial anode, while Tin accelerates steel rusting; Chromium (Cr) protects stainless steel",
-        "Tin protects the steel as a sacrificial anode, while Zinc accelerates steel rusting; Nickel (Ni) alone protects stainless steel",
-        "Both Zinc and Tin immediately stop protecting steel once scratched; Manganese (Mn) protects stainless steel",
-        "Steel acts as the sacrificial anode in both cases; Carbon (C) protects stainless steel"
+        "Zinc acts as a sacrificial anode while Tin accelerates steel rusting; Chromium protects stainless steel",
+        "Tin acts as a sacrificial anode while Zinc accelerates steel rusting; Nickel alone protects stainless steel",
+        "Both Zinc and Tin immediately stop protecting exposed steel once scratched; Manganese protects stainless steel",
+        "Exposed bare steel acts as the sacrificial anode under both coatings; Carbon alone protects stainless steel"
       ],
       "answerIndex": 0,
       "solution": "Check the **Galvanic Series** (active/anodic $\\to$ noble/cathodic: Mg, **Zn**, Al, **Steel/Fe**, **Sn**, **Cu**, Ag, Au):\n\n- **Galvanized steel (Zinc on Steel):** Zinc is **more anodic (active)** than iron. Even if scratched, zinc corrodes preferentially (**sacrificial anode**), sending protective electrons into the exposed steel (**cathodic protection**).\n- **Tin-plated or Copper-plated steel:** Tin and copper are **more noble (cathodic)** than iron. Once scratched, the tiny exposed steel patch becomes the **anode** connected to a huge cathode, causing rapid localized pitting rust!\n- **Stainless Steel:** Contains at least **$11\\text{–}12\\%$ Chromium (Cr)**, which spontaneously forms an ultra-thin, self-healing passive **chromium oxide ($\\text{Cr}_2\\text{O}_3$)** layer.",

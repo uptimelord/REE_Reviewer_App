@@ -12,7 +12,8 @@
   </script>
   <title>REE Mastery Studio</title>
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261214a">
+  <link rel="stylesheet" href="styles.css?v=20261214f">
+  <link rel="stylesheet" href="guide-notebook.css?v=20261214f">
 </head>
 <body>
   <div class="app-shell" id="app-shell">
@@ -57,33 +58,55 @@
       <!-- ==================== STUDY GUIDES (Rendered Paper) ==================== -->
       <section class="view" id="view-guides" aria-labelledby="guides-heading">
         <div id="guides-index">
-          <header class="study-head">
-            <div class="study-head-text">
-              <p class="eyebrow">Rendered Study Papers</p>
+          <header class="library-head">
+            <div>
               <h1 id="guides-heading">Study Guides</h1>
-              <p class="study-meta" id="guides-meta">Full syllabus papers formatted for calm reading and printing.</p>
+              <p id="guides-meta" role="status"></p>
             </div>
+            <label class="guide-search">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="guide-query" type="search" placeholder="Search guides or topics" aria-label="Search guides or topics">
+            </label>
           </header>
+          <div id="guide-filters" role="group" aria-label="Filter by subject"></div>
+          <template id="guide-tile">
+            <a class="guide-tile">
+              <span class="tile-code"></span>
+              <h3></h3>
+              <span class="tile-description"></span>
+              <span class="tile-info"></span>
+            </a>
+          </template>
           <div id="guides-list-body"></div>
         </div>
 
         <div id="guides-reader" hidden>
-          <nav class="breadcrumb" id="guide-crumbs" aria-label="Breadcrumbs"><ol></ol></nav>
-
           <div class="guide-toolbar">
             <a class="link-back" href="#/guides">← All guides</a>
-            <div class="guide-toolbar-actions">
+            <label class="guide-layout">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <rect x="4" y="2" width="13" height="16" rx="2"/><path d="M2 6h4M2 10h4M2 14h4M9 6h5M9 9h4"/>
+              </svg>
+              <select id="guide-layout" aria-label="Reading layout">
+                <option value="notebook">Notebook</option>
+                <option value="single">Single page</option>
+                <option value="continuous">Scroll</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-guide-options" aria-controls="guide-actions" aria-expanded="false">Reading options</button>
+            <div class="guide-toolbar-actions" id="guide-actions">
               <div class="view-switch" id="guide-mode-switch" role="group" aria-label="Study guide layout" hidden>
-                <button type="button" class="view-switch-btn" data-guide-mode="problem" aria-pressed="true">Problem-First</button>
-                <button type="button" class="view-switch-btn" data-guide-mode="reference" aria-pressed="false">Formula Sheet</button>
+                <button type="button" class="view-switch-btn" data-guide-mode="problem" aria-pressed="true">Problems</button>
+                <button type="button" class="view-switch-btn" data-guide-mode="reference" aria-pressed="false">Formula sheet</button>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="btn-guide-hide-solutions" aria-pressed="false" hidden>Hide solutions</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-guide-notes" aria-controls="guide-paper" hidden>Expand all notes</button>
               <div class="view-switch" role="group" aria-label="Reading text size">
                 <button type="button" class="view-switch-btn" data-guide-size="normal" aria-pressed="true">Normal</button>
                 <button type="button" class="view-switch-btn" data-guide-size="large" aria-pressed="false">Large</button>
               </div>
               <a class="btn btn-secondary btn-sm" id="btn-guide-practice" href="#/" hidden>Practice topic</a>
-              <button type="button" class="btn btn-primary btn-sm" id="btn-guide-print">Print / PDF</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-guide-print">Print / PDF</button>
             </div>
           </div>
 
@@ -94,10 +117,29 @@
 
           <div class="guide-shell">
             <aside class="guide-toc" aria-label="On this page">
-              <p class="guide-toc-title">On this page</p>
+              <p class="guide-toc-title">Contents</p>
               <nav><ol id="guide-toc-list"></ol></nav>
             </aside>
-            <article class="guide-paper" id="guide-paper"></article>
+            <div class="guide-book">
+              <div class="guide-leaves">
+                <article class="guide-paper" id="guide-paper"></article>
+              </div>
+              <nav class="guide-pages" aria-label="Notebook pages" hidden>
+                <button type="button" id="guide-prev" aria-label="Previous page" aria-keyshortcuts="ArrowLeft">
+                  <span aria-hidden="true">←</span> Previous
+                </button>
+                <div class="page-tools">
+                  <button type="button" id="guide-contents" hidden>Contents</button>
+                  <label class="page-picker">
+                    <span id="guide-page-status" aria-live="polite" aria-atomic="true"></span>
+                    <select id="guide-page-select" aria-label="Go to page"></select>
+                  </label>
+                </div>
+                <button type="button" id="guide-next" aria-label="Next page" aria-keyshortcuts="ArrowRight">
+                  Next <span aria-hidden="true">→</span>
+                </button>
+              </nav>
+            </div>
           </div>
         </div>
       </section>
@@ -461,6 +503,19 @@
   <script src="question_sets/tg_math_preboards.js"></script>
   <script src="question_sets/tg_alien_looksfam_drive.js"></script>
   <script src="question_sets/followup_esas09_weakspots_01.js"></script>
+  <script src="question_sets/overhaul_ee_ic_ctrl_res.js"></script>
+  <script src="question_sets/overhaul_ee_elec_comms.js"></script>
+  <script src="question_sets/overhaul_ee_power_machines_emag.js"></script>
+  <script src="question_sets/overhaul_esas_laws_safety_tech_env.js"></script>
+  <script src="question_sets/overhaul_math_eda_numerical.js"></script>
+  <script src="question_sets/overhaul_mixed_cold_check.js"></script>
+  <script src="question_sets/gforms_math_pastboards_p1.js"></script>
+  <script src="question_sets/gforms_math_pastboards_p2.js"></script>
+  <script src="question_sets/gforms_ee_emag_dc.js"></script>
+  <script src="question_sets/gforms_ee_ac_machines.js"></script>
+  <script src="question_sets/gforms_ee_inst_power.js"></script>
+  <script src="question_sets/gforms_esas_laws_econ_sci.js"></script>
+  <script src="question_sets/gforms_esas_thermo_mat_pec.js"></script>
   <script src="study_guides/guide_esas09_comp_logic.js"></script>
   <script src="study_guides/guide_esas06_07_econ.js"></script>
   <script src="study_guides/guide_esas01_03_chem_phys.js"></script>
@@ -471,12 +526,16 @@
   <script src="study_guides/guide_ee06_07_machines.js"></script>
   <script src="study_guides/guide_ee08_09_power_prot.js"></script>
   <script src="study_guides/guide_ee10_illum_pec.js"></script>
+  <script src="study_guides/guide_ee_ic_ctrl_res.js"></script>
+  <script src="study_guides/guide_ee_elec_comms.js"></script>
   <script src="study_guides/guide_esas03_08_thermo_fluids.js"></script>
   <script src="study_guides/guide_esas04_05_mech_str.js"></script>
   <script src="study_guides/guide_esas09_10_laws_mat.js"></script>
   <script src="study_guides/guide_math01_05_alg_trig_geom.js"></script>
   <script src="study_guides/guide_math06_07_calculus.js"></script>
   <script src="study_guides/guide_math08_10_de_adv_disc.js"></script>
-  <script src="app.js?v=20261214a"></script>
+  <script src="question_sets/choice_remaps_v1.js"></script>
+  <script src="guide-notebook.js?v=20261214e"></script>
+  <script src="app.js?v=20261214g"></script>
 </body>
 </html>

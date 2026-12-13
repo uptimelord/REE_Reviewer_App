@@ -1,15 +1,15 @@
 window.REE_BUILTIN_PACKS = window.REE_BUILTIN_PACKS || [];
 window.REE_BUILTIN_PACKS.push({
   "id": "tg_board_2025_2026",
-  "title": "August 2025 & April 2026 REE Past Board Exams (Verified)",
-  "shortTitle": "Aug 2025 & Apr 2026 Boards",
+  "title": "August 2025 & April 2026 REE Board Practice (Examinee Recollections)",
+  "shortTitle": "Aug 2025 & Apr 2026 Board Practice",
   "subject": "Cross-Subject Past Boards",
   "codes": {
     "Past Board Exams (2024–2026)": "2024–26"
   },
   "weekTag": "Past Boards 2025–2026",
   "recommendedMinutes": 120,
-  "description": "100 Python-verified, deduplicated REE Past Board Exam items reconstructed from AUGUST-18-19-2025-1.pdf (57 items), REELE 2026 QS.docx, and Actual Ques -- April 2026.docx (43 items), routed cleanly across Mathematics, ESAS, and EE Professional Subjects, with every numerical computation asserted in Python and source errata transparently flagged.",
+  "description": "100 Python-verified practice items reconstructed from examinee recollections and community review compilations for the August 2025 (57 items) and April 2026 (43 items) REE exam cycles (not an official PRC examination paper), routed across Mathematics, ESAS, and EE Professional Subjects with numerical solutions checked in Python and source errata flagged.",
   "questions": [
     {
       "id": "tg2526-001",
@@ -332,15 +332,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "AUGUST-18-19-2025-1.pdf — Page 5",
       "prompt": "Which of the following measures of central tendency is **most affected by outliers** in a data set?",
       "choices": [
-        "Mean",
-        "Median",
         "Mode",
-        "Variance"
+        "Variance",
+        "Median",
+        "Mean"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "The **arithmetic mean** adds up every single value in the dataset and divides by $n$, so one extreme outlier pulls the mean strongly toward itself. By contrast, the **median** depends only on the middle position and the **mode** depends only on the most frequent value, making both resistant to outliers.",
       "calculatorTip": "Quick test: `{1, 2, 3}` has mean `2`, median `2`; change `3` to `300` -> median stays `2`, mean jumps to `101`!",
-      "trap": "Choice D (**Variance**) is heavily affected by outliers too, **but variance is a measure of dispersion (spread), NOT central tendency**!",
+      "trap": "Choice B (**Variance**) is heavily affected by outliers too, **but variance is a measure of dispersion (spread), NOT central tendency**!",
       "path": [
         "Mathematics",
         "Past Board Exams (2024–2026)",
@@ -1149,7 +1149,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "The direction of rotation of a **DC motor** may be reversed by:",
       "choices": [
         "reversing the main supply line connections to the motor",
-        "reversing **either** the armature **or** the field connections (but not both)",
+        "reversing either the armature or the field connections (but not both)",
         "reversing both the armature and field connections simultaneously",
         "shifting the brushes opposite to the direction of rotation"
       ],
@@ -1724,12 +1724,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — Math #19 (Recall Distractors Added)",
       "prompt": "How does the truncation error of the **Midpoint Rule** compare to the truncation error of the **Trapezoidal Rule** for the same step size $h$ on a smooth function $f(x)$?",
       "choices": [
-        "The Midpoint Rule error is about half the magnitude (and opposite in sign) of the Trapezoidal Rule error",
-        "The Midpoint Rule error is twice the magnitude of the Trapezoidal Rule error",
         "Both rules have identical truncation error formulas and identical signs",
-        "The Trapezoidal Rule is $O(h^4)$ while the Midpoint Rule is only $O(h)$"
+        "The Trapezoidal Rule is $O(h^4)$ while the Midpoint Rule is only $O(h)$",
+        "The Midpoint Rule error is twice the magnitude of the Trapezoidal Rule error",
+        "The Midpoint Rule error is about half the magnitude (and opposite in sign) of the Trapezoidal Rule error"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "Compare the composite error formulas over $[a, b]$ with step size $h$: $$E_{\\text{Trap}} = -\\frac{(b - a)}{12}h^2 f''(\\xi), \\qquad E_{\\text{Mid}} = +\\frac{(b - a)}{24}h^2 f''(\\eta)$$ Both methods are second-order accurate ($O(h^2)$), **but the Midpoint Rule's error constant ($1/24$) is half as large as the Trapezoidal Rule's ($1/12$) and carries the opposite sign** (which is why $\\frac{2\\text{Mid} + \\text{Trap}}{3}$ cancels the $h^2$ error and produces Simpson's Rule!).",
       "calculatorTip": "Remember the denominators: **Midpoint $= 1/24$** (more accurate!), **Trapezoidal $= -1/12$** (twice as big, opposite sign).",
       "trap": "Intuition tricks many students into thinking slanting trapezoids beat flat midpoint rectangles—actually, the midpoint rectangle cancels first-order slope errors and cuts the curvature error in half!",
@@ -1748,15 +1748,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — Math #21 (Recall Distractors Added)",
       "prompt": "A quality-control inspector examines machines one by one independently. The probability that any given machine is defective is $0.1$. What is the probability that the **first defective machine** is found on the **3rd inspection**?",
       "choices": [
-        "$0.300$",
-        "$0.081$",
         "$0.001$",
-        "$0.243$"
+        "$0.243$",
+        "$0.081$",
+        "$0.300$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "solution": "For the first defective machine to appear on the 3rd inspection, the first two inspections must be non-defective ($q = 1 - 0.1 = 0.9$ each) and the 3rd must be defective ($p = 0.1$). By the Geometric distribution: $$P(X = 3) = q^2 p = (0.9)^2(0.1) = 0.81 \\times 0.1 = 0.081$$",
       "calculatorTip": "Press `0.9^2 * 0.1 = 0.081`.",
-      "trap": "Choice D ($0.243 = 3 \\times 0.9^2 \\times 0.1$) is the **Binomial** probability of getting 1 defect in **any** of 3 positions—here order is fixed (Good, Good, Defective), so do NOT multiply by $\\binom{3}{1}$!",
+      "trap": "Choice B ($0.243 = 3 \\times 0.9^2 \\times 0.1$) is the **Binomial** probability of getting 1 defect in **any** of 3 positions—here order is fixed (Good, Good, Defective), so do NOT multiply by $\\binom{3}{1}$!",
       "path": [
         "Mathematics",
         "Past Board Exams (2024–2026)",
@@ -1772,15 +1772,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — Math #23 (Recall Distractors Added)",
       "prompt": "The average number of defective items produced by a machine is $2.5$ per day. Using the **Poisson distribution**, what is the probability that **at least 2** defective items will be produced on a given day?",
       "choices": [
-        "$0.2565$",
-        "$0.5438$",
         "$0.7127$",
+        "$0.5438$",
+        "$0.2565$",
         "$0.2873$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "solution": "Use the complement rule so you only sum $k = 0$ and $k = 1$ with $\\lambda = 2.5$: $$P(X \\ge 2) = 1 - \\left[P(X = 0) + P(X = 1)\\right] = 1 - e^{-2.5}\\left(\\frac{2.5^0}{0!} + \\frac{2.5^1}{1!}\\right)$$ $$P(X \\ge 2) = 1 - 3.5 e^{-2.5} = 1 - 0.2873 = 0.7127$$",
       "calculatorTip": "Press `1 - e^(-2.5)*(1 + 2.5) = 0.7127`.",
-      "trap": "Choice D ($0.2873$) is $P(X \\le 1)$ (forgot to subtract from $1$), and Choice A ($0.2565$) is $P(X = 2)$ ('exactly 2', not 'at least 2')!",
+      "trap": "Choice D ($0.2873$) is $P(X \\le 1)$ (forgot to subtract from $1$), and Choice C ($0.2565$) is $P(X = 2)$ ('exactly 2', not 'at least 2')!",
       "path": [
         "Mathematics",
         "Past Board Exams (2024–2026)",
@@ -1797,11 +1797,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Assuming the Earth is a sphere of radius $6{,}400\\text{ km}$, find the distance traveled by an airplane flying along a $3^\\circ$ great-circle arc on the Earth's surface.",
       "choices": [
         "$167.55\\text{ km}$",
-        "$670.21\\text{ km}$",
+        "$335.10\\text{ km}$",
         "$19{,}200\\text{ km}$",
-        "$335.10\\text{ km}$"
+        "$670.21\\text{ km}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 1,
       "solution": "Use the arc-length formula $s = R\\theta$ with $\\theta$ converted into **radians**: $$s = 6{,}400 \\times \\left(3^\\circ \\times \\frac{\\pi}{180^\\circ}\\right) = \\frac{6{,}400\\pi}{60} = 335.10\\text{ km}$$",
       "calculatorTip": "Press `6400 * 3 * pi / 180 = 335.10 km`.",
       "trap": "Forgetting to convert $3^\\circ$ to radians gives $6{,}400 \\times 3 = 19{,}200\\text{ km}$ (Choice C)—nearly halfway around the planet!",
@@ -1820,12 +1820,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — Math #26 (Source Recall Erratum Caught!)",
       "prompt": "A body at an initial temperature of $80^\\circ\\text{C}$ is placed in a room held at a constant ambient temperature of $30^\\circ\\text{C}$. After $10\\text{ minutes}$, the body cools to $60^\\circ\\text{C}$. Using $T(t) = (T_0 - T_s)e^{-kt} + T_s$, what is the exact cooling constant $k$?",
       "choices": [
-        "$\\dfrac{1}{10}\\ln\\!\\left(\\dfrac{5}{3}\\right)$",
-        "$\\dfrac{1}{10}\\ln(2)$",
         "$\\dfrac{1}{10}\\ln\\!\\left(\\dfrac{4}{3}\\right)$",
+        "$\\dfrac{1}{10}\\ln(2)$",
+        "$\\dfrac{1}{10}\\ln\\!\\left(\\dfrac{5}{3}\\right)$",
         "$\\dfrac{1}{10}\\ln(1.5)$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Plug $T_0 = 80^\\circ\\text{C}$, $T_s = 30^\\circ\\text{C}$, $t = 10\\text{ min}$, and $T(10) = 60^\\circ\\text{C}$ into Newton's Law of Cooling: $$60 = (80 - 30)e^{-10k} + 30 \\implies 30 = 50 e^{-10k} \\implies e^{-10k} = \\frac{3}{5}$$ Invert both sides ($e^{10k} = \\frac{5}{3}$) and take the natural log: $$k = \\frac{1}{10}\\ln\\!\\left(\\frac{5}{3}\\right) \\approx 0.0511\\text{ min}^{-1}$$",
       "calculatorTip": "Remember: $k = \\frac{1}{t}\\ln\\!\\left(\\frac{T_0 - T_s}{T(t) - T_s}\\right) = \\frac{1}{10}\\ln\\!\\left(\\frac{50}{30}\\right) = \\frac{1}{10}\\ln(5/3)$.",
       "trap": "Source Erratum Flag: the raw Telegram recall file (`REELE 2026 QS.docx`) listed `1/10 ln(1.5)` (Choice D), which is actually the answer when ambient room temperature is $T_s = 20^\\circ\\text{C}$ ($\\frac{80-20}{60-20} = \\frac{60}{40} = 1.5$). For the stated $T_s = 30^\\circ\\text{C}$, Python confirms the exact answer is $\\frac{1}{10}\\ln(5/3)$!",
@@ -1845,11 +1845,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "An object is dropped from rest from the top of the Leaning Tower of Pisa, which is $55\\text{ m}$ high. Neglecting air resistance, what is the speed of the object the instant before it strikes the ground?",
       "choices": [
         "$16.42\\text{ m/s}$",
-        "$32.85\\text{ m/s}$",
+        "$46.46\\text{ m/s}$",
         "$23.23\\text{ m/s}$",
-        "$46.46\\text{ m/s}$"
+        "$32.85\\text{ m/s}$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "Apply the timeless kinematics equation $v^2 = v_0^2 + 2gh$ with $v_0 = 0$, $g = 9.81\\text{ m/s}^2$, and $h = 55\\text{ m}$: $$v = \\sqrt{2(9.81)(55)} = \\sqrt{1{,}079.1} = 32.85\\text{ m/s}$$",
       "calculatorTip": "Press `sqrt(2 * 9.81 * 55) = 32.85 m/s`.",
       "trap": "Forgetting the factor of $2$ inside $\\sqrt{2gh}$ gives $\\sqrt{9.81 \\times 55} = 23.23\\text{ m/s}$ (Choice C)!",
@@ -1868,15 +1868,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx & Actual Ques -- April 2026.docx — ESAS",
       "prompt": "A Jaguar left skid marks measuring $290\\text{ m}$ in length while braking to a complete stop at a constant deceleration of $-3.90\\text{ m/s}^2$. Determine the speed of the Jaguar right before it began to skid.",
       "choices": [
-        "$47.56\\text{ m/s}$",
-        "$33.63\\text{ m/s}$",
         "$52.40\\text{ m/s}$",
-        "$23.78\\text{ m/s}$"
+        "$47.56\\text{ m/s}$",
+        "$23.78\\text{ m/s}$",
+        "$33.63\\text{ m/s}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "solution": "Use $v_f^2 = v_0^2 + 2as$ with final speed $v_f = 0$, $a = -3.90\\text{ m/s}^2$, and $s = 290\\text{ m}$: $$0 = v_0^2 + 2(-3.90)(290) \\implies v_0 = \\sqrt{2(3.90)(290)} = \\sqrt{2{,}262} = 47.56\\text{ m/s}$$",
       "calculatorTip": "Press `sqrt(2 * 3.90 * 290) = 47.56 m/s`.",
-      "trap": "Omitting the $2$ gives $33.63\\text{ m/s}$ (Choice B); this exact Physics Classroom problem is a classic repeat confirmed in both April 2026 Telegram files!",
+      "trap": "Omitting the $2$ gives $33.63\\text{ m/s}$ (Choice D); this exact Physics Classroom problem is a classic repeat confirmed in both April 2026 Telegram files!",
       "path": [
         "ESAS",
         "Past Board Exams (2024–2026)",
@@ -1916,12 +1916,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "What primary type of interatomic bonding is expected in **brass** (an alloy of copper and zinc)?",
       "choices": [
-        "Metallic bonding",
+        "Van der Waals bonding",
         "Ionic bonding",
         "Covalent bonding",
-        "Van der Waals bonding"
+        "Metallic bonding"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "Both copper ($\\text{Cu}$) and zinc ($\\text{Zn}$) are metals with loosely bound valence electrons. When alloyed into **brass**, their positive ion cores share a delocalized 'sea of electrons'—classic **metallic bonding**, which gives brass high electrical/thermal conductivity and ductility.",
       "calculatorTip": "Metal + Metal = **Metallic**; Metal + Nonmetal = **Ionic**; Nonmetal + Nonmetal = **Covalent**.",
       "trap": "Even though brass is a two-element compound/alloy, both elements are metals, so it is **metallic** (never ionic!).",
@@ -1940,12 +1940,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "What is the binary (base-2) equivalent of the decimal integer $118_{10}$?",
       "choices": [
+        "$1101110_2$",
         "$1111010_2$",
         "$1110110_2$",
-        "$1101110_2$",
         "$1110100_2$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "solution": "Break $118$ into powers of $2$ (or repeatedly divide by $2$ and read remainders from bottom to top): $$118 = 64 + 32 + 16 + 0(8) + 4 + 2 + 0(1) = 1110110_2$$ Quick check: $64 + 32 + 16 + 4 + 2 = 118$.",
       "calculatorTip": "Use calculator `BASE-N` mode: enter `118` in `DEC`, press `BIN` -> `1110110`.",
       "trap": "Since $118$ is even, the last bit must be `0`, and $127 - 118 = 9 = 8 + 1$ tells you bits $2^3$ and $2^0$ are the only zeros in a 7-bit number!",
@@ -1965,11 +1965,11 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "What is the length of time (usually in years) required for the **cumulative net annual profit** to equal the **initial investment** called?",
       "choices": [
         "Capital recovery period",
+        "Economic life",
         "Depreciation life",
-        "Payback period",
-        "Economic life"
+        "Payback period"
       ],
-      "answerIndex": 2,
+      "answerIndex": 3,
       "solution": "The **payback period** (or payout period) is the simple breakeven duration $\\text{Initial Cost} / \\text{Annual Net Savings}$ needed to recover the initial capital outlay from cumulative net cash inflows.",
       "calculatorTip": "Memory hook: **How long until it pays itself back? $\\to$ Payback period**.",
       "trap": "Don't confuse payback period with **economic life** (the lifespan minimizing equivalent uniform annual cost).",
@@ -1988,15 +1988,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "The president of an engineering firm plans to give each of his $50$ employees a year-end holiday bonus of ₱10,000. How much must be invested **at the end of each month** for $1$ year at $12\\%$ nominal interest compounded monthly to accumulate the exact bonus fund?",
       "choices": [
+        "₱39,424.39",
         "₱41,666.67",
         "₱44,424.39",
-        "₱37,083.33",
-        "₱39,424.39"
+        "₱37,083.33"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "The future target sum is $F = 50 \\times 10{,}000 = 500{,}000\\text{ PHP}$. With $n = 12$ monthly deposits and monthly interest rate $i = \\frac{12\\%}{12} = 1\\% = 0.01$, apply the sinking-fund factor $(A/F, i, n)$: $$A = F\\left[\\frac{i}{(1 + i)^n - 1}\\right] = 500{,}000\\left[\\frac{0.01}{(1.01)^{12} - 1}\\right] = 39{,}424.39\\text{ PHP}$$",
       "calculatorTip": "Press `500000 * 0.01 / (1.01^12 - 1) = 39424.39`.",
-      "trap": "Choice A (₱41,666.67 = $500{,}000/12$) ignores interest earned during the year; Choice B (₱44,424.39) mistakenly uses the capital-recovery formula $(A/P)$ instead of the sinking-fund formula $(A/F)$!",
+      "trap": "Choice B (₱41,666.67 = $500{,}000/12$) ignores interest earned during the year; Choice C (₱44,424.39) mistakenly uses the capital-recovery formula $(A/P)$ instead of the sinking-fund formula $(A/F)$!",
       "path": [
         "ESAS",
         "Past Board Exams (2024–2026)",
@@ -2012,12 +2012,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "Under **R.A. 7920**, what is the percentage weight of **Mathematics** in the Registered Electrical Engineer (REE) Licensure Examination?",
       "choices": [
-        "$25\\%$",
-        "$30\\%$",
         "$45\\%$",
-        "$20\\%$"
+        "$20\\%$",
+        "$25\\%$",
+        "$30\\%$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Under Section 17 of **R.A. 7920** (New Electrical Engineering Law), the three REE licensure exam subjects carry official weights of **Mathematics = $25\\%$**, **Engineering Sciences and Allied Subjects (ESAS) = $30\\%$**, and **Electrical Engineering Professional Subjects = $45\\%$** (total $= 100\\%$).",
       "calculatorTip": "Lock in the REE weight trio: **25% Math — 30% ESAS — 45% EE**.",
       "trap": "The April 2025 exam asked for EE ($45\\%$); April 2026 switched to **Mathematics ($25\\%$)**—always read which subject is named!",
@@ -2036,15 +2036,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "What nominal annual interest rate **compounded quarterly** is equivalent to $15\\%$ compounded annually?",
       "choices": [
-        "$13.98\\%$",
-        "$14.22\\%$",
         "$15.87\\%$",
-        "$14.55\\%$"
+        "$14.55\\%$",
+        "$13.98\\%$",
+        "$14.22\\%$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "Equate the annual effective growth factors: $$\\left(1 + \\frac{r}{4}\\right)^4 = 1 + 0.15 = 1.15$$ Take the 4th root and solve for the nominal rate $r$: $$1 + \\frac{r}{4} = (1.15)^{1/4} = 1.035558 \\implies r = 4(0.035558) = 0.14223 = 14.22\\%$$",
       "calculatorTip": "Press `4 * (1.15^(1/4) - 1) * 100 = 14.223%`.",
-      "trap": "Choice C ($15.87\\%$) goes the **wrong direction**—computing $(1 + 0.15/4)^4 - 1$ as if $15\\%$ were already nominal quarterly! A more-frequently compounded nominal rate must be **smaller** than its effective annual equivalent.",
+      "trap": "Choice A ($15.87\\%$) goes the **wrong direction**—computing $(1 + 0.15/4)^4 - 1$ as if $15\\%$ were already nominal quarterly! A more-frequently compounded nominal rate must be **smaller** than its effective annual equivalent.",
       "path": [
         "ESAS",
         "Past Board Exams (2024–2026)",
@@ -2060,15 +2060,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS (Recall Distractors Added)",
       "prompt": "Which of the following **FORTRAN** `DO` statements correctly counts `J` from `1` to `11` in increments of `2`?",
       "choices": [
-        "`DO 10 J = 1, 2, 11`",
         "`DO 10 J = 1.11.2`",
         "`DO 10 J = 1, 11, 2`",
+        "`DO 10 J = 1, 2, 11`",
         "`DO 10, J = 1, 11, 2`"
       ],
-      "answerIndex": 2,
+      "answerIndex": 1,
       "solution": "Standard FORTRAN `DO` loop syntax is `DO label var = start, stop, step` with **no comma** right after the statement label and commas separating the three parameters. Thus `DO 10 J = 1, 11, 2` steps `J` through `1, 3, 5, 7, 9, 11`.",
       "calculatorTip": "FORTRAN order: **`start, stop, step`** (unlike MATLAB's `start:step:stop`!).",
-      "trap": "Choice A puts step before stop (`1, 2, 11`, which is MATLAB's order, NOT FORTRAN's!), and Choice D slips in an illegal comma after the line label `10`.",
+      "trap": "Choice C puts step before stop (`1, 2, 11`, which is MATLAB's order, NOT FORTRAN's!), and Choice D slips in an illegal comma after the line label `10`.",
       "path": [
         "ESAS",
         "Past Board Exams (2024–2026)",
@@ -2108,12 +2108,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — ESAS",
       "prompt": "\\\"Pressure applied to an enclosed fluid is transmitted undiminished to every portion of the fluid and to the walls of the containing vessel.\\\" This statement is known as:",
       "choices": [
-        "Pascal's Principle",
-        "Archimedes' Principle",
         "Bernoulli's Principle",
-        "Torricelli's Principle"
+        "Torricelli's Principle",
+        "Archimedes' Principle",
+        "Pascal's Principle"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "**Pascal's Principle** (or Pascal's Law) states that any external pressure change applied to an enclosed, incompressible fluid at rest is transmitted equally and undiminished in all directions throughout the fluid—the operating principle of hydraulic jacks and brakes ($F_1/A_1 = F_2/A_2$).",
       "calculatorTip": "Fluid-law quartet: **Pascal = enclosed pressure**, **Archimedes = buoyant force**, **Bernoulli = flow energy**, **Torricelli = orifice jet speed $\\sqrt{2gh}$**.",
       "trap": "Don't mix up Pascal's Principle (static enclosed pressure) with Bernoulli's Principle (moving fluid pressure–velocity trade-off).",
@@ -2132,12 +2132,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Actual Ques -- April 2026.docx — ESAS (Recall Distractors Added)",
       "prompt": "Convert the binary number $(10111.111)_2$ to its exact decimal equivalent.",
       "choices": [
-        "$27.875$",
         "$23.875$",
+        "$27.875$",
         "$23.750$",
         "$21.875$"
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "solution": "Evaluate the integer bits ($16 + 0 + 4 + 2 + 1 = 23$) and fractional bits ($0.5 + 0.25 + 0.125 = 0.875$) separately, then add: $$(10111.111)_2 = 23 + 0.875 = 23.875$$",
       "calculatorTip": "Fast shortcut: `.111` in binary is $7/8 = 0.875$, and `10111` is $16 + 7 = 23$ -> **$23.875$**!",
       "trap": "Reading `10111` as `21` (dropping the $2^1$ bit) picks Choice D ($21.875$); always check place weights right to left: $1, 2, 4, 8, 16$.",
@@ -2156,12 +2156,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Long-Ton Convention Verified)",
       "prompt": "Find the electrical work (in $\\text{kWh}$) required to lift a $1\\text{-ton}$ load (British long ton $= 2{,}240\\text{ lb}$) vertically to a height of $55\\text{ ft}$ in $10\\text{ s}$ if the motor-gear drive efficiency is $51\\%$.",
       "choices": [
-        "$0.091\\text{ kWh}$",
         "$91\\text{ kWh}$",
         "$0.91\\text{ kWh}$",
+        "$0.091\\text{ kWh}$",
         "$910\\text{ kWh}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "solution": "Mechanical output work depends only on weight and vertical lift—the $10\\text{ s}$ time affects **power**, NOT total **work (energy)**: $$W_{\\text{out}} = 2{,}240\\text{ lb} \\times 55\\text{ ft} = 123{,}200\\text{ ft}\\cdot\\text{lb}$$ Convert $\\text{ft}\\cdot\\text{lb}$ to $\\text{kWh}$ using $1\\text{ kWh} = 2{,}655{,}224\\text{ ft}\\cdot\\text{lb}$, and divide by efficiency $\\eta = 0.51$: $$W_{\\text{in}} = \\frac{123{,}200}{2{,}655{,}224 \\times 0.51} = 0.09098\\text{ kWh} \\approx 0.091\\text{ kWh}$$",
       "calculatorTip": "Convert via metric check too: $1\\text{ metric ton} = 1{,}000\\text{ kg}$, $55\\text{ ft} = 16.764\\text{ m}$ -> `(1000*9.81*16.764)/(3.6e6*0.51) = 0.0896 ≈ 0.090 kWh`—order of magnitude unmistakably nails `0.091`!",
       "trap": "The `10 s` time is a classic distractor (you only divide by $10\\text{ s}$ if asked for **kW**!). Note also that a U.S. short ton ($2{,}000\\text{ lb}$) gives $0.081\\text{ kWh}$, whereas the source exam's `0.091 kWh` matches the British long ton ($2{,}240\\text{ lb}$).",
@@ -2204,12 +2204,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE",
       "prompt": "Which of the following substances is commonly used to treat and protect wooden utility poles against **termites** and decay?",
       "choices": [
-        "Creosote oil",
         "Lime water",
+        "Creosote oil",
         "Sodium hydroxide",
         "Bleach"
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "solution": "**Creosote oil** (a heavy coal-tar distillate applied under pressure) deeply penetrates wood fibers, protecting transmission and distribution wooden poles from termite attack, fungi, and moisture rot for decades.",
       "calculatorTip": "Pole preservative keyword: **Creosote oil** (raw docx had minor spelling typo `'Creosite Oil'`).",
       "trap": "Sodium hydroxide (caustic soda) and bleach damage wood cellulose rather than preserving it.",
@@ -2228,12 +2228,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Recall Distractors Added)",
       "prompt": "What type of two-way electronic communication allows **only one party to transmit at a time**?",
       "choices": [
+        "Simplex",
         "Multiplex",
-        "Half duplex",
         "Full duplex",
-        "Simplex"
+        "Half duplex"
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "solution": "In **half-duplex** communication (such as two-way push-to-talk radios / walkie-talkies), both parties can send and receive over the channel, **but only one side can transmit at any given moment** while the other listens.",
       "calculatorTip": "Think walkie-talkie ('over!'): **2-way, one at a time = Half duplex**.",
       "trap": "Compare all three past-board appearances: April 2025 asked **Simplex** (1-way only), August 2025 asked **Full duplex** (2-way simultaneous), and April 2026 asked **Half duplex** (1 at a time)!",
@@ -2252,15 +2252,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Recall Distractors Added)",
       "prompt": "Three generators are connected in parallel to a common bus: Generator A is rated $50\\text{ MVA}, 13.8\\text{ kV}, X = 20\\%$; Generator B is rated $20\\text{ MVA}, 13.2\\text{ kV}, X = 24\\%$; and Generator C is rated $80\\text{ MVA}, 13.8\\text{ kV}, X = 12\\%$. Using a common base of **$100\\text{ MVA}$ and $13.8\\text{ kV}$**, determine the total equivalent per-unit reactance at the bus.",
       "choices": [
-        "$0.1500\\text{ pu}$",
-        "$0.0914\\text{ pu}$",
         "$0.0992\\text{ pu}$",
-        "$0.1000\\text{ pu}$"
+        "$0.0914\\text{ pu}$",
+        "$0.1000\\text{ pu}$",
+        "$0.1500\\text{ pu}$"
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "solution": "Convert each generator's reactance to the common base using $X_{\\text{new}} = X_{\\text{old}}\\left(\\frac{S_{\\text{new}}}{S_{\\text{old}}}\\right)\\left(\\frac{V_{\\text{old}}}{V_{\\text{new}}}\\right)^2$: $$X_A = 0.20\\left(\\frac{100}{50}\\right)(1)^2 = 0.4000\\text{ pu}$$ $$X_B = 0.24\\left(\\frac{100}{20}\\right)\\left(\\frac{13.2}{13.8}\\right)^2 = 1.20(0.91493) = 1.0979\\text{ pu}$$ $$X_C = 0.12\\left(\\frac{100}{80}\\right)(1)^2 = 0.1500\\text{ pu}$$ Combine all three in parallel at the common bus: $$X_{\\text{eq}} = \\left(\\frac{1}{0.4000} + \\frac{1}{1.0979} + \\frac{1}{0.1500}\\right)^{-1} = \\frac{1}{10.0775} = 0.0992\\text{ pu}\\;(9.92\\%)$$",
       "calculatorTip": "Press `(1/0.4 + 1/(1.2*(13.2/13.8)^2) + 1/0.15)^-1 = 0.09923 pu`.",
-      "trap": "Forgetting the voltage-base ratio $(13.2/13.8)^2$ on Generator B gives $X_B = 1.20$ and $X_{\\text{eq}} = 0.1000\\text{ pu}$ (Choice D)!",
+      "trap": "Forgetting the voltage-base ratio $(13.2/13.8)^2$ on Generator B gives $X_B = 1.20$ and $X_{\\text{eq}} = 0.1000\\text{ pu}$ (Choice C)!",
       "path": [
         "EE Professional Subjects",
         "Past Board Exams (2024–2026)",
@@ -2276,15 +2276,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Recall Distractors Added)",
       "prompt": "When one coil of a magnetically coupled pair carries a current of $5\\text{ A}$, the resulting fluxes are $\\Phi_{11} = 0.4\\text{ mWb}$ (leakage) and $\\Phi_{12} = 0.8\\text{ mWb}$ (mutual). If the coils have $N_1 = 500$ turns and $N_2 = 1{,}500$ turns, find the **mutual inductance** $M$.",
       "choices": [
-        "$120\\text{ mH}$",
-        "$360\\text{ mH}$",
         "$80\\text{ mH}$",
-        "$240\\text{ mH}$"
+        "$360\\text{ mH}$",
+        "$240\\text{ mH}$",
+        "$120\\text{ mH}$"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "Mutual inductance equals the flux linkage induced in coil 2 per ampere of current in coil 1: $$M = \\frac{N_2 \\Phi_{12}}{I_1} = \\frac{1{,}500 \\times (0.8 \\times 10^{-3}\\text{ Wb})}{5\\text{ A}} = 0.240\\text{ H} = 240\\text{ mH}$$",
       "calculatorTip": "Notice the classic 3-question coupled-coil family across board exams: $L_1 = N_1(\\Phi_{11}+\\Phi_{12})/I_1 = 120\\text{ mH}$, **$M = N_2\\Phi_{12}/I_1 = 240\\text{ mH}$**, $L_2 = 1{,}080\\text{ mH}$.",
-      "trap": "Using total flux $\\Phi_1 = 1.2\\text{ mWb}$ instead of mutual flux $\\Phi_{12} = 0.8\\text{ mWb}$ gives $360\\text{ mH}$ (Choice B); using $N_1 = 500$ instead of $N_2 = 1{,}500$ gives $80\\text{ mH}$ (Choice C)!",
+      "trap": "Using total flux $\\Phi_1 = 1.2\\text{ mWb}$ instead of mutual flux $\\Phi_{12} = 0.8\\text{ mWb}$ gives $360\\text{ mH}$ (Choice B); using $N_1 = 500$ instead of $N_2 = 1{,}500$ gives $80\\text{ mH}$ (Choice A)!",
       "path": [
         "EE Professional Subjects",
         "Past Board Exams (2024–2026)",
@@ -2300,12 +2300,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Recall Distractors Added)",
       "prompt": "In the **two-wattmeter method** of measuring balanced three-phase power, the reading of **one of the wattmeters will be zero** when the load power factor is ____.",
       "choices": [
-        "$0.50$ ($\\theta = 60^\\circ$)",
         "$1.00$ ($\\theta = 0^\\circ$)",
         "$0.00$ ($\\theta = 90^\\circ$)",
-        "$0.866$ ($\\theta = 30^\\circ$)"
+        "$0.866$ ($\\theta = 30^\\circ$)",
+        "$0.50$ ($\\theta = 60^\\circ$)"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "For a balanced 3-phase load, the two wattmeters read $W_1 = V_L I_L \\cos(30^\\circ - \\theta)$ and $W_2 = V_L I_L \\cos(30^\\circ + \\theta)$. One reading hits zero when $\\cos(30^\\circ \\pm \\theta) = 0 \\implies 30^\\circ + \\theta = 90^\\circ \\implies \\theta = 60^\\circ$, which corresponds to **$\\text{PF} = \\cos 60^\\circ = 0.50$** (lagging or leading).",
       "calculatorTip": "Two-wattmeter milestones: **PF = 1.0** ($W_1 = W_2$), **PF = 0.5** (one reads **0**), **PF < 0.5** (one reads **negative**), **PF = 0** ($W_1 = -W_2$).",
       "trap": "April 2025 asked when both readings are **equal** (PF = 1.0); April 2026 asked when one reading is **zero** (PF = 0.50)—always read the condition carefully!",
@@ -2348,12 +2348,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE",
       "prompt": "Two coupled inductors have a total inductance of $40\\text{ mH}$ when connected **series aiding**, and $17.5\\text{ mH}$ when connected **series opposing**. What is their mutual inductance $M$?",
       "choices": [
-        "$5.625\\text{ mH}$",
+        "$5.375\\text{ mH}$",
         "$5.256\\text{ mH}$",
         "$5.75\\text{ mH}$",
-        "$5.375\\text{ mH}$"
+        "$5.625\\text{ mH}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "solution": "For series-aiding and series-opposing coupled coils, $L_{\\text{aid}} = L_1 + L_2 + 2M$ and $L_{\\text{opp}} = L_1 + L_2 - 2M$. Subtracting the two equations eliminates $L_1 + L_2$: $$L_{\\text{aid}} - L_{\\text{opp}} = 4M \\implies M = \\frac{40 - 17.5}{4} = \\frac{22.5}{4} = 5.625\\text{ mH}$$",
       "calculatorTip": "Instant formula: **$M = (L_{\\text{aid}} - L_{\\text{opp}}) / 4$** -> `(40 - 17.5) / 4 = 5.625 mH`.",
       "trap": "Dividing by $2$ instead of $4$ gives $11.25\\text{ mH}$—remember $L_{\\text{aid}}$ has $+2M$ and $L_{\\text{opp}}$ has $-2M$, so their difference is $4M$!",
@@ -2396,15 +2396,15 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "REELE 2026 QS.docx — EE (Table Verified)",
       "prompt": "A 4-bus power system has the following per-unit line impedances ($R + jX$): Line 1–2 $= 0.05 + j0.15$; Line 1–3 $= 0.10 + j0.30$; Line 2–3 $= 0.15 + j0.45$; Line 2–4 $= 0.10 + j0.30$; Line 3–4 $= 0.05 + j0.15$. Solve for the bus admittance matrix diagonal element **$Y_{33}$**.",
       "choices": [
-        "$3.67 - j11.00\\text{ pu}$",
         "$-3.67 + j11.00\\text{ pu}$",
-        "$2.67 - j8.00\\text{ pu}$",
-        "$4.67 - j14.00\\text{ pu}$"
+        "$3.67 - j11.00\\text{ pu}$",
+        "$4.67 - j14.00\\text{ pu}$",
+        "$2.67 - j8.00\\text{ pu}$"
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "solution": "The diagonal entry $Y_{33}$ equals the **sum of the primitive admittances of all lines directly connected to Bus 3**—namely Lines **1–3**, **2–3**, and **3–4** (ignore Lines 1–2 and 2–4): $$y_{13} = \\frac{1}{0.10 + j0.30} = 1.000 - j3.000\\text{ pu}$$ $$y_{23} = \\frac{1}{0.15 + j0.45} = 0.667 - j2.000\\text{ pu}$$ $$y_{34} = \\frac{1}{0.05 + j0.15} = 2.000 - j6.000\\text{ pu}$$ Adding all three gives: $$Y_{33} = y_{13} + y_{23} + y_{34} = 3.67 - j11.00\\text{ pu}$$",
       "calculatorTip": "In CMPLX mode: `(0.1+0.3i)^-1 + (0.15+0.45i)^-1 + (0.05+0.15i)^-1 = 3.667 - 11i`.",
-      "trap": "Choice B (`-3.67 + j11.00`) negates the diagonal entry (only **off-diagonal** entries $Y_{ij}$ get a minus sign!); Choice C drops one connected line.",
+      "trap": "Choice A (`-3.67 + j11.00`) negates the diagonal entry (only **off-diagonal** entries $Y_{ij}$ get a minus sign!); Choice D drops one connected line.",
       "path": [
         "EE Professional Subjects",
         "Past Board Exams (2024–2026)",

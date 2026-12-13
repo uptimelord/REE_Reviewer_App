@@ -4,11 +4,11 @@ window.REE_STUDY_GUIDES.push({
   "subject": "Mathematics",
   "code": "Math 06–07",
   "title": "Differential & Integral Calculus",
-  "subtitle": "Limits, derivatives, optimization, related rates, integration techniques, Wallis's formula, volumes of revolution, Pappus's theorems, centroids, and moments of inertia—explained cleanly from zero.",
+  "subtitle": "Limits, derivatives, optimization, related rates, integration method selection, volumes, Pappus, centroids, moments of inertia, power series, and multivariable gradients.",
   "examTag": "Mathematics Reference",
-  "readMinutes": 25,
+  "readMinutes": 27,
   "practiceHash": "#/Mathematics/Differential%20%26%20Integral%20Calculus",
-  "intro": "Calculus answers two everyday engineering questions: **Differential Calculus** measures how fast something is changing at one exact instant (slopes, speeds, peaks, and valleys), while **Integral Calculus** adds up infinitely many tiny slices to measure totals (areas, volumes, lengths, centroids, and moments of inertia). Every single formula below has its own compact zero-scroll card, plain-English steps, exam variations, and Python-verified worked example.",
+  "intro": "Calculus 1 and Calculus 2 together represent 30% of REE Mathematics. Every page opens with a focused check problem and reveals the exact formula, method-selection criteria, assumptions, and failure cases.",
   "sections": [
     {
       "id": "calc-limits-deriv",
@@ -48,7 +48,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Exponential dominance:** For $x \\to \\infty$, $(e^x + e^{-x}) / (2 - 3e^x) \\to -1/3$ because $e^{-x} \\to 0$ and $e^x$ dominates!"
               ],
               "example": "Evaluate $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x} = \\frac{5}{2} = 2.5$. Also $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^x = e^2 = 7.389$.",
-              "trap": "Calculus trig limits ONLY work in **radians**! And if $x \\to \\infty$, $\\lim \\frac{\\sin x}{x} = 0$ (NOT $1$), because $|\\sin x| \\le 1$ while $x$ grows huge!"
+              "trap": "Calculus trig limits ONLY work in **radians**! And if $x \\to \\infty$, $\\lim \\frac{\\sin x}{x} = 0$ (NOT $1$), because $|\\sin x| \\le 1$ while $x$ grows huge!",
+              "problem": "Evaluate $\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$ and $\\lim_{x \\to \\infty} \\left(1 + \\frac{2}{x}\\right)^x$, and state why $\\lim_{x \\to \\infty} \\frac{\\sin x}{x}$ is NOT $1$.",
+              "answer": "**$2.5$** and **$e^2 \\approx 7.389$**; as $x \\to \\infty$, $\\frac{\\sin x}{x} \\to \\mathbf{0}$ because $|\\sin x| \\le 1$ while $x$ grows unbounded.",
+              "walkthrough": "Match standard radian limits: $\\frac{\\sin(5x)}{2x} \\to \\frac{5}{2} = 2.5$ and $(1 + 2/x)^x \\to e^2 \\approx 7.389$."
             },
             {
               "label": "L'Hôpital's Rule (0/0 and ∞/∞ Forms)",
@@ -74,7 +77,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Calculator verification:** Plug $x = c + 0.0001$ into the original expression (in RAD mode!) to confirm your exact limit."
               ],
               "example": "For $\\lim_{x \\to 0} \\frac{1 - \\cos(4x)}{x^2}$ ($0/0$): 1st pass gives $\\lim \\frac{4\\sin(4x)}{2x}$ (still $0/0$); 2nd pass gives $\\lim \\frac{16\\cos(4x)}{2} = \\frac{16(1)}{2} = 8$.",
-              "trap": "NEVER use L'Hôpital's Rule unless you confirm $0/0$ or $\\infty/\\infty$—differentiating a non-indeterminate fraction like $\\frac{2}{3}$ gives the WRONG answer! Also, do NOT use the Quotient Rule!"
+              "trap": "NEVER use L'Hôpital's Rule unless you confirm $0/0$ or $\\infty/\\infty$—differentiating a non-indeterminate fraction like $\\frac{2}{3}$ gives the WRONG answer! Also, do NOT use the Quotient Rule!",
+              "problem": "Evaluate $\\lim_{x \\to 0} \\frac{1 - \\cos(4x)}{x^2}$, and explain why applying L'Hôpital's Rule to $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1}$ fails.",
+              "answer": "**$8$**; $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1} = 1$ is **not indeterminate** ($2/2$), so differentiating top and bottom gives a false answer ($2$).",
+              "walkthrough": "Check indeterminate form $0/0$ first. 1st pass: $\\frac{4\\sin(4x)}{2x}$ (still $0/0$). 2nd pass: $\\frac{16\\cos(4x)}{2} = 8$. Always test direct substitution before L'Hôpital."
             }
           ]
         },
@@ -111,7 +117,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Parametric curves $x(t), y(t)$:** $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$, and $\\frac{d^2y}{dx^2} = \\frac{d(y')/dt}{dx/dt}$."
               ],
               "example": "Differentiate $f(x) = x^2 e^{3x}$: Product + Chain Rules give $f'(x) = x^2(3e^{3x}) + e^{3x}(2x) = (2x + 3x^2)e^{3x}$. At $x = 1$: $f'(1) = 5e^3 = 100.43$.",
-              "trap": "In the Quotient Rule, swapping the subtraction order ($u v' - v u'$) flips the sign of your entire derivative! Memory hook: '**low d-high minus high d-low, over low squared**'."
+              "trap": "In the Quotient Rule, swapping the subtraction order ($u v' - v u'$) flips the sign of your entire derivative! Memory hook: '**low d-high minus high d-low, over low squared**'.",
+              "problem": "Differentiate $f(x) = x^2 e^{3x}$ and evaluate $f'(1)$.",
+              "answer": "**$f'(x) = (2x + 3x^2)e^{3x}$**, **$f'(1) = 5e^3 \\approx 100.43$**",
+              "walkthrough": "Product Rule + Chain Rule: $x^2(3e^{3x}) + e^{3x}(2x) = (2x + 3x^2)e^{3x}$. Plugging $x = 1$ yields $5e^3 \\approx 100.43$."
             },
             {
               "label": "Exponential, Log, Trig & Inverse-Trig Derivatives",
@@ -141,7 +150,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Base-$a$ log:** $(\\log_a u)' = \\frac{u'}{u\\ln a}$."
               ],
               "example": "Differentiate $y = \\ln(\\sin 2x)$: $y' = \\frac{\\cos(2x) \\cdot 2}{\\sin(2x)} = 2\\cot(2x)$. At $x = \\pi/8$: $y'(\\pi/8) = 2\\cot(\\pi/4) = 2.0$.",
-              "trap": "Forgetting $\\ln a$ on $(a^u)'$ (like treating $(2^x)'$ as $2^x$) or forgetting the minus sign on $(\\cos u)' = -\\sin u\\,u'$ are classic slip-ups!"
+              "trap": "Forgetting $\\ln a$ on $(a^u)'$ (like treating $(2^x)'$ as $2^x$) or forgetting the minus sign on $(\\cos u)' = -\\sin u\\,u'$ are classic slip-ups!",
+              "problem": "Find $y'(\\pi/8)$ for $y = \\ln(\\sin 2x)$.",
+              "answer": "**$2.0$** ($y' = 2\\cot(2x)$)",
+              "walkthrough": "Chain Rule: $y' = \\frac{\\cos(2x) \\cdot 2}{\\sin(2x)} = 2\\cot(2x)$. At $x = \\pi/8$, $2x = \\pi/4$, so $2\\cot(\\pi/4) = 2.0$."
             },
             {
               "label": "Implicit & Logarithmic Differentiation",
@@ -166,7 +178,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Messy products/quotients:** Taking $\\ln$ turns ugly products/roots into easy sums before differentiating."
               ],
               "example": "For circle $x^2 + y^2 = 25$: $2x + 2y y' = 0 \\implies y' = -x/y$; at $(3, 4)$, $y' = -3/4 = -0.75$. For $y = x^x$: $\\ln y = x\\ln x \\implies y' = x^x(1 + \\ln x)$; at $x = 2$, $y'(2) = 4(1 + \\ln 2) = 6.773$.",
-              "trap": "For $y = x^x$, NEVER use the Power Rule ($x \\cdot x^{x-1}$) or the Exponential Rule ($x^x \\ln x$) alone—you MUST take $\\ln$ first so you get BOTH pieces!"
+              "trap": "For $y = x^x$, NEVER use the Power Rule ($x \\cdot x^{x-1}$) or the Exponential Rule ($x^x \\ln x$) alone—you MUST take $\\ln$ first so you get BOTH pieces!",
+              "problem": "Find $dy/dx$ for $x^2 + y^2 = 25$ at $(3, 4)$, and compute $y'(2)$ for $y = x^x$.",
+              "answer": "**$-0.75$** for the circle; **$4(1 + \\ln 2) \\approx 6.773$** for $y = x^x$.",
+              "walkthrough": "Implicit: $2x + 2yy' = 0 \\implies y' = -x/y = -3/4$. Logarithmic: $\\ln y = x\\ln x \\implies y'/y = 1 + \\ln x \\implies y'(2) = 2^2(1 + \\ln 2) = 6.773$."
             }
           ]
         }
@@ -210,7 +225,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Subtangent & subnormal:** $\\text{Subtangent} = |y_0 / m_T|$, $\\text{Subnormal} = |y_0 m_T|$."
               ],
               "example": "For $y = x^2 + 1$ at $x_0 = 2$ ($y_0 = 5$): $y' = 2x \\implies m_T = 4$ and $m_N = -1/4 = -0.25$. Tangent: $y - 5 = 4(x - 2) \\implies y = 4x - 3$. Normal: $y - 5 = -\\frac{1}{4}(x - 2) \\implies x + 4y = 22$.",
-              "trap": "Double-check whether the prompt asks for the **tangent** or the **normal**—the tangent equation is almost always planted as a distractor when the prompt asks for the normal!"
+              "trap": "Double-check whether the prompt asks for the **tangent** or the **normal**—the tangent equation is almost always planted as a distractor when the prompt asks for the normal!",
+              "problem": "Find both the **tangent** and **normal** line equations to $y = x^2 + 1$ at $x_0 = 2$.",
+              "answer": "Tangent: **$y = 4x - 3$**; Normal: **$x + 4y = 22$** ($m_N = -1/4$).",
+              "walkthrough": "At $x_0 = 2$, $y_0 = 5$ and $m_T = 2(2) = 4$, giving $y - 5 = 4(x - 2) \\implies y = 4x - 3$. The perpendicular normal slope is $-1/4$, giving $y - 5 = -\\frac{1}{4}(x - 2) \\implies x + 4y = 22$."
             },
             {
               "label": "Curvature (κ) & Radius of Curvature (ρ)",
@@ -240,7 +258,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Parametric form:** $\\kappa = \\frac{|x' y'' - y' x''|}{[(x')^2 + (y')^2]^{3/2}}$."
               ],
               "example": "For $y = x^2$ at $(1, 1)$: $y' = 2x = 2$ and $y'' = 2$. Curvature $\\kappa = \\frac{2}{(1 + 4)^{3/2}} = \\frac{2}{5\\sqrt{5}} = 0.1789$, and radius of curvature $\\rho = \\frac{5\\sqrt{5}}{2} = 5.590$.",
-              "trap": "Check the question carefully: **curvature $\\kappa$** has $|y''|$ on TOP, while **radius of curvature $\\rho$** has $|y''|$ on the BOTTOM!"
+              "trap": "Check the question carefully: **curvature $\\kappa$** has $|y''|$ on TOP, while **radius of curvature $\\rho$** has $|y''|$ on the BOTTOM!",
+              "problem": "Compute curvature $\\kappa$ and radius of curvature $\\rho$ of $y = x^2$ at $(1, 1)$.",
+              "answer": "**$\\kappa = 0.1789$** ($2/(5\\sqrt{5})$), **$\\rho = 5.590$** ($5\\sqrt{5}/2$)",
+              "walkthrough": "At $x = 1$, $y' = 2$ and $y'' = 2$. Plug into $\\kappa = \\frac{|2|}{(1 + 2^2)^{3/2}} = \\frac{2}{5\\sqrt{5}} = 0.1789$ and invert for $\\rho = 5.590$."
             }
           ]
         },
@@ -276,7 +297,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Inconclusive $f''(c) = 0$:** Does NOT automatically mean an inflection point—test $f''$ on both sides (e.g., $y = x^4$ has a minimum at $0$, not an inflection point!)."
               ],
               "example": "For $f(x) = x^3 - 3x$: $f'(x) = 3x^2 - 3 = 0 \\implies x = \\pm 1$; $f''(x) = 6x$. At $x = -1$, $f'' = -6 < 0 \\implies$ local max $(-1, 2)$; at $x = 1$, $f'' = +6 > 0 \\implies$ local min $(1, -2)$; at $x = 0$, $f''$ flips sign $\\implies$ inflection point $(0, 0)$.",
-              "trap": "Setting $f''(x) = 0$ ONLY gives a **candidate** inflection point—it is a real inflection point ONLY if $f''$ **changes sign** across it!"
+              "trap": "Setting $f''(x) = 0$ ONLY gives a **candidate** inflection point—it is a real inflection point ONLY if $f''$ **changes sign** across it!",
+              "problem": "Locate all local extrema and inflection points of $f(x) = x^3 - 3x$, and state why $f''(c) = 0$ alone does not prove an inflection point.",
+              "answer": "Local max **$(-1, 2)$**, local min **$(1, -2)$**, inflection **$(0, 0)$**; $f''$ must **change sign** across $c$ (e.g., $x^4$ has $f''(0)=0$ yet a minimum).",
+              "walkthrough": "$f'(x) = 3x^2 - 3 = 0 \\implies x = \\pm 1$; $f''(x) = 6x$ is negative at $-1$ (max), positive at $+1$ (min), and flips sign at $x = 0$ (inflection)."
             },
             {
               "label": "Optimization Shortcut: Closed vs. Open-Top Cylinders",
@@ -302,7 +326,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Max cylinder inside a sphere (radius $R$):** Optimal cylinder has $h = \\frac{2R}{\\sqrt{3}}$ and $r = R\\sqrt{2/3}$."
               ],
               "example": "For fixed volume $V = 16\\pi\\text{ m}^3$: a **closed** tank with minimum surface area has $h = 2r \\implies 2\\pi r^3 = 16\\pi \\implies r = 2\\text{ m}, h = 4\\text{ m}$ ($S = 24\\pi = 75.40\\text{ m}^2$). An **open-top** tank of the same volume has $h = r = 16^{1/3} = 2.52\\text{ m}$.",
-              "trap": "April 2025 Board Exam favorite! Do NOT confuse **open-top ($h = r$)** with **closed-top ($h = 2r$)**—the missing lid cuts the optimal height-to-radius ratio in half!"
+              "trap": "April 2025 Board Exam favorite! Do NOT confuse **open-top ($h = r$)** with **closed-top ($h = 2r$)**—the missing lid cuts the optimal height-to-radius ratio in half!",
+              "problem": "For fixed volume $V = 16\\pi\\text{ m}^3$, find optimal radius $r$ and height $h$ minimizing surface area for a **closed** tank versus an **open-top** tank.",
+              "answer": "Closed: **$r = 2\\text{ m},\\; h = 4\\text{ m}$** ($h = 2r$); Open-top: **$r = h = 2.52\\text{ m}$** ($h = r$).",
+              "walkthrough": "Closed tank minimizes area at $h = 2r \\implies 2\\pi r^3 = 16\\pi \\implies r = 2, h = 4$. Open-top removes one circular lid so $h = r \\implies \\pi r^3 = 16\\pi \\implies r = h = 16^{1/3} = 2.52\\text{ m}$."
             },
             {
               "label": "Optimization Shortcuts: Economical Boat Speed & Inscribed Shapes",
@@ -332,7 +359,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fixed perimeter rectangle:** Maximum area is always a **square** (or $L = 2W$ if one side is an existing wall/river!)."
               ],
               "example": "If a river flows at $c = 4\\text{ km/h}$ and hourly fuel cost is proportional to $v^3$, most economical still-water speed upstream is $v = 1.5(4) = 6.0\\text{ km/h}$ (net upstream speed $= 2\\text{ km/h}$). For a rectangle under $y = 12 - x^2$: $A = 2x(12 - x^2) \\implies A' = 24 - 6x^2 = 0 \\implies x = 2$, $A_{\\max} = 4(8) = 32$.",
-              "trap": "In the boat problem, check whether the prompt asks for speed **relative to still water** ($v = 1.5c$) or speed **relative to the shore** ($v - c = 0.5c$)! And for symmetric curves, don't forget the full rectangle width is **$2x$**, not $x$!"
+              "trap": "In the boat problem, check whether the prompt asks for speed **relative to still water** ($v = 1.5c$) or speed **relative to the shore** ($v - c = 0.5c$)! And for symmetric curves, don't forget the full rectangle width is **$2x$**, not $x$!",
+              "problem": "A river flows at $c = 4\\text{ km/h}$ and hourly fuel cost varies as $v^3$. Find the most economical still-water speed upstream (and ground speed), plus the maximum rectangle area under $y = 12 - x^2$.",
+              "answer": "Still-water **$v = 6.0\\text{ km/h}$** (ground speed **$2.0\\text{ km/h}$**); max rectangle area **$A = 32$**.",
+              "walkthrough": "For $n = 3$, $v = \\frac{3}{2}c = 1.5(4) = 6.0\\text{ km/h}$ (upstream speed $v - c = 2.0\\text{ km/h}$). Under $y = 12 - x^2$, maximize $A = 2x(12 - x^2) \\implies A' = 24 - 6x^2 = 0 \\implies x = 2, A = 4(8) = 32$."
             },
             {
               "label": "Related Rates (Time-Rates Chain Rule)",
@@ -362,7 +392,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Expanding sphere/balloon:** $\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$ (notice $\\frac{dV}{dr}$ is literally the surface area $4\\pi r^2$!)."
               ],
               "example": "Sand pours at $18\\pi\\text{ cm}^3/\\text{s}$ into a conical pile where height is always $1/3$ of radius ($r = 3h$). Then $V = \\frac{1}{3}\\pi(3h)^2 h = 3\\pi h^3 \\implies \\frac{dV}{dt} = 9\\pi h^2 \\frac{dh}{dt}$. At $h = 2\\text{ cm}$: $\\frac{dh}{dt} = \\frac{18\\pi}{9\\pi(4)} = 0.5\\text{ cm/s}$.",
-              "trap": "NEVER plug the snapshot number (like $h = 2$) into the equation BEFORE differentiating—if you do, the derivative turns into zero!"
+              "trap": "NEVER plug the snapshot number (like $h = 2$) into the equation BEFORE differentiating—if you do, the derivative turns into zero!",
+              "problem": "Sand pours at $18\\pi\\text{ cm}^3/\\text{s}$ into a cone whose height is always $1/3$ of its radius ($r = 3h$). How fast is $h$ rising when $h = 2\\text{ cm}$?",
+              "answer": "**$0.5\\text{ cm/s}$**",
+              "walkthrough": "Substitute the fixed ratio $r = 3h$ FIRST: $V = \\frac{1}{3}\\pi(3h)^2 h = 3\\pi h^3$. Differentiate w.r.t. $t$: $\\frac{dV}{dt} = 9\\pi h^2 \\frac{dh}{dt}$. Now plug $h = 2$: $\\frac{dh}{dt} = \\frac{18\\pi}{36\\pi} = 0.5\\text{ cm/s}$."
             }
           ]
         }
@@ -406,7 +439,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Flipping limits:** $\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx$."
               ],
               "example": "Evaluate $\\int_1^3 \\left(3x^2 + \\frac{2}{x}\\right)dx = \\left[x^3 + 2\\ln|x|\\right]_1^3 = (27 + 2\\ln 3) - (1 + 0) = 26 + 2\\ln 3 = 28.197$.",
-              "trap": "Watch the sign of trig integrals! $\\int \\sin x\\,dx = -\\cos x$ (MINUS!) and $\\int \\cos x\\,dx = +\\sin x$ (PLUS!)—exact opposite signs from differentiation!"
+              "trap": "Watch the sign of trig integrals! $\\int \\sin x\\,dx = -\\cos x$ (MINUS!) and $\\int \\cos x\\,dx = +\\sin x$ (PLUS!)—exact opposite signs from differentiation!",
+              "problem": "Evaluate $\\int_1^3 \\left(3x^2 + \\frac{2}{x}\\right)dx$.",
+              "answer": "**$26 + 2\\ln 3 \\approx 28.197$**",
+              "walkthrough": "Antiderivative is $x^3 + 2\\ln|x|$. Evaluate at top minus bottom: $(27 + 2\\ln 3) - (1 + 0) = 26 + 2\\ln 3 \\approx 28.197$."
             },
             {
               "label": "u-Substitution & Inverse-Trig Integrals",
@@ -432,7 +468,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Complete the square:** Turn $x^2 + 4x + 13$ into $(x + 2)^2 + 3^2$ to unlock $\\frac{1}{a}\\arctan(u/a)$."
               ],
               "example": "Evaluate $\\int_0^2 \\frac{dx}{4 + x^2}$: here $a = 2, u = x$, so $\\left[\\frac{1}{2}\\arctan\\frac{x}{2}\\right]_0^2 = \\frac{1}{2}(\\arctan 1 - \\arctan 0) = \\frac{1}{2}\\cdot\\frac{\\pi}{4} = \\frac{\\pi}{8} = 0.3927$.",
-              "trap": "Notice $\\arcsin(u/a)$ has **NO** $1/a$ factor out front, while $\\arctan(u/a)$ DOES have **$1/a$** out front!"
+              "trap": "Notice $\\arcsin(u/a)$ has **NO** $1/a$ factor out front, while $\\arctan(u/a)$ DOES have **$1/a$** out front!",
+              "problem": "Evaluate $\\int_0^2 \\frac{dx}{4 + x^2}$ and state the missing-factor trap between $\\arcsin(u/a)$ and $\\arctan(u/a)$.",
+              "answer": "**$\\pi/8 \\approx 0.3927$**; $\\arctan(u/a)$ requires **$1/a$** in front, while $\\arcsin(u/a)$ has **no** $1/a$.",
+              "walkthrough": "With $a = 2, u = x$: $\\left[\\frac{1}{2}\\arctan(x/2)\\right]_0^2 = \\frac{1}{2}(\\pi/4 - 0) = \\pi/8 \\approx 0.3927$."
             },
             {
               "label": "Integration by Parts (LIATE Priority Rule)",
@@ -458,7 +497,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Solo log/inverse trig:** For $\\int \\ln x\\,dx$, choose $u = \\ln x$ and $dv = 1\\,dx$!"
               ],
               "example": "Evaluate $\\int_0^1 x e^x\\,dx$: pick $u = x$ (Algebraic), $dv = e^x dx$ (Exponential), so $du = dx, v = e^x$. Result: $[x e^x - e^x]_0^1 = (e - e) - (0 - 1) = 1.0$.",
-              "trap": "Don't forget the minus sign in $uv - \\int v\\,du$—and when evaluating definite integrals, evaluate BOTH $uv$ and $\\int v\\,du$ between the limits $[a, b]$!"
+              "trap": "Don't forget the minus sign in $uv - \\int v\\,du$—and when evaluating definite integrals, evaluate BOTH $uv$ and $\\int v\\,du$ between the limits $[a, b]$!",
+              "problem": "Evaluate $\\int_0^1 x e^x\\,dx$ using LIATE to choose $u$ and $dv$.",
+              "answer": "**$1.0$**",
+              "walkthrough": "Algebraic ($x$) beats Exponential ($e^x$) in LIATE, so $u = x, dv = e^x dx \\implies du = dx, v = e^x$. Then $[xe^x - e^x]_0^1 = (e - e) - (0 - 1) = 1.0$."
             }
           ]
         },
@@ -490,7 +532,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Pythagorean identities used:** $1 - \\sin^2\\theta = \\cos^2\\theta$, $1 + \\tan^2\\theta = \\sec^2\\theta$, $\\sec^2\\theta - 1 = \\tan^2\\theta$."
               ],
               "example": "Evaluate $\\int_0^3 \\sqrt{9 - x^2}\\,dx$: set $x = 3\\sin\\theta, dx = 3\\cos\\theta\\,d\\theta$, limits $\\theta = 0$ to $\\pi/2$. That becomes $\\int_0^{\\pi/2} 9\\cos^2\\theta\\,d\\theta = \\frac{9\\pi}{4} = 7.069$ (matching $\\frac{1}{4}\\pi(3^2)$!).",
-              "trap": "Forgetting to replace $dx$ with $a\\cos\\theta\\,d\\theta$ (or forgetting to update limits when switching from $x$ to $\\theta$) wrecks the answer!"
+              "trap": "Forgetting to replace $dx$ with $a\\cos\\theta\\,d\\theta$ (or forgetting to update limits when switching from $x$ to $\\theta$) wrecks the answer!",
+              "problem": "Choose the trig substitution for $\\int_0^3 \\sqrt{9 - x^2}\\,dx$ and find its exact value.",
+              "answer": "Use **$x = 3\\sin\\theta$**; exact value **$9\\pi/4 \\approx 7.069$** (quarter-circle of radius $3$).",
+              "walkthrough": "With $x = 3\\sin\\theta, dx = 3\\cos\\theta\\,d\\theta$ on $\\theta \\in [0, \\pi/2]$, the integral becomes $9\\int_0^{\\pi/2}\\cos^2\\theta\\,d\\theta = 9(\\pi/4) = 9\\pi/4$."
             },
             {
               "label": "Partial Fractions Decomposition",
@@ -516,7 +561,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Log-quotient shortcut:** $\\int \\frac{du}{u^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{u - a}{u + a}\\right| + C$."
               ],
               "example": "Evaluate $\\int_2^3 \\frac{2\\,dx}{x^2 - 1}$: split $\\frac{2}{(x-1)(x+1)} = \\frac{1}{x-1} - \\frac{1}{x+1}$. Integrating gives $\\left[\\ln\\frac{x-1}{x+1}\\right]_2^3 = \\ln\\frac{2}{4} - \\ln\\frac{1}{3} = \\ln\\frac{3}{2} = 0.4055$.",
-              "trap": "If top degree $\\ge$ bottom degree (improper fraction like $\\frac{x^2}{x^2 - 1}$), jumping straight to partial fractions without dividing first ALWAYS fails!"
+              "trap": "If top degree $\\ge$ bottom degree (improper fraction like $\\frac{x^2}{x^2 - 1}$), jumping straight to partial fractions without dividing first ALWAYS fails!",
+              "problem": "Evaluate $\\int_2^3 \\frac{2\\,dx}{x^2 - 1}$, and state what step is mandatory first if integrating $\\frac{x^2}{x^2 - 1}$.",
+              "answer": "**$\\ln(3/2) \\approx 0.4055$**; for $\\frac{x^2}{x^2 - 1}$ (top degree $\\ge$ bottom degree), you MUST do **polynomial long division first**.",
+              "walkthrough": "Split $\\frac{2}{(x-1)(x+1)} = \\frac{1}{x-1} - \\frac{1}{x+1}$. Integrating gives $\\left[\\ln\\frac{x-1}{x+1}\\right]_2^3 = \\ln(1/2) - \\ln(1/3) = \\ln(3/2) \\approx 0.4055$."
             },
             {
               "label": "Wallis's Formula (Exact Integral on [0, π/2])",
@@ -542,9 +590,51 @@ window.REE_STUDY_GUIDES.push({
                 "**Substitution $\\theta = kx$:** If integrating $\\sin^m(2x)$ from $0$ to $\\pi/4$, let $u = 2x$ so limits become $[0, \\pi/2]$ with factor $1/2$!"
               ],
               "example": "Both even: $\\int_0^{\\pi/2}\\sin^4 x\\cos^2 x\\,dx = \\frac{(3\\cdot 1)(1)}{6\\cdot 4\\cdot 2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{32} = 0.0982$. One odd: $\\int_0^{\\pi/2}\\sin^3 x\\cos^2 x\\,dx = \\frac{(2)(1)}{5\\cdot 3\\cdot 1}\\cdot 1 = \\frac{2}{15} = 0.1333$.",
-              "trap": "The #1 Wallis error: multiplying by $\\pi/2$ when one exponent is **odd** (only even-even gets $\\pi/2$!), OR forgetting that $0$ counts as an **even** integer!"
+              "trap": "The #1 Wallis error: multiplying by $\\pi/2$ when one exponent is **odd** (only even-even gets $\\pi/2$!), OR forgetting that $0$ counts as an **even** integer!",
+              "problem": "Use Wallis's Formula to evaluate both $\\int_0^{\\pi/2}\\sin^4 x\\cos^2 x\\,dx$ and $\\int_0^{\\pi/2}\\sin^3 x\\cos^2 x\\,dx$.",
+              "answer": "**$\\pi/32 \\approx 0.0982$** (both even $\\implies \\alpha = \\pi/2$) and **$2/15 \\approx 0.1333$** (one odd $\\implies \\alpha = 1$).",
+              "walkthrough": "Even-even: $\\frac{(3\\cdot 1)(1)}{6\\cdot 4\\cdot 2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi}{32}$. Odd-even: $\\frac{(2)(1)}{5\\cdot 3\\cdot 1}\\cdot 1 = \\frac{2}{15}$."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Integration Technique Selector: Matching Integrands & Avoiding Traps",
+          "headers": [
+            "Integrand Pattern",
+            "First-Choice Technique",
+            "Classic Failure Trap"
+          ],
+          "rows": [
+            [
+              "Inner function $u$ plus its derivative $u'\\,dx$ nearby",
+              "**$u$-Substitution**",
+              "Forgetting to convert definite limits to $u$-values (or forgetting to substitute $x$ back)."
+            ],
+            [
+              "Product of mismatched types ($x e^x$, $x\\ln x$, $e^x\\sin x$)",
+              "**Integration by Parts** (LIATE for $u$)",
+              "Picking $u = e^x$ instead of $x$ makes the integral worse; forgetting the minus sign in $uv - \\int v\\,du$."
+            ],
+            [
+              "Radicals $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$, $\\sqrt{u^2 - a^2}$",
+              "**Trigonometric Substitution** ($\\sin, \\tan, \\sec$)",
+              "Forgetting to substitute $du$ (e.g., $a\\cos\\theta\\,d\\theta$) alongside the radical."
+            ],
+            [
+              "Rational function $P(x)/Q(x)$ with factorable $Q(x)$",
+              "**Partial Fractions**",
+              "Fails whenever $\\deg P \\ge \\deg Q$—you MUST run **polynomial long division first**!"
+            ],
+            [
+              "$\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx$",
+              "**Wallis's Formula**",
+              "Multiplying by $\\pi/2$ when either $m$ or $n$ is odd, or using Wallis when limits are NOT $[0, \\pi/2]$."
+            ]
+          ],
+          "problem": "Select the best integration technique for (a) $\\int \\frac{x^3 + 1}{x^2 - 4}\\,dx$, (b) $\\int x^2 \\ln x\\,dx$, and (c) $\\int \\frac{dx}{\\sqrt{25 - x^2}}$, and flag the first step required for (a).",
+          "answer": "(a) **Long division first**, then **Partial Fractions**; (b) **Integration by Parts** ($u = \\ln x$); (c) **Inverse Sine** ($\\arcsin(x/5)$) or Trig Sub ($x = 5\\sin\\theta$).",
+          "walkthrough": "Because $\\deg(x^3+1) = 3 \\ge 2$, partial fractions fails until long division splits off a polynomial quotient plus a proper remainder. In (b), Logs beat Algebraic in LIATE ($u = \\ln x, dv = x^2 dx$). In (c), match directly to $\\int du/\\sqrt{a^2 - u^2} = \\arcsin(u/a) + C$."
         }
       ]
     },
@@ -585,7 +675,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Power-curve spandrel $y = kx^n$ on $[0, b]$ (height $h$):** Area $= \\frac{bh}{n + 1}$ (e.g., under $y = x^2$ is $\\frac{1}{3}bh$!)."
               ],
               "example": "Area between $y = 4x - x^2$ and $y = x$: intersections at $4x - x^2 = x \\implies x = 0, 3$. Since $4x - x^2 \\ge x$ on $[0, 3]$, $A = \\int_0^3 (3x - x^2)\\,dx = \\left[\\frac{3}{2}x^2 - \\frac{1}{3}x^3\\right]_0^3 = 13.5 - 9 = 4.5$.",
-              "trap": "If two curves cross in the middle of $[a, b]$, split the integral at the crossing point—otherwise negative and positive areas cancel each other out!"
+              "trap": "If two curves cross in the middle of $[a, b]$, split the integral at the crossing point—otherwise negative and positive areas cancel each other out!",
+              "problem": "Find the area enclosed between $y = 4x - x^2$ and $y = x$.",
+              "answer": "**$4.5$ sq. units**",
+              "walkthrough": "Intersections: $4x - x^2 = x \\implies x = 0, 3$. Since $4x - x^2 \\ge x$ on $[0, 3]$, $A = \\int_0^3 (3x - x^2)\\,dx = [1.5x^2 - x^3/3]_0^3 = 13.5 - 9 = 4.5$."
             },
             {
               "label": "Volume of Revolution: Disk & Washer (Ring) Methods",
@@ -614,7 +707,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Solid Disk ($r = 0$):** Collapses to $V = \\pi \\int_a^b [R(x)]^2\\,dx$."
               ],
               "example": "Revolve the region between $y = \\sqrt{x}$ (top) and $y = x$ (bottom) on $[0, 1]$ about the $x$-axis: $V = \\pi \\int_0^1 [(\\sqrt{x})^2 - x^2]\\,dx = \\pi\\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{\\pi}{6} = 0.5236$.",
-              "trap": "NEVER write $\\pi \\int (R - r)^2\\,dx$! A washer's area is outer disk minus inner hole: **$\\pi(R^2 - r^2)$**, NOT $\\pi(R - r)^2$!"
+              "trap": "NEVER write $\\pi \\int (R - r)^2\\,dx$! A washer's area is outer disk minus inner hole: **$\\pi(R^2 - r^2)$**, NOT $\\pi(R - r)^2$!",
+              "problem": "Revolve the region between $y = \\sqrt{x}$ and $y = x$ on $[0, 1]$ about the $x$-axis using Washers.",
+              "answer": "**$\\pi/6 \\approx 0.5236$ cu. units**",
+              "walkthrough": "Strip perpendicular to $x$-axis ($dx$): outer radius $R = \\sqrt{x}$, inner radius $r = x$. Integrate $\\pi\\int_0^1 (x - x^2)\\,dx = \\pi(1/2 - 1/3) = \\pi/6$."
             },
             {
               "label": "Volume of Revolution: Cylindrical Shell Method",
@@ -643,7 +739,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Why Shell beats Washer:** Revolving $y = 2x - x^2$ around the $y$-axis is trivial in Shells (1 line!) without having to invert the quadratic for $x(y)$!"
               ],
               "example": "Revolve $y = 2x - x^2$ ($0 \\le x \\le 2$) about the $y$-axis: shell radius $r = x$, height $h = 2x - x^2$. $V = 2\\pi \\int_0^2 x(2x - x^2)\\,dx = 2\\pi\\left[\\frac{2}{3}x^3 - \\frac{1}{4}x^4\\right]_0^2 = \\frac{8\\pi}{3} = 8.378$.",
-              "trap": "Shell method carries **$2\\pi$** (circumference of a cylinder) with $r$ to the FIRST power—Disk/Washer carries **$\\pi$** with $R^2$!"
+              "trap": "Shell method carries **$2\\pi$** (circumference of a cylinder) with $r$ to the FIRST power—Disk/Washer carries **$\\pi$** with $R^2$!",
+              "problem": "Revolve $y = 2x - x^2$ ($0 \\le x \\le 2$) about the $y$-axis, and explain why **Shells** beat **Washers** here.",
+              "answer": "**$8\\pi/3 \\approx 8.378$**; Shells keep strips vertical ($dx$) so you avoid inverting $y = 2x - x^2$ into two square-root branches $x(y)$.",
+              "walkthrough": "Parallel strip at $x$ has radius $r = x$ and height $h = 2x - x^2$: $V = 2\\pi\\int_0^2 x(2x - x^2)\\,dx = 2\\pi[\\frac{2}{3}x^3 - \\frac{1}{4}x^4]_0^2 = \\frac{8\\pi}{3}$."
             }
           ]
         },
@@ -679,7 +778,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Semicircular arc centroid:** Lies $\\frac{2r}{\\pi}$ from the diameter (check: revolving it around the diameter gives sphere area $2\\pi(\\frac{2r}{\\pi})(\\pi r) = 4\\pi r^2$!)."
               ],
               "example": "Revolve the slanted edge of a right triangle (radius $r = 3$, height $h = 4$, slant length $L = 5$) about the vertical axis to form a cone. Its midpoint sits at $\\bar{r} = 3/2 = 1.5$, so $S = 2\\pi(1.5)(5) = 15\\pi = 47.12$ (matching $\\pi r \\ell$!).",
-              "trap": "Pappus's First Theorem uses the centroid of the **WIRE/ARC** ($L$), NOT the filled 2D area—e.g., for a semicircle, wire centroid is $\\frac{2r}{\\pi}$ while filled-area centroid is $\\frac{4r}{3\\pi}$!"
+              "trap": "Pappus's First Theorem uses the centroid of the **WIRE/ARC** ($L$), NOT the filled 2D area—e.g., for a semicircle, wire centroid is $\\frac{2r}{\\pi}$ while filled-area centroid is $\\frac{4r}{3\\pi}$!",
+              "problem": "Use Pappus's First Theorem to find the lateral surface area of a cone ($r = 3, h = 4$, slant edge $L = 5$).",
+              "answer": "**$15\\pi \\approx 47.12$ sq. units**",
+              "walkthrough": "The slant segment of length $L = 5$ has its wire midpoint at horizontal radius $\\bar{r} = 3/2 = 1.5$. Multiply $S = 2\\pi\\bar{r}L = 2\\pi(1.5)(5) = 15\\pi$."
             },
             {
               "label": "Pappus's Second Theorem (Volume of Revolution)",
@@ -708,7 +810,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Reverse-solving centroid $\\bar{r}$:** If you already know $V$ and $A$, Pappus immediately yields $\\bar{r} = \\frac{V}{2\\pi A}$ (e.g., semicircle rotated gives sphere $\\frac{4}{3}\\pi r^3 \\implies \\bar{r} = \\frac{4r}{3\\pi}$!)."
               ],
               "example": "Revolve the circle $(x - 5)^2 + (y - 2)^2 = 4$ (center $(5, 2)$, radius $a = 2$, area $A = 4\\pi$) about the $y$-axis ($x = 0$). Centroid distance $\\bar{r} = 5$, so $V = 2\\pi(5)(4\\pi) = 40\\pi^2 = 394.78\\text{ cu. units}$.",
-              "trap": "If the axis cuts right THROUGH the region, Pappus double-counts overlapping halves—never apply Pappus to an axis passing inside the shape!"
+              "trap": "If the axis cuts right THROUGH the region, Pappus double-counts overlapping halves—never apply Pappus to an axis passing inside the shape!",
+              "problem": "Revolve the circle $(x - 5)^2 + (y - 2)^2 = 4$ about the $y$-axis using Pappus's Second Theorem, and state when Pappus fails.",
+              "answer": "**$40\\pi^2 \\approx 394.78$ cu. units**; fails if the rotation axis **cuts through** the interior of the area.",
+              "walkthrough": "Center $(5, 2)$ sits $\\bar{r} = 5$ from the $y$-axis (outside the radius-$2$ disk, $A = 4\\pi$). Multiply $V = 2\\pi\\bar{r}A = 2\\pi(5)(4\\pi) = 40\\pi^2$."
             }
           ]
         }
@@ -748,7 +853,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Calculator check:** Type `∫(√(1 + (y')^2), a, b)` directly on your scientific calculator!"
               ],
               "example": "Find the arc length of $y = \\frac{2}{3}x^{3/2}$ from $x = 0$ to $x = 3$: $y' = x^{1/2} \\implies 1 + (y')^2 = 1 + x$. Then $L = \\int_0^3 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_0^3 = \\frac{2}{3}(8 - 1) = \\frac{14}{3} = 4.667$.",
-              "trap": "Don't forget the **`1 +`** inside the square root—integrating $\\sqrt{(y')^2} = y'$ only measures vertical rise $\\Delta y$, NOT arc length!"
+              "trap": "Don't forget the **`1 +`** inside the square root—integrating $\\sqrt{(y')^2} = y'$ only measures vertical rise $\\Delta y$, NOT arc length!",
+              "problem": "Compute the arc length of $y = \\frac{2}{3}x^{3/2}$ from $x = 0$ to $x = 3$.",
+              "answer": "**$14/3 \\approx 4.667$**",
+              "walkthrough": "$y' = x^{1/2} \\implies 1 + (y')^2 = 1 + x$. Integrate $\\int_0^3 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_0^3 = \\frac{2}{3}(8 - 1) = \\frac{14}{3}$."
             },
             {
               "label": "Surface Area of Revolution (Direct Integral)",
@@ -777,7 +885,10 @@ window.REE_STUDY_GUIDES.push({
                 "**About $y$-axis:** $S = 2\\pi \\int_a^b x\\sqrt{1 + (y')^2}\\,dx$ (or switch to $dy$ if easier)."
               ],
               "example": "Revolve line $y = 2x$ from $x = 0$ to $x = 2$ about the $x$-axis: $y' = 2 \\implies ds = \\sqrt{5}\\,dx$. Surface area $S = 2\\pi \\int_0^2 (2x)\\sqrt{5}\\,dx = 2\\pi\\sqrt{5}\\,[x^2]_0^2 = 8\\sqrt{5}\\,\\pi = 56.20$.",
-              "trap": "Never replace $ds = \\sqrt{1 + (y')^2}\\,dx$ with plain $dx$—that ignores the slope of the wall and underestimates slanted surfaces!"
+              "trap": "Never replace $ds = \\sqrt{1 + (y')^2}\\,dx$ with plain $dx$—that ignores the slope of the wall and underestimates slanted surfaces!",
+              "problem": "Find the lateral surface area swept by revolving $y = 2x$ on $[0, 2]$ about the $x$-axis.",
+              "answer": "**$8\\sqrt{5}\\,\\pi \\approx 56.20$**",
+              "walkthrough": "$y' = 2 \\implies ds = \\sqrt{1 + 4}\\,dx = \\sqrt{5}\\,dx$. Then $S = 2\\pi\\int_0^2 (2x)\\sqrt{5}\\,dx = 2\\pi\\sqrt{5}[x^2]_0^2 = 8\\sqrt{5}\\,\\pi$."
             }
           ]
         },
@@ -814,7 +925,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Symmetry shortcut:** If a region is symmetric across a line, the centroid MUST lie directly on that symmetry line!"
               ],
               "example": "Area under $y = x^2$ on $[0, 3]$: $A = \\int_0^3 x^2\\,dx = 9$. Then $\\bar{x} = \\frac{1}{9}\\int_0^3 x(x^2)\\,dx = \\frac{81/4}{9} = 2.25$, and $\\bar{y} = \\frac{1}{9}\\int_0^3 \\frac{1}{2}(x^2)^2\\,dx = \\frac{243/10}{9} = 2.70$.",
-              "trap": "Notice the classic swap: **$M_y$** (distance $x$ from the $y$-axis) gives **$\\bar{x}$**, while **$M_x$** (distance $y$ from the $x$-axis) gives **$\\bar{y}$**! And for vertical strips, the strip's center height is **$y/2$**, NOT $y$!"
+              "trap": "Notice the classic swap: **$M_y$** (distance $x$ from the $y$-axis) gives **$\\bar{x}$**, while **$M_x$** (distance $y$ from the $x$-axis) gives **$\\bar{y}$**! And for vertical strips, the strip's center height is **$y/2$**, NOT $y$!",
+              "problem": "Find the centroid $(\\bar{x}, \\bar{y})$ of the area under $y = x^2$ on $[0, 3]$.",
+              "answer": "**$\\bar{x} = 2.25,\\; \\bar{y} = 2.70$**",
+              "walkthrough": "Area $A = \\int_0^3 x^2\\,dx = 9$. Then $\\bar{x} = \\frac{1}{9}\\int_0^3 x^3\\,dx = 81/36 = 2.25$ and $\\bar{y} = \\frac{1}{9}\\int_0^3 \\frac{1}{2}x^4\\,dx = 243/90 = 2.70$."
             },
             {
               "label": "Moments of Inertia (Ix, Iy) & Radius of Gyration",
@@ -844,7 +958,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Standard shapes:** Rectangle about base $\\frac{1}{3}bh^3$ (centroid $\\frac{1}{12}bh^3$); circle about diameter $\\frac{\\pi}{4}r^4$."
               ],
               "example": "First-quadrant area under $y = 4 - x^2$ ($0 \\le x \\le 2$): $A = \\frac{16}{3}$. About the $y$-axis: $I_y = \\int_0^2 x^2(4 - x^2)\\,dx = \\left[\\frac{4}{3}x^3 - \\frac{1}{5}x^5\\right]_0^2 = \\frac{64}{15} = 4.267$, and $k_y = \\sqrt{\\frac{64/15}{16/3}} = \\sqrt{0.8} = 0.894$.",
-              "trap": "With vertical strips ($dx$), $dI_x$ is **$\\frac{1}{3}y^3\\,dx$** (from $\\frac{1}{3}bh^3$), NOT $y^2(y\\,dx) = y^3\\,dx$—missing the $\\frac{1}{3}$ triples the true answer!"
+              "trap": "With vertical strips ($dx$), $dI_x$ is **$\\frac{1}{3}y^3\\,dx$** (from $\\frac{1}{3}bh^3$), NOT $y^2(y\\,dx) = y^3\\,dx$—missing the $\\frac{1}{3}$ triples the true answer!",
+              "problem": "For the first-quadrant region under $y = 4 - x^2$ ($0 \\le x \\le 2$, $A = 16/3$), compute $I_y$ and radius of gyration $k_y$.",
+              "answer": "**$I_y = 64/15 \\approx 4.267$**, **$k_y = \\sqrt{0.8} \\approx 0.894$**",
+              "walkthrough": "Integrate $I_y = \\int_0^2 x^2(4 - x^2)\\,dx = [\\frac{4}{3}x^3 - \\frac{1}{5}x^5]_0^2 = \\frac{64}{15}$. Divide by $A = 16/3$ and take the root: $k_y = \\sqrt{0.8} = 0.894$."
             }
           ]
         },
@@ -882,13 +999,99 @@ window.REE_STUDY_GUIDES.push({
               "**Logarithmic Differentiation** ($\\ln y$)",
               "Brings the exponent down so Product Rule finishes the derivative cleanly."
             ]
+          ],
+          "problem": "Which calculus method solves each problem fastest: (1) $\\int_0^{\\pi/2}\\sin^4 x\\cos^2 x\\,dx$; (2) revolving $y = 2x - x^2$ about the $y$-axis; (3) differentiating $y = x^{\\sin x}$?",
+          "answer": "(1) **Wallis's Formula**, (2) **Cylindrical Shells**, (3) **Logarithmic Differentiation**.",
+          "walkthrough": "(1) $[0, \\pi/2]$ trig powers reduce to a 5-second product via Wallis. (2) Parallel vertical strips avoid inverting a quadratic into $x(y)$. (3) Taking $\\ln y$ pulls the variable exponent down so Product Rule applies."
+        }
+      ]
+    },
+    {
+      "id": "calc-series-multi",
+      "heading": "6. Power Series, Mixed Partials & Gradient Vectors (Calculus 2)",
+      "lead": "Recent REE Math exams regularly test two Calculus 2 tools: finding where a power series converges (including its endpoints!) and computing partial derivatives, gradients, and steepest-ascent rates in 2D/3D fields.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Power Series Radius of Convergence, Mixed Partials & Gradient Vector",
+          "body": "A power series $\\sum c_n (x - a)^n$ converges cleanly inside an open interval $(a - R, a + R)$ found by the **Ratio Test**—yet the Ratio Test ALWAYS fails at the two endpoints, which must be checked individually! In multivariable calculus, the **gradient $\\nabla f$** packages all first partials into one vector pointing straight uphill.",
+          "formulas": [
+            {
+              "label": "Power Series Radius & Interval of Convergence (Ratio Test)",
+              "eq": "\\begin{aligned} L &= \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| < 1 \\\\ R &= \\lim_{n \\to \\infty} \\left|\\frac{c_n}{c_{n+1}}\\right|, \\quad |x - a| < R \\end{aligned}",
+              "vars": [
+                [
+                  "$a$",
+                  "center of the power series $\\sum c_n(x - a)^n$"
+                ],
+                [
+                  "$R$",
+                  "radius of convergence ($R = 0$: converges only at $x = a$; $R = \\infty$: converges for all real $x$)"
+                ],
+                [
+                  "Endpoints $a \\pm R$",
+                  "boundary points where the Ratio Test gives $L = 1$ (inconclusive!) and MUST be tested separately"
+                ]
+              ],
+              "steps": [
+                "Apply the Ratio Test $\\lim |a_{n+1}/a_n| < 1$ to isolate $|x - a| < R$ and read off the center $a$ and radius $R$.",
+                "Plug the left endpoint $x = a - R$ and right endpoint $x = a + R$ into the original series one by one.",
+                "Test each numeric endpoint series (using $p$-series, Alternating Series, or Divergence Test) to decide bracket `(` vs. `[`."
+              ],
+              "variations": [
+                "**Common $R = \\infty$ series:** $e^x, \\sin x, \\cos x$ converge for ALL real $x$.",
+                "**Geometric series ($R = 1$):** $\\sum x^n = \\frac{1}{1 - x}$ converges strictly on $(-1, 1)$ (both endpoints diverge!).",
+                "**Missing powers (e.g., $x^{2n}$):** Use full $|a_{n+1}/a_n| < 1$ directly (gives $|x|^2 < \\dots$) so you remember to take the square root for $R$!"
+              ],
+              "example": "For $\\sum_{n=1}^{\\infty} \\frac{(x - 2)^n}{n\\,3^n}$: Ratio Test gives $\\frac{|x - 2|}{3} < 1 \\implies R = 3$ and open interval $(-1, 5)$. At $x = -1$: $\\sum (-1)^n/n$ converges (alternating harmonic). At $x = 5$: $\\sum 1/n$ diverges (harmonic). Exact interval: $[-1, 5)$.",
+              "trap": "Never skip checking the two endpoints when asked for the **interval** of convergence—the Ratio Test ALWAYS returns $L = 1$ at $x = a \\pm R$ and tells you nothing about them!",
+              "problem": "Find the **radius of convergence** $R$ and exact **interval of convergence** of $\\sum_{n=1}^{\\infty} \\frac{(x - 2)^n}{n\\,3^n}$.",
+              "answer": "**$R = 3$**; exact interval of convergence is **$[-1,\\; 5)$**.",
+              "walkthrough": "Ratio Test: $\\lim_{n\\to\\infty} \\frac{|x-2|}{3}\\cdot\\frac{n}{n+1} = \\frac{|x-2|}{3} < 1 \\implies R = 3$, centered at $a = 2$ (open interval $(-1, 5)$). Testing endpoints: $x = -1$ gives the convergent alternating harmonic series $\\sum (-1)^n/n$ (included); $x = 5$ gives the divergent harmonic series $\\sum 1/n$ (excluded)."
+            },
+            {
+              "label": "Mixed Partials (Clairaut), Gradient Magnitude & Directional Derivative",
+              "eq": "\\begin{aligned} f_{xy} &= f_{yx} \\quad (\\text{Clairaut's Theorem}) \\\\ \\nabla f &= \\langle f_x, f_y, f_z \\rangle, \\quad \\text{Max rate} = \\|\\nabla f\\| \\\\ D_{\\mathbf{u}} f &= \\nabla f \\cdot \\mathbf{u}, \\quad \\mathbf{u} = \\frac{\\mathbf{v}}{\\|\\mathbf{v}\\|} \\end{aligned}",
+              "vars": [
+                [
+                  "$f_x, f_y$",
+                  "first partial derivatives (differentiate w.r.t. one variable while treating all others as constants)"
+                ],
+                [
+                  "$f_{xy} = \\frac{\\partial^2 f}{\\partial y\\,\\partial x}$",
+                  "mixed second partial—equals $f_{yx}$ whenever second partials are continuous"
+                ],
+                [
+                  "$\\nabla f$",
+                  "**Gradient vector**: points in the exact direction of **steepest increase**, with maximum rate of change $\\|\\nabla f\\|$"
+                ],
+                [
+                  "$\\mathbf{u}$",
+                  "**Unit** direction vector ($\\|\\mathbf{u}\\| = 1$) required for the directional derivative $D_{\\mathbf{u}} f$"
+                ]
+              ],
+              "steps": [
+                "Hold all other variables constant to compute each partial derivative ($f_x, f_y, f_z$) and evaluate at point $P$.",
+                "Form $\\nabla f(P)$: its **direction** is steepest ascent, its **magnitude** $\\|\\nabla f(P)\\|$ is the maximum rate of increase, and $-\\nabla f(P)$ is steepest descent.",
+                "For a directional derivative along vector $\\mathbf{v}$, **normalize $\\mathbf{u} = \\mathbf{v}/\\|\\mathbf{v}\\|$ FIRST**, then compute $\\nabla f \\cdot \\mathbf{u}$."
+              ],
+              "variations": [
+                "**Normal to level curves/surfaces:** $\\nabla f(P)$ is always perpendicular to the level curve $f(x,y)=C$ (or tangent plane $f(x,y,z)=C$) at $P$.",
+                "**Mixed-partial cross-check:** Computing both $f_{xy}$ and $f_{yx}$ gives a fast built-in arithmetic check!"
+              ],
+              "example": "For $f(x, y) = x^2 y + 3y^2$ at $(2, 1)$: $f_x = 2xy = 4$, $f_y = x^2 + 6y = 10$, mixed partial $f_{xy} = f_{yx} = 2x = 4$. Gradient $\\nabla f = \\langle 4, 10 \\rangle$, max ascent rate $\\|\\nabla f\\| = \\sqrt{116} = 10.77$. Along $\\mathbf{v} = \\langle 3, 4 \\rangle$ ($\\|\\mathbf{v}\\| = 5$), $D_{\\mathbf{u}} f = \\langle 4, 10 \\rangle \\cdot \\langle 3/5, 4/5 \\rangle = 10.4$.",
+              "trap": "The #1 directional-derivative error is dotting $\\nabla f$ directly with raw $\\mathbf{v}$ without dividing by $\\|\\mathbf{v}\\|$ first—if $\\|\\mathbf{v}\\| = 5$, forgetting to normalize makes your answer $5\\times$ too large!",
+              "problem": "For $f(x, y) = x^2 y + 3y^2$ at $(2, 1)$, find the mixed partial $f_{xy}$, the gradient magnitude $\\|\\nabla f\\|$, and the directional derivative along $\\mathbf{v} = \\langle 3, 4 \\rangle$.",
+              "answer": "**$f_{xy} = 4$**, **$\\|\\nabla f\\| = \\sqrt{116} \\approx 10.77$**, **$D_{\\mathbf{u}} f = 10.4$**",
+              "walkthrough": "$f_x = 2xy \\implies f_x(2,1) = 4$ and $f_{xy} = 2x = 4$. $f_y = x^2 + 6y \\implies f_y(2,1) = 10$. Thus $\\nabla f(2,1) = \\langle 4, 10 \\rangle$ with $\\|\\nabla f\\| = \\sqrt{16 + 100} = 10.77$. Normalize $\\mathbf{u} = \\langle 3, 4 \\rangle/5$, giving $D_{\\mathbf{u}} f = 4(0.6) + 10(0.8) = 10.4$."
+            }
           ]
         }
       ]
     },
     {
       "id": "deep-cuts",
-      "heading": "6. Deep-Cut Terms, Shortcuts & April 2025 Board Traps",
+      "heading": "7. Deep-Cut Terms, Shortcuts & April 2025 Board Traps",
       "lead": "These 12 high-yield Calculus insights explain the exact traps from Excel Review handouts and recent PRC REE Math Board Exams.",
       "blocks": [
         {
@@ -900,88 +1103,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Apr 2025 Board",
               "meaning": "To minimize total sheet metal for a fixed cylindrical volume $V = \\pi r^2 h$: a **closed** can (two lids: $S = 2\\pi r^2 + 2\\pi rh$) is optimal when **$h = 2r = D$** (square side profile), whereas an **open-top** tank (only one bottom: $S = \\pi r^2 + 2\\pi rh$) is optimal when **$h = r$** (height equals radius!).",
               "application": "Featured directly on the April 2025 REE Math Board Exam (Q10): open-top storage tanks, cooling-tower basins, and open drums waste less steel when built wider and shallower ($h = r$) than sealed pressurized drums ($h = 2r$).",
-              "twist": "Never auto-pilot $h = D$! Always underline the words **open at the top** ($h = r$) versus **closed** ($h = 2r$) before writing your equation."
+              "twist": "Never auto-pilot $h = D$! Always underline the words **open at the top** ($h = r$) versus **closed** ($h = 2r$) before writing your equation.",
+              "problem": "How does removing the top lid of a fixed-volume cylindrical tank change the optimal height-to-radius ratio for minimum surface area?",
+              "answer": "Closed tank minimizes area at **$h = 2r$** (height = diameter); **open-top** tank cuts the ratio in half to **$h = r$**."
             },
             {
               "term": "Economical Boat Speed Upstream (v = 1.5c)",
               "tag": "Apr 2025 Board ×2",
               "meaning": "When hourly fuel cost is proportional to the **cube** of still-water speed ($k v^3$) and a boat heads upstream against a steady current $c$ (net progress $v - c$), minimizing total trip cost $C \\propto \\frac{v^3}{v - c}$ ALWAYS yields **$v = \\frac{3}{2}c = 1.5c$**—completely independent of the trip distance $D$ or fuel price $k$!",
               "application": "Appeared **twice** on the April 2025 REE Math Board Exam (Q14 & Q15) with different current speeds—and generalizes to $v = \\frac{n}{n-1}c$ for any $v^n$ drag/fuel power law.",
-              "twist": "Watch what the question asks: speed **in still water** is $1.5c$, while actual ground speed **relative to the riverbank** is $v - c = 0.5c$!"
+              "twist": "Watch what the question asks: speed **in still water** is $1.5c$, while actual ground speed **relative to the riverbank** is $v - c = 0.5c$!",
+              "problem": "If hourly fuel cost scales as $v^3$ and a river flows at $c$, what still-water speed $v$ minimizes total upstream trip cost—and what is the resulting ground speed?",
+              "answer": "Still-water speed **$v = 1.5c$** (net upstream ground speed **$v - c = 0.5c$**), independent of distance."
             },
             {
               "term": "Related Rates Golden Rule: Differentiate First, Plug In After",
               "tag": "Apr 2025 Board",
               "meaning": "In every time-rates problem (like sand pouring into a cone with $h = r/3$, featured in April 2025 Q28), fixed geometric ratios stay constant throughout motion so you substitute them BEFORE differentiating—while instantaneous measurements (like 'when $h = 4\\text{ m}$') change over time and MUST be plugged in ONLY AFTER differentiating with respect to $t$.",
               "application": "Tracks how fast a transformer oil tank level rises, how fast a shadow tip sweeps across a yard, or how fast current changes in an inductor.",
-              "twist": "Read the proportion direction carefully! '$h = \\frac{1}{3}r$' means $r = 3h$ (so $V = 3\\pi h^3$), whereas '$r = \\frac{1}{3}h$' means $V = \\frac{1}{27}\\pi h^3$—swapping them puts your answer off by **$81\\times$**!"
+              "twist": "Read the proportion direction carefully! '$h = \\frac{1}{3}r$' means $r = 3h$ (so $V = 3\\pi h^3$), whereas '$r = \\frac{1}{3}h$' means $V = \\frac{1}{27}\\pi h^3$—swapping them puts your answer off by **$81\\times$**!",
+              "problem": "In a related-rates cone problem where $h = \\frac{1}{3}r$ and you want $dh/dt$ when $h = 4\\text{ m}$, which relation do you substitute **before** differentiating and which **after**?",
+              "answer": "Substitute the **permanent geometric ratio** ($r = 3h$) **before** differentiating; plug the **instant snapshot** ($h = 4\\text{ m}$) **only after** differentiating w.r.t. $t$."
             },
             {
               "term": "L'Hôpital's Rule Trap: Indeterminate Forms Only",
               "tag": "Limit Trap",
               "meaning": "L'Hôpital's Rule ($\\lim f/g = \\lim f'/g'$) is mathematically valid **ONLY** when direct substitution produces **$0/0$** or **$\\infty/\\infty$**. It differentiates numerator and denominator **independently**—never using the Quotient Rule.",
               "application": "Saves huge time evaluating transfer-function DC gains and damped-oscillation limits as $t \\to \\infty$ or $s \\to 0$.",
-              "twist": "If you blindly apply L'Hôpital to a normal limit like $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1}$ (which is simply $2/2 = 1$), differentiating top and bottom gives $2x/1 = 2$—completely WRONG!"
+              "twist": "If you blindly apply L'Hôpital to a normal limit like $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1}$ (which is simply $2/2 = 1$), differentiating top and bottom gives $2x/1 = 2$—completely WRONG!",
+              "problem": "When is L'Hôpital's Rule legally allowed, and what mistake happens if you apply it to $\\lim_{x \\to 1} \\frac{x^2 + 1}{x + 1}$?",
+              "answer": "Allowed **only** for **$0/0$** or **$\\infty/\\infty$**; applying it to the determinate limit $2/2 = 1$ gives the wrong value $2x/1 = 2$."
             },
             {
               "term": "Curvature (κ) vs. Radius of Curvature (ρ = 1/κ)",
               "tag": "Curve Geometry",
               "meaning": "**Curvature $\\kappa$** measures tightness of turning: a straight line never bends ($\\kappa = 0$, infinite radius $\\rho = \\infty$), while a tight circle of small radius $R$ bends sharply ($\\kappa = 1/R$, constant $\\rho = R$). At any **inflection point**, $y'' = 0$, so curvature momentarily drops to **$\\kappa = 0$**!",
               "application": "Highway transition curves (spirals) and railway tracks gradually ramp curvature $\\kappa$ from $0$ to $1/R$ so passengers do not feel a sudden sideways jerk ($a_n = v^2 / \\rho = \\kappa v^2$).",
-              "twist": "Notice the exponent in the denominator is **$3/2$** ($[1 + (y')^2]^{3/2}$), NOT $1/2$—and always verify whether the question asks for $\\kappa$ or its reciprocal $\\rho$!"
+              "twist": "Notice the exponent in the denominator is **$3/2$** ($[1 + (y')^2]^{3/2}$), NOT $1/2$—and always verify whether the question asks for $\\kappa$ or its reciprocal $\\rho$!",
+              "problem": "What are the curvature $\\kappa$ and radius of curvature $\\rho$ of a straight line (or at an inflection point), and what exponent sits on $[1 + (y')^2]$?",
+              "answer": "**$\\kappa = 0$** and **$\\rho = \\infty$**; the denominator exponent is **$3/2$** (not $1/2$)."
             },
             {
               "term": "Critical Point vs. Inflection Point (f'' = 0 Is Not Enough!)",
               "tag": "Derivative Trap",
               "meaning": "A **local extremum** occurs where $f'$ changes sign; an **inflection point** occurs ONLY where **$f''$ actually changes sign** (concavity flips from up to down or vice versa). Merely having $f''(c) = 0$ does NOT guarantee an inflection point!",
               "application": "Analyzing power-transfer curves or thermal-runaway points where the slope stops accelerating and begins slowing down.",
-              "twist": "Classic counterexample: for $f(x) = x^4$, $f'(0) = 0$ AND $f''(0) = 0$, yet $f''(x) = 12x^2 > 0$ on BOTH sides of $0$—so $(0, 0)$ is a **local minimum**, NOT an inflection point!"
+              "twist": "Classic counterexample: for $f(x) = x^4$, $f'(0) = 0$ AND $f''(0) = 0$, yet $f''(x) = 12x^2 > 0$ on BOTH sides of $0$—so $(0, 0)$ is a **local minimum**, NOT an inflection point!",
+              "problem": "Does $f''(c) = 0$ guarantee an inflection point at $x = c$? Give a one-term counterexample.",
+              "answer": "**No**—$f''$ must **change sign** across $c$. For $f(x) = x^4$, $f''(0) = 0$ yet $f''(x) = 12x^2 > 0$ on both sides, so $(0, 0)$ is a local minimum."
             },
             {
               "term": "Wallis's Formula: The Even-Even α = π/2 Rule",
               "tag": "Integration Shortcut",
               "meaning": "John Wallis's formula evaluates $\\int_0^{\\pi/2}\\sin^m x\\cos^n x\\,dx$ using descending double factorials times a final factor $\\alpha$. That factor is **$\\alpha = \\pi/2$ ONLY when BOTH $m$ and $n$ are even** (remember `0` is even!); if EITHER exponent is odd, **$\\alpha = 1$**.",
               "application": "Instantly computes RMS values, AC average power integrals, and Fourier harmonics of sine/cosine powers without slogging through repeated half-angle identities.",
-              "twist": "Always check the integration limits FIRST! Wallis requires exact **$[0, \\pi/2]$**. On $[0, \\pi]$, even powers double ($2\\times$), while odd powers of $\\cos x$ cancel cleanly to **$0$**!"
+              "twist": "Always check the integration limits FIRST! Wallis requires exact **$[0, \\pi/2]$**. On $[0, \\pi]$, even powers double ($2\\times$), while odd powers of $\\cos x$ cancel cleanly to **$0$**!",
+              "problem": "When evaluating $\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx$ with Wallis's Formula, when is the end multiplier $\\alpha = \\pi/2$ versus $\\alpha = 1$?",
+              "answer": "**$\\alpha = \\pi/2$** ONLY when **both $m$ and $n$ are even** (remember $0$ is even!); if either is odd, **$\\alpha = 1$**."
             },
             {
               "term": "Disk/Washer vs. Cylindrical Shell: Strip Orientation Rule",
               "tag": "Volume Choice",
               "meaning": "Match your rectangular strip to the axis of revolution: a strip **perpendicular** to the axis sweeps out a flat **Disk/Washer** ($\\pi\\int(R^2 - r^2)$), while a strip **parallel** to the axis sweeps out a hollow **Cylindrical Shell** ($2\\pi\\int r\\,h$).",
               "application": "Both methods always give the exact same volume for the same solid, so picking the orientation that keeps one clean function avoids splitting integrals or solving messy roots.",
-              "twist": "Never use $(R - r)^2$ for a washer (always $R^2 - r^2$!), and remember when revolving around a shifted line like $x = 3$ (April 2025 Q12), radius is distance to $x = 3$ (i.e., $3 - x$), NOT $x$!"
+              "twist": "Never use $(R - r)^2$ for a washer (always $R^2 - r^2$!), and remember when revolving around a shifted line like $x = 3$ (April 2025 Q12), radius is distance to $x = 3$ (i.e., $3 - x$), NOT $x$!",
+              "problem": "How do you decide instantly whether a rectangular strip builds a **Disk/Washer** versus a **Cylindrical Shell**, and what is the classic Washer algebra trap?",
+              "answer": "Strip **perpendicular** to axis $\\to$ **Disk/Washer** ($\\pi\\int(R^2 - r^2)$); strip **parallel** to axis $\\to$ **Shell** ($2\\pi\\int r\\,h$). Never write $(R - r)^2$ instead of $R^2 - r^2$!"
             },
             {
               "term": "Pappus's Theorems & the Non-Crossing Axis Condition",
               "tag": "Apr 2025 Board",
               "meaning": "**Pappus's First Theorem** ($S = 2\\pi\\bar{r}L$) and **Second Theorem** ($V = 2\\pi\\bar{r}A$) turn revolved surface areas and volumes into single multiplications using the distance $\\bar{r}$ from the centroid to the axis—provided the axis lies completely **outside** (or just tangent to) the curve or region.",
               "application": "Solves April 2025 Q11 (revolving $x^2 + y^2 + 6x + 4y + 12 = 0$ about a line) in under 15 seconds: complete the square for center $(-3, -2)$ and $r = 1$, find point-to-line distance $\\bar{r}$, and multiply $2\\pi\\bar{r}(\\pi r^2)$!",
-              "twist": "Two classic slips: (1) applying Pappus when the axis cuts **through** the shape's interior (invalid!), and (2) using the **diameter** instead of radius when computing $A = \\pi r^2$."
+              "twist": "Two classic slips: (1) applying Pappus when the axis cuts **through** the shape's interior (invalid!), and (2) using the **diameter** instead of radius when computing $A = \\pi r^2$.",
+              "problem": "Contrast Pappus's First vs. Second Theorem and state the geometric restriction on the axis of revolution.",
+              "answer": "**1st:** surface area $S = 2\\pi\\bar{r}L$ (wire centroid); **2nd:** volume $V = 2\\pi\\bar{r}A$ (area centroid). The axis must **not cut through** the interior of the curve or region."
             },
             {
               "term": "Strongest Beam (y = √2 x) vs. Stiffest Beam (y = √3 x)",
               "tag": "Excel Diff Calc 04",
               "meaning": "When cutting a rectangular timber beam of width $x$ and depth $y$ from a circular log of diameter $D$ ($x^2 + y^2 = D^2$): **bending strength** is proportional to $x y^2$, maximized at **$y = \\sqrt{2}\\,x$**; **stiffness** (resistance to sagging) is proportional to $x y^3$, maximized at **$y = \\sqrt{3}\\,x$**; and **cross-sectional area** ($xy$) is maximized by a **square** ($y = x$).",
               "application": "Directly featured in Excel's `Notes - Differential Calculus 04` and structural timber/mechanical design.",
-              "twist": "Keep the three powers straight: Area $xy^1 \\to y = \\sqrt{1}\\,x$; Strength $xy^2 \\to y = \\sqrt{2}\\,x$; Stiffness $xy^3 \\to y = \\sqrt{3}\\,x$! Notice the exponent literally sits inside the square root!"
+              "twist": "Keep the three powers straight: Area $xy^1 \\to y = \\sqrt{1}\\,x$; Strength $xy^2 \\to y = \\sqrt{2}\\,x$; Stiffness $xy^3 \\to y = \\sqrt{3}\\,x$! Notice the exponent literally sits inside the square root!",
+              "problem": "From a circular log of diameter $D$, state the optimal depth-to-width ratio $y/x$ for maximum **area**, **bending strength** ($\\propto xy^2$), and **stiffness** ($\\propto xy^3$).",
+              "answer": "Area: **$y = x$** ($\\sqrt{1}$); Strength: **$y = \\sqrt{2}\\,x$**; Stiffness: **$y = \\sqrt{3}\\,x$**."
             },
             {
               "term": "Improper Integrals & the p-Integral Convergence Test",
               "tag": "Convergence Trap",
               "meaning": "An integral is **improper** if either a limit is $\\pm\\infty$ OR the integrand blows up to $\\infty$ at a vertical asymptote inside $[a, b]$. For the tail $\\int_1^\\infty \\frac{dx}{x^p}$, it **converges** (finite area) iff **$p > 1$** and diverges for $p \\le 1$. Near zero, $\\int_0^1 \\frac{dx}{x^p}$ flips: it converges iff **$p < 1$**!",
               "application": "Decides whether total energy of a decaying electrical pulse ($\\int_0^\\infty v^2(t)\\,dt$) or a Laplace transform integral stays finite.",
-              "twist": "Watch hidden vertical asymptotes inside finite limits! For example, $\\int_{-1}^{1} \\frac{dx}{x^2}$ looks finite at first glance, yet blows up at $x = 0$ and **diverges** to $+\\infty$—blindly plugging $[-1/x]_{-1}^1 = -2$ gives a nonsensical negative area!"
+              "twist": "Watch hidden vertical asymptotes inside finite limits! For example, $\\int_{-1}^{1} \\frac{dx}{x^2}$ looks finite at first glance, yet blows up at $x = 0$ and **diverges** to $+\\infty$—blindly plugging $[-1/x]_{-1}^1 = -2$ gives a nonsensical negative area!",
+              "problem": "For which exponents $p$ does $\\int_1^\\infty \\frac{dx}{x^p}$ converge versus $\\int_0^1 \\frac{dx}{x^p}$, and why is $\\int_{-1}^{1} \\frac{dx}{x^2} = -2$ wrong?",
+              "answer": "$\\int_1^\\infty x^{-p}\\,dx$ converges iff **$p > 1$**; $\\int_0^1 x^{-p}\\,dx$ converges iff **$p < 1$**. $\\int_{-1}^1 x^{-2}\\,dx$ has a vertical asymptote at $x = 0$ and **diverges** to $+\\infty$."
             },
             {
               "term": "Parabolic Spandrel Shortcut (Area & Centroid of y = kxⁿ)",
               "tag": "Centroid Speedhack",
               "meaning": "For the region beneath $y = kx^n$ from $x = 0$ to $x = b$ (height $h = kb^n$): Area $= \\frac{bh}{n + 1}$, horizontal centroid **$\\bar{x} = \\frac{n + 1}{n + 2}b$**, and vertical centroid **$\\bar{y} = \\frac{n + 1}{4n + 2}h$**. For a standard parabola ($n = 2$): $A = \\frac{1}{3}bh$, $\\bar{x} = \\frac{3}{4}b$, $\\bar{y} = \\frac{3}{10}h$!",
               "application": "Checks any Calculus centroid or Statics distributed-load problem (triangle $n=1$: $A=\\frac{1}{2}bh, \\bar{x}=\\frac{2}{3}b, \\bar{y}=\\frac{1}{3}h$; parabola $n=2$: $\\bar{x}=\\frac{3}{4}b, \\bar{y}=\\frac{3}{10}h$) in 5 seconds flat!",
-              "twist": "Make sure the vertex sits at the **origin** $(0, 0)$ and you are measuring the **spandrel** (curved tail under $y = kx^n$), NOT the complementary upper parabolic segment (whose area is $\\frac{2}{3}bh$ and $\\bar{x} = \\frac{3}{8}b$ from the vertex)!"
+              "twist": "Make sure the vertex sits at the **origin** $(0, 0)$ and you are measuring the **spandrel** (curved tail under $y = kx^n$), NOT the complementary upper parabolic segment (whose area is $\\frac{2}{3}bh$ and $\\bar{x} = \\frac{3}{8}b$ from the vertex)!",
+              "problem": "For the spandrel under $y = kx^2$ from $x = 0$ to $x = b$ (height $h$), state its area $A$ and centroid $(\\bar{x}, \\bar{y})$.",
+              "answer": "**$A = \\frac{1}{3}bh$**, **$\\bar{x} = \\frac{3}{4}b$**, **$\\bar{y} = \\frac{3}{10}h$** (from $n = 2$ in $\\frac{bh}{n+1}, \\frac{n+1}{n+2}b, \\frac{n+1}{4n+2}h$)."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });

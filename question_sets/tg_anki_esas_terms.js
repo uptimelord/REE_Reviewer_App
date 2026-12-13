@@ -911,13 +911,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In engineering economics, what are the two fundamental classifications of goods and services?",
       "choices": [
-        "Local and imported",
-        "consumer and producer",
+        "ready-made and made-to-order",
         "Raw and finished",
-        "ready-made and made-to-order"
+        "consumer and producer",
+        "Local and imported"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **consumer and producer** (Choice B). In engineering economics, all economic goods and services are fundamentally classified into **consumer goods** (directly satisfying human wants) and **producer goods** (capital tools/machines used to produce other goods).",
+      "answerIndex": 2,
+      "solution": "The correct answer is **consumer and producer** (Choice C). In engineering economics, all economic goods and services are fundamentally classified into **consumer goods** (directly satisfying human wants) and **producer goods** (capital tools/machines used to produce other goods).",
       "calculatorTip": "Econ fundamental split: **Consumer** goods (for end-users) vs. **Producer** goods (used to make more goods).",
       "trap": "Raw/finished and local/imported are supply-chain descriptions, not the primary economic classification."
     },
@@ -959,13 +959,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which instrument is used to measure the specific gravity of a liquid?",
       "choices": [
-        "Psychrometer",
-        "Hydrometer",
         "Manometer",
-        "Venturi meter"
+        "Venturi meter",
+        "Psychrometer",
+        "Hydrometer"
       ],
-      "answerIndex": 1,
-      "solution": "The correct answer is **Hydrometer** (Choice B). A **hydrometer** is a calibrated weighted glass float whose immersion depth directly reads the **specific gravity** (relative density) of liquids such as battery electrolyte or coolant.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Hydrometer** (Choice D). A **hydrometer** is a calibrated weighted glass float whose immersion depth directly reads the **specific gravity** (relative density) of liquids such as battery electrolyte or coolant.",
       "calculatorTip": "**Hydro**meter = liquid specific gravity; **Psychro**meter = air humidity; **Mano**meter = gas/fluid pressure; **Venturi** = flow rate.",
       "trap": "Watch the spelling: **hydrometer** (density) vs. **hygrometer/psychrometer** (humidity)!"
     },
@@ -2501,7 +2501,7 @@ window.REE_BUILTIN_PACKS.push({
         "A logarithmic curve approaching $k$"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is A straight line with slope $-k$ (Choice C). Integrating a first-order decay rate law ($dC/dt = -kC$) gives $\\ln C = \\ln C_0 - k t$, which is a **straight line with slope $-k$** when $\\ln C$ is plotted against time $t$.",
+      "solution": "The correct answer is **a straight line with slope $-k$** (Choice C). Integrating a first-order decay rate law ($dC/dt = -kC$) gives $\\ln C = \\ln C_0 - k t$, which is a **straight line with slope $-k$** when $\\ln C$ is plotted against time $t$.",
       "calculatorTip": "1st-order kinetics: $\\ln C = -kt + \\ln C_0$ (linear in $t$, **slope $= -k$** since reagent is consumed!).",
       "trap": "Choice A ($+k$) misses the minus sign—reactant concentration **decreases** over time, so the slope MUST be negative!"
     },
@@ -3599,13 +3599,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "The movement of a person to a different job at the same or similar level of responsibility in the organization.",
       "choices": [
-        "Monetary reward",
-        "Promotion",
         "Demotion",
-        "Transfer"
+        "Monetary reward",
+        "Transfer",
+        "Promotion"
       ],
-      "answerIndex": 3,
-      "solution": "The correct answer is **Transfer** (Choice D). A **transfer** moves an employee laterally to a different role at roughly the same level of pay and responsibility (unlike a promotion upward or a demotion downward).",
+      "answerIndex": 2,
+      "solution": "The correct answer is **Transfer** (Choice C). A **transfer** moves an employee laterally to a different role at roughly the same level of pay and responsibility (unlike a promotion upward or a demotion downward).",
       "calculatorTip": "Vertical up = Promotion; Vertical down = Demotion; Horizontal/lateral = **Transfer**; Exit = Separation.",
       "trap": "Do not confuse lateral transfer with promotion (higher pay/responsibility)."
     },
@@ -3647,13 +3647,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "The following are considered theories of Motivation except:",
       "choices": [
-        "Maslow's Needs Hierarchy Theory",
         "Expectancy Theory",
-        "Herzberg's Two-Factor Theory",
-        "Gagarin's Theory"
+        "Gagarin's Theory",
+        "Maslow's Needs Hierarchy Theory",
+        "Herzberg's Two-Factor Theory"
       ],
-      "answerIndex": 3,
-      "solution": "The correct answer is **Gagarin's Theory** (Choice D). Maslow's Needs Hierarchy, Vroom's Expectancy Theory, and Herzberg's Two-Factor Theory are all classic motivation theories in management—'Gagarin's Theory' is a humorous distractor named after cosmonaut Yuri Gagarin!",
+      "answerIndex": 1,
+      "solution": "The correct answer is **Gagarin's Theory** (Choice B). Maslow's Needs Hierarchy, Vroom's Expectancy Theory, and Herzberg's Two-Factor Theory are all classic motivation theories in management—'Gagarin's Theory' is a humorous distractor named after cosmonaut Yuri Gagarin!",
       "calculatorTip": "Core motivation theories: **Maslow** (5-level pyramid), **Herzberg** (Hygiene vs. Motivators), **Expectancy** (Vroom), Goal-Setting.",
       "trap": "Watch for 'except' prompts with an obviously invented name!"
     },
@@ -4007,13 +4007,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "A ______ is a device that merges low-speed transmissions into high-speed transmissions.",
       "choices": [
-        "Multiplexer",
-        "Voltage regulation",
         "Server",
-        "Mainframe"
+        "Mainframe",
+        "Voltage regulation",
+        "Multiplexer"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **Multiplexer** (Choice A). A **multiplexer (MUX)** combines multiple slow, low-speed data channels onto a single shared high-speed communication link (and a demultiplexer separates them at the far end).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Multiplexer** (Choice D). A **multiplexer (MUX)** combines multiple slow, low-speed data channels onto a single shared high-speed communication link (and a demultiplexer separates them at the far end).",
       "calculatorTip": "Many low-speed lines $\\to$ 1 high-speed trunk = **Multiplexer (MUX)**!",
       "trap": "Servers host applications/files and voltage regulators stabilize power—channel combining is strictly multiplexing."
     },
@@ -4031,15 +4031,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "What is the binary (base-2) equivalent of the decimal (base-10) number 30?",
       "choices": [
-        "11110",
-        "1111",
         "0111",
-        "1110"
+        "1110",
+        "11110",
+        "1111"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **11110** (Choice A). Decomposing decimal $30$ into powers of 2: $30 = 16 + 8 + 4 + 2 + 0 = 2^4 + 2^3 + 2^2 + 2^1 + 0\\cdot 2^0 = \\mathbf{11110_2}$.",
+      "answerIndex": 2,
+      "solution": "The correct answer is **11110** (Choice C). Decomposing decimal $30$ into powers of 2: $30 = 16 + 8 + 4 + 2 + 0 = 2^4 + 2^3 + 2^2 + 2^1 + 0\\cdot 2^0 = \\mathbf{11110_2}$.",
       "calculatorTip": "Fast check: $31 = 11111_2$ ($2^5 - 1$), so subtract 1 from the last bit $\\implies 30 = \\mathbf{11110_2}$!",
-      "trap": "Choice B (`1111`) is $15$, and Choice D (`1110`) is $14$—$30$ requires 5 bits since $2^4 = 16 \\le 30 < 32$!"
+      "trap": "Choice D (`1111`) is $15$, and Choice B (`1110`) is $14$—$30$ requires 5 bits since $2^4 = 16 \\le 30 < 32$!"
     },
     {
       "id": "tges-169",
@@ -4055,15 +4055,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Convert the octal number $345_8$ to natural binary:",
       "choices": [
-        "11100101",
         "001101000101",
+        "11100101",
         "111000101",
         "1011011001"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **11100101** (Choice A). Convert each octal digit straight to 3 binary bits: $3_8 = 011_2$, $4_8 = 100_2$, $5_8 = 101_2 \\implies 011\\,100\\,101_2 = \\mathbf{11100101_2}$ (dropping the leading zero).",
+      "answerIndex": 1,
+      "solution": "The correct answer is **11100101** (Choice B). Convert each octal digit straight to 3 binary bits: $3_8 = 011_2$, $4_8 = 100_2$, $5_8 = 101_2 \\implies 011\\,100\\,101_2 = \\mathbf{11100101_2}$ (dropping the leading zero).",
       "calculatorTip": "Octal $\\to$ Binary = expand every digit to **3 bits**: `3=011`, `4=100`, `5=101` $\\implies$ `11100101`!",
-      "trap": "Choice B (`0011 0100 0101`) uses **4 bits** per digit (that's **hexadecimal** or BCD, NOT octal!)."
+      "trap": "Choice A (`0011 0100 0101`) uses **4 bits** per digit (that's **hexadecimal** or BCD, NOT octal!)."
     },
     {
       "id": "tges-170",
@@ -4079,15 +4079,15 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Which of the following is not correct?",
       "choices": [
-        "Data stored in batch processing mode is always up to date.",
-        "A standard CD-ROM cannot be written to by a PC.",
         "Disk access time equals seek time + head switch time + rotational delay + data transfer time.",
-        "Secondary storage file methods include sequential, direct, and indexed file organization."
+        "Secondary storage file methods include sequential, direct, and indexed file organization.",
+        "A standard CD-ROM cannot be written to by a PC.",
+        "Data stored in batch processing mode is always up to date."
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **Data stored in batch processing mode is always up to date.** (Choice A). In **batch processing**, transactions are collected over hours or days and processed periodically in scheduled groups—so batch data is **NOT always up to date** (only **real-time** / online transaction processing stays continuously current!).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **Data stored in batch processing mode is always up to date.** (Choice D). In **batch processing**, transactions are collected over hours or days and processed periodically in scheduled groups—so batch data is **NOT always up to date** (only **real-time** / online transaction processing stays continuously current!).",
       "calculatorTip": "**Batch** = delayed periodic chunks (NOT real-time up-to-date!); **Real-time** = instant updates.",
-      "trap": "Choices B, C, and D are all true statements about CD-ROMs, disk access latency, and file organization."
+      "trap": "Choices A, B, and C are all true statements about CD-ROMs, disk access latency, and file organization."
     },
     {
       "id": "tges-171",
@@ -4103,13 +4103,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "1,024 bytes are equal to 1 ______.",
       "choices": [
-        "Kilobyte (KB)",
         "megabyte (MB)",
-        "picobyte",
-        "millbyte"
+        "millbyte",
+        "Kilobyte (KB)",
+        "picobyte"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **Kilobyte (KB)** (Choice A). In traditional binary computer memory sizing, $2^{10} = \\mathbf{1{,}024}$ bytes equal **1 Kilobyte (KB / KiB)**.",
+      "answerIndex": 2,
+      "solution": "The correct answer is **Kilobyte (KB)** (Choice C). In traditional binary computer memory sizing, $2^{10} = \\mathbf{1{,}024}$ bytes equal **1 Kilobyte (KB / KiB)**.",
       "calculatorTip": "Binary powers: $2^{10} = 1{,}024 = 1\\text{ KB}$; $2^{20} = 1{,}048{,}576 = 1\\text{ MB}$.",
       "trap": "Megabyte is $1{,}024\\text{ KB}$ ($1{,}048{,}576$ bytes), not $1{,}024$ bytes."
     },
@@ -4151,13 +4151,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In MATLAB, what are `persistent` variables inside a function?",
       "choices": [
-        "Variables which retain values between calls to the function",
-        "Variables which help in calling a function",
         "Variables which deal with functions",
+        "Variables which help in calling a function",
+        "Variables which retain values between calls to the function",
         "Variables global to the function"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **Variables which retain values between calls to the function** (Choice A). In MATLAB, declaring a variable `persistent` inside a function keeps it local to that function while **retaining its value in memory between successive calls** to the function (like `static` in C).",
+      "answerIndex": 2,
+      "solution": "The correct answer is **Variables which retain values between calls to the function** (Choice C). In MATLAB, declaring a variable `persistent` inside a function keeps it local to that function while **retaining its value in memory between successive calls** to the function (like `static` in C).",
       "calculatorTip": "MATLAB `persistent` = local scope + **remembers value across function calls**!",
       "trap": "Unlike `global` variables (Choice D), persistent variables cannot be accessed or altered from outside their own function."
     },
@@ -4175,13 +4175,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In MATLAB debugging mode, which command executes one single line at a time?",
       "choices": [
-        "dbstep",
-        "dbstepin",
         "dbstatus",
-        "dbcont"
+        "dbstepin",
+        "dbcont",
+        "dbstep"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **dbstep** (Choice A). In MATLAB's command-line debugger, **`dbstep`** executes the next single executable line of code and pauses again (whereas `dbcont` resumes full-speed execution and `dbstatus` lists breakpoints).",
+      "answerIndex": 3,
+      "solution": "The correct answer is **dbstep** (Choice D). In MATLAB's command-line debugger, **`dbstep`** executes the next single executable line of code and pauses again (whereas `dbcont` resumes full-speed execution and `dbstatus` lists breakpoints).",
       "calculatorTip": "MATLAB debug trio: **`dbstep`** = 1 line; `dbcont` = continue to next breakpoint; `dbquit` = exit debugger.",
       "trap": "`dbstep in` (with a space, not `dbstepin`) steps into a called function—the standard single-step command is **`dbstep`**!"
     },
@@ -4199,13 +4199,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "In MATLAB, which pair of built-in functions is used to plot a continuous-style curve and a discrete sequence graph, respectively?",
       "choices": [
+        "plot() & disc()",
         "plot() & stem()",
         "cont() & disc()",
-        "plot() & disc()",
         "cont() & stem()"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **plot() & stem()** (Choice A). MATLAB uses **`plot()`** to draw connected line graphs of continuous data and **`stem()`** to draw lollipop-style discrete-time sequence plots.",
+      "answerIndex": 1,
+      "solution": "The correct answer is **plot() & stem()** (Choice B). MATLAB uses **`plot()`** to draw connected line graphs of continuous data and **`stem()`** to draw lollipop-style discrete-time sequence plots.",
       "calculatorTip": "MATLAB signals: Continuous $\\to$ **`plot()`**; Discrete sequence $\\to$ **`stem()`**!",
       "trap": "`cont()` and `disc()` do not exist as built-in MATLAB plotting functions."
     },
@@ -4223,13 +4223,13 @@ window.REE_BUILTIN_PACKS.push({
       ],
       "prompt": "Name the functions used, for multiplication and division of two polynomials in MATLAB.",
       "choices": [
-        "conv() and deconv()",
         "mutl() and div()",
         "conv() and div()",
-        "mutl and div"
+        "mutl and div",
+        "conv() and deconv()"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **conv() and deconv()** (Choice A). Because multiplying two polynomials corresponds mathematically to convolving their coefficient vectors, MATLAB performs polynomial multiplication with **`conv()`** and polynomial division with **`deconv()`**.",
+      "answerIndex": 3,
+      "solution": "The correct answer is **conv() and deconv()** (Choice D). Because multiplying two polynomials corresponds mathematically to convolving their coefficient vectors, MATLAB performs polynomial multiplication with **`conv()`** and polynomial division with **`deconv()`**.",
       "calculatorTip": "MATLAB polynomials: Multiply = **`conv(p, q)`**; Divide = **`deconv(p, q)`**; Roots = `roots(p)`!",
       "trap": "There is no `mutl()` or `div()` function in MATLAB—convolution IS polynomial multiplication!"
     },
