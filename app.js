@@ -33,6 +33,8 @@
     currentGuide: null,
     guideObserver: null,
     guideSize: "normal",
+    guideMode: "problem",
+    guideHideSolutions: false,
     showAllHistory: false,
     cloud: {
       httpHosted: location.protocol === "http:" || location.protocol === "https:",
@@ -418,6 +420,8 @@
     try {
       const savedSize = localStorage.getItem("ree_guide_size");
       if (savedSize === "normal" || savedSize === "large") state.guideSize = savedSize;
+      const savedMode = localStorage.getItem("ree_guide_mode");
+      if (savedMode === "problem" || savedMode === "reference") state.guideMode = savedMode;
     } catch (_) {}
   }
 
@@ -1782,6 +1786,40 @@
     });
   }
 
+  function syncGuideModeToolbar(guide) {
+    const modeSwitch = document.getElementById("guide-mode-switch");
+    const hideBtn = document.getElementById("btn-guide-hide-solutions");
+    const supportsProblem = Boolean(guide && guide.problemFirst);
+
+    if (modeSwitch) {
+      modeSwitch.hidden = !supportsProblem;
+      modeSwitch.querySelectorAll("[data-guide-mode]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.guideMode === state.guideMode));
+      });
+    }
+    if (hideBtn) {
+      const showHide = supportsProblem && state.guideMode === "problem";
+      hideBtn.hidden = !showHide;
+      hideBtn.setAttribute("aria-pressed", String(state.guideHideSolutions));
+      hideBtn.textContent = state.guideHideSolutions ? "Show solutions" : "Hide solutions";
+    }
+  }
+
+  function applyGuideMode(mode) {
+    state.guideMode = mode === "reference" ? "reference" : "problem";
+    try { localStorage.setItem("ree_guide_mode", state.guideMode); } catch (_) {}
+    if (state.currentGuide) {
+      renderGuidePaper(state.currentGuide.id);
+    }
+  }
+
+  function toggleGuideSolutions() {
+    state.guideHideSolutions = !state.guideHideSolutions;
+    if (state.currentGuide) {
+      renderGuidePaper(state.currentGuide.id);
+    }
+  }
+
   function renderGuidesIndex() {
     disconnectGuideObserver();
     state.currentGuide = null;
@@ -1815,7 +1853,8 @@
         const a = document.createElement("a");
         a.className = "row";
         a.href = `#/guides/${encodeURIComponent(g.id)}`;
-        a.appendChild(rowMain(g.title, g.code, g.subtitle));
+        const codeLabel = g.problemFirst ? `${g.code || "Guide"} · Problem-First` : g.code;
+        a.appendChild(rowMain(g.title, codeLabel, g.subtitle));
         const meta = document.createElement("span");
         meta.className = "row-pct";
         meta.textContent = `~${g.readMinutes || 8} min`;
@@ -1869,6 +1908,7 @@
     // Build rendered paper content
     const paper = document.getElementById("guide-paper");
     paper.replaceChildren();
+    syncGuideModeToolbar(guide);
     buildGuidePaperContent(paper, guide, { forPrint: false });
     applyGuideSize(state.guideSize);
 
@@ -1943,6 +1983,13 @@
   }
 
   function buildGuidePaperContent(container, guide, { forPrint }) {
+    const useProblemFirst = Boolean(guide.problemFirst) && state.guideMode === "problem";
+    const blockCtx = {
+      problemFirst: useProblemFirst,
+      hideSolutions: !forPrint && useProblemFirst && state.guideHideSolutions,
+      counter: { n: 0 }
+    };
+
     // Masthead
     const head = document.createElement("header");
     head.className = "gp-head";
@@ -1952,7 +1999,9 @@
     const leftK = document.createElement("span");
     leftK.textContent = [guide.subject, guide.code].filter(Boolean).join(" · ");
     const rightK = document.createElement("span");
-    rightK.textContent = guide.examTag || "REE Board Exam Study Guide";
+    rightK.textContent = useProblemFirst
+      ? "Problem-First Study Guide · Solved Examples + Formulas"
+      : (guide.examTag || "REE Board Exam Study Guide");
     kicker.append(leftK, rightK);
 
     const h1 = document.createElement("h1");
@@ -1961,7 +2010,12 @@
 
     const intro = document.createElement("p");
     intro.className = "gp-intro";
-    renderInline(intro, guide.intro || guide.subtitle || "");
+    renderInline(
+      intro,
+      useProblemFirst
+        ? "Every topic starts with a **real board-style Sample Problem** first—followed immediately by its **Answer, Step-by-Step Solution, Formula, Concept Explanation, and Exam Trap**. Switch to **Formula Sheet** anytime in the toolbar for a compact reference view."
+        : (guide.intro || guide.subtitle || "")
+    );
 
     head.append(kicker, h1, intro);
     container.appendChild(head);
@@ -1997,7 +2051,7 @@
         const blocksWrap = document.createElement("div");
         blocksWrap.className = "gp-sec-blocks";
         for (const blk of blocks) {
-          blocksWrap.appendChild(buildGuideBlock(blk));
+          blocksWrap.appendChild(buildGuideBlock(blk, blockCtx));
         }
         secEl.appendChild(blocksWrap);
       }
@@ -2038,7 +2092,10 @@
     container.appendChild(foot);
   }
 
-  function buildGuideBlock(blk) {
+  function buildGuideBlock(blk, ctx) {
+    const pf = Boolean(ctx && ctx.problemFirst);
+    const hideSol = Boolean(ctx && ctx.hideSolutions);
+
     const buildSubList = (headingText, items, ordered) => {
       const part = document.createElement("div");
       part.className = "gp-fcard-part";
@@ -2064,6 +2121,105 @@
       note.appendChild(lbl);
       renderInline(note, text);
       return note;
+    };
+
+    const buildCodePre = (codeText) => {
+      const pre = document.createElement("pre");
+      pre.className = "gp-code";
+      const code = document.createElement("code");
+      code.textContent = codeText;
+      pre.appendChild(code);
+      return pre;
+    };
+
+    const wrapProblemCard = ({ topic, problem, problemCode, answer, walkthrough, explainLabel, explainNodes }) => {
+      ctx.counter.n += 1;
+      const numStr = String(ctx.counter.n).padStart(2, "0");
+
+      const card = document.createElement("article");
+      card.className = "gp-prob-card";
+
+      const pBox = document.createElement("div");
+      pBox.className = "gp-prob-box";
+
+      const meta = document.createElement("div");
+      meta.className = "gp-prob-meta";
+      const numPill = document.createElement("span");
+      numPill.className = "gp-prob-num";
+      numPill.textContent = `Problem ${numStr}`;
+      meta.appendChild(numPill);
+
+      if (topic) {
+        const tSpan = document.createElement("span");
+        tSpan.className = "gp-prob-topic";
+        renderInline(tSpan, topic);
+        meta.appendChild(tSpan);
+      }
+      pBox.appendChild(meta);
+
+      const promptP = document.createElement("p");
+      promptP.className = "gp-prob-prompt";
+      renderInline(promptP, problem);
+      pBox.appendChild(promptP);
+
+      if (problemCode) {
+        pBox.appendChild(buildCodePre(problemCode));
+      }
+      card.appendChild(pBox);
+
+      const explainWrap = document.createElement("div");
+      explainWrap.className = "gp-prob-explain";
+
+      if (answer || walkthrough) {
+        const solBand = document.createElement("div");
+        solBand.className = "gp-sol-band";
+        if (answer) {
+          const ansP = document.createElement("p");
+          ansP.className = "gp-sol-answer";
+          const lbl = document.createElement("strong");
+          lbl.textContent = "Answer: ";
+          ansP.appendChild(lbl);
+          renderInline(ansP, answer);
+          solBand.appendChild(ansP);
+        }
+        if (walkthrough) {
+          const walkDiv = document.createElement("div");
+          walkDiv.className = "gp-sol-walk";
+          const walkLines = String(walkthrough).split(/\n+/).map((ln) => ln.trim()).filter(Boolean);
+          for (const ln of walkLines) {
+            const p = document.createElement("p");
+            renderInline(p, ln);
+            walkDiv.appendChild(p);
+          }
+          solBand.appendChild(walkDiv);
+        }
+        explainWrap.appendChild(solBand);
+      }
+
+      if (explainNodes && explainNodes.length) {
+        const expBody = document.createElement("div");
+        expBody.className = "gp-explain-body";
+        const expHead = document.createElement("div");
+        expHead.className = "gp-explain-head";
+        expHead.textContent = explainLabel || "Concept & Formula Explanation";
+        expBody.appendChild(expHead);
+        for (const n of explainNodes) expBody.appendChild(n);
+        explainWrap.appendChild(expBody);
+      }
+
+      if (hideSol) {
+        const det = document.createElement("details");
+        det.className = "gp-sol-details";
+        const sum = document.createElement("summary");
+        sum.className = "gp-sol-summary";
+        sum.textContent = "Show answer, solution & concept explanation";
+        det.append(sum, explainWrap);
+        card.appendChild(det);
+      } else {
+        card.appendChild(explainWrap);
+      }
+
+      return card;
     };
 
     const protectTinyUnits = (text) => {
@@ -2159,6 +2315,25 @@
         renderInline(nt, blk.note);
         wrap.appendChild(nt);
       }
+      if (pf && blk.problem) {
+        const explainNodes = [scroll];
+        if (Array.isArray(blk.vars) && blk.vars.length) explainNodes.push(buildVarKey(blk.vars));
+        if (blk.note) {
+          const nt = document.createElement("p");
+          nt.className = "gp-table-note";
+          renderInline(nt, blk.note);
+          explainNodes.push(nt);
+        }
+        return wrapProblemCard({
+          topic: blk.caption || "Reference Comparison",
+          problem: blk.problem,
+          problemCode: blk.problemCode,
+          answer: blk.answer,
+          walkthrough: blk.walkthrough,
+          explainLabel: "Concept & Reference Table",
+          explainNodes
+        });
+      }
       return wrap;
     }
 
@@ -2180,23 +2355,6 @@
       const grid = document.createElement("div");
       grid.className = "gp-dc-grid";
       for (const item of blk.items || []) {
-        const cardEl = document.createElement("article");
-        cardEl.className = "gp-dc-card";
-
-        const head = document.createElement("div");
-        head.className = "gp-dc-head";
-        const term = document.createElement("h4");
-        term.className = "gp-dc-term";
-        renderInline(term, item.term);
-        head.appendChild(term);
-        if (item.tag) {
-          const tag = document.createElement("span");
-          tag.className = "gp-dc-tag";
-          tag.textContent = item.tag;
-          head.appendChild(tag);
-        }
-        cardEl.appendChild(head);
-
         const rows = document.createElement("dl");
         rows.className = "gp-dc-rows";
         const fields = [
@@ -2217,11 +2375,181 @@
           row.append(dt, dd);
           rows.appendChild(row);
         }
-        cardEl.appendChild(rows);
+
+        if (pf && item.problem) {
+          grid.appendChild(
+            wrapProblemCard({
+              topic: item.tag ? `${item.tag} · ${item.term}` : item.term,
+              problem: item.problem,
+              answer: item.answer,
+              explainLabel: "Concept, Real-World Use & Exam Twist",
+              explainNodes: [rows]
+            })
+          );
+          continue;
+        }
+
+        const cardEl = document.createElement("article");
+        cardEl.className = "gp-dc-card";
+
+        const head = document.createElement("div");
+        head.className = "gp-dc-head";
+        const term = document.createElement("h4");
+        term.className = "gp-dc-term";
+        renderInline(term, item.term);
+        head.appendChild(term);
+        if (item.tag) {
+          const tag = document.createElement("span");
+          tag.className = "gp-dc-tag";
+          tag.textContent = item.tag;
+          head.appendChild(tag);
+        }
+        cardEl.append(head, rows);
         grid.appendChild(cardEl);
       }
       wrap.appendChild(grid);
       return wrap;
+    }
+
+    // Problem-First rendering for "concept" blocks
+    if (pf && Array.isArray(blk.formulas) && blk.formulas.some((f) => f.problem)) {
+      const wrap = document.createElement("div");
+      wrap.className = "gp-concept";
+      if (blk.title || blk.body) {
+        const cHead = document.createElement("div");
+        cHead.className = "gp-concept-head";
+        if (blk.title) {
+          const h3 = document.createElement("h3");
+          h3.className = "gp-h3";
+          renderInline(h3, blk.title);
+          cHead.appendChild(h3);
+        }
+        if (blk.body) {
+          const p = document.createElement("p");
+          p.className = "gp-body";
+          renderInline(p, blk.body);
+          cHead.appendChild(p);
+        }
+        wrap.appendChild(cHead);
+      }
+      const stack = document.createElement("div");
+      stack.className = "gp-fcards";
+      for (const fItem of blk.formulas) {
+        const fcard = document.createElement("div");
+        fcard.className = "gp-fcard";
+        if (fItem.label) {
+          const fl = document.createElement("div");
+          fl.className = "gp-formula-label";
+          renderInline(fl, fItem.label);
+          fcard.appendChild(fl);
+        }
+        if (fItem.eq) {
+          const strip = document.createElement("div");
+          strip.className = "gp-formula";
+          renderMathNode(strip, fItem.eq, true);
+          fcard.appendChild(strip);
+        }
+        if (Array.isArray(fItem.vars) && fItem.vars.length) {
+          fcard.appendChild(buildVarKey(fItem.vars));
+        }
+        if (Array.isArray(fItem.steps) && fItem.steps.length) {
+          fcard.appendChild(buildSubList("How to solve", fItem.steps, true));
+        }
+        if (Array.isArray(fItem.variations) && fItem.variations.length) {
+          fcard.appendChild(buildSubList("Common variations", fItem.variations, false));
+        }
+        if (fItem.trap) {
+          fcard.appendChild(buildNoteBox("gp-trap", "Watch out: ", fItem.trap));
+        }
+
+        if (fItem.problem) {
+          stack.appendChild(
+            wrapProblemCard({
+              topic: fItem.label || blk.title,
+              problem: fItem.problem,
+              problemCode: fItem.problemCode,
+              answer: fItem.answer,
+              walkthrough: fItem.walkthrough,
+              explainLabel: "Formula & Step-by-Step Method",
+              explainNodes: [fcard]
+            })
+          );
+        } else {
+          if (fItem.example) {
+            fcard.appendChild(buildNoteBox("gp-example", "Worked example: ", fItem.example));
+          }
+          stack.appendChild(fcard);
+        }
+      }
+      wrap.appendChild(stack);
+      if (Array.isArray(blk.bullets) && blk.bullets.length) {
+        const ul = document.createElement("ul");
+        ul.className = "gp-list";
+        for (const item of blk.bullets) {
+          const li = document.createElement("li");
+          renderInline(li, item);
+          ul.appendChild(li);
+        }
+        wrap.appendChild(ul);
+      }
+      return wrap;
+    }
+
+    if (pf && blk.problem) {
+      const explainNodes = [];
+      if (blk.body) {
+        const p = document.createElement("p");
+        p.className = "gp-body";
+        renderInline(p, blk.body);
+        explainNodes.push(p);
+      }
+      if (blk.formula || blk.formula2) {
+        const fcard = document.createElement("div");
+        fcard.className = "gp-fcard";
+        for (const fKey of ["formula", "formula2"]) {
+          if (blk[fKey]) {
+            const strip = document.createElement("div");
+            strip.className = "gp-formula";
+            renderMathNode(strip, blk[fKey], true);
+            fcard.appendChild(strip);
+          }
+        }
+        if (Array.isArray(blk.vars) && blk.vars.length) {
+          fcard.appendChild(buildVarKey(blk.vars));
+        }
+        explainNodes.push(fcard);
+      }
+      if (blk.code && !blk.problemCode) {
+        explainNodes.push(buildCodePre(blk.code));
+      }
+      if (Array.isArray(blk.steps) && blk.steps.length) {
+        explainNodes.push(buildSubList("How to solve", blk.steps, true));
+      }
+      if (Array.isArray(blk.variations) && blk.variations.length) {
+        explainNodes.push(buildSubList("Common variations", blk.variations, false));
+      }
+      if (Array.isArray(blk.bullets) && blk.bullets.length) {
+        const ul = document.createElement("ul");
+        ul.className = "gp-list";
+        for (const item of blk.bullets) {
+          const li = document.createElement("li");
+          renderInline(li, item);
+          ul.appendChild(li);
+        }
+        explainNodes.push(ul);
+      }
+      if (blk.trap) {
+        explainNodes.push(buildNoteBox("gp-trap", "Watch out: ", blk.trap));
+      }
+      return wrapProblemCard({
+        topic: blk.title,
+        problem: blk.problem,
+        problemCode: blk.problemCode,
+        answer: blk.answer,
+        walkthrough: blk.walkthrough,
+        explainLabel: "Concept, Method & Exam Traps",
+        explainNodes
+      });
     }
 
     // Default: "concept" block
@@ -3934,6 +4262,13 @@
     });
 
     // Study Guide reader controls
+    document.querySelectorAll("[data-guide-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => applyGuideMode(btn.dataset.guideMode));
+    });
+    const hideSolBtn = document.getElementById("btn-guide-hide-solutions");
+    if (hideSolBtn) {
+      hideSolBtn.addEventListener("click", toggleGuideSolutions);
+    }
     document.querySelectorAll("[data-guide-size]").forEach((btn) => {
       btn.addEventListener("click", () => applyGuideSize(btn.dataset.guideSize));
     });

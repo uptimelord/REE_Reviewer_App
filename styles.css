@@ -3762,6 +3762,179 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   }
 }
 
+/* ---------- Problem-First Study Guide Cards ---------- */
+.gp-prob-card {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--paper-edge);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.gp-prob-box {
+  padding: 1.05rem 1.25rem;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-bottom: 1px solid var(--paper-edge);
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.gp-prob-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.gp-prob-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.gp-prob-topic {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.gp-prob-prompt {
+  margin: 0;
+  font-size: 1.02em;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--paper-ink);
+}
+
+.gp-prob-box .gp-code {
+  margin: 0.15rem 0 0;
+}
+
+.gp-sol-details {
+  display: block;
+  min-width: 0;
+}
+
+.gp-sol-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  user-select: none;
+}
+
+.gp-sol-summary::-webkit-details-marker {
+  display: none;
+}
+
+.gp-sol-summary::before {
+  content: "▸";
+  font-size: 0.85em;
+  transition: transform 140ms ease;
+}
+
+.gp-sol-details[open] > .gp-sol-summary::before {
+  transform: rotate(90deg);
+}
+
+.gp-sol-details[open] > .gp-sol-summary {
+  border-bottom: 1px solid var(--paper-edge);
+}
+
+.gp-prob-explain {
+  padding: 1.05rem 1.25rem 1.2rem;
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.gp-sol-band {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--good-soft);
+  border: 1px solid color-mix(in srgb, var(--good) 28%, transparent);
+  border-left: 3.5px solid var(--good);
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.gp-sol-answer {
+  margin: 0;
+  font-size: 0.98em;
+  line-height: 1.5;
+  color: var(--paper-ink);
+}
+
+.gp-sol-answer > strong:first-child {
+  color: var(--good);
+}
+
+.gp-sol-walk {
+  font-size: 0.93em;
+  line-height: 1.58;
+  color: var(--paper-ink);
+}
+
+.gp-sol-walk p {
+  margin: 0.35rem 0 0;
+}
+
+.gp-sol-walk p:first-child {
+  margin-top: 0;
+}
+
+.gp-explain-body {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--paper-edge);
+  min-width: 0;
+}
+
+.gp-explain-head {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gp-explain-body .gp-fcard {
+  margin: 0;
+}
+
+.gp-explain-body .gp-dc-rows {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .gp-prob-box,
+  .gp-prob-explain {
+    padding: 0.9rem 1rem;
+  }
+  .gp-sol-summary {
+    padding: 0.7rem 1rem;
+  }
+}
+
 @media (max-width: 480px) {
   .gp-vars {
     grid-template-columns: minmax(0, 1fr);
@@ -3799,6 +3972,11 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   .ps-guide .gp-dc-grid,
   .ps-guide .gp-dc-card,
   .ps-guide .gp-dc-rows,
+  .ps-guide .gp-prob-card,
+  .ps-guide .gp-prob-box,
+  .ps-guide .gp-prob-explain,
+  .ps-guide .gp-sol-band,
+  .ps-guide .gp-explain-body,
   .ps-guide .gp-foot {
     display: block !important;
   }
@@ -4057,6 +4235,84 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   .ps-guide .gp-dc-head {
     padding-bottom: 3.5pt;
     border-bottom: 0.5pt solid #bbb;
+  }
+
+  .ps-guide .gp-prob-card {
+    border: 0.75pt solid #888;
+    border-radius: 5pt;
+    background: #fff;
+    overflow: visible !important;
+  }
+
+  .ps-guide .gp-prob-box {
+    background: #f4f7f9;
+    border-bottom: 0.75pt solid #999;
+    border-left: 3pt solid #222;
+    padding: 5.5pt 8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ps-guide .gp-prob-box > * + * {
+    margin-top: 3.5pt;
+  }
+
+  .ps-guide .gp-prob-num {
+    background: #111;
+    color: #fff;
+    font-size: 7pt;
+    padding: 1.5pt 5pt;
+    margin-right: 5pt;
+  }
+
+  .ps-guide .gp-prob-topic {
+    color: #444;
+    font-size: 8pt;
+  }
+
+  .ps-guide .gp-prob-prompt {
+    font-size: 9.2pt;
+    line-height: 1.4;
+    color: #000;
+  }
+
+  .ps-guide .gp-prob-explain {
+    padding: 5.5pt 8pt 6.5pt;
+  }
+
+  .ps-guide .gp-prob-explain > * + * {
+    margin-top: 5pt;
+  }
+
+  .ps-guide .gp-sol-band {
+    background: #f4f9f5;
+    border: 0.6pt solid #888;
+    border-left: 2.5pt solid #222;
+    padding: 4.5pt 7pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ps-guide .gp-sol-band > * + * {
+    margin-top: 3pt;
+  }
+
+  .ps-guide .gp-sol-answer > strong:first-child {
+    color: #000;
+  }
+
+  .ps-guide .gp-explain-body {
+    padding-top: 4pt;
+    border-top: 0.5pt dashed #aaa;
+  }
+
+  .ps-guide .gp-explain-body > * + * {
+    margin-top: 4pt;
+  }
+
+  .ps-guide .gp-explain-head {
+    color: #333;
+    font-size: 7.2pt;
   }
 
   .ps-guide .gp-dc-term {

@@ -28,7 +28,10 @@ window.REE_STUDY_GUIDES.push({
             "Exams ask which memory loses data during a sudden power outage: both **RAM** and **CPU Cache** are volatile (wiped); **ROM**, **Flash**, and **SSD/HDD** are non-volatile (saved).",
             "Questions on boot order always follow: Power ON $\\to$ **BIOS/UEFI** wakes up from ROM $\\to$ **POST** checks RAM/keyboard/drives $\\to$ OS loads into RAM."
           ],
-          "example": "A student is editing an unsaved document when the breaker trips. The unsaved edits vanish because they sat in **RAM** (volatile), while the computer still knows how to restart next time because **BIOS/UEFI** lives in **ROM/Flash** (non-volatile)."
+          "example": "A student is editing an unsaved document when the breaker trips. The unsaved edits vanish because they sat in **RAM** (volatile), while the computer still knows how to restart next time because **BIOS/UEFI** lives in **ROM/Flash** (non-volatile).",
+          "problem": "A student is editing an unsaved report when the circuit breaker trips and power cuts out. Which memory loses the unsaved edits immediately, and which memory keeps the startup instructions so the computer can still boot next time?",
+          "answer": "**RAM** loses the unsaved edits (volatile); **ROM / Flash** keeps the **BIOS/UEFI** startup firmware (non-volatile).",
+          "walkthrough": "Power loss wipes every **volatile** memory tier (main **RAM** and **CPU Cache**), erasing unsaved work. Permanent boot firmware (**BIOS/UEFI** and **POST**) sits in **non-volatile ROM/Flash**, so the PC knows how to wake up once power returns."
         },
         {
           "type": "table",
@@ -70,7 +73,10 @@ window.REE_STUDY_GUIDES.push({
               "Shows which step runs next."
             ]
           ],
-          "note": "Board exams love swapping Parallelogram (Input/Output) and Diamond (Decision). Remember: a Diamond has pointed corners pointing two ways—like a Yes/No fork."
+          "note": "Board exams love swapping Parallelogram (Input/Output) and Diamond (Decision). Remember: a Diamond has pointed corners pointing two ways—like a Yes/No fork.",
+          "problem": "While drawing an ANSI program flowchart for an overcurrent protection routine, which standard shape must you draw for the test `if (I > 100)` versus the output step `Print \"TRIP\"`?",
+          "answer": "**Diamond** for `if (I > 100)` (Decision); **Parallelogram** for `Print \"TRIP\"` (Input/Output).",
+          "walkthrough": "Conditional branches (`if`, `while`, `for` tests) always use a **Diamond** with Yes/No arrows coming off its corners. Reading input or printing output always uses a slanted **Parallelogram**."
         },
         {
           "type": "table",
@@ -96,7 +102,10 @@ window.REE_STUDY_GUIDES.push({
               "Translates low-level Assembly shorthand (like `ADD` or `MOV`) directly into machine code.",
               "Microcontroller / CPU Assembly"
             ]
-          ]
+          ],
+          "problem": "How does a **Compiler** (used by C/C++) differ from an **Interpreter** (used by Python) and an **Assembler** when turning source code into machine 1s and 0s?",
+          "answer": "A **Compiler** translates the entire high-level program before running; an **Interpreter** translates and runs one line at a time; an **Assembler** translates low-level Assembly mnemonics (`ADD`, `MOV`).",
+          "walkthrough": "Compiled executables run fastest because all translation finishes upfront. Interpreted scripts start immediately and are easy to test line by line, while Assemblers map short hardware instructions directly into machine opcodes."
         },
         {
           "type": "table",
@@ -122,7 +131,10 @@ window.REE_STUDY_GUIDES.push({
               "Runs cleanly, wrong answer",
               "No crash and no warnings, but your math or step order was wrong (like typing `+` instead of `-` in a voltage-drop formula)."
             ]
-          ]
+          ],
+          "problem": "A C voltage-drop program compiles with zero warnings and finishes running without crashing, yet prints `248 V` instead of `212 V` because the programmer typed `+` instead of `-`. What type of programming error is this?",
+          "answer": "**Logic error**.",
+          "walkthrough": "Because the code passed the compiler cleanly, there is no **syntax error**; because it finished without crashing (like divide-by-zero), there is no **runtime error**. Running cleanly to a wrong answer due to a flawed formula is a **logic error**."
         }
       ]
     },
@@ -148,7 +160,11 @@ window.REE_STUDY_GUIDES.push({
             "Writing `if (x = 5)` by accident sets `x` to `5` (non-zero = **true** in C!), so the `if` branch ALWAYS runs."
           ],
           "example": "Given `int a = 17, b = 5`: `a / b` drops `.4` to give **`3`**; `a % b` gives the leftover **`2`** (since $3 \\times 5 + 2 = 17$); `17.0 / 5` has a decimal on the left, so it gives **`3.4`**.",
-          "trap": "Writing `double x = 17 / 5;` STILL gives `3.0`, not `3.4`! Make at least one operand a decimal (`17.0` or `(double)17`) BEFORE dividing."
+          "trap": "Writing `double x = 17 / 5;` STILL gives `3.0`, not `3.4`! Make at least one operand a decimal (`17.0` or `(double)17`) BEFORE dividing.",
+          "problem": "Given the C declarations below, find the exact values stored in `q`, `r`, and `exact` (and note why `double x = a / b;` would NOT give `3.4`).",
+          "problemCode": "int a = 17, b = 5;\nint q = a / b;\nint r = a % b;\ndouble exact = 17.0 / 5;",
+          "answer": "`q = 3`, `r = 2`, `exact = 3.4`",
+          "walkthrough": "1. Both `a` and `b` are `int`, so `17 / 5` truncates `3.4` down to **`3`** (even if assigned to a `double`!).\n2. Modulo `%` returns the integer remainder: $17 - 3(5) = $ **`2`**.\n3. Because `17.0` is a floating-point literal, `17.0 / 5` performs decimal division and yields **`3.4`**."
         },
         {
           "type": "concept",
@@ -170,7 +186,11 @@ window.REE_STUDY_GUIDES.push({
             "Decrements (`--i` and `i--`) follow the exact same before-vs-after timing, just subtracting `1`."
           ],
           "example": "Start with `i = 4`. Line 1 (`a = i++`) copies `4` into `a`, then updates `i` to `5`. Line 2 (`b = ++i`) updates `i` to `6` first, then copies `6` into `b`. Final values: **`a = 4`, `b = 6`, `i = 6`**.",
-          "trap": "Never trace increments in your head—write tiny columns (`i`, `a`, `b`) on scratch paper and cross out old numbers line by line."
+          "trap": "Never trace increments in your head—write tiny columns (`i`, `a`, `b`) on scratch paper and cross out old numbers line by line.",
+          "problem": "Trace the C code fragment below line by line. What are the final values of `a`, `b`, and `i`?",
+          "problemCode": "int i = 4;\nint a = i++;\nint b = ++i;",
+          "answer": "`a = 4`, `b = 6`, `i = 6`",
+          "walkthrough": "1. Start with `i = 4`.\n2. `a = i++;` (**post-increment**): copy old `4` into `a` first, then increment `i` to `5`.\n3. `b = ++i;` (**pre-increment**): increment `i` first from `5` to `6`, then copy `6` into `b`."
         },
         {
           "type": "table",
@@ -206,7 +226,10 @@ window.REE_STUDY_GUIDES.push({
               "Left Shift / Right Shift",
               "Slides every binary bit left or right by $k$ slots (see formula cards below)."
             ]
-          ]
+          ],
+          "problem": "In C, what is the difference between evaluating `5 & 2` (bitwise AND) versus `5 && 2` (logical AND)?",
+          "answer": "`5 & 2 = 0` (bitwise); `5 && 2 = 1` (logical true).",
+          "walkthrough": "In binary, `5` is `0101` and `2` is `0010`. Bitwise `&` compares matching bit columns (`0101 & 0010 = 0000` $= 0$). Logical `&&` only asks whether both operands are non-zero (both are true, so it returns `1`)."
         },
         {
           "type": "concept",
@@ -241,7 +264,10 @@ window.REE_STUDY_GUIDES.push({
                 "Used to build single-bit masks: `1 << k` creates a binary number with a single `1` in bit position $k$."
               ],
               "example": "Given `x = 5` and `k = 3`: plug into $5 \\times 2^3 = 5 \\times 8 = $ **`40`** (in binary: `00000101` slides 3 slots left to `00101000` $= 32 + 8 = 40$).",
-              "trap": "Do not confuse bitwise `&` (compares each bit) with logical `&&` (true/false check): `5 & 2` is `0` (`0101 & 0010 = 0000`), whereas `5 && 2` is `1` (true)!"
+              "trap": "Do not confuse bitwise `&` (compares each bit) with logical `&&` (true/false check): `5 & 2` is `0` (`0101 & 0010 = 0000`), whereas `5 && 2` is `1` (true)!",
+              "problem": "An unsigned microcontroller variable holds `x = 5` (binary `00000101`). What decimal value does the bitwise expression `x << 3` produce?",
+              "answer": "**`40`** (binary `00101000`).",
+              "walkthrough": "Left-shifting by $k = 3$ multiplies by $2^3 = 8$: $5 \\times 2^3 = 5 \\times 8 =$ **`40`**. Visually, `00000101` slides 3 positions left to `00101000` ($32 + 8 = 40$)."
             },
             {
               "label": "Unsigned Right Shift (Whole-Number Divide by Powers of 2)",
@@ -270,7 +296,10 @@ window.REE_STUDY_GUIDES.push({
                 "Combine right shift with `& 1` (`(x >> k) & 1`) to read whether bit $k$ of a sensor word is `0` or `1`.",
                 "For **negative** signed integers, arithmetic right shift preserves the leftmost sign bit (`1`), unlike unsigned logical shift which fills with `0`."
               ],
-              "example": "Given `x = 25` and `k = 2`: plug into $\\lfloor 25 / 2^2 \\rfloor = \\lfloor 25 / 4 \\rfloor = \\lfloor 6.25 \\rfloor = $ **`6`** (binary `11001` drops its last 2 bits `01`, leaving `110` $= 6$)."
+              "example": "Given `x = 25` and `k = 2`: plug into $\\lfloor 25 / 2^2 \\rfloor = \\lfloor 25 / 4 \\rfloor = \\lfloor 6.25 \\rfloor = $ **`6`** (binary `11001` drops its last 2 bits `01`, leaving `110` $= 6$).",
+              "problem": "An unsigned integer holds `x = 25` (binary `11001`). What exact value does the right-shift expression `x >> 2` produce?",
+              "answer": "**`6`** (binary `110`).",
+              "walkthrough": "Right-shifting by $k = 2$ divides by $2^2 = 4$ and drops any remainder: $\\lfloor 25 / 4 \\rfloor = \\lfloor 6.25 \\rfloor =$ **`6`**. In binary, `11001` drops its rightmost 2 bits (`01`), leaving `110` $= 6$."
             }
           ]
         }
@@ -303,7 +332,11 @@ window.REE_STUDY_GUIDES.push({
             "**Off-by-one boundary:** `for (i = 0; i < 5; i++)` runs **5 times** (`0,1,2,3,4`), whereas `i <= 5` runs **6 times** (`0..5`).",
             "**Semicolon trap:** Putting a stray semicolon after `while (i < 5);` makes an empty loop body (often an infinite loop!)."
           ],
-          "example": "Tracing the `for` loop above: `i=1` adds `1` (`sum=1`); `i=2` adds `2` (`sum=3`); `i=3` hits `continue` (skipped); `i=4` adds `4` (`sum=7`); `i=5` hits `break` (exits). Final **`sum = 7`**. In the `do-while`, `k` starts at `10`, adds `3` to become **`13`**, then fails `13 < 10` and stops."
+          "example": "Tracing the `for` loop above: `i=1` adds `1` (`sum=1`); `i=2` adds `2` (`sum=3`); `i=3` hits `continue` (skipped); `i=4` adds `4` (`sum=7`); `i=5` hits `break` (exits). Final **`sum = 7`**. In the `do-while`, `k` starts at `10`, adds `3` to become **`13`**, then fails `13 < 10` and stops.",
+          "problem": "Trace both C loops below. What are the final values of `sum` and `k`?",
+          "problemCode": "int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    if (i == 5) break;\n    sum += i;\n}\n\nint k = 10;\ndo {\n    k += 3;\n} while (k < 10);",
+          "answer": "`sum = 7` and `k = 13`",
+          "walkthrough": "In the `for` loop: `i = 1` adds `1` (`sum = 1`); `i = 2` adds `2` (`sum = 3`); `i = 3` hits `continue` (skips adding `3`); `i = 4` adds `4` (`sum = 7`); `i = 5` hits `break` (exits immediately). In the `do-while` loop, the body always runs **once** before testing, so `k` becomes `13`, then fails `13 < 10` and stops."
         },
         {
           "type": "concept",
@@ -321,7 +354,11 @@ window.REE_STUDY_GUIDES.push({
             "**Fall-through into `default:`:** If the last matching `case` above `default:` omits `break;`, `default:` runs too!"
           ],
           "example": "Given `x = 1` and `code = 2`: jump to `case 2` (`x` becomes $1 + 5 = 6$). There is no `break;`, so it falls through into `case 3` (`x` becomes $6 + 4 = 10$), then hits `break;` and exits. Final answer: **`x = 10`**.",
-          "trap": "Always scan for a `break;` at the end of every matching `case` before answering a `switch` trace!"
+          "trap": "Always scan for a `break;` at the end of every matching `case` before answering a `switch` trace!",
+          "problem": "What is the final value of `x` after this C `switch` statement executes? (Watch carefully for `break;`!)",
+          "problemCode": "int x = 1, code = 2;\nswitch (code) {\n    case 2: x += 5;\n    case 3: x += 4; break;\n    default: x += 10;\n}",
+          "answer": "`x = 10`",
+          "walkthrough": "Execution jumps to `case 2:` and runs `x += 5` (`x = 6`). Because `case 2` omits `break;`, control **falls through** into `case 3:` and runs `x += 4` (`x = 10`). The `break;` at `case 3` exits the `switch`, skipping `default:`."
         },
         {
           "type": "concept",
@@ -346,7 +383,11 @@ window.REE_STUDY_GUIDES.push({
             "**`static` counter twist:** Calling a function with `static int c = 0; c++; return c;` three times returns `1`, then `2`, then `3` (not `1, 1, 1`).",
             "**Out-of-bounds array index:** Accessing `a[5]` in `int a[5]` is an off-by-one bug (valid indices are `0` through `4`)."
           ],
-          "example": "In `main()`, `a = 5` and `b = 5`. Calling `adjust(a, &b)` sets local copy `x = 15` (thrown away on return, so `a` stays **`5`**) and updates `*y` at `b`'s address (`b` becomes $5 + 10 =$ **`15`**)."
+          "example": "In `main()`, `a = 5` and `b = 5`. Calling `adjust(a, &b)` sets local copy `x = 15` (thrown away on return, so `a` stays **`5`**) and updates `*y` at `b`'s address (`b` becomes $5 + 10 =$ **`15`**).",
+          "problem": "In the C program below, `main()` starts with `a = 5` and `b = 5`, then calls `adjust(a, &b)`. What are the values of `a` and `b` right after the call returns?",
+          "problemCode": "void adjust(int x, int *y) {\n    x += 10;\n    *y += 10;\n}\nint main(void) {\n    int a = 5, b = 5;\n    adjust(a, &b);\n}",
+          "answer": "`a = 5`, `b = 15`",
+          "walkthrough": "`a` is passed **by value** (local copy `x` becomes `15` and is discarded on return, leaving `a = 5`). `&b` passes `b`'s memory address into pointer `*y`, so `*y += 10` directly modifies `b` in `main()` to **`15`**."
         }
       ]
     },
@@ -388,7 +429,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Fast Binary $\\leftrightarrow$ Hex (base $16 = 2^4$):** Group bits in **4s** outward from the binary point (1 hex digit = 4 bits)."
               ],
               "example": "Binary $(10110.101)_2 = 1(16) + 0(8) + 1(4) + 1(2) + 0(1) + 1(0.5) + 0(0.25) + 1(0.125) =$ **`22.625`**. Hex $(3\\text{B}.4)_{16} = 3(16) + 11(1) + 4/16 = 48 + 11 + 0.25 =$ **`59.25`**.",
-              "trap": "Always group binary bits **outward from the decimal/binary point**—never from the far left or far right end!"
+              "trap": "Always group binary bits **outward from the decimal/binary point**—never from the far left or far right end!",
+              "problem": "Convert both the fractional binary number $(10110.101)_2$ and the fractional hexadecimal number $(3\\text{B}.4)_{16}$ to exact base-$10$ (decimal).",
+              "answer": "$(10110.101)_2 = \\mathbf{22.625}$ and $(3\\text{B}.4)_{16} = \\mathbf{59.25}$",
+              "walkthrough": "Expand each digit by its power of base $b$:\n- Binary: $1(16) + 0(8) + 1(4) + 1(2) + 0(1) + 1(0.5) + 0(0.25) + 1(0.125) = \\mathbf{22.625}$.\n- Hex ($\\text{B} = 11$): $3(16) + 11(1) + 4/16 = 48 + 11 + 0.25 = \\mathbf{59.25}$."
             }
           ]
         },
@@ -429,7 +473,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Unsigned vs. 1's complement range:** Unsigned $n$-bit holds $0$ to $2^n - 1$ (`0` to `255` for 8-bit); 1's complement holds $-(2^{n-1}-1)$ to $+(2^{n-1}-1)$ (`-127` to `+127`)."
               ],
               "example": "Encode $-45$ in 8-bit 2's complement: $+45 =$ `00101101` $\\to$ flip bits (1's comp) = `11010010` $\\to$ add `1` = **`11010011`**. For $n=8$ bits, the valid signed range is $-2^7 =$ **`-128`** to $2^7 - 1 =$ **`+127`**.",
-              "trap": "Why do computers prefer 2's complement over 1's complement? 1's complement wastes two codes on `+0` and `-0`, while 2's complement has only **one zero** (`00000000`), freeing one extra negative value (`-128`)."
+              "trap": "Why do computers prefer 2's complement over 1's complement? 1's complement wastes two codes on `+0` and `-0`, while 2's complement has only **one zero** (`00000000`), freeing one extra negative value (`-128`).",
+              "problem": "Write the signed decimal integer $-45_{10}$ in **8-bit 2's complement** binary, and state the exact range of signed decimal integers an 8-bit 2's complement register can store.",
+              "answer": "**`11010011`**; exact 8-bit signed range is **$-128$ to $+127$**.",
+              "walkthrough": "1. Write $+45$ in 8-bit binary: $32 + 8 + 4 + 1 \\implies$ `00101101`.\n2. Invert all bits (1's complement): `11010010`.\n3. Add `1` (2's complement): **`11010011`**.\n4. Range formula for $n = 8$: $-2^7$ to $+(2^7 - 1) =$ **$-128$ to $+127$**."
             }
           ]
         },
@@ -457,7 +504,10 @@ window.REE_STUDY_GUIDES.push({
               "**American Standard Code for Information Interchange** — assigns a number to every keyboard letter/symbol.",
               "Standard ASCII uses **7 bits** ($2^7 = 128$ characters). Extended ASCII uses **8 bits** ($2^8 = 256$ characters)."
             ]
-          ]
+          ],
+          "problem": "How many bits are needed to encode the decimal number $259$ in **8421 BCD** versus **pure unsigned binary**, and how many bits does **standard ASCII** use?",
+          "answer": "**12 bits** in 8421 BCD (`0010 0101 1001`), **9 bits** in pure binary (`100000011`), and **7 bits** for standard ASCII ($128$ characters).",
+          "walkthrough": "8421 BCD gives each decimal digit its own 4-bit group ($3 \\times 4 = 12$ bits). In pure binary, 8 bits max out at $255$, so $259 = 256 + 2 + 1$ needs $9$ bits. Standard ASCII defines $2^7 = 128$ codes (7 bits)."
         },
         {
           "type": "concept",
@@ -496,7 +546,10 @@ window.REE_STUDY_GUIDES.push({
                 "**K-Map connection:** K-map headers `00, 01, 11, 10` are literally 2-bit Gray code!"
               ],
               "example": "Convert Binary `1101` to Gray: keep leftmost `1`; then `1 XOR 1 = 0`, `1 XOR 0 = 1`, `0 XOR 1 = 1` $\\to$ Gray **`1011`**. Reverse check (`1011` $\\to$ Binary): keep `1`; `1 XOR 0 = 1`; `1 XOR 1 = 0`; `0 XOR 1 = 1` $\\to$ Binary **`1101`**.",
-              "trap": "Do not mix up the directions: Binary $\\to$ Gray XORs adjacent **input** bits, while Gray $\\to$ Binary chains the **previous output** bit with the next input bit!"
+              "trap": "Do not mix up the directions: Binary $\\to$ Gray XORs adjacent **input** bits, while Gray $\\to$ Binary chains the **previous output** bit with the next input bit!",
+              "problem": "Convert the 4-bit standard binary number $(1101)_2$ into its equivalent **4-bit Gray code**, then verify by converting back to binary.",
+              "answer": "Gray code **`1011`** (reverse check returns **`1101`**).",
+              "walkthrough": "Keep the leftmost bit ($G_3 = B_3 = 1$), then XOR each adjacent pair of **original binary** bits: $1 \\oplus 1 = 0$, $1 \\oplus 0 = 1$, $0 \\oplus 1 = 1 \\implies$ **`1011`**. Reverse (Gray $\\to$ Binary): keep `1`; `1 XOR 0 = 1`; `1 XOR 1 = 0`; `0 XOR 1 = 1` $\\implies$ `1101`."
             }
           ]
         }
@@ -552,7 +605,10 @@ window.REE_STUDY_GUIDES.push({
               "When inputs are **equal** (equality detector)."
             ]
           ],
-          "note": "**Universal Gates:** **NAND** and **NOR** can each build ANY other gate all by themselves! Minimum 2-input NAND gates needed: NOT $= 1$, AND $= 2$, **OR $= 3$**, XOR $= 4$. (For NOR gates, AND and OR swap: NOT $= 1$, OR $= 2$, AND $= 3$.)"
+          "note": "**Universal Gates:** **NAND** and **NOR** can each build ANY other gate all by themselves! Minimum 2-input NAND gates needed: NOT $= 1$, AND $= 2$, **OR $= 3$**, XOR $= 4$. (For NOR gates, AND and OR swap: NOT $= 1$, OR $= 2$, AND $= 3$.)",
+          "problem": "NAND and NOR are both universal gates. What is the **minimum number** of 2-input **NAND** gates needed to build a single **2-input OR gate**, versus the minimum 2-input **NOR** gates needed to build a **2-input AND gate**?",
+          "answer": "**3** 2-input NAND gates for an OR gate; **3** 2-input NOR gates for an AND gate.",
+          "walkthrough": "By De Morgan's rule, $A + B = \\overline{\\bar{A} \\cdot \\bar{B}}$: use 2 NAND gates as inverters for $\\bar{A}$ and $\\bar{B}$, then 1 final NAND gate (total **3**). The exact mirror applies to building AND from NOR ($A \\cdot B = \\overline{\\bar{A} + \\bar{B}}$ = **3** NOR gates)."
         },
         {
           "type": "concept",
@@ -590,7 +646,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Multi-letter version:** $AB + A\\bar{B} = A(B + \\bar{B}) = A(1) = A$ (the single most common K-map pairing rule!).",
                 "**Duplicate term trick:** You are allowed to copy an existing term (`A + B = A + A + B`) whenever you need it to pair with two different neighbors."
               ],
-              "example": "Simplify $Y = AB + A\\bar{B} + A\\bar{A}C$: drop $A\\bar{A}C = 0$, then factor $A$ out of the first two terms $\\to A(B + \\bar{B}) = A(1) =$ **$A$**."
+              "example": "Simplify $Y = AB + A\\bar{B} + A\\bar{A}C$: drop $A\\bar{A}C = 0$, then factor $A$ out of the first two terms $\\to A(B + \\bar{B}) = A(1) =$ **$A$**.",
+              "problem": "Simplify the Boolean expression $Y = AB + A\\bar{B} + A\\bar{A}C$ to its simplest form.",
+              "answer": "**$Y = A$**",
+              "walkthrough": "First drop $A\\bar{A}C = 0$ (Complement Law: $A\\bar{A} = 0$). Factor $A$ out of the remaining pair: $A(B + \\bar{B}) = A(1) =$ **$A$**."
             },
             {
               "label": "Absorption Laws (Dropping Extra Terms)",
@@ -616,7 +675,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Three-variable chain:** $A + A\\bar{B}C = A(1 + \\bar{B}C) = A$ because `1 + anything = 1`."
               ],
               "example": "Simplify $Y = A + \\bar{A}B + A\\bar{B}C$: factor $A$ from the 1st and 3rd terms $\\to A(1 + \\bar{B}C) + \\bar{A}B = A + \\bar{A}B$. Apply absorption $A + \\bar{A}B =$ **$A + B$** (the $C$ wire vanishes completely!).",
-              "trap": "Exam speed check: plug 1 or 2 test cases like $(A,B,C) = (0,1,0)$ and $(1,0,0)$ into the original and each choice—wrong choices fail instantly."
+              "trap": "Exam speed check: plug 1 or 2 test cases like $(A,B,C) = (0,1,0)$ and $(1,0,0)$ into the original and each choice—wrong choices fail instantly.",
+              "problem": "Reduce the Boolean expression $Y = A + \\bar{A}B + A\\bar{B}C$ to its minimal form.",
+              "answer": "**$Y = A + B$**",
+              "walkthrough": "Factor $A$ from the 1st and 3rd terms: $A(1 + \\bar{B}C) + \\bar{A}B = A(1) + \\bar{A}B = A + \\bar{A}B$. Apply the Absorption identity $A + \\bar{A}B =$ **$A + B$** (notice $C$ drops out completely)."
             },
             {
               "label": "Consensus Theorem (Redundant Term Removal)",
@@ -645,7 +707,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Hardware hazard note:** Engineers sometimes deliberately **keep** the redundant $BC$ term in real circuits to prevent tiny switching glitches (**static-1 hazards**).",
                 "**With inverted partners:** $A\\bar{B} + \\bar{A}C + \\bar{B}C = A\\bar{B} + \\bar{A}C$ (just match the exact partners)."
               ],
-              "example": "Simplify $F = XY + \\bar{X}Z + YZ$: $X$ appears as $X$ (partner $Y$) and $\\bar{X}$ (partner $Z$). Their partner product is $YZ$, which matches the 3rd term—drop $YZ$ to get **$XY + \\bar{X}Z$** (verified identical for all 8 binary inputs)."
+              "example": "Simplify $F = XY + \\bar{X}Z + YZ$: $X$ appears as $X$ (partner $Y$) and $\\bar{X}$ (partner $Z$). Their partner product is $YZ$, which matches the 3rd term—drop $YZ$ to get **$XY + \\bar{X}Z$** (verified identical for all 8 binary inputs).",
+              "problem": "Eliminate the redundant term in $F = XY + \\bar{X}Z + YZ$ without expanding a full truth table.",
+              "answer": "**$F = XY + \\bar{X}Z$**",
+              "walkthrough": "Notice $X$ appears unbarred with partner $Y$ ($XY$) and barred with partner $Z$ ($\\bar{X}Z$). Their partner product is $YZ$, which matches the 3rd term—by the Consensus Theorem, $YZ$ is 100% redundant and drops out."
             },
             {
               "label": "De Morgan's Theorems (Break the Bar, Flip the Sign)",
@@ -675,7 +740,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Gate equivalence:** A **NAND** gate equals an OR gate with bubbles on its inputs; a **NOR** gate equals an AND gate with bubbles on its inputs."
               ],
               "example": "Simplify $Y = \\overline{\\bar{A} + B}$: break the top bar and flip `+` to `·` $\\to \\overline{\\bar{A}} \\cdot \\bar{B}$. Cancel the double bar on $A$ to get **$A\\bar{B}$** (true only when $A=1$ and $B=0$).",
-              "trap": "NEVER assume $\\overline{A + B}$ equals $\\bar{A} + \\bar{B}$! Breaking a bar ALWAYS flips the sign underneath it."
+              "trap": "NEVER assume $\\overline{A + B}$ equals $\\bar{A} + \\bar{B}$! Breaking a bar ALWAYS flips the sign underneath it.",
+              "problem": "Use De Morgan's Theorem to simplify $Y = \\overline{\\bar{A} + B}$ into a single product term.",
+              "answer": "**$Y = A\\bar{B}$**",
+              "walkthrough": "Break the overhead bar and flip OR (`+`) to AND (`·`): $\\overline{\\bar{A}} \\cdot \\bar{B}$. Cancel the double bar on $A$ to get **$A\\bar{B}$**."
             }
           ]
         },
@@ -695,7 +763,10 @@ window.REE_STUDY_GUIDES.push({
             "**4-Corner wrap-around:** On a 4-variable K-map, the 4 outer corners (`m0, m2, m8, m10`) touch by wrap-around and form one valid quad ($\\bar{B}\\bar{D}$)!"
           ],
           "example": "For $F(A,B,C) = \\sum m(1,3,5,6,7)$, the four squares $\\{1,3,5,7\\}$ all have $C=1$ while $A$ and $B$ change, giving the quad **$C$**. Square $6$ (`110`) pairs with square $7$ (`111`, where $C$ changes), giving **$AB$**. Final minimal SOP: **$C + AB$**.",
-          "trap": "Groups of size `3`, `6`, or `12` are ILLEGAL—every K-map box must contain exactly $1, 2, 4, 8,$ or $16$ cells!"
+          "trap": "Groups of size `3`, `6`, or `12` are ILLEGAL—every K-map box must contain exactly $1, 2, 4, 8,$ or $16$ cells!",
+          "problem": "Use a 3-variable Karnaugh Map ($A$ = MSB, $C$ = LSB) to find the minimal Sum-of-Products (SOP) expression for $F(A, B, C) = \\sum m(1, 3, 5, 6, 7)$.",
+          "answer": "**$F = C + AB$**",
+          "walkthrough": "All four odd minterms $\\{1, 3, 5, 7\\}$ share $C = 1$ while $A$ and $B$ vary, forming a 4-cell **quad** $= C$. Minterm $6$ (`110`) pairs with already-covered minterm $7$ (`111`, eliminating $C$), giving the **pair** $= AB$. Minimal SOP: **$C + AB$**."
         }
       ]
     },
@@ -736,7 +807,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Limitation:** A Half Adder has no $C_{\\text{in}}$ input, so it can only add the **rightmost (LSB)** column of a multi-bit addition.",
                 "**Half Subtractor contrast:** Difference $D = A \\oplus B$ (same!), but Borrow $B_{\\text{out}} = \\bar{A} B$."
               ],
-              "example": "Given $A = 1, B = 1$: $S = 1 \\oplus 1 =$ **`0`**, $C = 1 \\cdot 1 =$ **`1`** (matching $1 + 1 = 2 = (10)_2$)."
+              "example": "Given $A = 1, B = 1$: $S = 1 \\oplus 1 =$ **`0`**, $C = 1 \\cdot 1 =$ **`1`** (matching $1 + 1 = 2 = (10)_2$).",
+              "problem": "A 1-bit **Half Adder** receives inputs $A = 1$ and $B = 1$. Find its Sum ($S$) and Carry ($C$) outputs.",
+              "answer": "**$S = 0,\\; C = 1$**",
+              "walkthrough": "In binary, $1 + 1 = 2_{10} = (10)_2$, so Carry $C = 1$ and Sum $S = 0$. Checking the gates: $S = 1 \\oplus 1 = 0$ and $C = 1 \\cdot 1 = 1$."
             },
             {
               "label": "Full Adder (3 Inputs: $A, B, C_{\\text{in}}$)",
@@ -769,7 +843,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Alternative $C_{\\text{out}}$ form:** $C_{\\text{out}} = AB + BC_{\\text{in}} + AC_{\\text{in}}$ (majority-of-three rule: ON if at least two inputs are `1`).",
                 "**$n$-bit Parallel Adder:** Adding two $n$-bit numbers requires $n$ Full Adders (or $n-1$ Full Adders + 1 Half Adder for the LSB)."
               ],
-              "example": "Given $A = 1, B = 1, C_{\\text{in}} = 1$: add in decimal $1 + 1 + 1 = 3 = (11)_2$, so Sum **$S = 1$** and Carry-out **$C_{\\text{out}} = 1$**."
+              "example": "Given $A = 1, B = 1, C_{\\text{in}} = 1$: add in decimal $1 + 1 + 1 = 3 = (11)_2$, so Sum **$S = 1$** and Carry-out **$C_{\\text{out}} = 1$**.",
+              "problem": "A 1-bit **Full Adder** inside an ALU receives $A = 1$, $B = 1$, and carry-in $C_{\\text{in}} = 1$. Find its Sum ($S$) and Carry-out ($C_{\\text{out}}$), and state how many Half Adders build one Full Adder.",
+              "answer": "**$S = 1,\\; C_{\\text{out}} = 1$**; built from **2 Half Adders + 1 OR gate**.",
+              "walkthrough": "Add all three bits in decimal: $1 + 1 + 1 = 3_{10} = (11)_2$, reading $(C_{\\text{out}}\\,S)_2 = (11)_2 \\implies S = 1, C_{\\text{out}} = 1$."
             }
           ]
         },
@@ -802,7 +879,10 @@ window.REE_STUDY_GUIDES.push({
               "Reverse of Decoder: turns 1 pressed button out of $2^n$ into its $n$-bit binary number.",
               "Used in keypads and priority interrupt lines."
             ]
-          ]
+          ],
+          "problem": "Which combinational circuit routes **many input lines onto 1 shared output**, versus which circuit activates **1 of $2^n$ outputs** from an $n$-bit binary address?",
+          "answer": "**Multiplexer (MUX)** selects 1 of many inputs onto 1 output; **Decoder** ($n$-to-$2^n$) activates 1 of $2^n$ outputs from an $n$-bit code.",
+          "walkthrough": "MUX = data selector (many-to-1); DEMUX = data distributor (1-to-many); Decoder = $n$-bit address to 1-of-$2^n$ active output; Encoder = reverse of Decoder ($2^n$ buttons into an $n$-bit binary code)."
         },
         {
           "type": "concept",
@@ -836,7 +916,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Decoder outputs:** An $n$-to-$2^n$ decoder has $n$ inputs and $2^n$ outputs (e.g., 4-to-16 decoder).",
                 "**Unused inputs:** If $N$ is not an exact power of 2, the extra $2^n - N$ MUX inputs are simply left unused (tied to `0`)."
               ],
-              "example": "A monitoring panel must select 1 of $N = 20$ sensors: $2^4 = 16$ is too small, while $2^5 = 32 \\ge 20$, so $n = \\lceil \\log_2 20 \\rceil =$ **`5` select lines**."
+              "example": "A monitoring panel must select 1 of $N = 20$ sensors: $2^4 = 16$ is too small, while $2^5 = 32 \\ge 20$, so $n = \\lceil \\log_2 20 \\rceil =$ **`5` select lines**.",
+              "problem": "A substation telemetry panel must route any **1 of 20** temperature sensors onto a single ADC channel using a Multiplexer. What is the **minimum number of select lines** required?",
+              "answer": "**$5$ select lines**.",
+              "walkthrough": "Check powers of $2$: $2^4 = 16 < 20$ (too small), while $2^5 = 32 \\ge 20$. Therefore $n = \\lceil \\log_2 20 \\rceil =$ **`5` select lines** (leaving $32 - 20 = 12$ unused inputs)."
             }
           ]
         },
@@ -879,7 +962,10 @@ window.REE_STUDY_GUIDES.push({
               "$Q_{\\text{next}} = T \\oplus Q$ (`T=0` holds; `T=1` flips every clock tick).",
               "Ideal building block for binary counters."
             ]
-          ]
+          ],
+          "problem": "How does a **Latch** differ from a **Flip-Flop** in timing, and what happens when both inputs are `1` on an **SR flip-flop** ($S=R=1$) versus a **JK flip-flop** ($J=K=1$)?",
+          "answer": "A **Latch** is **level-triggered**, while a **Flip-Flop** is **edge-triggered**. At `11`, **SR is invalid/forbidden**, while **JK cleanly toggles** ($Q_{\\text{next}} = \\bar{Q}$).",
+          "walkthrough": "Latches respond continuously whenever Enable is active; Flip-Flops sample only at a rising or falling clock edge. The JK flip-flop was specifically designed to replace SR's forbidden `11` state with a clean Toggle."
         },
         {
           "type": "concept",
@@ -896,7 +982,10 @@ window.REE_STUDY_GUIDES.push({
             "**Asynchronous Preset / Clear:** Active Preset forces $Q=1$ and active Clear forces $Q=0$ **immediately**, overriding the clock!",
             "**SR forbidden state:** If an SR flip-flop receives $S=1, R=1$, the answer is **Invalid / Race condition** (not Toggle!)."
           ],
-          "example": "A JK flip-flop starts at $Q = 0$ and receives four clock ticks with $(J,K) = (1,0),\\; (1,1),\\; (0,0),\\; (0,1)$: Tick 1 sets $Q = 1$; Tick 2 toggles to $Q = 0$; Tick 3 holds $Q = 0$; Tick 4 resets to $Q = 0$. Output sequence: **`1, 0, 0, 0`**."
+          "example": "A JK flip-flop starts at $Q = 0$ and receives four clock ticks with $(J,K) = (1,0),\\; (1,1),\\; (0,0),\\; (0,1)$: Tick 1 sets $Q = 1$; Tick 2 toggles to $Q = 0$; Tick 3 holds $Q = 0$; Tick 4 resets to $Q = 0$. Output sequence: **`1, 0, 0, 0`**.",
+          "problem": "A rising-edge **JK flip-flop** starts at $Q = 0$ and receives four clock ticks with inputs $(J,K) = (1,0),\\; (1,1),\\; (0,0),\\; (0,1)$. Find the output sequence $Q$ after each tick.",
+          "answer": "**`1, 0, 0, 0`**",
+          "walkthrough": "Apply the 4-word JK table (`00`=Hold, `01`=Reset, `10`=Set, `11`=Toggle) starting from $Q = 0$:\n- Tick 1 `(1,0)` Set $\\to Q = 1$\n- Tick 2 `(1,1)` Toggle $\\to Q = 0$\n- Tick 3 `(0,0)` Hold $\\to Q = 0$\n- Tick 4 `(0,1)` Reset $\\to Q = 0$."
         },
         {
           "type": "concept",
@@ -931,7 +1020,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Shift register loading:** Loading $n$ bits serially into an $n$-bit shift register takes **$n$ clock pulses**."
               ],
               "example": "A **Mod-10 (decade)** counter counts `0` through `9` ($N = 10$ states). Since $2^3 = 8 < 10 \\le 16 = 2^4$, it requires $k = \\lceil \\log_2 10 \\rceil =$ **`4` flip-flops**, with $16 - 10 =$ **`6` unused states**.",
-              "trap": "Do not confuse maximum count value with modulus! A counter that counts from `0` to `9` has modulus **$N = 10$** (not 9)."
+              "trap": "Do not confuse maximum count value with modulus! A counter that counts from `0` to `9` has modulus **$N = 10$** (not 9).",
+              "problem": "How many flip-flops are required to build a **Mod-10 (decade)** counter counting `0` through `9`, and how many binary states go unused?",
+              "answer": "**$4$ flip-flops**, with **$6$ unused states**.",
+              "walkthrough": "Mod-10 has $N = 10$ states. Since $2^3 = 8 < 10 \\le 16 = 2^4$, it requires $k = \\lceil \\log_2 10 \\rceil =$ **`4` flip-flops**, leaving $2^4 - 10 = 16 - 10 =$ **`6` unused states**."
             },
             {
               "label": "Counter Output Frequency (Frequency Division)",
@@ -960,7 +1052,10 @@ window.REE_STUDY_GUIDES.push({
                 "**Finding required flip-flops from frequencies:** Compute $N = f_{\\text{in}} / f_{\\text{out}}$, then find $k = \\lceil \\log_2 N \\rceil$.",
                 "**Clock period (time):** Output period stretches by the same factor: $T_{\\text{out}} = N \\cdot T_{\\text{in}}$."
               ],
-              "example": "4 toggle JK flip-flops fed by a $64\\text{ kHz}$ clock have $N = 2^4 = 16$, giving $f_{\\text{out}} = 64 / 16 =$ **`4 kHz`**."
+              "example": "4 toggle JK flip-flops fed by a $64\\text{ kHz}$ clock have $N = 2^4 = 16$, giving $f_{\\text{out}} = 64 / 16 =$ **`4 kHz`**.",
+              "problem": "A 4-bit binary ripple counter cascades **4 toggle JK flip-flops** driven by a $64\\text{ kHz}$ square-wave clock. What is the output frequency at the 4th (final) flip-flop?",
+              "answer": "**$4\\text{ kHz}$**",
+              "walkthrough": "Four cascaded toggle flip-flops divide by $N = 2^4 = 16$: $f_{\\text{out}} = 64\\text{ kHz} / 16 =$ **`4 kHz`** (stage-by-stage: $64 \\to 32 \\to 16 \\to 8 \\to 4\\text{ kHz}$)."
             }
           ],
           "bullets": [
@@ -986,88 +1081,113 @@ window.REE_STUDY_GUIDES.push({
               "tag": "Translators",
               "meaning": "A **Compiler** translates an entire high-level program (like C) into 1s and 0s before running it. An **Interpreter** translates and runs code one line at a time (like Python). An **Assembler** turns low-level Assembly shorthand (`ADD`, `MOV`) into machine code. A **Linker** stitches separate compiled object files and pre-built libraries (like `printf`) into one final runnable program.",
               "application": "Microcontrollers inside protective relays run compiled, linked machine code so trips happen in microseconds; test engineers use Python interpreters to tweak lab automation scripts on the fly.",
-              "twist": "Exams love asking which tool combines object files (`.obj`/`.o`) and libraries into an executable: the answer is the **Linker** (not the compiler!), and a missing function body causes a **linker error**."
+              "twist": "Exams love asking which tool combines object files (`.obj`/`.o`) and libraries into an executable: the answer is the **Linker** (not the compiler!), and a missing function body causes a **linker error**.",
+              "problem": "Which build tool combines separate compiled object files (`.obj`/`.o`) and standard libraries like `printf` into one executable—and what error occurs if a referenced function body is missing?",
+              "answer": "**Linker** (causes a **linker error**, not a compiler syntax error)."
             },
             {
               "term": "Volatile (RAM) vs. Non-Volatile Memory (ROM, EEPROM & Flash)",
               "tag": "Memory Types",
               "meaning": "**Volatile** memory (**RAM**) needs continuous power and wipes clean the moment electricity shuts off. **Non-volatile** memory keeps data with power OFF: **ROM** is factory-fixed, **EEPROM** can be electrically erased one byte at a time, and **Flash** erases and rewrites data in fast multi-byte blocks.",
               "application": "Computers load active apps into RAM for speed, while SSDs, USB drives, and PLC (Programmable Logic Controller) logic live in Flash or EEPROM so settings survive power outages.",
-              "twist": "Both **EEPROM** and **Flash** are non-volatile and electrically erasable—the classic exam difference is erase size: EEPROM erases **byte-by-byte**, while Flash erases **block/sector-by-sector**."
+              "twist": "Both **EEPROM** and **Flash** are non-volatile and electrically erasable—the classic exam difference is erase size: EEPROM erases **byte-by-byte**, while Flash erases **block/sector-by-sector**.",
+              "problem": "Both **EEPROM** and **Flash** are electrically erasable non-volatile memories. What is the key hardware difference in how they erase data?",
+              "answer": "**EEPROM** erases **byte-by-byte**, whereas **Flash** erases in fast **multi-byte blocks/sectors**."
             },
             {
               "term": "SRAM vs. DRAM (Flip-Flops vs. Refreshing Capacitors)",
               "tag": "RAM Hardware",
               "meaning": "**SRAM** (Static RAM) stores each bit in a tiny flip-flop circuit (usually 6 transistors), holding data steadily while powered. **DRAM** (Dynamic RAM) stores each bit as charge on a microscopic capacitor (1 transistor + 1 capacitor) that slowly leaks, so hardware must **periodically refresh** (recharge) it every few milliseconds.",
               "application": "Fast, pricey **SRAM** sits right inside the CPU as **L1/L2/L3 cache**; compact, cheaper **DRAM** provides gigabytes of main system memory (DDR RAM sticks).",
-              "twist": "Both SRAM and DRAM are **volatile** (both wipe clean when power turns off!). \"Static\" only means SRAM needs **no periodic refresh**—never mistake it for non-volatile memory."
+              "twist": "Both SRAM and DRAM are **volatile** (both wipe clean when power turns off!). \"Static\" only means SRAM needs **no periodic refresh**—never mistake it for non-volatile memory.",
+              "problem": "Why is L1/L2 CPU cache built from **SRAM** while main system memory uses **DRAM**—and does \"Static\" mean SRAM keeps data after power is turned off?",
+              "answer": "**SRAM** uses 6-transistor latches (no refresh needed, ultra-fast); **DRAM** uses leaky capacitors (needs constant refresh, denser/cheaper). **Both are volatile** and erase on power-off!"
             },
             {
               "term": "Stack vs. Heap Memory & Pass-by-Value vs. Pass-by-Reference",
               "tag": "C Memory",
               "meaning": "As an everyday analogy (not literal chip wiring), the **Stack** is an automatic tray pile that creates and clears local variables as functions start and return, while the **Heap** is an open warehouse where your code manually requests space (`malloc`) and gives it back (`free`). **Pass-by-value** hands a function a disposable copy; **pass-by-reference** (using pointers `&x` and `*p` in C) passes the variable's address so the function alters the original.",
               "application": "Short-lived loop variables live on the fast Stack; large sensor logs whose size is unknown until runtime live on the Heap.",
-              "twist": "Runaway recursion fills the Stack and triggers a **stack overflow**; forgetting `free()` on Heap memory causes a **memory leak**; passing an array name in C automatically passes its address, modifying the caller's original array."
+              "twist": "Runaway recursion fills the Stack and triggers a **stack overflow**; forgetting `free()` on Heap memory causes a **memory leak**; passing an array name in C automatically passes its address, modifying the caller's original array.",
+              "problem": "What error happens when runaway recursion fills the **Stack**, versus forgetting to `free()` memory allocated on the **Heap**?",
+              "answer": "Runaway recursion causes a **stack overflow**; unfreed Heap allocations cause a **memory leak**."
             },
             {
               "term": "Little-Endian vs. Big-Endian Byte Order",
               "tag": "Byte Order",
               "meaning": "Multi-byte numbers (like the 2-byte hex number `0x1234`) can sit in memory in two byte orders: **Big-Endian** puts the **most significant** (biggest-value) byte `0x12` at the lowest address first, while **Little-Endian** puts the **least significant** byte `0x34` at the lowest address first.",
               "application": "Most PCs and phones (x86-64 and typical ARM processors) store numbers in **Little-Endian**, whereas Internet packets (TCP/IP) and industrial Modbus registers transmit bytes in **Big-Endian**.",
-              "twist": "Endianness only reverses the order of **whole bytes**, NOT the bits inside each byte—and **Network Byte Order is always Big-Endian**."
+              "twist": "Endianness only reverses the order of **whole bytes**, NOT the bits inside each byte—and **Network Byte Order is always Big-Endian**.",
+              "problem": "When storing the 2-byte value `0x1234` in memory, which byte sits at the lowest address in **Little-Endian** (PCs) versus **Big-Endian** (TCP/IP network packets)?",
+              "answer": "**Little-Endian** puts the least-significant byte **`0x34`** first; **Big-Endian** (Network Byte Order) puts the most-significant byte **`0x12`** first."
             },
             {
               "term": "ASCII (7-Bit) vs. Extended ASCII vs. Unicode (UTF-8)",
               "tag": "Text Codes",
               "meaning": "Computers store letters by giving each character a number. **Standard ASCII** uses **7 bits** ($2^7 = 128$ codes: English letters, digits, punctuation, control keys). **Extended ASCII** uses **8 bits** ($2^8 = 256$ codes). **Unicode** assigns a unique code to nearly every world alphabet and emoji, and **UTF-8** encodes it in 1–4 bytes while keeping standard ASCII identical in 1 byte.",
               "application": "Older serial monitors and PLC displays use 7-bit/8-bit ASCII, while modern websites, JSON files, and operating systems use **UTF-8** so symbols like `₱` and `Ω` render cleanly anywhere.",
-              "twist": "Memorize three anchor ASCII numbers: `'0'` = 48, `'A'` = 65, `'a'` = 97 (lowercase is always uppercase + 32—a single bit flip!). And standard ASCII is strictly **7 bits (128 chars)**, not 8."
+              "twist": "Memorize three anchor ASCII numbers: `'0'` = 48, `'A'` = 65, `'a'` = 97 (lowercase is always uppercase + 32—a single bit flip!). And standard ASCII is strictly **7 bits (128 chars)**, not 8.",
+              "problem": "How many bits does **Standard ASCII** use, and what decimal offset separates uppercase `'A'` (`65`) from lowercase `'a'` (`97`)?",
+              "answer": "**7 bits** ($128$ characters); lowercase is always **uppercase + 32** (`'0'=48, 'A'=65, 'a'=97`)."
             },
             {
               "term": "Why 2's Complement Beat Signed-Magnitude & 1's Complement",
               "tag": "Signed Binary",
               "meaning": "Signed-Magnitude (a separate sign bit) and 1's Complement (flipping every bit) both suffered from **two confusing zeros** (`+0` and `-0`) and needed extra subtraction circuits. **2's Complement** (flip all bits, then add `1`) has **only ONE zero** (`0000...0`) and lets the CPU compute $A - B$ by simply adding $A + (-B)$ with the exact same adder hardware.",
               "application": "Virtually every modern CPU, DSP, and microcontroller Arithmetic Logic Unit (ALU) uses 2's complement so one simple adder handles both positive and negative math at full speed.",
-              "twist": "Because there is no wasted `-0`, an $n$-bit 2's complement range always reaches **one step further on the negative side**: $-2^{n-1}$ to $+(2^{n-1} - 1)$ (for 8 bits: `-128` to `+127`, NOT `-127` to `+127`)."
+              "twist": "Because there is no wasted `-0`, an $n$-bit 2's complement range always reaches **one step further on the negative side**: $-2^{n-1}$ to $+(2^{n-1} - 1)$ (for 8 bits: `-128` to `+127`, NOT `-127` to `+127`).",
+              "problem": "What are the two hardware reasons modern CPUs use **2's complement** instead of **signed-magnitude** or **1's complement**?",
+              "answer": "It has **strictly ONE zero** (no `+0`/`-0` duplicate) and lets **one standard adder** perform both signed addition and subtraction cleanly."
             },
             {
               "term": "Gray Code in Rotary Shaft Encoders",
               "tag": "Sensors",
               "meaning": "In normal binary, stepping from `7` (`0111`) to `8` (`1000`) flips **4 bits simultaneously**. In **Gray code** (a unit-distance code), every consecutive step flips **only 1 single bit**—never two or more at the same time.",
               "application": "Absolute **rotary shaft encoders** on servo motors, robot joints, and wind turbines print Gray-code rings on a spinning disc. If the shaft pauses right on a boundary, only 1 optical sensor is borderline, so the reading is either the old angle or the next angle—never a wild glitch jump.",
-              "twist": "Gray code is **unweighted** (unlike 8421 BCD, bit positions have no fixed 8-4-2-1 weights)—and Karnaugh map headers (`00, 01, 11, 10`) are literally 2-bit Gray code!"
+              "twist": "Gray code is **unweighted** (unlike 8421 BCD, bit positions have no fixed 8-4-2-1 weights)—and Karnaugh map headers (`00, 01, 11, 10`) are literally 2-bit Gray code!",
+              "problem": "Why do absolute rotary shaft encoders on motors and robots use **Gray code** instead of standard binary?",
+              "answer": "Because adjacent Gray-code steps differ by **only 1 single bit**, preventing wild multi-bit reading glitches right on a sensor boundary."
             },
             {
               "term": "Moore vs. Mealy Finite State Machines (FSM)",
               "tag": "State Machines",
               "meaning": "A **Finite State Machine** is a clocked controller that moves through fixed states (like traffic lights or elevators). In a **Moore machine**, outputs depend **ONLY on the current state**. In a **Mealy machine**, outputs depend on **both the current state AND the current inputs**.",
               "application": "Industrial safety interlocks and traffic controllers often use **Moore** outputs so relays never chatter mid-cycle; fast serial protocol receivers use **Mealy** designs to react immediately with fewer flip-flops.",
-              "twist": "A **Mealy** machine usually needs **fewer states** and responds **1 clock cycle faster**, but input noise can glitch its output right away; a **Moore** output changes cleanly only on clock edges."
+              "twist": "A **Mealy** machine usually needs **fewer states** and responds **1 clock cycle faster**, but input noise can glitch its output right away; a **Moore** output changes cleanly only on clock edges.",
+              "problem": "How do **Moore** and **Mealy** finite state machines differ in what controls their output—and which one can pass an input glitch straight to the output between clock edges?",
+              "answer": "**Moore** output depends **only on current state** (glitch-free, updates on clock edges); **Mealy** output depends on **current state AND current input** (faster reaction, but input glitches can leak through)."
             },
             {
               "term": "Propagation Delay, Fan-Out & Noise Margin",
               "tag": "Gate Limits",
               "meaning": "Real logic chips have physical limits: **Propagation Delay ($t_{pd}$)** is the tiny nanosecond lag between an input changing and the output updating; **Fan-Out** is the maximum number of standard gate inputs one output can safely drive; **Noise Margin** is the largest stray interference voltage a gate can absorb without misreading a `0` as a `1`.",
               "application": "Chip designers sum delays along the slowest chain of gates (the critical path) to set maximum clock speed ($f_{\\max} \\le 1/t_{\\text{crit}}$), and favor **CMOS** over older **TTL** logic in electrically noisy substations for higher fan-out and wider noise margins.",
-              "twist": "Do not confuse **Fan-In** (number of inputs entering one gate) with **Fan-Out** (number of downstream gate inputs driven by one output)—exceeding fan-out pulls output voltages into the invalid zone."
+              "twist": "Do not confuse **Fan-In** (number of inputs entering one gate) with **Fan-Out** (number of downstream gate inputs driven by one output)—exceeding fan-out pulls output voltages into the invalid zone.",
+              "problem": "What is the difference between **Fan-In** and **Fan-Out** of a digital logic gate, and what does **Noise Margin** measure?",
+              "answer": "**Fan-In** = number of inputs entering one gate; **Fan-Out** = max downstream gate inputs one output can safely drive; **Noise Margin** = max stray voltage tolerated without misreading `0`/`1`."
             },
             {
               "term": "JK Flip-Flop Race-Around Condition & Master-Slave Fix",
               "tag": "Timing Quirk",
               "meaning": "In a simple level-triggered JK latch set to toggle ($J = K = 1$), if the clock stays HIGH longer than the gate's propagation delay ($t_{\\text{pulse}} > t_{pd}$), the output feeds back and **toggles wildly back and forth** (`0 -> 1 -> 0 -> 1...`) during a single pulse, leaving an unpredictable result called the **race-around condition**.",
               "application": "Real counters and CPU registers eliminate race-around using **edge-triggered** flip-flops (which sample inputs only on the razor-thin clock transition) or **Master-Slave** flip-flops (two cascaded stages clocked on opposite halves of the pulse).",
-              "twist": "Race-around happens specifically in a **level-triggered JK flip-flop** when **$J = K = 1$** and **$t_{\\text{pulse}} > t_{pd}$**—never confuse it with the **SR invalid state ($S = R = 1$)**!"
+              "twist": "Race-around happens specifically in a **level-triggered JK flip-flop** when **$J = K = 1$** and **$t_{\\text{pulse}} > t_{pd}$**—never confuse it with the **SR invalid state ($S = R = 1$)**!",
+              "problem": "Under what exact conditions does the **race-around condition** happen in a JK flip-flop, and how do real chips prevent it?",
+              "answer": "In a **level-triggered JK flip-flop** with **$J = K = 1$** and **$t_{\\text{pulse}} > t_{pd}$**; fixed using **edge-triggered** or **Master-Slave** flip-flops."
             },
             {
               "term": "Synchronous vs. Asynchronous (Ripple) Counters",
               "tag": "Counters",
               "meaning": "In an **Asynchronous (Ripple) counter**, only the first flip-flop gets the main clock wire and each output clocks the next stage—like falling dominoes (analogy only). In a **Synchronous counter**, **every** flip-flop shares one common clock wire and updates together at the exact same instant.",
               "application": "Low-power digital watches and basic frequency dividers use simple ripple counters, while high-speed CPU timers and precision frequency meters use synchronous counters so all bits stay aligned.",
-              "twist": "In an $n$-bit **ripple counter**, switching delays pile up to $n \\cdot t_{pd}$ (capping clock speed at $f_{\\max} = 1/(n\\,t_{pd})$) and produce brief **decoding glitches**; a **synchronous counter** avoids ripple delay at the cost of extra steering gates."
+              "twist": "In an $n$-bit **ripple counter**, switching delays pile up to $n \\cdot t_{pd}$ (capping clock speed at $f_{\\max} = 1/(n\\,t_{pd})$) and produce brief **decoding glitches**; a **synchronous counter** avoids ripple delay at the cost of extra steering gates.",
+              "problem": "Why is an $n$-bit **synchronous counter** faster and cleaner than an $n$-bit **asynchronous (ripple) counter**?",
+              "answer": "A **synchronous counter** clocks all flip-flops simultaneously on one shared wire, avoiding the cumulative $n \\cdot t_{pd}$ delay and decoding glitches of a ripple counter."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "problemFirst": true
 });
