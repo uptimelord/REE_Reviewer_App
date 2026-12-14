@@ -188,7 +188,7 @@
         "Telegram Terms & Anki Bank",
         "ESAS 1000 Terms"
       ],
-      "prompt": "The purpose of iron sulfide in steel alloying is to increase",
+      "prompt": "In steelmaking, the presence of iron sulfide ($\\text{FeS}$) primarily acts to increase",
       "choices": [
         "atmospheric corrosion resistance",
         "hardness and strength",
@@ -308,7 +308,7 @@
         "Telegram Terms & Anki Bank",
         "ESAS 1000 Terms"
       ],
-      "prompt": "Under RA 9136 (EPIRA), what does Transition Supply Contract (TSC/TCS) stand for?",
+      "prompt": "Under RA 9136 (EPIRA), what does TSC stand for?",
       "choices": [
         "Transition Supplier Contract",
         "Transition Supply Contract",
@@ -316,7 +316,7 @@
         "Transition Supply Commission"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **Transition Supply Contract** (Choice B). Under RA 9136 (EPIRA), **TSC** (often written TCS in review decks) refers to the **Transition Supply Contract** executed between NPC and distribution utilities during restructuring.",
+      "solution": "The correct answer is **Transition Supply Contract** (Choice B). Under RA 9136 (EPIRA), **TSC** (sometimes written TCS in legacy review decks) refers to the **Transition Supply Contract** executed between NPC and distribution utilities during restructuring.",
       "calculatorTip": "EPIRA contract between NPC & utilities = **Transition Supply Contract**.",
       "trap": "Watch 'Supply Contract' vs 'Supplier Commission'—it is a contractual agreement, not a commission."
     },
@@ -791,14 +791,14 @@
       "prompt": "In the reexamination of failed subjects in the examination for Registered Electrical Engineer, an applicant shall be allowed to retake, ____ times, only the subjects in which he has obtained a grade below 50%.",
       "choices": [
         "Three",
-        "No limit",
+        "Any number of",
         "Four",
         "Six"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **No limit** (Choice B). Under RA 7920 Section 21, an examinee who achieves a 70% average or conditional pass (or fails specific subjects below 50%) is permitted to retake only the failed subject(s) with **no limit** on the number of attempts under the statutory text.",
-      "calculatorTip": "RA 7920 Section 21 wording: retake failed subjects below 50% with **no limit** (provided remaining subjects meet the passing rule).",
-      "trap": "Don't guess 'Three'—RA 7920 explicitly states 'no limit' in Section 21!"
+      "solution": "The correct answer is **Any number of** (Choice B). Under **RA 7920 Section 21** (Reexamination of Failed Subjects), an applicant shall be allowed to retake, **any number of times** (no limit), only the subjects in which he has obtained a grade below fifty percent (50%).",
+      "calculatorTip": "RA 7920 Section 21 verbatim: retake failed subjects (<50%) **any number of times**.",
+      "trap": "Do not confuse with other board laws; RA 7920 Section 21 explicitly states 'any number of times'."
     },
     {
       "id": "tges-034",
@@ -940,7 +940,7 @@
         "unity"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **4** (Choice B). Classic semiconductor metalloids in Group 14 (silicon, germanium) have **4** valence electrons, allowing them to form four covalent bonds in diamond-cubic crystal lattices.",
+      "solution": "The correct answer is **4** (Choice B). Classic semiconductor metalloids in Group 14 (silicon, germanium) have **4** valence electrons, allowing them to form four covalent bonds in diamond-cubic crystal lattices. (Note: In general chemistry, metalloids span multiple groups—e.g., B has 3, Si/Ge have 4, As/Sb have 5—though 4 is the standard EE semiconductor/electronics textbook answer.)",
       "calculatorTip": "Silicon & Germanium (Group IV / 14 metalloids) $\\implies$ valence = **4**!",
       "trap": "3 valence electrons are p-type dopants (B, Al, Ga), and 5 are n-type dopants (P, As, Sb)."
     },
@@ -3267,10 +3267,10 @@
         "Make a choice",
         "Articulate problem or opportunity"
       ],
-      "answerIndex": 3,
-      "solution": "The correct answer is **Articulate problem or opportunity** (Choice D). You cannot solve what you have not defined—the very **first step** in the rational decision-making process is to **diagnose / articulate the problem or opportunity** clearly (Medina uses 'diagnose problem' / 'articulate problem or opportunity').",
-      "calculatorTip": "Decision-making start $\\to$ finish: **Articulate/Diagnose problem** $\\to$ Analyze environment $\\to$ Develop alternatives $\\to$ Evaluate $\\to$ Choose $\\to$ Implement $\\to$ Evaluate results!",
-      "trap": "Analyzing the environment (Choice A) comes **second**, only after the problem or opportunity is clearly articulated."
+      "answerIndex": 1,
+      "solution": "The correct answer is **Diagnose problem** (Choice B). In Roberto G. Medina's Engineering Management decision-making process, the exact sequential steps are: (1) **Diagnose problem**, (2) Analyze environment, (3) Articulate problem or opportunity, (4) Develop viable alternatives, (5) Evaluate alternatives, (6) Make a choice, (7) Implement decision, and (8) Evaluate and adapt decision results.",
+      "calculatorTip": "Medina's 8-step order: **Diagnose problem** $\\to$ Analyze environment $\\to$ Articulate problem/opportunity $\\to$ Develop alternatives $\\to$ Evaluate $\\to$ Choose $\\to$ Implement $\\to$ Evaluate results.",
+      "trap": "Articulating the problem or opportunity (Choice D) is **Step 3** in Medina's framework, after diagnosing the problem (Step 1) and analyzing the environment (Step 2)."
     },
     {
       "id": "tges-137",
@@ -3764,7 +3764,7 @@
         "Telegram Terms & Anki Bank",
         "Computer & MATLAB"
       ],
-      "prompt": "Where is the syntax error in the following program?\n```fortran\n670 READ L,M,N\n680 DATA 33 40 60\n690 PRINT L+M/N\n700 PRINT L*N + M\n800 END\n```",
+      "prompt": "Where is the syntax error in the following program?\n```basic\n670 READ L,M,N\n680 DATA 33 40 60\n690 PRINT L+M/N\n700 PRINT L*N + M\n800 END\n```",
       "choices": [
         "line 670",
         "line 680",
@@ -3772,7 +3772,7 @@
         "line 700"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **line 680** (Choice B). In FORTRAN/BASIC `DATA` statements, list items MUST be separated by **commas**; line 680 writes `DATA 33 40 60` with spaces instead of `DATA 33, 40, 60`, which causes a syntax error.",
+      "solution": "The correct answer is **line 680** (Choice B). In BASIC `DATA` statements (tagged as FORTRAN in some legacy review decks), list items MUST be separated by **commas**; line 680 writes `DATA 33 40 60` with spaces instead of `DATA 33, 40, 60`, which causes a syntax error.",
       "calculatorTip": "FORTRAN `DATA` values always require **commas** between numbers: `DATA 33, 40, 60`!",
       "trap": "Check each line sequentially: `670 READ L,M,N` has commas, `680 DATA 33 40 60` drops the commas!"
     },

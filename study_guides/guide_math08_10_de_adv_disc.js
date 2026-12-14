@@ -1539,6 +1539,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "By the **Handshaking Lemma** ($\\sum \\deg(v) = 2E$, always even!), it is mathematically **IMPOSSIBLE** for any graph to have an **odd number of odd-degree vertices** (for instance, a graph with five degree-3 nodes cannot exist: $5 \\times 3 = 15$ is odd!).",
               "problem": "Can a simple graph have five vertices all of degree $3$, and what vertex-degree rule guarantees an **Euler circuit**?",
               "answer": "**No**—sum of degrees would be $5(3) = 15$ (odd!), violating $\\sum\\deg(v) = 2E$. A connected graph has an **Euler circuit** iff **every vertex has even degree**."
+            },
+            {
+              "term": "Wronskian Linear Independence & Abel's Formula",
+              "tag": "Higher-Order DEs",
+              "meaning": "The **Wronskian** of two functions $y_1, y_2$ is the determinant $W(y_1, y_2) = y_1 y_2' - y_2 y_1'$. For solutions of $y'' + p(x)y' + q(x)y = 0$, **Abel's formula** states $W(x) = W(x_0)e^{-\\int_{x_0}^x p(t)\\,dt}$—so $W$ is either identically $0$ everywhere (linearly dependent) or never $0$ anywhere (linearly independent).",
+              "application": "Guarantees that $y_1$ and $y_2$ form a complete basis for the 2nd-order homogeneous solution $y_c = C_1 y_1 + C_2 y_2$ and serves as the denominator in Variation of Parameters.",
+              "twist": "Watch argument order: $W(\\sin x, \\cos x) = (\\sin x)(-\\sin x) - (\\cos x)(\\cos x) = -1$, whereas $W(\\cos x, \\sin x) = +1$! And Abel's formula depends ONLY on $p(x)$, never $q(x)$.",
+              "problem": "Compute $W(\\sin x, \\cos x)$ and find $W(x)$ for $y'' + 4y' + 7y = 0$ if $W(0) = 5$.",
+              "answer": "**$W(\\sin x, \\cos x) = -1$**; by Abel's formula, **$W(x) = 5e^{-4x}$**."
+            },
+            {
+              "term": "Gamma Function ($\\Gamma(n) = (n-1)!$) & Half-Integer Values",
+              "tag": "Special Functions",
+              "meaning": "Defined by $\\Gamma(x) = \\int_0^\\infty t^{x-1} e^{-t}\\,dt$ ($x > 0$), the Gamma function obeys the recurrence $\\Gamma(x + 1) = x\\,\\Gamma(x)$. For positive integers, **$\\Gamma(n) = (n - 1)!$**; for half-integers, start from $\\Gamma(1/2) = \\sqrt{\\pi}$.",
+              "application": "Used in Laplace transforms of fractional powers ($\\mathcal{L}\\{t^p\\} = \\Gamma(p+1)/s^{p+1}$), probability distributions (Chi-square, Gamma), and improper integrals.",
+              "twist": "Classic index-shift trap: $\\Gamma(7)$ is **$6!$**, NOT $7!$! Thus $\\frac{\\Gamma(7)}{3\\,\\Gamma(4)} = \\frac{6!}{3 \\cdot 3!} = \\frac{720}{18} = 40$ (April 2026 REELE sample lead).",
+              "problem": "Evaluate $\\dfrac{\\Gamma(7)}{3\\,\\Gamma(4)}$ and $\\Gamma\\!\\left(\\dfrac{5}{2}\\right)$.",
+              "answer": "**$40$** ($\\frac{6!}{3\\cdot 3!}$) and **$\\dfrac{3\\sqrt{\\pi}}{4}$** ($\\frac{3}{2}\\cdot\\frac{1}{2}\\sqrt{\\pi}$)."
+            },
+            {
+              "term": "Orthogonal Unit Vector via Cross Product",
+              "tag": "3D Vectors",
+              "meaning": "Given two non-parallel 3D vectors $\\mathbf{u}$ and $\\mathbf{v}$, their cross product $\\mathbf{u} \\times \\mathbf{v}$ is automatically perpendicular to both $\\mathbf{u}$ and $\\mathbf{v}$. Dividing by its magnitude $|\\mathbf{u} \\times \\mathbf{v}|$ produces a **unit vector** orthogonal to both.",
+              "application": "Finds surface normals in 3D CAD/electromagnetics and torque/magnetic-force directions ($\\mathbf{F} = q\\mathbf{v} \\times \\mathbf{B}$).",
+              "twist": "Factor out common scalar multiples BEFORE crossing (e.g., $9\\mathbf{i}+9\\mathbf{j}$ and $9\\mathbf{i}+9\\mathbf{k}$ $\\to$ $(1,1,0)\\times(1,0,1) = (1,-1,-1)$), then divide by $\\sqrt{3}$—and ALWAYS verify with dot products $\\mathbf{n}\\cdot\\mathbf{u} = 0$ and $\\mathbf{n}\\cdot\\mathbf{v} = 0$!",
+              "problem": "Find a unit vector orthogonal to both $9\\mathbf{i} + 9\\mathbf{j}$ and $9\\mathbf{i} + 9\\mathbf{k}$.",
+              "answer": "**$\\dfrac{\\mathbf{i} - \\mathbf{j} - \\mathbf{k}}{\\sqrt{3}}$** (or its negative); both dot products equal $0$ and magnitude equals $1$."
             }
           ]
         }

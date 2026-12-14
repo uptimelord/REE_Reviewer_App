@@ -1848,9 +1848,9 @@ window.REE_BUILTIN_PACKS.push({
         "$2{,}000\\text{ mm}$"
       ],
       "answerIndex": 1,
-      "solution": "Under **PEC Article 3.48** (Flexible Metal Conduit, Type FMC), the conduit must be secured within $300\\text{ mm}$ of every box/fitting and supported at intervals not exceeding **$1{,}300\\text{ mm}$** (standard metric PEC equivalent of $4.5\\text{ ft} \\approx 1{,}370\\text{ mm}$, rounded to $1{,}300\\text{ mm}$ in PEC).",
+      "solution": "Under **PEC 2017 Article 3.48 (3.48.2.21(A))**, Flexible Metal Conduit (Type FMC) must be secured within $300\\text{ mm}$ of every box/fitting and supported at intervals not exceeding **$1{,}400\\text{ mm}$** ($4.5\\text{ ft} \\approx 1{,}372\\text{ mm}$). Because $1{,}400\\text{ mm}$ is not listed among the choices, the historical board MCQ key selects **$1{,}300\\text{ mm}$** (the closest option not exceeding the PEC 2017 limit).",
       "calculatorTip": "PEC conduit support landmarks: **FMC = $1{,}300\\text{ mm}$** ($300\\text{ mm}$ from box); **EMT/RMC/IMC = $3{,}000\\text{ mm}$** ($900\\text{ mm}$ from box).",
-      "trap": "Don't mix up flexible metal conduit ($1{,}300\\text{ mm}$) with rigid metal conduit ($3{,}000\\text{ mm}$) or nonmetallic-sheathed cable.",
+      "trap": "**PEC 2017 vs. Historical Board Key:** Current **PEC 2017** specifies **$1{,}400\\text{ mm}$** ($4.5\\text{ ft}$), while older board MCQ keys round down to **$1{,}300\\text{ mm}$**. Don't mix up flexible metal conduit ($1{,}400\\text{ mm}$ / keyed $1{,}300\\text{ mm}$) with rigid metal conduit ($3{,}000\\text{ mm}$) or nonmetallic-sheathed cable.",
       "path": [
         "ESAS",
         "Past Board Exams (2024–2026)",

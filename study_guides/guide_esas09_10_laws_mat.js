@@ -1833,6 +1833,79 @@ window.REE_STUDY_GUIDES.push({
       ]
     },
     {
+      "id": "wave2-mgmt-ops-qc",
+      "heading": "3B. Wave 2 Technopreneurship, Decision Theory, Operations & Quality Control",
+      "lead": "High-yield frameworks newly tested in Wave 2: TRL 1–9, Crossing the Chasm, Minimax Regret & Hurwicz, Graicunas span complexity, EOQ/ROP/Takt/Little's Law, and Six Sigma/Cpk/Poka-Yoke.",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Technopreneurship & Engineering Management Decision Frameworks",
+          "headers": [
+            "Concept",
+            "Core Rule & Exam Trap"
+          ],
+          "rows": [
+            [
+              "**TRL 1–9**",
+              "TRL 1–3 = basic proof-of-concept; **TRL 4** = lab validation; **TRL 7** = prototype in an **operational environment**; TRL 8–9 = commercial deployment."
+            ],
+            [
+              "**Crossing the Chasm**",
+              "Startups stall between **Early Adopters** (visionaries) and **Early Majority** (pragmatists needing whole-product reliability)—win a **beachhead niche** first."
+            ],
+            [
+              "**Decision Under Uncertainty**",
+              "**Maximin** = best of the worst payoffs; **Maximax** = best of the best; **Minimax Regret** = minimize maximum opportunity loss ($\\text{Col Max} - \\text{Payoff}$); **Hurwicz** $= \\alpha(\\max) + (1-\\alpha)(\\min)$."
+            ],
+            [
+              "**Graicunas Span Complexity**",
+              "Potential relationships $R = n(2^{n-1} + n - 1)$ grow **exponentially** with direct reports $n$ (from $44$ at $n=4$ to $100$ at $n=5$)."
+            ]
+          ],
+          "problem": "In **Crossing the Chasm**, between which two adopter groups does the chasm lie?",
+          "answer": "Between **Early Adopters** and the **Early Majority**.",
+          "walkthrough": "Early Adopters buy disruptive vision; the Early Majority demands proven references and turnkey reliability."
+        },
+        {
+          "type": "concept",
+          "title": "Operations, Inventory (EOQ/ROP), Takt Time & Little's Law",
+          "body": "**EOQ** minimizes annual ordering + holding cost where the two costs are **equal**. **Little's Law** ($L = \\lambda W$) relates WIP ($L$), throughput ($\\lambda$), and cycle time ($W$) for **any** arrival/service distribution. **Takt Time** sets the required customer pace ($\\text{Net Shift Time}/\\text{Demand}$); actual cycle time must stay $\\le$ Takt Time.",
+          "formulas": [
+            {
+              "label": "EOQ, Reorder Point & Little's Law",
+              "eq": "Q^* = \\sqrt{\\frac{2DS}{H}}, \\qquad \\text{ROP} = d\\,L + SS, \\qquad L = \\lambda\\,W",
+              "vars": [
+                [
+                  "$D, S, H$",
+                  "Annual demand, cost per order, annual holding cost per unit"
+                ],
+                [
+                  "$d, L, SS$",
+                  "Daily demand, lead time (days), safety stock"
+                ],
+                [
+                  "$L, \\lambda, W$",
+                  "Average items in system, arrival/throughput rate, average time in system"
+                ]
+              ],
+              "trap": "At EOQ, **Annual Ordering Cost equals Annual Holding Cost**—do not report just one half as the total variable inventory cost!",
+              "problem": "A plant uses **3,600 fuses/yr** ($S = \\text{₱500/order}$, $H = \\text{₱40/unit-yr}$). Find **EOQ** and **minimum annual ordering + holding cost**.",
+              "answer": "**$Q^* = 300$ fuses**; **Total = ₱12,000/yr**.",
+              "walkthrough": "$Q^* = \\sqrt{2(3{,}600)(500)/40} = \\sqrt{90{,}000} = 300$. Ordering $= (3{,}600/300)(500) = \\text{₱6,000}$; Holding $= (300/2)(40) = \\text{₱6,000}$; Total $= \\text{₱12,000/yr}$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Six Sigma (3.4 DPMO), Process Capability ($C_{pk}$) & Poka-Yoke",
+          "body": "A **$6\\sigma$** process (with $1.5\\sigma$ shift) produces **3.4 DPMO** via **DMAIC**. **$C_p = (USL - LSL)/(6\\sigma)$** measures potential spread, whereas **$C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma},\\; \\frac{\\mu - LSL}{3\\sigma}\\right)$** penalizes off-center means. **Poka-Yoke** designs physical mistake-proofing (e.g., keyed plugs) to prevent defects at the source.",
+          "problem": "A process has **$C_p = 1.80$** and **$C_{pk} = 0.45$**. What is the fastest fix?",
+          "answer": "**Re-center the process mean $\\mu$** toward the target.",
+          "walkthrough": "High $C_p$ ($1.80$) proves spread is already tight; low $C_{pk}$ ($0.45$) shows the mean shifted near a spec limit."
+        }
+      ]
+    },
+    {
       "id": "deep-cuts",
       "heading": "9. Glossary & High-Frequency Exam Contrasts",
       "lead": "Fourteen razor-sharp statutory traps, safety distinctions, management twists, and specialty-material facts that separate Top-1 scorers from average passers.",

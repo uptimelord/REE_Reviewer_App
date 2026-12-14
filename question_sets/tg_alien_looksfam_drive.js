@@ -42,10 +42,10 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Lindeburg-LAGI-NAG-PAPAKITA.pdf — Engineering Economics Q12",
       "prompt": "In the classic Economic Order Quantity (EOQ) inventory model with no shortages, which change will cause the **optimal order lot size $Q^*$** to **increase**?",
       "choices": [
-        "A decrease in annual demand $D$",
-        "A decrease in fixed setup/ordering cost $S$",
-        "An increase in unit inventory carrying cost $H$",
-        "Either an increase in annual demand $D$ or a decrease in unit carrying cost $H$"
+        "Decrease in $D$ or increase in $H$",
+        "Decrease in $S$ or increase in $H$",
+        "Decrease in $D$ or decrease in $S$",
+        "Increase in $D$ or decrease in $H$"
       ],
       "answerIndex": 3,
       "solution": "The classic EOQ formula is $$Q^* = \\sqrt{\\frac{2DS}{H}}$$ where $D$ is annual demand, $S$ is fixed cost per order, and $H$ is annual holding (carrying) cost per unit. Because $D$ sits in the numerator and $H$ sits in the denominator, **increasing demand $D$** OR **decreasing carrying cost $H$** makes $Q^*$ larger — it becomes cheaper to hold bigger batches when storage costs drop or usage rises.",
@@ -67,7 +67,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Companies A and B are identical except that Company A uses **LIFO** (Last-In, First-Out) inventory accounting while Company B uses **FIFO** (First-In, First-Out). During an **inflationary** period (rising unit prices), how do their financial statements compare?",
       "choices": [
         "Company B reports higher profit but lower ending inventory book value than Company A.",
-        "Company B (FIFO) reports both higher profit and higher ending inventory book value than Company A (LIFO).",
+        "Company B reports higher profit and higher ending inventory book value than Company A.",
         "Company A reports higher profit and higher ending inventory book value than Company B.",
         "Both companies report identical profits and identical ending inventory book values."
       ],
@@ -93,7 +93,7 @@ window.REE_BUILTIN_PACKS.push({
         "An operating expense",
         "A current liability",
         "Deferred revenue",
-        "A current asset (inventory)"
+        "A current asset"
       ],
       "answerIndex": 3,
       "solution": "**Work-in-process (WIP)** represents partially completed goods sitting on the factory floor — containing real raw materials, direct labor, and overhead value that will be finished and sold. On the balance sheet, WIP is one of the three inventory accounts (alongside raw materials and finished goods), so it is classified as a **current asset**, NOT an expense until the finished product is actually sold.",
@@ -282,7 +282,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Lindeburg-LAGI-NAG-PAPAKITA.pdf — Computer Science Q9 & Q17",
       "prompt": "In classic FORTRAN, what value is assigned to `D8 = 1.0E8 - 1.5E6`, and why is `237,100` **rejected** as a FORTRAN integer constant?",
       "choices": [
-        "$9.85 \\times 10^7$; rejected because integer constants cannot contain commas",
+        "$9.85 \\times 10^7$; rejected because commas are invalid",
         "$-0.5 \\times 10^2$; rejected because it exceeds six digits",
         "$9.85 \\times 10^7$; rejected because the first character is not a letter",
         "$10.5 \\times 10^7$; rejected because it lacks a decimal point"
@@ -472,7 +472,7 @@ window.REE_BUILTIN_PACKS.push({
       "category": "Computation",
       "twistType": "Bytes vs Bits & Binary GiB Download Time",
       "sourceTag": "Esas 4th refresher .docx — Engr. Pako Q6",
-      "prompt": "Determine the time (in minutes) required to download a $2\\text{ GB}$ video file over a $27.5\\text{ Mbps}$ modem connection (using standard OS binary sizing $1\\text{ GB} = 1{,}024\\text{ MB}$ and $1\\text{ byte} = 8\\text{ bits}$).",
+      "prompt": "Determine the time (in minutes) required to download a $2\\text{ GB}$ video file over a $27.5\\text{ Mbps}$ modem connection (using $1\\text{ GB} = 1{,}024\\text{ MB}$, $1\\text{ MB} = 10^6\\text{ bytes}$, $1\\text{ Mbps} = 10^6\\text{ bits/s}$, and $1\\text{ byte} = 8\\text{ bits}$).",
       "choices": [
         "$9.93\\text{ minutes}$",
         "$8.84\\text{ minutes}$",
@@ -691,7 +691,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Where is a **Buchholz relay** installed, and what equipment does it protect?",
       "choices": [
         "Installed on synchronous motor shafts to detect loss of synchronism",
-        "Installed in the pipe between an oil-immersed transformer tank and its conservator to protect against internal faults",
+        "Installed between a transformer tank and conservator for internal faults",
         "Installed on generator stator leads to protect alternators against external short circuits",
         "Installed at transmission line towers to trip on lightning surges"
       ],
@@ -714,7 +714,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Electrical_Power_Systems_Objectives-1.pdf — Q9",
       "prompt": "What combination of physical properties is ideal for a **fuse wire element**?",
       "choices": [
-        "Low melting point and low specific resistance (high conductivity)",
+        "Low melting point and low specific resistance",
         "Low melting point and very high specific resistance",
         "High melting point and high specific resistance",
         "High melting point and low specific resistance"
@@ -764,7 +764,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Compensates for line shunt capacitance; reduces transient stability",
         "Injects reactive power only at the substation bus without altering line impedance",
-        "Compensates for line inductive reactance ($X_L$), increasing power transfer limit and improving both steady-state and transient stability",
+        "Compensates for line inductive reactance; increases stability",
         "Absorbs excess reactive power at light load; replaces shunt reactors"
       ],
       "answerIndex": 2,
@@ -810,7 +810,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Electrical_Power_Systems_Objectives-1.pdf — Q20 & Q37",
       "prompt": "An overhead transmission line of surge impedance $600\\;\\Omega$ connects to a cable section with **zero wave reflection** at the junction; what must the cable's surge impedance be? Separately, if a $50\\text{ m}$ span has $1.0\\text{ m}$ sag and the supporting tower height is raised by $20\\%$ (same span, weight, and tension), what is the new sag?",
       "choices": [
-        "$600\\;\\Omega$; new sag $= 1.0\\text{ m}$ (unchanged)",
+        "$600\\;\\Omega$; new sag $= 1.0\\text{ m}$",
         "$300\\;\\Omega$; new sag $= 1.2\\text{ m}$",
         "$60\\;\\Omega$; new sag $= 1.25\\text{ m}$",
         "$600\\;\\Omega$; new sag $= 1.2\\text{ m}$"
@@ -835,7 +835,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Why are high-voltage **porcelain insulators** coated with a smooth glaze and shaped with umbrella-like **petticoats (sheds)** underneath?",
       "choices": [
         "Glazing improves visual appearance; petticoats reduce line capacitance.",
-        "Glazing prevents absorption of moisture/gases and helps shed dirt; petticoats keep an underside dry and lengthen the surface leakage (creepage) path.",
+        "Glazing sheds moisture and dirt; petticoats lengthen the leakage path.",
         "Glazing lowers breakdown voltage; petticoats reduce conductor sag.",
         "Glazing increases mechanical tensile strength; petticoats protect the pin from sunlight."
       ],
@@ -860,7 +860,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "The RMS value of the AC current",
         "The half-wave rectified value",
-        "Zero (a negligible reading equal to the full-cycle average value)",
+        "Zero (full-cycle average)",
         "The peak value of the AC current"
       ],
       "answerIndex": 2,
@@ -882,7 +882,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Lindeburg-LAGI-NAG-PAPAKITA.pdf — EE-DC Electricity Q12 & Q16",
       "prompt": "In rotating electrical machines, what is **pole pitch**, and how does a **Thyrite (silicon-carbide varistor) surge arrester** protect a high-voltage DC line from lightning?",
       "choices": [
-        "Pole pitch is the peripheral stator/armature space allocated to one pole; Thyrite has very high resistance at normal voltage and drops to very low resistance during a high-voltage surge without melting a fusible link.",
+        "Pole pitch is the space allocated to one pole; Thyrite drops resistance during surges.",
         "Pole pitch is the space allocated to two poles; Thyrite melts a sacrificial fuse wire on every lightning strike.",
         "Pole pitch is the angle between brushes; Thyrite maintains constant resistance at all voltages.",
         "Pole pitch is the mica slot liner thickness; Thyrite acts as an open circuit during lightning surges."
@@ -932,7 +932,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "It converts the AC supply into pure DC before feeding the stator.",
         "It connects a capacitor across the squirrel-cage rotor bars via slip rings.",
-        "It connects a capacitor in series with an auxiliary starting winding to shift its current nearly $90^\\circ$ ahead of the main winding, producing a rotating field and high starting torque, then disconnects it via a centrifugal switch near running speed.",
+        "It places a capacitor in series with an auxiliary winding to create a rotating field.",
         "It connects a capacitor in series with the main running winding permanently to lower starting torque."
       ],
       "answerIndex": 2,
@@ -980,7 +980,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "The high-voltage (high-tension) winding is placed near the core to reduce copper losses.",
         "The high-voltage winding is bolted directly to the grounded core without insulation.",
-        "The low-voltage (low-tension) winding is placed near the core to minimize the thickness and cost of insulation between the winding and the grounded iron core.",
+        "The low-voltage winding is placed near the core to reduce insulation requirements.",
         "Both high- and low-voltage windings are interleaved randomly with no insulation clearance."
       ],
       "answerIndex": 2,
@@ -1077,7 +1077,7 @@ window.REE_BUILTIN_PACKS.push({
         "The motor runs smoothly at rated speed; IEEE 32 is a differential protective relay.",
         "The motor immediately coasts to a stop; IEEE 32 is an instantaneous overcurrent relay.",
         "The motor reverses direction slowly; IEEE 32 is a distance relay.",
-        "The motor accelerates to a dangerously high (runaway) speed; IEEE 32 is a directional power (reverse-power) relay."
+        "The motor accelerates to a runaway speed; IEEE 32 is a directional power relay."
       ],
       "answerIndex": 3,
       "solution": "In a DC motor, speed obeys $N \\propto \\frac{V - I_a R_a}{\\Phi}$. If the shunt field opens, main flux $\\Phi$ collapses down to tiny residual magnetism, driving $N \\propto 1/\\Phi$ toward a **dangerously high runaway speed** (potentially bursting the armature!). Separately, **IEEE Device 32** is a **directional power relay** (commonly used as an anti-motoring reverse-power relay on synchronous generators).",
@@ -1098,7 +1098,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "Concept Drive: EE-Actual-and-Preboard-Objectives-5_watermark.pdf — Q37",
       "prompt": "An ideal single-phase **full-wave rectifier** feeds a purely resistive load with zero diode or transformer losses. What is its maximum theoretical rectification efficiency ($\\eta = P_{\\text{DC}} / P_{\\text{AC}}$)?",
       "choices": [
-        "$81.2\\%$ (often rounded to $80\\%$ in board choices)",
+        "$81.2\\%$",
         "$100\\%$",
         "$90.0\\%$",
         "$40.6\\%$"
@@ -1293,7 +1293,7 @@ window.REE_BUILTIN_PACKS.push({
         "The $100\\text{ W}$ lamp glows brighter because of its higher wattage rating.",
         "Neither lamp lights because $230\\text{ V}$ is below the sum of their rated voltages.",
         "Both lamps glow with identical brightness since the same current passes through both.",
-        "The $40\\text{ W}$ lamp glows brighter because it has higher resistance and dissipates more $I^2 R$ power in series."
+        "The $40\\text{ W}$ lamp glows brighter because of its higher resistance."
       ],
       "answerIndex": 3,
       "solution": "Compute each lamp's resistance from $R = \\frac{V_{\\text{rated}}^2}{P_{\\text{rated}}}$: $R_{100} = \\frac{230^2}{100} = 529\\;\\Omega$ and $R_{40} = \\frac{230^2}{40} = 1{,}322.5\\;\\Omega$ — the **lower-wattage ($40\\text{ W}$) lamp has $2.5\\times$ higher resistance**! In **series**, both carry the exact same current $I$, so power dissipated is $P = I^2 R \\propto R$: the **$40\\text{ W}$ lamp** takes $2.5\\times$ more voltage and power, so it **glows noticeably brighter**!",
@@ -1628,7 +1628,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Converts a string to a number; outputs `'cat dog'` with a space",
         "Concatenates two vectors; outputs `'cat&dog'`",
-        "Converts a number to a character string; outputs `'catdog'` with no automatic space",
+        "Converts a number to a string; outputs `'catdog'`",
         "Converts a number to binary; outputs `'CatDog'`"
       ],
       "answerIndex": 2,
@@ -1796,7 +1796,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "I and II only",
         "II and III only",
-        "I only (essentially free from hazard, but NOT necessarily efficient, convenient, or adequate for future expansion)",
+        "I only",
         "I, II, and III"
       ],
       "answerIndex": 2,
@@ -1844,7 +1844,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Power-factor penalty forecasts, and utility tariff rate comparisons",
         "Structural wind-load calculations, and architectural floor-finish schedules",
-        "Protection coordination of overcurrent devices, and Arc-Flash Hazard Analysis (for non-dwelling places to determine required PPE)",
+        "Overcurrent device coordination, and Arc-Flash Hazard Analysis",
         "Illumination foot-candle calculations, and residential appliance warranty lists"
       ],
       "answerIndex": 2,
@@ -1869,7 +1869,7 @@ window.REE_BUILTIN_PACKS.push({
         "The electric utility's monthly kWh tariff rate and meter serial number",
         "The average daily power factor and transformer oil temperature",
         "Only the building architect's license number and date of construction",
-        "The maximum available fault current at the service AND the date the fault-current calculation was performed"
+        "The maximum available fault current and its calculation date"
       ],
       "answerIndex": 3,
       "solution": "NEC 110.24 / PEC 2017 requires service equipment in non-dwelling facilities to be durably field-marked with the **maximum available fault current** and the **date the fault-current calculation was performed** — and updated whenever system modifications alter available fault current — so inspectors and electricians can instantly verify that breaker interrupting ratings (AIC) are safe!",
@@ -1890,7 +1890,7 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "PEC-2017-EDITION-HIGHLIGHTS-AND-IMPACTS-1.pdf — P6, P8 & P43",
       "prompt": "Which US National Electrical Code edition is **PEC Part 1 (2017 Edition)** based upon, and which set lists **newly added modern articles** introduced with the 2017 edition?",
       "choices": [
-        "Based on NEC 2017 (NFPA 70); added Articles for Large-Scale PV (6.91), Energy Storage Systems (7.6), Stand-Alone Systems (7.10), and DC Microgrids (7.12)",
+        "NEC 2017; added PV, ESS, Stand-Alone, and DC Microgrids",
         "Based on NEC 2005; added only residential knob-and-tube wiring articles",
         "Based on NEC 2011; deleted grounding and bonding rules",
         "Based on IEC 60038 only; added no new renewable-energy articles"
@@ -1915,7 +1915,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "Under **PEC 2017**, what is the concise definition of **Bonded (Bonding)**, and which non-dwelling areas received newly expanded **GFCI personnel protection** requirements under Section 2.10.1.8(b)?",
       "choices": [
         "Isolating metallic enclosures so fault current cannot flow; GFCI removed from kitchens",
-        "Connected to establish electrical continuity and conductivity (to carry fault current safely and minimize voltage differences); GFCI expanded to commercial/institutional kitchens and outdoor public spaces",
+        "Connected for electrical continuity; GFCI expanded to commercial kitchens",
         "Driving extra copper rods into soil without connecting them; GFCI required only above $600\\text{ V}$",
         "Connecting wires strictly to plastic conduit; GFCI limited solely to dry office bedrooms"
       ],
@@ -2107,7 +2107,7 @@ window.REE_BUILTIN_PACKS.push({
       "prompt": "In PEC color coding, which wire color is reserved strictly for the **equipment grounding conductor (EGC)**, and which current rating below is **NOT** a standard PEC multi-outlet branch-circuit rating?",
       "choices": [
         "Gray; $30\\text{ A}$",
-        "Green (or green with yellow stripe); $25\\text{ A}$",
+        "Green; $25\\text{ A}$",
         "White; $15\\text{ A}$",
         "Yellow; $40\\text{ A}$"
       ],
@@ -2133,7 +2133,7 @@ window.REE_BUILTIN_PACKS.push({
         "Both transformers continue sharing the load equally ($50/50$).",
         "Transformer A immediately trips on reverse power.",
         "The load carried by Transformer A increases.",
-        "The load carried by Transformer A decreases (shifting more load onto lower-impedance Transformer B)."
+        "The load carried by Transformer A decreases."
       ],
       "answerIndex": 3,
       "solution": "Parallel transformers share total load $S_L$ **inversely in proportion to their per-unit impedances** (just like parallel resistors carry current inversely to resistance!): $$S_A = S_L \\cdot \\frac{Z_{B,\\text{pu}}}{Z_{A,\\text{pu}} + Z_{B,\\text{pu}}}$$ Increasing $Z_{A,\\text{pu}}$ enlarges the denominator, so Transformer A's share **$S_A$ decreases** while the lower-impedance Transformer B picks up more of the load!",
@@ -2324,7 +2324,7 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "Rule 1960 (Health Services); PEC Part 1 covers all utility transmission towers up to $500\\text{ kV}$.",
         "Rule 1040 (Safety Committee); the power plant generator bus only.",
-        "Rule 1210 (Electrical Safety); the Service Point (PEC Part 1 excludes service drop/lateral conductors under exclusive utility control).",
+        "Rule 1210 (Electrical Safety); the Service Point.",
         "Rule 1080 (PPE); the main living-room light switch inside the house."
       ],
       "answerIndex": 2,
@@ -2397,7 +2397,7 @@ window.REE_BUILTIN_PACKS.push({
         "(1) Red; (2) Management Safety Duty Sheet; (3) Unsafe act",
         "(1) White; (2) Management Safety Data Sheet; (3) Power line obstruction",
         "(1) Violet; (2) Material Signages Data Sheet; (3) Hazardous improvements",
-        "(1) Green; (2) Material Safety Data Sheet (MSDS / SDS); (3) Hazardous activities"
+        "(1) Green; (2) Material Safety Data Sheet; (3) Hazardous activities"
       ],
       "answerIndex": 3,
       "solution": "Standard ANSI/OSHS safety color coding assigns **Green** to **first-aid stations, emergency showers, and safety equipment** (Red = fire/stop/danger; Yellow = caution; Orange = dangerous machine parts; Blue = mandatory/notice; Violet/Purple = radiation). Chemical hazard dossiers are called **Material Safety Data Sheets (MSDS)** (now harmonized globally as **SDS**). Under R.A. 11361, active threats such as burning waste, excavation, quarrying, or construction inside a power line corridor are legally defined as **hazardous activities** (distinct from physical trees/structures called hazardous improvements).",

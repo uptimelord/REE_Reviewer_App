@@ -113,12 +113,12 @@ window.REE_BUILTIN_PACKS.push({
       "sourceTag": "April 2025 Board Exam PDF — Page 9",
       "prompt": "What is the value of `A` after this Fortran program segment is performed? `A=0`, `DO 77 I=1,4`, `77 A=A+I`",
       "choices": [
-        "`4`",
+        "`10`",
         "`5`",
         "`8`",
-        "`10`"
+        "`4`"
       ],
-      "answerIndex": 3,
+      "answerIndex": 0,
       "solution": "The statement `DO 77 I=1,4` repeats every line through statement label `77` with `I` stepping through `1, 2, 3, 4` (**inclusive**): Start at `A = 0`. Pass 1 (`I = 1`): `A = 0 + 1 = 1`. Pass 2 (`I = 2`): `A = 1 + 2 = 3`. Pass 3 (`I = 3`): `A = 3 + 3 = 6`. Pass 4 (`I = 4`): `A = 6 + 4 = 10`. So the final value is $$A = 1 + 2 + 3 + 4 = 10$$",
       "calculatorTip": "Sum of $1$ to $n$: $\\dfrac{n(n+1)}{2} = \\dfrac{4 \\times 5}{2} = 10$. Statement label `77` is just a line address, NOT a number used in the math!",
       "trap": "Unlike Python's `range(1, 4)` (which stops at `3`), Fortran's `DO ... I=1,4` **includes** the endpoint `4`.",

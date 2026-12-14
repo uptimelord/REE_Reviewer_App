@@ -15,3 +15,7 @@ README.md
 *.sqlite
 *.sqlite3
 *.db
+private_library/
+portable_server.mjs
+Start_REE_Studio.bat
+tools/

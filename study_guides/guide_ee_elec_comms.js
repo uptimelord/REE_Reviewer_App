@@ -822,6 +822,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "Resistors have **thermal noise** even unplugged on a bench; **shot noise** vanishes when DC current drops to zero!",
               "problem": "Which internal electronic noise exists in a resistor even at **zero current** ($N = kTB$), versus which noise arises from discrete charge carriers crossing a biased PN junction?",
               "answer": "**Thermal (Johnson) noise** exists at zero current; **Shot noise** requires DC current crossing a junction barrier."
+            },
+            {
+              "term": "Varactor Diode Tuning, Barkhausen Criterion & Class AB Biasing",
+              "tag": "Electronics 1 & 2",
+              "meaning": "A **varactor (varicap) diode** is operated in **reverse bias** so its voltage-controlled depletion capacitance $C_j$ tunes resonant LC tanks (such as AM radio receivers). Sinusoidal oscillators satisfy the **Barkhausen criterion**: loop gain $|A\\beta| = 1$ and net loop phase shift $= 0^\\circ$ (or $360^\\circ$). Power amplifiers use **Class AB** (small idle bias $> 180^\\circ$ conduction) to eliminate **crossover distortion** found in pure Class B.",
+              "application": "Increasing reverse voltage on a varactor widens the depletion layer, **decreasing** $C_j$ and **raising** the tank's resonant frequency $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$.",
+              "twist": "In op-amp circuits, remember $\\text{GBW} = A_{\\text{CL}} \\cdot f_{-3\\text{dB}}$ (using noise gain $1 + R_f/R_1$) and slew-rate limit $f_{\\max} = \\frac{\\text{SR}}{2\\pi V_{\\text{peak}}}$.",
+              "problem": "Which diode tunes an AM receiver tank circuit under reverse bias, and what two conditions define the Barkhausen criterion?",
+              "answer": "A **varactor diode** tunes under reverse bias. The **Barkhausen criterion** requires $|A\\beta| = 1$ and net loop phase shift $= 0^\\circ$ (or $360^\\circ$)."
+            },
+            {
+              "term": "Superheterodyne Image Frequency ($f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$)",
+              "tag": "RF Receivers",
+              "meaning": "In a superheterodyne receiver with **high-side local oscillator injection** ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), an undesired station at **$f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$** also mixes with $f_{\\text{LO}}$ to produce $|f_{\\text{im}} - f_{\\text{LO}}| = f_{\\text{IF}}$, passing into the IF strip unless attenuated by the front-end RF preselector filter.",
+              "application": "A standard AM broadcast receiver ($f_{\\text{IF}} = 455\\text{ kHz}$) tuned to $f_s = 1{,}000\\text{ kHz}$ has $f_{\\text{LO}} = 1{,}455\\text{ kHz}$ and image frequency $f_{\\text{im}} = 1{,}000 + 2(455) = 1{,}910\\text{ kHz}$.",
+              "twist": "Image frequency is always **$2 f_{\\text{IF}}$** away from the desired station ($+2 f_{\\text{IF}}$ for high-side LO, $-2 f_{\\text{IF}}$ for low-side LO).",
+              "problem": "With high-side LO injection ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), where does the image frequency lie?",
+              "answer": "At **$f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$**."
+            },
+            {
+              "term": "SCR Latching vs. Holding Current ($I_L > I_H$) & IGBT vs. MOSFET",
+              "tag": "Industrial Electronics",
+              "meaning": "For an SCR, **latching current ($I_L$)** is the minimum anode current required during **turn-ON** to stay conducting after gate removal, while **holding current ($I_H$)** is the lower threshold below which the SCR turns **OFF** ($I_L > I_H$, typically $2\\text{–}3\\times$). For high-voltage ($600\\text{–}1{,}700\\text{ V}$), medium-frequency ($2\\text{–}20\\text{ kHz}$) motor drives, **IGBTs** beat MOSFETs because they combine an insulated MOS gate with low BJT-like $V_{\\text{CE(sat)}}$ conduction loss.",
+              "application": "Use **MOSFETs** for low/medium-voltage, very high-frequency ($> 100\\text{ kHz}$) switching supplies; use **IGBTs** for high-voltage VFDs and solar inverters.",
+              "twist": "Never confuse SCR **latching** (turn-ON, larger $I_L$) with **holding** (turn-OFF, smaller $I_H$); also an SCR gate cannot turn the SCR OFF.",
+              "problem": "Which SCR threshold is larger—latching current $I_L$ or holding current $I_H$—and why is an IGBT preferred over a MOSFET in $1{,}200\\text{ V}$ VFDs?",
+              "answer": "**$I_L > I_H$** (latching at turn-ON is larger than holding at turn-OFF). An **IGBT** offers an insulated MOS gate plus low bipolar $V_{\\text{CE(sat)}}$ conduction loss at high voltage."
             }
           ]
         }

@@ -121,12 +121,12 @@
       "prompt": "In DC motors, carbon brushes are preferred over copper brushes primarily because:",
       "choices": [
         "they are stronger",
-        "they produced less arcing",
-        "they have low lost",
+        "they produce less arcing",
+        "they have low loss",
         "all of these"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **they produced less arcing** (Choice B). Carbon brushes have higher contact resistance and self-lubricating properties than copper, which dampens short-circuit currents in commutating coils and sharply reduces sparking/arcing.",
+      "solution": "The correct answer is **they produce less arcing** (Choice B). Carbon brushes have higher contact resistance and self-lubricating properties than copper, which dampens short-circuit currents in commutating coils and sharply reduces sparking/arcing.",
       "calculatorTip": "Carbon brushes = softer on copper commutator + higher contact drop = less arcing.",
       "trap": "Copper brushes actually carry more current density, so 'stronger' or 'lower loss' are distractors—commutation quality is the real reason."
     },
@@ -150,7 +150,7 @@
         "fault voltages"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **fault MVA** (Choice B). Fault level (short-circuit capacity) of a bus is conventionally expressed in fault MVA ($S_{sc} = \\sqrt{3}\\,V_{LL}\\,I_{sc}$), making breaker sizing independent of voltage level.",
+      "solution": "The correct answer is **fault MVA** (Choice B). Fault level (short-circuit capacity) of a bus is conventionally expressed in fault MVA ($S_{sc} = \\sqrt{3}\\,V_{LL}\\,I_{sc}$), making breaker sizing independent of voltage level. (Note: In some North American utility contexts, fault level may also be expressed as fault current in kA, whereas fault MVA is the standard REE/IEC convention.)",
       "calculatorTip": "Fault level = Fault MVA = $S_{base} / X_{pu}$.",
       "trap": "Fault current (Choice A) depends on the operating voltage; utilities specify bus fault level in MVA."
     },
@@ -1131,12 +1131,12 @@
         "Outside the building",
         "Inside the building nearest the point of entrance",
         "At the utility pole meter only",
-        "Either A or B"
+        "Either outside the building or inside nearest the point of entrance"
       ],
       "answerIndex": 3,
-      "solution": "The correct answer is **Either A or B** (Choice D). PEC permits the service disconnecting means to be installed at a readily accessible location either outside a building or inside nearest the point of entrance of the service conductors.",
+      "solution": "The correct answer is **Either outside the building or inside nearest the point of entrance** (Choice D). PEC permits the service disconnecting means to be installed at a readily accessible location either outside a building or inside nearest the point of entrance of the service conductors.",
       "calculatorTip": "Service disconnect = readily accessible, **outside** OR **inside nearest entrance** (never in a bathroom!).",
-      "trap": "Choosing only A or only B overlooks that PEC explicitly allows either outside or inside nearest the service entrance."
+      "trap": "Choosing only outside or only inside overlooks that PEC explicitly allows either outside or inside nearest the service entrance."
     },
     {
       "id": "tgee-048",
@@ -1752,13 +1752,13 @@
       ],
       "prompt": "Why is the equipment grounding conductor required to be run inside the same metal enclosure/raceway as the circuit conductors?",
       "choices": [
-        "induced current in metal enclosure",
-        "surge current in metal enclosure",
-        "maintaining constant voltage",
-        "increased impedance enclosure"
+        "To cancel magnetic fields and prevent induced eddy currents in the metal enclosure",
+        "To divert lightning surge currents away from the metal enclosure",
+        "To maintain a constant line voltage along the raceway",
+        "To increase the inductive reactance of the ground-fault path"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **induced current in metal enclosure** (Choice A). Running the equipment grounding conductor inside the same metal raceway/enclosure as the phase conductors keeps magnetic fields canceled during ground faults, preventing inductive heating and high impedance in the steel enclosure.",
+      "solution": "The correct answer is **To cancel magnetic fields and prevent induced eddy currents in the metal enclosure** (Choice A). Running the equipment grounding conductor inside the same metal raceway/enclosure as the circuit conductors keeps magnetic fields canceled during ground faults, preventing inductive heating (eddy currents) and avoiding high ground-fault loop impedance.",
       "calculatorTip": "Same raceway for phase + EGC = cancels flux, prevents **induced current** (eddy heating) and reduces fault-loop reactance.",
       "trap": "Routing the EGC outside a steel conduit turns the conduit into a giant choke coil during a ground fault!"
     },
@@ -1776,15 +1776,15 @@
       ],
       "prompt": "Equipment grounding provides what type of opposition (impedance) path for fault current flow?",
       "choices": [
-        "low",
         "high",
         "effective",
+        "low",
         "medium"
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **low** (Choice A). Effective grounding establishes an intentional low-impedance path for fault current so enough current flows to trip circuit breakers or blow fuses immediately.",
+      "answerIndex": 2,
+      "solution": "The correct answer is **low** (Choice C). Effective grounding establishes an intentional low-impedance path for fault current so enough current flows to trip circuit breakers or blow fuses immediately.",
       "calculatorTip": "Effective ground-fault path = **low** impedance so OCPD clears faults fast.",
-      "trap": "High opposition (Choice B) would prevent the breaker from tripping and leave metal enclosures dangerously energized."
+      "trap": "High opposition (Choice A) would prevent the breaker from tripping and leave metal enclosures dangerously energized."
     },
     {
       "id": "tgee-075",
@@ -3123,10 +3123,10 @@
         "Skin effect",
         "Proximity effect",
         "Corona effect",
-        "Both A and B"
+        "Both skin effect and proximity effect"
       ],
       "answerIndex": 3,
-      "solution": "The correct answer is **Both A and B** (Choice D). Both skin effect (current crowding to a conductor's own outer surface) and proximity effect (current crowding caused by magnetic fields of adjacent conductors) reduce the effective conducting area and raise effective AC resistance.",
+      "solution": "The correct answer is **Both skin effect and proximity effect** (Choice D). Both skin effect (current crowding to a conductor's own outer surface) and proximity effect (current crowding caused by magnetic fields of adjacent conductors) reduce the effective conducting area and raise effective AC resistance.",
       "calculatorTip": "$R_{AC} > R_{DC}$ due to **skin effect + proximity effect**.",
       "trap": "Corona effect (Choice C) causes shunt dielectric power loss into surrounding air, not series conductor resistance."
     },
@@ -3216,13 +3216,13 @@
       ],
       "prompt": "When you connect a measuring meter in parallel across a load to read potential difference, the instrument is a(n):",
       "choices": [
-        "voltmeter",
+        "Voltmeter",
         "Ammeter",
         "Wattmeter",
-        "either A or C"
+        "Either voltmeter or wattmeter"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **voltmeter** (Choice A). A voltmeter has very high internal resistance and is connected **in parallel** across a load to measure potential difference without diverting significant current.",
+      "solution": "The correct answer is **Voltmeter** (Choice A). A voltmeter has very high internal resistance and is connected **in parallel** across a load to measure potential difference without diverting significant current.",
       "calculatorTip": "Parallel = **Voltmeter** (high $R$); Series = **Ammeter** (very low $R$).",
       "trap": "Connecting an ammeter (Choice B) in parallel across a source causes an instant dead short!"
     },
@@ -3382,7 +3382,7 @@
         "Telegram Terms & Anki Bank",
         "260 EE High-Yield Terms"
       ],
-      "prompt": "Which of the following is NOT one of the three basic rule categories in the Philippine Electrical Code (PEC)?",
+      "prompt": "Under the Philippine Electrical Code (PEC 2009) functional classification of technical rules (covering wiring design, field installation, and equipment/factory specifications), which of the following is NOT one of the three basic PEC rule categories?",
       "choices": [
         "Construction Rule",
         "Installation Rule",
@@ -3390,7 +3390,7 @@
         "Manufacturing Rule"
       ],
       "answerIndex": 0,
-      "solution": "The correct answer is **Construction Rule** (Choice A). The Philippine Electrical Code organizes its technical provisions into Wiring Design Rules, Installation Rules, and Manufacturing Rules—'Construction Rule' is NOT one of the three basic PEC rule categories.",
+      "solution": "The correct answer is **Construction Rule** (Choice A). In Philippine Electrical Code (PEC 2009) board-exam classification, the three basic technical rule categories are **Wiring Design Rules** (sizing conductors, loads, and protection), **Installation Rules** (physical mounting, routing, and clearances), and **Manufacturing Rules** (factory construction, ratings, and nameplate markings of equipment). **Construction Rule** is not one of these three categories.",
       "calculatorTip": "3 Basic PEC Rules: **Wiring Design**, **Installation**, **Manufacturing** (NO 'Construction Rule'!).",
       "trap": "Students often guess 'Manufacturing Rule' doesn't belong in PEC, but PEC explicitly covers manufacturing standards for electrical materials!"
     },
@@ -4176,13 +4176,13 @@
       ],
       "prompt": "In standard per-unit fault and short-circuit calculations (neglecting pre-fault load current), what value is normally assumed for the driving source voltage?",
       "choices": [
-        "1 p.u.",
         "10 p.u.",
         "3 p.u.",
+        "1 p.u.",
         "5 p.u."
       ],
-      "answerIndex": 0,
-      "solution": "The correct answer is **1 p.u.** (Choice A). Unless pre-fault load-flow voltages are specified, standard short-circuit studies assume a flat pre-fault driving source voltage of **$1.0\\text{ p.u.}$** ($1.0\\angle 0^\\circ\\text{ pu}$).",
+      "answerIndex": 2,
+      "solution": "The correct answer is **1 p.u.** (Choice C). Unless pre-fault load-flow voltages are specified, standard short-circuit studies assume a flat pre-fault driving source voltage of **$1.0\\text{ p.u.}$** ($1.0\\angle 0^\\circ\\text{ pu}$).",
       "calculatorTip": "Default pre-fault internal emf in per-unit fault problems = **$1.0\\text{ p.u.}$**.",
       "trap": "Per-unit normalization scales rated bus voltage to 1.0—never 3, 5, or 10 p.u.!"
     },
@@ -4246,7 +4246,7 @@
         "Telegram Terms & Anki Bank",
         "260 EE High-Yield Terms"
       ],
-      "prompt": "The initial magnetizing inrush current of a power transformer is typically about how many times its rated full-load current?",
+      "prompt": "In standard REE board-exam convention, the initial magnetizing inrush current of a power transformer is typically cited as about how many times its rated full-load current?",
       "choices": [
         "12",
         "10",
@@ -4254,7 +4254,7 @@
         "6"
       ],
       "answerIndex": 1,
-      "solution": "The correct answer is **10** (Choice B). When an unloaded transformer is energized near a voltage zero crossing, core flux can saturate and draw a brief magnetizing inrush current roughly **8 to 12 times** (typically cited as **10 times**) its rated full-load current.",
+      "solution": "The correct answer is **10** (Choice B). When an unloaded transformer is energized near a voltage zero crossing, core flux can saturate and draw a brief magnetizing inrush current roughly **8 to 12 times** (typically cited as **10 times**) its rated full-load current. (Note: Actual magnetizing inrush varies with transformer rating, core material, switching angle, and residual flux—commonly 6–12× rated current—with 10× serving as the standard REE board-exam benchmark.)",
       "calculatorTip": "Transformer magnetizing inrush $\\approx 8\\text{–}12\\times I_{FL}$ (board standard = **$10\\times$**; rich in 2nd harmonic!).",
       "trap": "Inrush lasts only a few cycles, which is why differential relays use 2nd-harmonic restraint to avoid false tripping."
     },
@@ -4586,7 +4586,7 @@
       "choices": [
         "allowed",
         "required",
-        "not allowed",
+        "optional",
         "not permitted"
       ],
       "answerIndex": 3,
@@ -5238,7 +5238,7 @@
         "1,800 mm"
       ],
       "answerIndex": 2,
-      "solution": "The correct answer is **2,000 mm** (Choice C). In open wiring on insulators, PEC considers conductors installed within **$2{,}000\\text{ mm}$** (about 7 ft) of the floor to be exposed to physical damage and requires protective enclosures/guard strips.",
+      "solution": "The correct answer is **2,000 mm** (Choice C). **Historical source answer:** earlier PEC editions specified **$2{,}000\\text{ mm}$** from the floor for open wiring on insulators to be considered exposed to physical damage. **Current PEC 2017 guidance (Section 3.98.2.21):** converts 7 ft to **$2{,}100\\text{ mm}$** (2,000 mm remains the closest intended option among the given choices).",
       "calculatorTip": "Open wiring physical-damage zone = within **$2{,}000\\text{ mm}$** of the floor.",
       "trap": "Keep $2{,}000\\text{ mm}$ (open wiring) distinct from $1{,}800\\text{ mm}$ (MC cable support spacing)."
     },

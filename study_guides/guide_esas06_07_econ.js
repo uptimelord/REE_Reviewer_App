@@ -1605,6 +1605,91 @@ window.REE_STUDY_GUIDES.push({
       ]
     },
     {
+      "id": "wave2-econ-decisions",
+      "heading": "5B. Wave 2 Decision Frameworks: After-Tax, MACRS, ERR/MIRR, Kelvin's Law & Risk",
+      "lead": "Real engineering choices compare after-tax cash flows, resolve PW-vs-IRR conflicts, size conductors with Kelvin's Law, and evaluate risk with decision trees and Monte Carlo.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "After-Tax Cash Flow (ATCF), MACRS & Depreciation Recapture",
+          "body": "Taxes reduce operating cash flow, while **depreciation tax shields** ($t \\cdot D_k$) shelter income. **MACRS** sets salvage to **$0$** and uses the **half-year convention** ($n+1$ tax years). When selling an asset for Market Value ($MV$) different from Book Value ($BV$), you pay tax on **depreciation recapture** ($MV - BV$, up to original cost $P$)—or receive a **tax credit** if sold at a book loss ($MV < BV$).",
+          "formulas": [
+            {
+              "label": "After-Tax Cash Flow & Disposal",
+              "eq": "\\text{ATCF}_k = (1 - t)\\,\\text{BTCF}_k + t\\,D_k, \\qquad \\text{ATCF}_{\\text{disp}} = MV - t(MV - BV)",
+              "vars": [
+                [
+                  "$\\text{BTCF}_k$",
+                  "Before-tax net operating cash flow in Year $k$ ($R - E$)"
+                ],
+                [
+                  "$D_k$",
+                  "Tax depreciation charge in Year $k$ (SL, SYD, DDB, or MACRS)"
+                ],
+                [
+                  "$t$",
+                  "Corporate income tax rate (as a decimal)"
+                ],
+                [
+                  "$MV, BV$",
+                  "Market Value received at sale and current accounting Book Value"
+                ]
+              ],
+              "trap": "Never subtract depreciation $D_k$ from BTCF in the final cash flow—depreciation is non-cash and only enters through the tax shield $+t D_k$!",
+              "problem": "A machine with **₱200,000** original cost and **₱80,000** book value is sold for **₱110,000** ($t = 25\\%$). What is the after-tax disposal cash flow?",
+              "answer": "**₱102,500.00**.",
+              "walkthrough": "Taxable depreciation recapture $= MV - BV = 110{,}000 - 80{,}000 = \\text{₱30,000}$. Tax $= 0.25(30{,}000) = \\text{₱7,500}$. Net cash $= 110{,}000 - 7{,}500 = \\text{₱102,500}$."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Resolving Project Conflicts: PW, IRR, ERR (MIRR), Modified B/C, Capital Rationing & ESL",
+          "headers": [
+            "Decision Situation",
+            "Exact Rule & Why It Works"
+          ],
+          "rows": [
+            [
+              "**PW vs. IRR Conflict** (Mutually Exclusive)",
+              "Always **maximize PW (or AW) at MARR**, or use **Incremental $\\Delta \\text{IRR}$** (ordered lowest-to-highest initial cost). Standalone IRR ignores project scale and assumes reinvestment at IRR."
+            ],
+            [
+              "**Multiple IRRs** (Non-Conventional CF)",
+              "More than 1 sign change in cash flows can produce multiple IRRs (Descartes' rule). Use **PW at MARR** or **ERR / MIRR** (compounding inflows at MARR, discounting outflows to $t=0$)."
+            ],
+            [
+              "**Conventional vs. Modified B/C**",
+              "Conventional $= \\frac{B - D}{I + C_{\\text{O\\&M}}}$; Modified $= \\frac{B - D - C_{\\text{O\\&M}}}{I}$. Both always give the **same accept/reject decision** at $1.0$; use $\\Delta B / \\Delta C \\ge 1.0$ for mutually exclusive options."
+            ],
+            [
+              "**Capital Rationing** (Indivisible)",
+              "Under a fixed budget with indivisible projects, greedy Profitability Index ($PW/I_0$) can leave budget idle. Pick the feasible bundle maximizing **total PW**."
+            ],
+            [
+              "**Economic Service Life (ESL)**",
+              "The service life $n^*$ minimizing total $\\text{EUAC}(k) = CR(k) + O\\&M(k)$. Keep a defender 1 more year while its next-year marginal cost $< \\text{EUAC}_{\\text{chal, min}}$."
+            ],
+            [
+              "**Kelvin's Law** (Conductor Sizing)",
+              "Total annual cost $C(A) = k_1 A + k_2/A$ is minimized when **annualized capital cost equals annual $I^2 R$ energy-loss cost** ($k_1 A^* = k_2/A^*$)."
+            ]
+          ],
+          "problem": "Under a **₱100,000 budget**, indivisible projects have: A (Cost ₱60k, PW ₱25k), B (Cost ₱50k, PW ₱22k), C (Cost ₱40k, PW ₱17k). Why does **A + C** beat greedy PI ranking **B + C**?",
+          "answer": "**A + C yields ₱42k PW** (spending all ₱100k), beating B + C's ₱39k PW (which leaves ₱10k idle).",
+          "walkthrough": "Indivisible capital rationing maximizes **total PW** within budget, not highest standalone $PW/I_0$."
+        },
+        {
+          "type": "concept",
+          "title": "Risk & Finance: Decision Trees, EVPI, Monte Carlo, WACC & DuPont ROE",
+          "body": "**Decision trees** solve right-to-left ($E[\\cdot]$ at chance circles, $\\max$ at decision squares). **EVPI** $= E[PW_{\\text{perfect info}}] - E[PW_{\\text{no info}}]$ bounds what a forecast is worth. **Monte Carlo simulation** samples full input distributions to estimate $P(PW > 0)$, unlike extreme best/worst-case tables. In corporate finance, **WACC** $= w_d i_d(1-t) + w_e i_e$ reflects tax-deductible debt, and **DuPont ROE** $= \\text{Profit Margin} \\times \\text{Asset Turnover} \\times \\text{Equity Multiplier}$.",
+          "problem": "A firm uses $40\\%$ debt (before-tax cost $10\\%$, tax rate $25\\%$) and $60\\%$ equity (cost $15\\%$). What is its **after-tax WACC**?",
+          "answer": "**$12.0\\%$**.",
+          "walkthrough": "Only debt interest is tax-deductible: $\\text{WACC} = 0.40(10\\%)(1 - 0.25) + 0.60(15\\%) = 3.0\\% + 9.0\\% = 12.0\\%$."
+        }
+      ]
+    },
+    {
       "id": "deep-cuts",
       "heading": "6. Glossary & High-Frequency Exam Contrasts",
       "lead": "High-frequency economics vocabulary, valuation distinctions, bond types, and business-decision rules that show up as tricky objective items on REE board exams.",

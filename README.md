@@ -1,13 +1,19 @@
 # REE Mastery Studio
 
-Offline-first Philippine REE Board Exam reviewer (`3,136` Python-verified questions across `39` packs + `18` rendered Study Guides), configured for **Cloudflare Workers Static Assets + Cloudflare D1 (SQLite)** on the Free Plan with automatic deploys on every `git push`.
+Offline-first Philippine REE Board Exam reviewer (`4,266` verified questions across `47` packs + `18` rendered Study Guides + private `Resources` library with `Start_REE_Studio.bat` portable server), configured for **Cloudflare Workers Static Assets + Cloudflare D1 (SQLite)** on the Free Plan with automatic deploys on every `git push`.
 
 ## 1. Use Offline (Zero Setup)
-Double-click `index.html` in any modern browser. Everything works 100% offline with local browser storage.
+Double-click `index.html` in any modern browser (or launch `Start_REE_Studio.bat` for full PDF.js / HTTP Range video & search support). Everything works 100% offline with local browser storage.
+
+The home page counts down to the April 26–27, 2027 REE board exam in Philippine time. It shows the exam day during boards and returns to the current date afterward.
+
+Under **Your progress**, select **Goal** to change the default 94% weighted mastery target. Choose a value from 1% to 100% with up to two decimal places.
+
+**Practice activity** counts each question once per local day. Select a date to see how many you got right on your first try. Skips don't count. Older sessions with incomplete records show **Partial history**. Both the calendar and goal are included in progress backups and cloud sync. Clearing progress keeps your goal.
 
 ## 2. Live Deployment (Cloudflare Workers + D1 SQLite)
 - **Worker config:** `wrangler.jsonc` (`main: "src/worker.js"`, static assets served from `.`, `.assetsignore` excludes server/config files, `/api/*` routed to Worker).
-- **SQLite database:** Bound as `DB` (Cloudflare D1). The Worker automatically creates all SQLite tables (`CREATE TABLE IF NOT EXISTS`) on the first request (`migrations/0001_init.sql` also holds the schema).
+- **SQLite database:** Bound as `DB` (Cloudflare D1). The Worker automatically creates the tables on the first request. The schema is also in `migrations/0001_init.sql` and `migrations/0002_practice_activity.sql`.
 - **Cross-device sync:** Open your live `.workers.dev` URL on any phone, tablet, or laptop → click **`Cloud Sync`** in the top bar → enter the same personal passphrase (`6+` characters) on each device → click **`Connect & sync`**.
 - **Optional extra privacy lock:** Add a Worker Secret named `ACCESS_CODE` in Cloudflare Dashboard (**Settings → Variables and Secrets**) so only requests carrying that exact passphrase can read or write your D1 database.
 

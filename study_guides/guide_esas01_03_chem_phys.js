@@ -892,6 +892,38 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Suppose fluid drag force follows $F = C\\,\\rho^a v^b A^c$, where $C$ is dimensionless, $\\rho$ is density, $v$ is speed, and $A$ is frontal area. Use dimensional analysis to find $(a, b, c)$.",
               "answer": "**$a = 1$, $b = 2$, $c = 1$** ($F = C\\,\\rho v^2 A$).",
               "walkthrough": "$[M^1 L^1 T^{-2}] = [M L^{-3}]^a [L T^{-1}]^b [L^2]^c = M^a L^{-3a+b+2c} T^{-b}$. Match exponents: $a = 1$; $-b = -2 \\implies b = 2$; $-3(1) + 2 + 2c = 1 \\implies 2c = 2 \\implies c = 1$."
+            },
+            {
+              "label": "Transcendental Argument & Compound SI Conversions",
+              "eq": "\\text{arg}(\\sin, \\cos, e^u, \\ln u) = [M^0 L^0 T^0], \\qquad 1\\text{ W/cm}^2 = 10^4\\text{ W/m}^2, \\qquad 1\\text{ kWh} = 3.6\\text{ MJ}",
+              "vars": [
+                [
+                  "$u$",
+                  "argument inside $\\sin(u), \\cos(u), e^u, \\ln(u)$ — must be completely **dimensionless**"
+                ],
+                [
+                  "$\\text{W/cm}^2$",
+                  "area-based intensity unit; multiply by $10^4$ (NOT $10^{-4}$!) to convert to $\\text{W/m}^2$"
+                ],
+                [
+                  "$\\text{kWh}$",
+                  "energy unit ($1{,}000\\text{ J/s} \\times 3{,}600\\text{ s} = 3.6\\text{ MJ}$)"
+                ]
+              ],
+              "steps": [
+                "For any exponential or trig term like $e^{-\\gamma t}$ or $\\cos(\\omega t + \\phi)$, set the product inside equal to $[1]$ so $[\\gamma] = [T^{-1}]$ and $[\\omega] = [T^{-1}]$.",
+                "For compound area conversions ($/\\text{cm}^2 \\to /\\text{m}^2$), square the length conversion: $1\\text{ m}^2 = (100\\text{ cm})^2 = 10^4\\text{ cm}^2$.",
+                "Convert $\\text{km/h} \\div 3.6 \\to \\text{m/s}$ and $\\text{kWh} \\times 3.6 \\to \\text{MJ}$ before plugging into mechanics or power formulas."
+              ],
+              "variations": [
+                "**Specific gravity ($\\text{SG}$):** Multiply by $1{,}000\\text{ kg/m}^3$ (or $1\\text{ kg/L}$) to get density $\\rho$ directly.",
+                "**Torque vs. Work:** Both have $[M L^2 T^{-2}]$, yet torque is a vector moment ($\\text{N}\\cdot\\text{m}$) and work is scalar energy ($\\text{J}$)."
+              ],
+              "example": "An intensity of $10^{-4}\\text{ W/cm}^2$ equals $10^{-4} \\times 10^4 =$ **`1 W/m²`**, and $2.5\\text{ kWh}$ equals $2.5 \\times 3.6 =$ **`9.0 MJ`**.",
+              "trap": "Dividing $10^{-4}\\text{ W/cm}^2$ by $10^4$ gives $10^{-8}\\text{ W/m}^2$—backward! A square meter is $10{,}000\\times$ larger than a $\\text{cm}^2$, so it receives $10{,}000\\times$ more Watts.",
+              "problem": "A solar battery stores **$2.5\\text{ kWh}$** of energy, and a sensor measures **$10^{-4}\\text{ W/cm}^2$**. Convert both to **MJ** and **$\\text{W/m}^2$**.",
+              "answer": "**$9.0\\text{ MJ}$** and **$1.0\\text{ W/m}^2$**.",
+              "walkthrough": "$2.5\\text{ kWh} \\times 3.6\\text{ MJ/kWh} = 9.0\\text{ MJ}$; $10^{-4}\\text{ W/cm}^2 \\times 10^4\\text{ cm}^2/\\text{m}^2 = 1.0\\text{ W/m}^2$."
             }
           ]
         },
@@ -1700,6 +1732,73 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "$f_1 = v/(4L) = 340/(4\\times 0.85) = 100\\text{ Hz}$; closed-open pipes support only odd multiples ($f_3 = 3f_1 = 300\\text{ Hz}$)."
             },
             {
+              "label": "Open-Open Pipe & Vibrating String Standing Waves",
+              "eq": "f_n = n \\frac{v}{2 L} \\quad (n = 1, 2, 3, \\dots), \\qquad v_{\\text{string}} = \\sqrt{\\frac{T_s}{\\mu}}",
+              "vars": [
+                [
+                  "$f_n$",
+                  "resonant harmonic frequency (Hz); **all** integer harmonics ($n = 1, 2, 3, \\dots$) are allowed"
+                ],
+                [
+                  "$L$",
+                  "length of the open-open pipe or vibrating string (m)"
+                ],
+                [
+                  "$T_s, \\mu$",
+                  "string tension (N) and linear mass density $\\mu = m/L$ (kg/m)"
+                ]
+              ],
+              "steps": [
+                "Confirm both ends have identical boundary conditions (both open = antinodes; both fixed on a string = nodes).",
+                "For a string, compute wave speed $v = \\sqrt{T_s / \\mu}$ first; for an air pipe, use $v_{\\text{sound}}$.",
+                "Plug into $f_n = n v / (2L)$ for any harmonic $n$ (1st overtone is $n = 2$)."
+              ],
+              "variations": [
+                "**Node-to-node spacing:** Adjacent nodes are $\\lambda/2$ apart (NOT $\\lambda$!); node-to-antinode is $\\lambda/4$.",
+                "**Open vs. Closed fundamental:** An open-open pipe of length $L$ has **twice** the fundamental frequency of a closed-open pipe of the same length ($v/2L$ vs. $v/4L$)."
+              ],
+              "example": "An open-open pipe of $L = 1.20\\text{ m}$ at $v = 348\\text{ m/s}$ has $f_1 = 348/(2\\times 1.20) = 145\\text{ Hz}$ and 3rd harmonic $f_3 = 3(145) =$ **`435 Hz`**.",
+              "trap": "Do not confuse $2L$ (open-open / string, all $n$) with $4L$ (closed-open, odd $n$ only)!",
+              "problem": "An organ pipe open at both ends is **$1.20\\text{ m}$** long in air ($v = 348\\text{ m/s}$). Find its **$3\\text{rd}$ harmonic** frequency.",
+              "answer": "**$435\\text{ Hz}$**.",
+              "walkthrough": "$f_3 = 3 \\times 348 / (2 \\times 1.20) = 3 \\times 145 = 435\\text{ Hz}$."
+            },
+            {
+              "label": "Doppler Effect & Beat Frequency",
+              "eq": "f' = f \\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right), \\qquad f_{\\text{beat}} = |f_1 - f_2|",
+              "vars": [
+                [
+                  "$f, f'$",
+                  "emitted source frequency and observed frequency (Hz)"
+                ],
+                [
+                  "$v$",
+                  "speed of sound in air (m/s)"
+                ],
+                [
+                  "$v_o, v_s$",
+                  "speeds of observer and source relative to air (m/s); top signs ($+, -$) for **toward**, bottom signs ($-, +$) for **away**"
+                ],
+                [
+                  "$f_{\\text{beat}}$",
+                  "beat frequency heard when two tones $f_1, f_2$ overlap (Hz)"
+                ]
+              ],
+              "steps": [
+                "Use the physical pitch check: moving **toward** each other raises $f'$ (numerator $+v_o$, denominator $-v_s$); moving **away** lowers $f'$.",
+                "For beats, remember $|f_1 - f_2| = f_{\\text{beat}}$ gives TWO possible frequencies: $f_1 \\pm f_{\\text{beat}}$."
+              ],
+              "variations": [
+                "**Source vs. observer asymmetry:** At equal speed $u$, a moving source ($\\frac{v}{v-u}$) gives a slightly higher pitch than a moving observer ($\\frac{v+u}{v}$).",
+                "**Mach cone:** Supersonic shock half-angle obeys $\\sin\\theta = v/v_s = 1/\\text{Mach}$."
+              ],
+              "example": "A $510\\text{ Hz}$ horn approaching at $34\\text{ m/s}$ ($v = 340\\text{ m/s}$) is heard at $f' = 510 \\times 340 / (340 - 34) =$ **`566.7 Hz`**.",
+              "trap": "Beat frequency alone ($4\\text{ Hz}$ against $440\\text{ Hz}$) cannot distinguish $436\\text{ Hz}$ from $444\\text{ Hz}$ without a tuning test (tightening raises $f$).",
+              "problem": "A train horn emits **$510\\text{ Hz}$** while approaching a stationary worker at **$34\\text{ m/s}$** ($v_{\\text{sound}} = 340\\text{ m/s}$). What frequency does the worker hear?",
+              "answer": "**$566.7\\text{ Hz}$** (approx. **$567\\text{ Hz}$**).",
+              "walkthrough": "Approaching source shrinks the denominator: $f' = 510(340 / (340 - 34)) = 510(340/306) = 566.7\\text{ Hz}$."
+            },
+            {
               "label": "Single-Slit Diffraction Central Maximum (Full Angular Width)",
               "eq": "2\\theta = \\frac{2\\lambda}{a}",
               "vars": [
@@ -1994,6 +2093,94 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A flat plane mirror moves straight toward a stationary lamp at **$1.5\\text{ m/s}$**. At what speed does the reflected image approach the stationary lamp?",
               "answer": "**$3.0\\text{ m/s}$**.",
               "walkthrough": "Image distance shrinks twice as fast as mirror distance: $v_{\\text{image}} = 2 v_{\\text{mirror}} = 3.0\\text{ m/s}$."
+            },
+            {
+              "label": "Snell's Law of Refraction",
+              "eq": "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+              "vars": [
+                [
+                  "$n_1, n_2$",
+                  "refractive indices of incident and refracting media ($n = c/v$)"
+                ],
+                [
+                  "$\\theta_1, \\theta_2$",
+                  "angles measured from the **perpendicular normal** line (NOT from the surface!)"
+                ]
+              ],
+              "steps": [
+                "Measure both angles from the normal ($90^\\circ - \\text{surface angle}$ if given from the surface).",
+                "Plug into $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$ and solve for the unknown angle or index."
+              ],
+              "variations": [
+                "**Apparent depth:** Looking straight into water ($n = 1.33$), objects appear shallower at $d_{\\text{app}} = d / n$.",
+                "**Dispersion:** Glass has slightly higher $n$ for shorter $\\lambda$, so **violet bends more** than red."
+              ],
+              "example": "Light in air ($n_1=1$) hitting sapphire ($n_2=\\sqrt{3}$) at $\\theta_1=60^\\circ$ gives $\\sin\\theta_2 = (\\sqrt{3}/2)/\\sqrt{3} = 0.5 \\implies \\theta_2 =$ **`30°`**.",
+              "trap": "Measuring $\\theta$ from the flat surface instead of the normal is the #1 Snell's law error!",
+              "problem": "A ray in air ($n_1 = 1.00$) strikes sapphire ($n_2 = \\sqrt{3}$) at **$\\theta_1 = 60^\\circ$** from the normal. Find the refracted angle $\\theta_2$.",
+              "answer": "**$30^\\circ$**.",
+              "walkthrough": "$1.00\\sin 60^\\circ = \\sqrt{3}\\sin\\theta_2 \\implies \\sin\\theta_2 = 1/2 \\implies \\theta_2 = 30^\\circ$."
+            },
+            {
+              "label": "Young's Double-Slit Interference & Diffraction Grating",
+              "eq": "d \\sin\\theta = m \\lambda, \\qquad \\Delta y = \\frac{\\lambda L}{d}",
+              "vars": [
+                [
+                  "$d$",
+                  "center-to-center slit spacing (m)"
+                ],
+                [
+                  "$m$",
+                  "bright fringe order ($m = 0, \\pm 1, \\pm 2, \\dots$)"
+                ],
+                [
+                  "$\\Delta y, L$",
+                  "adjacent bright fringe spacing and slit-to-screen distance (m)"
+                ]
+              ],
+              "steps": [
+                "Convert $\\lambda$ (nm $\\to \\times 10^{-9}$ m) and $d$ (mm $\\to \\times 10^{-3}$ m) to meters.",
+                "Use $\\Delta y = \\lambda L / d$ for small-angle screen spacing, or $d\\sin\\theta = m\\lambda$ for wide angles / gratings."
+              ],
+              "variations": [
+                "**Underwater immersion:** Inside a medium of index $n$, $\\lambda_n = \\lambda_0/n$, so fringes pack **$n$ times closer** together.",
+                "**Double-slit vs. Single-slit:** $m\\lambda$ marks **bright** maxima for double slits/gratings, but **dark** minima for a single slit ($a\\sin\\theta = m\\lambda$)."
+              ],
+              "example": "With $d = 0.25\\text{ mm}$, $L = 2.0\\text{ m}$, and $\\Delta y = 4.0\\text{ mm}$, $\\lambda = \\Delta y \\cdot d / L =$ **`500 nm`**.",
+              "trap": "Halving slit spacing $d$ **doubles** fringe spacing $\\Delta y$—smaller gaps spread waves wider!",
+              "problem": "In a double-slit setup with **$d = 0.25\\text{ mm}$** and **$L = 2.0\\text{ m}$**, bright fringes are spaced **$\\Delta y = 4.0\\text{ mm}$** apart. Find $\\lambda$ in nanometers.",
+              "answer": "**$500\\text{ nm}$**.",
+              "walkthrough": "$\\lambda = \\Delta y \\cdot d / L = (4.0\\times 10^{-3})(0.25\\times 10^{-3})/2.0 = 5.0\\times 10^{-7}\\text{ m} = 500\\text{ nm}$."
+            },
+            {
+              "label": "Polarization: Malus's Law & Brewster's Angle",
+              "eq": "I = I_0 \\cos^2\\theta \\quad (\\text{polarized input}), \\qquad \\tan\\theta_B = \\frac{n_2}{n_1}",
+              "vars": [
+                [
+                  "$I_0, I$",
+                  "incident **polarized** intensity and transmitted intensity ($\\text{W/m}^2$)"
+                ],
+                [
+                  "$\\theta$",
+                  "angle between the incoming polarization axis and the analyzer's transmission axis"
+                ],
+                [
+                  "$\\theta_B$",
+                  "Brewster's angle where reflected light is $100\\%$ polarized parallel to the surface"
+                ]
+              ],
+              "steps": [
+                "Check if incoming light is **unpolarized** (first filter ALWAYS cuts intensity to $0.50\\,I_0$) or **already polarized** (use $I_0\\cos^2\\theta$).",
+                "Don't forget to **square** $\\cos\\theta$!"
+              ],
+              "variations": [
+                "**Three-polarizer paradox:** Inserting a $45^\\circ$ polarizer between two crossed ($90^\\circ$) polarizers transmits $(1/2)\\cos^2(45^\\circ)\\cos^2(45^\\circ) = I_0 / 8$."
+              ],
+              "example": "Vertically polarized light ($80\\text{ W/m}^2$) passing through an analyzer at $30^\\circ$ transmits $80\\cos^2(30^\\circ) = 80(0.75) =$ **`60 W/m²`**.",
+              "trap": "Never apply Malus's law $\\cos^2\\theta$ to **unpolarized** light entering a first polarizer—unpolarized light ALWAYS drops to **$I_0/2$** regardless of filter angle!",
+              "problem": "Vertically polarized light of intensity **$80\\text{ W/m}^2$** passes through an analyzer tilted **$30^\\circ$** from vertical. Find the transmitted intensity.",
+              "answer": "**$60\\text{ W/m}^2$**.",
+              "walkthrough": "$I = 80\\cos^2(30^\\circ) = 80(\\sqrt{3}/2)^2 = 80(0.75) = 60\\text{ W/m}^2$."
             }
           ],
           "bullets": [

@@ -14,6 +14,7 @@ const MAX_CUSTOM_PACKS = 20;
 async function handleHealth(env) {
   const dbBound = Boolean(env && env.DB && typeof env.DB.prepare === "function");
   const accessCodeRequired = Boolean(env && env.ACCESS_CODE);
+  const libraryBound = Boolean(env && env.LIBRARY_BUCKET);
 
   if (!dbBound) {
     return jsonResponse({
@@ -21,6 +22,7 @@ async function handleHealth(env) {
       mode: "cloudflare-workers-static",
       dbBound: false,
       accessCodeRequired,
+      libraryBound,
       message: "Attach a D1 SQLite database binding named DB to enable cross-device sync.",
     });
   }
@@ -33,6 +35,7 @@ async function handleHealth(env) {
       mode: "cloudflare-d1-sqlite",
       dbBound: true,
       accessCodeRequired,
+      libraryBound,
     });
   } catch (err) {
     console.error(JSON.stringify({ event: "d1_health_error", message: String(err?.message || err) }));
@@ -42,6 +45,7 @@ async function handleHealth(env) {
         mode: "cloudflare-d1-sqlite",
         dbBound: true,
         accessCodeRequired,
+        libraryBound,
         error: "Could not reach the D1 SQLite database.",
       },
       503
@@ -50,7 +54,7 @@ async function handleHealth(env) {
 }
 
 async function readProfileState(db, profileId) {
-  const [qRes, sRes, pRes] = await Promise.all([
+  const [qRes, sRes, pRes, activityRes, goal] = await Promise.all([
     db
       .prepare(
         `SELECT question_id, attempts, correct, last_correct, last_choice, last_seen
@@ -69,6 +73,12 @@ async function readProfileState(db, profileId) {
       .prepare(`SELECT pack_id, pack_json FROM custom_packs WHERE profile_id = ?`)
       .bind(profileId)
       .all(),
+    db.prepare(
+      `SELECT day, json_group_object(question_id, json_array(first_at, first_correct)) AS answers
+       FROM practice_activity WHERE profile_id = ? AND day >= date('now', '-372 days') GROUP BY day`
+    ).bind(profileId).all(),
+    db.prepare("SELECT percent, updated_at AS updatedAt FROM mastery_goals WHERE profile_id = ?")
+      .bind(profileId).first(),
   ]);
 
   const questions = {};
@@ -109,7 +119,50 @@ async function readProfileState(db, profileId) {
     } catch (_) {}
   }
 
-  return { progress: { questions, sessions }, customPacks };
+  const activity = Object.fromEntries((activityRes.results || []).map(row => [row.day, JSON.parse(row.answers)]));
+  return { progress: { questions, sessions, activity, goal }, customPacks };
+}
+
+// A repeated sync must not add a second attempt. Keep the earliest result per
+// question and local date, even if devices reconnect in the opposite order.
+function mergePractice(db, profileId, server, client, writes) {
+  const goal = client.goal;
+  if (Number.isFinite(goal?.percent) && goal.percent >= 1 && goal.percent <= 100 &&
+      Number.isSafeInteger(goal.updatedAt) && goal.updatedAt > (server.goal?.updatedAt || 0)) {
+    server.goal = { percent: goal.percent, updatedAt: goal.updatedAt };
+    writes.push(db.prepare(
+      `INSERT INTO mastery_goals (profile_id, percent, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(profile_id) DO UPDATE SET percent = excluded.percent, updated_at = excluded.updated_at
+       WHERE excluded.updated_at > mastery_goals.updated_at`
+    ).bind(profileId, goal.percent, goal.updatedAt));
+  }
+
+  const now = Date.now();
+  for (const [day, answers] of Object.entries(client.activity || {})) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || !answers || typeof answers !== "object") continue;
+    const midnight = Date.parse(day);
+    if (!Number.isFinite(midnight) || midnight > now + 86400000 || midnight < now - 372 * 86400000) continue;
+    const saved = server.activity[day] || Object.create(null);
+    const updates = Object.create(null);
+    for (const [id, pair] of Object.entries(answers)) {
+      if (!id || id.length > 120 || !Array.isArray(pair)) continue;
+      const [time, correct] = pair;
+      if (!Number.isSafeInteger(time) || Math.abs(time - midnight) > 2 * 86400000 ||
+          ![0, 1, null].includes(correct)) continue;
+      if (Object.hasOwn(saved, id) && saved[id][0] <= time) continue;
+      updates[id] = [time, correct];
+    }
+    if (!Object.keys(updates).length) continue;
+    server.activity[day] = { ...saved, ...updates };
+    // One statement per changed day, including a whole exam submitted together.
+    writes.push(db.prepare(
+      `INSERT INTO practice_activity (profile_id, day, question_id, first_at, first_correct)
+       SELECT ?, ?, key, json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?) WHERE 1
+       ON CONFLICT(profile_id, day, question_id) DO UPDATE SET
+         first_at = excluded.first_at, first_correct = excluded.first_correct
+       WHERE excluded.first_at < practice_activity.first_at`
+    ).bind(profileId, day, JSON.stringify(updates)));
+  }
 }
 
 async function handleSync(request, env) {
@@ -175,6 +228,7 @@ async function handleSync(request, env) {
       await env.DB.batch([
         env.DB.prepare(`DELETE FROM question_progress WHERE profile_id = ?`).bind(profileId),
         env.DB.prepare(`DELETE FROM exam_sessions WHERE profile_id = ?`).bind(profileId),
+        env.DB.prepare(`DELETE FROM practice_activity WHERE profile_id = ?`).bind(profileId),
       ]);
       const serverState = await readProfileState(env.DB, profileId);
       return jsonResponse({ ok: true, ...serverState, syncedAt: now });
@@ -197,6 +251,7 @@ async function handleSync(request, env) {
     const mergedSessions = mergeSessions(serverState.progress.sessions, clientSessions, 100);
 
     const writeStmts = [];
+    mergePractice(env.DB, profileId, serverState.progress, clientProgress, writeStmts);
 
     for (const [qId, rec] of Object.entries(mergedQuestions)) {
       const prev = serverState.progress.questions[qId];
@@ -299,6 +354,8 @@ async function handleSync(request, env) {
       progress: {
         questions: mergedQuestions,
         sessions: mergedSessions,
+        activity: serverState.progress.activity,
+        goal: serverState.progress.goal,
       },
       customPacks: Array.from(mergedPackMap.values()),
       writesApplied: writeStmts.length,
@@ -313,9 +370,291 @@ async function handleSync(request, env) {
   }
 }
 
+const LIBRARY_COOKIE_NAME = "ree_lib_session";
+const LIBRARY_COOKIE_TTL_SEC = 12 * 60 * 60;
+
+const LIBRARY_MIME_TYPES = {
+  ".pdf": "application/pdf",
+  ".mp4": "video/mp4",
+  ".json": "application/json; charset=utf-8",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".js": "application/javascript; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+};
+
+function getLibraryContentType(key) {
+  const lower = String(key || "").toLowerCase();
+  const dot = lower.lastIndexOf(".");
+  if (dot === -1) return "application/octet-stream";
+  return LIBRARY_MIME_TYPES[lower.slice(dot)] || "application/octet-stream";
+}
+
+function getLibraryAccessCode(env) {
+  return String((env && (env.LIBRARY_ACCESS_CODE || env.ACCESS_CODE)) || "").trim();
+}
+
+function getLibrarySessionSecret(env) {
+  const raw = String(
+    (env && (env.LIBRARY_SESSION_SECRET || env.SESSION_SECRET || env.LIBRARY_ACCESS_CODE || env.ACCESS_CODE)) || ""
+  ).trim();
+  return raw ? `ree-library-session-v1::${raw}` : "";
+}
+
+async function signLibraryPayload(payload, secret) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
+  return Array.from(new Uint8Array(sig))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function createLibrarySessionToken(secret) {
+  const expMs = Date.now() + LIBRARY_COOKIE_TTL_SEC * 1000;
+  const rnd = new Uint8Array(12);
+  crypto.getRandomValues(rnd);
+  const nonce = Array.from(rnd)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+  const payload = `${expMs}.${nonce}`;
+  const sig = await signLibraryPayload(payload, secret);
+  return `${payload}.${sig}`;
+}
+
+async function verifyLibrarySessionToken(token, secret) {
+  if (!token || !secret) return false;
+  const parts = String(token).split(".");
+  if (parts.length !== 3) return false;
+  const [expStr, nonce, sig] = parts;
+  const expMs = Number(expStr);
+  if (!Number.isSafeInteger(expMs) || Date.now() >= expMs || !nonce || !sig) return false;
+  const expected = await signLibraryPayload(`${expStr}.${nonce}`, secret);
+  return constantTimeEqual(sig, expected);
+}
+
+function parseCookies(cookieHeader) {
+  const out = Object.create(null);
+  if (!cookieHeader) return out;
+  for (const part of String(cookieHeader).split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const name = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (name) out[name] = val;
+  }
+  return out;
+}
+
+async function isLibraryAuthorized(request, env) {
+  const requiredCode = getLibraryAccessCode(env);
+  if (!requiredCode) return false;
+
+  const xAccess = String(request.headers.get("X-Access-Code") || "").trim();
+  if (xAccess && constantTimeEqual(xAccess, requiredCode)) return true;
+
+  const authHeader = String(request.headers.get("Authorization") || "").trim();
+  if (/^Bearer\s+/i.test(authHeader)) {
+    const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
+    if (bearer && constantTimeEqual(bearer, requiredCode)) return true;
+  }
+
+  const cookies = parseCookies(request.headers.get("Cookie"));
+  const sessionToken = cookies[LIBRARY_COOKIE_NAME];
+  if (sessionToken) {
+    const secret = getLibrarySessionSecret(env);
+    if (await verifyLibrarySessionToken(sessionToken, secret)) return true;
+  }
+
+  return false;
+}
+
+function sanitizeLibrarySubpath(rawSubpath) {
+  const raw = String(rawSubpath || "");
+  if (!raw || raw.includes("\0") || raw.includes("\\")) return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch (_) {
+    return null;
+  }
+  if (!decoded || decoded.includes("\0") || decoded.includes("\\") || decoded.includes("..")) {
+    return null;
+  }
+  const trimmed = decoded.replace(/^\/+/, "");
+  if (!trimmed) return null;
+  const segments = trimmed.split("/");
+  for (const seg of segments) {
+    if (!seg || seg === "." || seg === "..") return null;
+  }
+  return segments.join("/");
+}
+
+function parseByteRange(rangeHeader, totalSize) {
+  if (!rangeHeader || !Number.isFinite(totalSize) || totalSize <= 0) return null;
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(String(rangeHeader).trim());
+  if (!match) return { invalid: true };
+  const [, startStr, endStr] = match;
+  if (!startStr && !endStr) return { invalid: true };
+
+  let start;
+  let end;
+  if (!startStr) {
+    const suffix = Number(endStr);
+    if (!Number.isSafeInteger(suffix) || suffix <= 0) return { invalid: true };
+    start = Math.max(0, totalSize - suffix);
+    end = totalSize - 1;
+  } else {
+    start = Number(startStr);
+    end = endStr ? Math.min(Number(endStr), totalSize - 1) : totalSize - 1;
+  }
+
+  if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start > end || start >= totalSize) {
+    return { invalid: true };
+  }
+  return { start, end, length: end - start + 1 };
+}
+
+async function handleLibraryAuth(request, env, url) {
+  const requiredCode = getLibraryAccessCode(env);
+  if (!requiredCode) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: "Private library is not configured. Set ACCESS_CODE (or LIBRARY_ACCESS_CODE) secret and bind R2 bucket LIBRARY_BUCKET.",
+      },
+      503
+    );
+  }
+
+  let provided = String(request.headers.get("X-Access-Code") || "").trim();
+  if (!provided) {
+    try {
+      const raw = await request.text();
+      if (raw) {
+        const body = JSON.parse(raw);
+        provided = String(body?.accessCode ?? body?.code ?? body?.passphrase ?? "").trim();
+      }
+    } catch (_) {
+      return jsonResponse({ ok: false, error: "Invalid JSON request body." }, 400);
+    }
+  }
+
+  if (!provided || !constantTimeEqual(provided, requiredCode)) {
+    return jsonResponse({ ok: false, error: "Invalid access code." }, 401);
+  }
+
+  const secret = getLibrarySessionSecret(env);
+  const token = await createLibrarySessionToken(secret);
+  const secureFlag = url.protocol === "https:" ? "; Secure" : "";
+  const cookie = `${LIBRARY_COOKIE_NAME}=${token}; HttpOnly; SameSite=Strict; Path=/api/library; Max-Age=${LIBRARY_COOKIE_TTL_SEC}${secureFlag}`;
+
+  return new Response(JSON.stringify({ ok: true }), {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Set-Cookie": cookie,
+    },
+  });
+}
+
+async function handleLibraryObject(request, env, objectKey) {
+  if (!(await isLibraryAuthorized(request, env))) {
+    return jsonResponse({ ok: false, error: "Authentication required for private library." }, 401);
+  }
+
+  if (!env || !env.LIBRARY_BUCKET || typeof env.LIBRARY_BUCKET.get !== "function") {
+    return jsonResponse(
+      {
+        ok: false,
+        error: "Cloudflare R2 binding 'LIBRARY_BUCKET' is not configured. Bind R2 bucket 'LIBRARY_BUCKET' and set secret 'ACCESS_CODE' to serve the private library.",
+      },
+      503
+    );
+  }
+
+  const rangeHeader = request.headers.get("Range");
+  const contentType = getLibraryContentType(objectKey);
+
+  if (rangeHeader) {
+    let totalSize = null;
+    if (typeof env.LIBRARY_BUCKET.head === "function") {
+      const headObj = await env.LIBRARY_BUCKET.head(objectKey);
+      if (!headObj) return jsonResponse({ ok: false, error: "Library object not found." }, 404);
+      totalSize = Number(headObj.size);
+    } else {
+      const fullObj = await env.LIBRARY_BUCKET.get(objectKey);
+      if (!fullObj) return jsonResponse({ ok: false, error: "Library object not found." }, 404);
+      totalSize = Number(fullObj.size);
+    }
+
+    const parsed = parseByteRange(rangeHeader, totalSize);
+    if (parsed?.invalid) {
+      return new Response(null, {
+        status: 416,
+        headers: {
+          "Content-Range": `bytes */${totalSize}`,
+          "Accept-Ranges": "bytes",
+        },
+      });
+    }
+
+    if (parsed) {
+      const rangedObj = await env.LIBRARY_BUCKET.get(objectKey, {
+        range: { offset: parsed.start, length: parsed.length },
+      });
+      if (!rangedObj) return jsonResponse({ ok: false, error: "Library object not found." }, 404);
+      return new Response(rangedObj.body, {
+        status: 206,
+        headers: {
+          "Content-Type": contentType,
+          "Accept-Ranges": "bytes",
+          "Content-Range": `bytes ${parsed.start}-${parsed.end}/${totalSize}`,
+          "Content-Length": String(parsed.length),
+          "Cache-Control": "private, no-store",
+        },
+      });
+    }
+  }
+
+  const obj = await env.LIBRARY_BUCKET.get(objectKey);
+  if (!obj) {
+    return jsonResponse({ ok: false, error: "Library object not found." }, 404);
+  }
+
+  const headers = {
+    "Content-Type": contentType,
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private, no-store",
+  };
+  if (Number.isFinite(obj.size)) {
+    headers["Content-Length"] = String(obj.size);
+  }
+
+  return new Response(request.method === "HEAD" ? null : obj.body, {
+    status: 200,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/private_library" || url.pathname.startsWith("/private_library/")) {
+      return jsonResponse({ ok: false, error: "Not found." }, 404);
+    }
 
     if (url.pathname === "/api/health") {
       if (request.method === "GET") return handleHealth(env);
@@ -325,6 +664,29 @@ export default {
     if (url.pathname === "/api/sync") {
       if (request.method === "POST") return handleSync(request, env);
       return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname === "/api/library/auth") {
+      if (request.method === "POST") return handleLibraryAuth(request, env, url);
+      return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname === "/api/library/catalog") {
+      if (request.method === "GET" || request.method === "HEAD") {
+        return handleLibraryObject(request, env, "catalog.json");
+      }
+      return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname.startsWith("/api/library/file/")) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+      }
+      const subpath = sanitizeLibrarySubpath(url.pathname.slice("/api/library/file/".length));
+      if (!subpath) {
+        return jsonResponse({ ok: false, error: "Invalid file path." }, 400);
+      }
+      return handleLibraryObject(request, env, subpath);
     }
 
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {

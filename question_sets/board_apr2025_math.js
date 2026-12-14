@@ -97,7 +97,7 @@ window.REE_BUILTIN_PACKS.push({
       "answerIndex": 3,
       "solution": "A **bar graph** pairs **categorical data** (the named groups or labels along one axis, such as motor brands or fault types) with **quantitative data** (the numerical counts, averages, or totals represented by each bar's height/length), so it uses **both categorical and quantitative data**.",
       "calculatorTip": "Bar graph axes: **Categories** on one axis + **Quantities (bar lengths)** on the other $\\to$ **Both**.",
-      "trap": "Choosing only A or only B misses the other axis! (By contrast, a **histogram** bins a single continuous quantitative variable with touching bars.)",
+      "trap": "Choosing only A or only B misses the other axis! (By contrast, a **histogram** bins a single continuous quantitative variable with touching bars.) Note: Some introductory statistics taxonomies classify bar graphs under 'categorical data charts' (after the grouping variable), even though bar heights represent quantitative values.",
       "path": [
         "Mathematics",
         "April 2025 Board Exam (Reconstructed)",
@@ -643,10 +643,10 @@ window.REE_BUILTIN_PACKS.push({
       "choices": [
         "3 m/s",
         "8 m/s",
-        "1.82 m/s",
-        "4 m/s"
+        "4 m/s",
+        "1.82 m/s"
       ],
-      "answerIndex": 3,
+      "answerIndex": 2,
       "solution": "Read the cumulative distances at the two endpoint times directly from the table: - At $t_1 = 68\\text{ s}$: $s_1 = 400\\text{ m}$. - At $t_2 = 168\\text{ s}$: $s_2 = 800\\text{ m}$. Compute average speed as total distance covered divided by elapsed time: $$v_{\\text{avg}} = \\frac{\\Delta s}{\\Delta t} = \\frac{800 - 400}{168 - 68} = \\frac{400\\text{ m}}{100\\text{ s}} = 4\\text{ m/s}$$",
       "calculatorTip": "Ignore the extra rows—average speed over $[t_1, t_2]$ uses ONLY the two endpoints: `(800 - 400) / (168 - 68) = 4`.",
       "trap": "Choice B ($8\\text{ m/s}$) divides $800\\text{ m}$ by $100\\text{ s}$ without subtracting the $400\\text{ m}$ already run before $t = 68\\text{ s}$!",

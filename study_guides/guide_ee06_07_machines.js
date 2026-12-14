@@ -1370,6 +1370,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "If two parallel transformers have the **same kVA and voltage ratio** but **different $\\%Z$**, the unit with the **LOWER $\\%Z$** carries the **LARGER share of the load** ($S_1 / S_2 = Z_{pu,2} / Z_{pu,1}$) and overloads first!",
               "problem": "List the four conditions required to synchronize an incoming alternator onto a live grid, and state which transformer takes the bigger share when two unequal-$\\%Z$ units run in parallel.",
               "answer": "Alternator synchronizing: equal **RMS voltage**, equal **frequency**, same **phase sequence**, and **zero phase angle difference**. In parallel transformers of equal kVA, the unit with the **lower $\\%Z$** carries the **larger load share**."
+            },
+            {
+              "term": "Single-Phase Motors: Double-Revolving Field, Shaded-Pole & Universal",
+              "tag": "Single-Phase Motors",
+              "meaning": "A single-phase main winding produces a stationary pulsating field, which splits into **two equal counter-rotating fields** (forward slip $s_f$ and backward slip $s_b = 2 - s_f$). At standstill ($N=0$), $s_f = s_b = 1$, so their torques cancel (**zero starting torque**). A **shaded-pole** motor delays flux in the copper-ringed pole tip so the rotor turns **from unshaded toward shaded**. A **universal motor** is a laminated series commutator motor that runs on **both AC and DC** and can exceed $3{,}600\\text{ rpm}$ at $60\\text{ Hz}$.",
+              "application": "Capacitor-start motors shift auxiliary current near $90^\\circ$ ($T_{\\text{st}} \\propto \\sin\\alpha$) for high starting torque; shaded-pole motors power small fans; universal motors power drills and blenders.",
+              "twist": "Always remember $s_f + s_b = 2$ for double-revolving field slip calculations, and never run an unloaded universal motor at full voltage.",
+              "problem": "A 4-pole, 60 Hz single-phase induction motor runs at $1{,}710\\text{ rpm}$. Find its forward slip $s_f$ and backward slip $s_b$, and state the rotation direction of a shaded-pole motor.",
+              "answer": "$s_f = (1{,}800 - 1{,}710)/1{,}800 = \\mathbf{0.05}$ and $s_b = 2 - 0.05 = \\mathbf{1.95}$. A shaded-pole motor rotates from the **unshaded** portion toward the **shaded** portion."
+            },
+            {
+              "term": "Plugging, Crawling (Ns/7), Double-Cage Rotors & Single-Phasing",
+              "tag": "Induction Motors",
+              "meaning": "**Plugging** swaps any two stator supply leads to reverse the rotating field ($s > 1$) for rapid braking. **Crawling** occurs when the 7th space harmonic creates a torque dip near **$N_s/7$** (prevented by skewed rotor bars). A **double-cage** rotor uses a high-resistance outer cage (carrying startup current when $f_r = 60\\text{ Hz}$ forces current out of the high-inductance inner cage) and a low-resistance inner cage at running slip. **Single-phasing** (losing one supply fuse) prevents starting from rest, but an already-spinning motor **keeps running and overheats**.",
+              "application": "Phase-loss/overload relays protect 3-phase motors from single-phasing burnout; double-cage NEMA Design C motors start heavy conveyors without wound-rotor slip rings.",
+              "twist": "Do not confuse **plugging** (swap 2 AC leads) with **dynamic braking** (inject DC into stator).",
+              "problem": "What happens if one supply fuse blows while a 3-phase induction motor is already running under load, and which harmonic causes crawling near $N_s/7$?",
+              "answer": "The motor **keeps running** (forward torque exceeds backward torque) and **overheats** from excessive current in the remaining two lines; **crawling** near $N_s/7$ is caused by the **7th space harmonic**."
+            },
+            {
+              "term": "Motor Shaft Alignment (Dial Indicator) & Transformer Unity-PF Spare Capacity",
+              "tag": "Maintenance & Capacity",
+              "meaning": "Radial and angular **shaft misalignment** between an AC motor and driven load is measured at the coupling using a **dial indicator** (not electrical meters like a megohmmeter or clamp ammeter). For a transformer of rating $S_{\\text{rated}}$ already carrying $P_1$ at lagging PF (reactive power $Q_1 = P_1 \\tan\\theta_1$), additional **unity-power-factor** load adds purely to $P$ without changing $Q_1$, so $P_{\\text{tot,max}} = \\sqrt{S_{\\text{rated}}^2 - Q_1^2}$.",
+              "application": "A $50\\text{ kVA}$ transformer carrying $25\\text{ kW}$ at $0.75$ lag ($Q_1 = 22.05\\text{ kVAR}$) can carry $P_{\\text{tot}} = \\sqrt{50^2 - 22.05^2} = 44.88\\text{ kW}$, leaving $19.88\\text{ kW}$ of additional unity-PF capacity.",
+              "twist": "Never subtract existing $\\text{kVA}$ linearly from $S_{\\text{rated}}$ when adding a load at a **different** power factor—combine $P$ and $Q$ orthogonally on the power triangle!",
+              "problem": "Which tool checks motor coupling shaft misalignment, and why can a $50\\text{ kVA}$ transformer serving $25\\text{ kW}$ at $0.75$ lag take $19.88\\text{ kW}$ (not $16.67\\text{ kW}$) of unity-PF load?",
+              "answer": "A **dial indicator** checks shaft alignment. Because unity-PF kW adds orthogonally to $Q_1 = 22.05\\text{ kVAR}$, $P_{\\text{tot}} = \\sqrt{50^2 - 22.05^2} = 44.88\\text{ kW}$, allowing $44.88 - 25 = \\mathbf{19.88\\text{ kW}}$ more."
             }
           ]
         }

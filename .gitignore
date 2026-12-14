@@ -8,3 +8,7 @@ node_modules/
 *.db
 .DS_Store
 Thumbs.db
+private_library/
+portable_server.mjs
+Start_REE_Studio.bat
+tools/

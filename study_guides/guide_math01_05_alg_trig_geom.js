@@ -1306,6 +1306,24 @@ window.REE_STUDY_GUIDES.push({
               "twist": "Because $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$ (it is simply the 3D Pythagorean theorem divided by $d^2$!), a 3D line can NEVER make angles of $30^\\circ$ and $30^\\circ$ with two axes ($\\cos^2 30^\\circ + \\cos^2 30^\\circ = 1.5 > 1$ is impossible!).",
               "problem": "Can a straight line in 3D space make $30^\\circ$ angles with both the $x$- and $y$-axes? Explain why or why not.",
               "answer": "**No**—$\\cos^2 30^\\circ + \\cos^2 30^\\circ = 0.75 + 0.75 = 1.5 > 1$, violating $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$."
+            },
+            {
+              "term": "Sinusoidal Phase Shift ($C/B$ Rule) & Tangent Period ($\\pi/B$)",
+              "tag": "Trigonometry",
+              "meaning": "In $y = A\\sin(Bx - C) + D$, factor out $B$ to write $A\\sin\\!\\left(B\\left(x - \\frac{C}{B}\\right)\\right) + D$: amplitude is $|A|$ (always $\\ge 0$), period is $2\\pi/|B|$ (for $\\sin, \\cos$), and **phase shift** is **$C/B$** (right if $Bx - C$, left if $Bx + C$). For $\\tan(Bx - C)$, the base period is $\\pi$, so period is **$\\pi/|B|$**.",
+              "application": "Converts AC waveform phase angles $\\phi$ into physical time shifts $\\Delta t = \\phi/\\omega$ (e.g., $\\pi/6$ lag at $60\\text{ Hz}$ is $\\frac{\\pi/6}{120\\pi} = 1.39\\text{ ms}$).",
+              "twist": "Two classic traps: (1) reading $C$ instead of $C/B$ as the phase shift; (2) using $2\\pi/B$ instead of $\\pi/B$ for $\\tan(Bx)$.",
+              "problem": "State the amplitude, period, and phase shift of $y = -4\\sin(2x - \\pi/3) + 1$, and the period of $y = 5\\tan(3x)$.",
+              "answer": "Amplitude **$4$** (never $-4$), period **$\\pi$**, phase shift **$\\pi/6$ right**; $\\tan(3x)$ has period **$\\pi/3$**."
+            },
+            {
+              "term": "Inverse Trig Principal Value Ranges ($\\arcsin, \\arccos, \\arctan$)",
+              "tag": "Trigonometry",
+              "meaning": "To make trig functions invertible, their outputs are restricted to principal ranges: $\\arcsin x \\in [-\\pi/2, \\pi/2]$, $\\arctan x \\in (-\\pi/2, \\pi/2)$, and **$\\arccos x \\in [0, \\pi]$**.",
+              "application": "Determines the correct quadrant when solving oblique triangles or AC phase-angle expressions.",
+              "twist": "Never blindly cancel $\\arccos(\\cos x) = x$! Since $4\\pi/3$ is outside $[0, \\pi]$, $\\arccos(\\cos(4\\pi/3)) = 2\\pi/3$, and $\\arcsin(\\sin(5\\pi/6)) = \\pi/6$.",
+              "problem": "Evaluate $\\arccos\\!\\left(\\cos\\left(\\dfrac{4\\pi}{3}\\right)\\right)$ and $\\arcsin\\!\\left(\\sin\\left(\\dfrac{5\\pi}{6}\\right)\\right)$.",
+              "answer": "**$\\dfrac{2\\pi}{3}$** (in $[0, \\pi]$) and **$\\dfrac{\\pi}{6}$** (in $[-\\pi/2, \\pi/2]$)."
             }
           ]
         }

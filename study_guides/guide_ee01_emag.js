@@ -1632,11 +1632,11 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "deep-cuts",
       "heading": "6. Deep-Cut Terms, Quirky Facts & Real-World Applications",
-      "lead": "Electromagnetism board exams love concept questions linking Maxwell's laws, transformer hardware, cable physics, and advanced math—master these 11 deep cuts to turn tricky theory items into quick points.",
+      "lead": "Electromagnetism board exams love concept questions linking Maxwell's laws, transformer hardware, cable physics, conductor GMR, and advanced math—master these 14 deep cuts to turn tricky theory items into quick points.",
       "blocks": [
         {
           "type": "deepcuts",
-          "title": "11 High-Yield Electromagnetism Concepts, Hardware Rules & Exam Deep Cuts",
+          "title": "14 High-Yield Electromagnetism Concepts, Hardware Rules & Exam Deep Cuts",
           "items": [
             {
               "term": "Electrostatic Shielding & Faraday Cage",
@@ -1736,6 +1736,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "Direct math fact from **Q47**: for real order $n \\ge 0$, $J_n(x) = 0$ has **infinitely many strictly real positive roots** (never finite and never complex)—each root corresponds to a higher-order radial waveguide cutoff mode!",
               "problem": "In a cylindrical metal waveguide, what equation's roots determine allowed TM and TE cutoff modes, and how many positive real roots does $J_n(x) = 0$ have?",
               "answer": "Roots of **Bessel functions of the first kind** ($J_n(x) = 0$ for TM, $J_n'(x) = 0$ for TE); for $n \\ge 0$, $J_n(x) = 0$ has **infinitely many strictly real positive roots**."
+            },
+            {
+              "term": "Composite Conductor GMR ($r' = 0.7788r$ & 3-Strand Vertical $1.7036r$)",
+              "tag": "April 2026 Lead",
+              "meaning": "Internal magnetic flux inside a solid round conductor of radius $r$ reduces total inductance compared to surface-only current, folding neatly into the external formula $\\frac{\\mu_0}{2\\pi}\\ln(D/r')$ using the **Geometric Mean Radius (GMR)** $r' = e^{-1/4}r \\approx 0.7788r$. For $N$ identical strands, overall GMR is the $N^2$-th root of all $N\\times N$ self ($r'$) and mutual ($d_{ij}$) distances.",
+              "application": "Featured in the **April 2026 REE Board Audit**: three identical touching strands of radius $r$ stacked vertically have center-to-center spacings $2r$, $2r$, and $4r$, giving $\\text{GMR} = [(r')^3(2r)^4(4r)^2]^{1/9} = 1.7036r$ (compared to $1.4605r$ for a compact triangle).",
+              "twist": "Never use physical radius $r$ for self-distance inside the GMR root—each strand's self-term is ALWAYS $r' = 0.7788r$, and every off-diagonal pair $(i,j)$ counts **twice** ($d_{ij}$ and $d_{ji}$).",
+              "problem": "Why is a solid round wire's GMR $0.7788r$ smaller than its physical radius $r$, and what is the GMR of three identical touching strands stacked vertically?",
+              "answer": "Internal flux linkages fold into $r' = e^{-1/4}r \\approx 0.7788r$. For 3 vertical touching strands, $\\text{GMR} = [(0.7788r)^3(2r)^4(4r)^2]^{1/9} = \\mathbf{1.7036r}$."
+            },
+            {
+              "term": "Dielectric Charge Confinement vs. Conductor Spreading",
+              "tag": "April 2026 Lead",
+              "meaning": "When static charge is placed on a **metal conductor**, free electrons repel and spread over the entire outer surface within microseconds to equalize potential. When static charge is placed on a **solid dielectric** (insulator), tightly bound electrons can only polarize locally—so the deposited charge remains **confined to the placement region**.",
+              "application": "Featured in the **April 2026 REE Board Audit**: electrostatic painting, dust precipitators, and high-voltage insulator surface-tracking tests rely on charge staying localized on insulating surfaces.",
+              "twist": "Do not confuse a **polarized** dielectric interior (zero net free volume charge, bound surface charge only) with **deposited** static charge on an insulator's surface (stays localized where placed).",
+              "problem": "What happens to a localized static charge placed on a solid dielectric compared with placing it on a copper sphere?",
+              "answer": "On a **dielectric**, the charge remains **confined near the placement region** (no free electrons to migrate); on a **conductor**, it spreads over the entire outer surface."
+            },
+            {
+              "term": "Coaxial Cable Optimal Stress Ratio ($b/a = e \\approx 2.718$)",
+              "tag": "Cable Design",
+              "meaning": "In a coaxial cable with inner radius $a$, outer sheath radius $b$, and DC voltage $V$, peak electric field stress at the inner conductor surface ($r = a$) is $E_{\\max} = \\frac{V}{a\\ln(b/a)}$. For a fixed outer radius $b$, minimizing $E_{\\max}$ gives the exact optimum $\\ln(b/a) = 1$, or **$b/a = e \\approx 2.718$**.",
+              "application": "HV coaxial cables and gas-insulated busbars size their conductor-to-sheath ratio near $2.718$ so insulation does not break down prematurely from sharp inner-conductor stress or an overly thin gap.",
+              "twist": "Making $a$ huge ($a \\to b$) does NOT minimize stress—it squeezes $(b-a) \\to 0$ and spikes $E_{\\max} \\to \\infty$. Always check natural log $\\ln(b/a)$, never $\\log_{10}(b/a)$!",
+              "problem": "For a fixed outer sheath radius $b$ and operating voltage $V$, what radius ratio $b/a$ minimizes peak electric stress $E_{\\max}$ in a coaxial cable?",
+              "answer": "**$b/a = e \\approx 2.718$**, where $E_{\\max} = V/a = eV/b$."
             }
           ]
         }

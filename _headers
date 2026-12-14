@@ -9,7 +9,16 @@
 /app.js
   Cache-Control: no-cache
 
+/practice-activity.js
+  Cache-Control: no-cache
+
 /styles.css
+  Cache-Control: no-cache
+
+/resource-library.js
+  Cache-Control: no-cache
+
+/resource-library.css
   Cache-Control: no-cache
 
 /vendor/*

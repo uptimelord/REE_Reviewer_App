@@ -966,6 +966,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "Changing a few synonyms in a copied paragraph **without citing the original author** is STILL plagiarism!",
               "problem": "If a researcher rewrites another engineer's experimental findings in their own words without citing the source, is that acceptable paraphrasing or plagiarism?",
               "answer": "**Plagiarism**—paraphrasing still requires explicit citation of the original source."
+            },
+            {
+              "term": "Two-Wattmeter Method: Power Factor & Zero-Reading Landmark",
+              "tag": "3-Phase Power",
+              "meaning": "For any balanced 3-phase load measured by two wattmeters ($W_1, W_2$), total real power is $P_{\\text{tot}} = W_1 + W_2$ and the load phase angle is $\\tan\\theta = \\sqrt{3}\\frac{W_2 - W_1}{W_2 + W_1}$, giving $\\text{PF} = \\cos\\theta$. Key landmarks: at $\\text{PF} = 1.0$, $W_1 = W_2$; at $\\text{PF} = 0.866$, $W_1 = 2 W_2$; at **$\\text{PF} = 0.50$ ($\\theta = 60^\\circ$)**, one wattmeter reads **exactly zero**; for $\\text{PF} < 0.50$, one wattmeter reads **negative**.",
+              "application": "With $W_1 = 30\\text{ kW}$ and $W_2 = 55\\text{ kW}$, $\\tan\\theta = \\sqrt{3}(25/85) = 0.5094 \\implies \\theta = 27.0^\\circ \\implies \\text{PF} = \\mathbf{0.891}$.",
+              "twist": "Never forget the $\\sqrt{3}$ multiplier in $\\tan\\theta = \\sqrt{3}\\frac{W_2 - W_1}{W_2 + W_1}$!",
+              "problem": "If two wattmeters on a balanced 3-phase load read $W_1 = 42\\text{ kW}$ and $W_2 = 0\\text{ kW}$, what is the load power factor?",
+              "answer": "**$\\text{PF} = 0.50$** (phase angle $\\theta = 60^\\circ$, since $\\cos(30^\\circ + 60^\\circ) = 0$)."
+            },
+            {
+              "term": "Lux Meter vs. Photometer & Q-Meter Distributed Capacitance",
+              "tag": "Instrumentation",
+              "meaning": "An **illumination (lux) meter** measures **illuminance** (lumens/m$^2$ = lux) falling on a work surface, whereas a **photometer** measures or compares a lamp's **luminous intensity** (candelas). In RF coil testing, a **Q-meter** reads slightly low ($Q_{\\text{meas}}$) because the coil's distributed self-capacitance $C_d$ shunts the tuning capacitor $C$: **$Q_{\\text{true}} = Q_{\\text{meas}}(1 + C_d/C)$**.",
+              "application": "Cosine-corrected lux meters verify workplace lighting compliance (PEC/ASHRAE), while photometers characterize fixture candela distributions.",
+              "twist": "Always distinguish surface light density (**lux** $\\to$ lux meter) from source directional strength (**candela** $\\to$ photometer).",
+              "problem": "What is the technical difference between a **lux meter** and a **photometer**, and why is a coil's true $Q$ higher than its Q-meter reading?",
+              "answer": "A **lux meter** measures incident surface illuminance (lux), while a **photometer** measures source luminous intensity (cd). True $Q$ is higher by $(1 + C_d/C)$ due to the coil's distributed self-capacitance $C_d$."
+            },
+            {
+              "term": "Chi-Square Goodness-of-Fit & 95% Confidence Interval",
+              "tag": "Research Statistics",
+              "meaning": "The **chi-square ($\\chi^2$) test** compares observed categorical frequencies $O_i$ against expected counts $E_i$ via $\\chi^2 = \\sum \\frac{(O_i - E_i)^2}{E_i}$ with $\\text{df} = k - 1$ for $k$ categories. For a sample mean $\\bar{x}$ from $n$ observations with standard deviation $s$, the **95% confidence interval** is $\\bar{x} \\pm z_{0.025}\\frac{s}{\\sqrt{n}}$ (using $z = 1.96$ for $n \\ge 30$).",
+              "application": "Use **one-way ANOVA** (not multiple $t$-tests) when comparing numerical means across $3+$ independent groups; use **Chi-square** for categorical frequency counts.",
+              "twist": "Always divide sample $s$ by **$\\sqrt{n}$** (standard error) rather than $n$, and use **$n - 1$** (Bessel's correction) when computing sample standard deviation $s$.",
+              "problem": "Across $k = 3$ shifts with expected count $E = 30$ trips each, observed trips are $24, 30, 36$. Find $\\chi^2$ and $\\text{df}$.",
+              "answer": "$\\chi^2 = \\frac{(-6)^2}{30} + 0 + \\frac{6^2}{30} = \\mathbf{2.40}$, with $\\text{df} = 3 - 1 = \\mathbf{2}$."
             }
           ]
         }

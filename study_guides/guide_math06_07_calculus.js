@@ -184,6 +184,77 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Implicit: $2x + 2yy' = 0 \\implies y' = -x/y = -3/4$. Logarithmic: $\\ln y = x\\ln x \\implies y'/y = 1 + \\ln x \\implies y'(2) = 2^2(1 + \\ln 2) = 6.773$."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Continuity, Differentiability & Mean Value Theorems (Failure Cases)",
+          "body": "Differentiability is stricter than continuity: every differentiable function is continuous, but sharp corners ($|x|$), cusps ($x^{2/3}$), and vertical tangents ($x^{1/3}$) are continuous yet NOT differentiable. Rolle's Theorem and the Mean Value Theorem (MVT) fail whenever continuity on $[a,b]$ or differentiability on $(a,b)$ is broken.",
+          "formulas": [
+            {
+              "label": "Continuity vs. Differentiability & Piecewise Smoothness",
+              "eq": "\\begin{aligned} \\text{Differentiable at } c &\\implies \\text{Continuous at } c \\quad (\\text{converse FALSE!}) \\\\ \\text{Piecewise smooth at } c &\\iff g(c) = h(c) \\;\\text{AND}\\; g'(c) = h'(c) \\end{aligned}",
+              "vars": [
+                [
+                  "$g(c) = h(c)$",
+                  "value-matching condition (eliminates jump discontinuities)"
+                ],
+                [
+                  "$g'(c) = h'(c)$",
+                  "slope-matching condition (eliminates sharp corners)"
+                ],
+                [
+                  "Vertical tangent vs. Cusp",
+                  "$x^{1/3}$ has $f'(x) \\to +\\infty$ on both sides (vertical tangent); $x^{2/3}$ flips $-\\infty$ to $+\\infty$ (cusp)"
+                ]
+              ],
+              "steps": [
+                "To make a piecewise function differentiable at $x = c$, equate the left and right values $g(c) = h(c)$ FIRST.",
+                "Next equate the left and right derivatives $g'(c) = h'(c)$ to remove any corner.",
+                "Never discard points where $f'(c)$ is undefined when hunting for extrema (e.g., $x^{2/3}$ has a minimum at $x = 0$!)."
+              ],
+              "variations": [
+                "**Removable vs. Jump discontinuity:** A $0/0$ hole where $\\lim_{x\\to c}f(x)$ exists is **removable**; unequal one-sided limits create a **jump**.",
+                "**Absolute value corners:** $|u(x)|$ has a sharp corner wherever $u(c) = 0$ with $u'(c) \\ne 0$."
+              ],
+              "example": "For $f(x) = ax^2 + b$ ($x \\le 1$) and $6x - 2$ ($x > 1$): matching slopes gives $2a(1) = 6 \\implies a = 3$; matching values gives $3(1) + b = 6(1) - 2 \\implies b = 1$.",
+              "trap": "Equating ONLY $g'(c) = h'(c)$ without checking $g(c) = h(c)$ leaves a jump discontinuity with parallel slopes—still NOT differentiable!",
+              "problem": "Find $a$ and $b$ so $f(x) = \\begin{cases} ax^2 + b, & x \\le 1 \\\\ 6x - 2, & x > 1 \\end{cases}$ is differentiable at $x = 1$, and explain why $f(x) = |x|$ is continuous yet not differentiable at $0$.",
+              "answer": "**$a = 3,\\; b = 1$**; $|x|$ has unequal one-sided slopes ($-1 \\ne +1$) at $x = 0$.",
+              "walkthrough": "Slope match at $x = 1$: $2a = 6 \\implies a = 3$. Value match at $x = 1$: $a + b = 4 \\implies b = 1$. For $|x|$, $\\lim_{x\\to 0^-} f'(x) = -1$ while $\\lim_{x\\to 0^+} f'(x) = +1$, so $f'(0)$ does not exist."
+            },
+            {
+              "label": "Rolle's Theorem & Mean Value Theorem (MVT)",
+              "eq": "\\begin{aligned} f'(c) &= \\frac{f(b) - f(a)}{b - a} \\quad \\text{for some } c \\in (a, b) \\\\ f(a) = f(b) &\\implies f'(c) = 0 \\quad (\\text{Rolle's Theorem}) \\end{aligned}",
+              "vars": [
+                [
+                  "$[a, b]$ continuity",
+                  "required on the closed interval (breaks on $1/x^2$ over $[-1, 1]$)"
+                ],
+                [
+                  "$(a, b)$ differentiability",
+                  "required on the open interval (breaks on $1 - |x|$ at $x = 0$)"
+                ],
+                [
+                  "MVT bound",
+                  "if $m \\le f'(x) \\le M$, then $f(a) + m(b-a) \\le f(b) \\le f(a) + M(b-a)$"
+                ]
+              ],
+              "steps": [
+                "Verify BOTH hypotheses: continuous on $[a, b]$ and differentiable on $(a, b)$.",
+                "Compute the secant slope $m_{\\text{sec}} = \\frac{f(b) - f(a)}{b - a}$ (which is $0$ for Rolle's Theorem).",
+                "Solve $f'(c) = m_{\\text{sec}}$ and keep ONLY roots $c$ strictly inside $(a, b)$."
+              ],
+              "variations": [
+                "**Disconnected domain trap:** $f'(x) = 0$ implies $f$ is constant ONLY on a single connected interval (e.g., $|x|/x$ has $f'=0$ for $x \\ne 0$ yet takes values $-1$ and $+1$).",
+                "**IVT failure check:** Just like MVT, the Intermediate Value Theorem fails if $f$ has a jump or pole inside $[a, b]$."
+              ],
+              "example": "For $f(x) = \\sqrt{x}$ on $[1, 4]$: secant slope is $\\frac{2 - 1}{4 - 1} = \\frac{1}{3}$. Setting $f'(c) = \\frac{1}{2\\sqrt{c}} = \\frac{1}{3}$ gives $\\sqrt{c} = \\frac{3}{2} \\implies c = \\frac{9}{4} = 2.25 \\in (1, 4)$.",
+              "trap": "Checking only $f(a) = f(b)$ in Rolle's Theorem fails on $1 - |x|$ over $[-1, 1]$ because $f'(0)$ does not exist (sharp corner inside $(-1, 1)$)!",
+              "problem": "Find $c \\in (1, 4)$ guaranteed by MVT for $f(x) = \\sqrt{x}$, and state why Rolle's Theorem fails for $f(x) = 1 - |x|$ on $[-1, 1]$.",
+              "answer": "**$c = \\frac{9}{4} = 2.25$**; Rolle's Theorem fails because $1 - |x|$ is **not differentiable at $x = 0$**.",
+              "walkthrough": "Secant slope $(2 - 1)/(4 - 1) = 1/3$. Set $1/(2\\sqrt{c}) = 1/3 \\implies c = 9/4$. For $1 - |x|$, $f(-1) = f(1) = 0$, but the corner at $x = 0$ violates differentiability on $(-1, 1)$."
+            }
+          ]
         }
       ]
     },
@@ -262,6 +333,33 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Compute curvature $\\kappa$ and radius of curvature $\\rho$ of $y = x^2$ at $(1, 1)$.",
               "answer": "**$\\kappa = 0.1789$** ($2/(5\\sqrt{5})$), **$\\rho = 5.590$** ($5\\sqrt{5}/2$)",
               "walkthrough": "At $x = 1$, $y' = 2$ and $y'' = 2$. Plug into $\\kappa = \\frac{|2|}{(1 + 2^2)^{3/2}} = \\frac{2}{5\\sqrt{5}} = 0.1789$ and invert for $\\rho = 5.590$."
+            },
+            {
+              "label": "Parametric Tangents & Second Derivative (d²y/dx²)",
+              "eq": "\\begin{aligned} \\frac{dy}{dx} &= \\frac{dy/dt}{dx/dt}, \\quad \\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\!\\left(\\frac{dy}{dx}\\right)}{dx/dt} \\\\ \\text{Horizontal:} &\\; y'(t) = 0,\\; x'(t) \\ne 0 \\quad \\vert \\quad \\text{Vertical:} \\; x'(t) = 0,\\; y'(t) \\ne 0 \\end{aligned}",
+              "vars": [
+                [
+                  "$x'(t), y'(t)$",
+                  "derivatives of $x(t)$ and $y(t)$ with respect to parameter $t$"
+                ],
+                [
+                  "$\\frac{d^2y}{dx^2}$",
+                  "rate of change of slope $dy/dx$ with respect to $x$ (requires dividing by $dx/dt$ a SECOND time!)"
+                ]
+              ],
+              "steps": [
+                "Compute $y'(t)/x'(t)$ and simplify it algebraically as a function of $t$ BEFORE taking the second derivative.",
+                "Differentiate that simplified $dy/dx$ with respect to $t$, then **divide by $x'(t)$**.",
+                "For vertical tangents, set the denominator $x'(t) = 0$ (and verify $y'(t) \\ne 0$)."
+              ],
+              "variations": [
+                "**Sign of concavity:** Since $d^2y/dx^2$ measures $y''_{xx}$, the curve is concave up where $\\frac{d(y')/dt}{x'(t)} > 0$ (watch the sign of $x'(t)$!)."
+              ],
+              "example": "For $x = t^2 + 1,\\; y = t^3 - 3t$ at $t = 1$: $\\frac{dy}{dx} = \\frac{3t^2 - 3}{2t} = \\frac{3}{2}(t - t^{-1})$. Differentiating w.r.t. $t$ gives $\\frac{3}{2}(1 + t^{-2}) = 3$ at $t = 1$; dividing by $x'(1) = 2$ yields $\\frac{d^2y}{dx^2} = \\frac{3}{2}$.",
+              "trap": "NEVER compute $\\frac{d^2y}{dx^2}$ as $\\frac{y''(t)}{x''(t)}$! In the example above, $y''(1)/x''(1) = 6/2 = 3$, which is DOUBLE the true answer $3/2$!",
+              "problem": "For $x = t^2 + 1,\\; y = t^3 - 3t$, compute $\\frac{d^2y}{dx^2}$ at $t = 1$ and explain why $y''(1)/x''(1)$ is wrong.",
+              "answer": "**$\\frac{3}{2}$**; $y''(1)/x''(1) = 3$ omits the Chain Rule factor $\\frac{dt}{dx} = \\frac{1}{x'(t)}$ and misapplies differentiation to $t$ instead of $x$.",
+              "walkthrough": "$dy/dx = \\frac{3t^2 - 3}{2t} = \\frac{3}{2}(t - t^{-1})$. Then $\\frac{d(dy/dx)}{dt} = \\frac{3}{2}(1 + t^{-2}) = 3$ at $t = 1$. Divide by $x'(1) = 2$ to get $3/2$."
             }
           ]
         },
@@ -1084,6 +1182,203 @@ window.REE_STUDY_GUIDES.push({
               "problem": "For $f(x, y) = x^2 y + 3y^2$ at $(2, 1)$, find the mixed partial $f_{xy}$, the gradient magnitude $\\|\\nabla f\\|$, and the directional derivative along $\\mathbf{v} = \\langle 3, 4 \\rangle$.",
               "answer": "**$f_{xy} = 4$**, **$\\|\\nabla f\\| = \\sqrt{116} \\approx 10.77$**, **$D_{\\mathbf{u}} f = 10.4$**",
               "walkthrough": "$f_x = 2xy \\implies f_x(2,1) = 4$ and $f_{xy} = 2x = 4$. $f_y = x^2 + 6y \\implies f_y(2,1) = 10$. Thus $\\nabla f(2,1) = \\langle 4, 10 \\rangle$ with $\\|\\nabla f\\| = \\sqrt{16 + 100} = 10.77$. Normalize $\\mathbf{u} = \\langle 3, 4 \\rangle/5$, giving $D_{\\mathbf{u}} f = 4(0.6) + 10(0.8) = 10.4$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calc2-wave2-rules",
+      "heading": "8. Calculus 2 Method Selection, Improper Integrals & Series Traps",
+      "lead": "High-yield Calculus 2 rules, method-selection clues, and board-exam failure cases: two-variable FTC, total distance, improper integral poles, polar/parametric traps, hydrostatic force, and series convergence.",
+      "blocks": [
+        {
+          "type": "concept",
+          "title": "Generalized FTC Part 1, Total Distance & Rationalizing Substitutions",
+          "body": "When differentiating an integral with **two variable limits**, apply the Chain Rule to both endpoints. For particle motion, always distinguish **net displacement** from **total distance** by splitting at every sign change of $v(t)$. For mixed fractional roots $\\sqrt[p]{x}$ and $\\sqrt[q]{x}$, substitute $x = u^{\\text{LCM}(p,q)}$ to clear all radicals at once.",
+          "formulas": [
+            {
+              "label": "Generalized FTC Part 1 (Both Variable Limits)",
+              "eq": "\\frac{d}{dx}\\int_{g(x)}^{h(x)} f(t)\\,dt = f(h(x))h'(x) - f(g(x))g'(x)",
+              "vars": [
+                [
+                  "$h(x), g(x)$",
+                  "differentiable upper and lower limits of integration"
+                ],
+                [
+                  "$h'(x), g'(x)$",
+                  "Chain Rule derivatives of the upper and lower limits"
+                ]
+              ],
+              "steps": [
+                "Plug the upper limit $h(x)$ into $f$ and multiply by $h'(x)$.",
+                "Plug the lower limit $g(x)$ into $f$ and multiply by $g'(x)$.",
+                "Subtract the lower-limit term from the upper-limit term."
+              ],
+              "variations": [
+                "**King's Property:** $\\int_0^a f(x)\\,dx = \\int_0^a f(a - x)\\,dx$ solves symmetric trig quotients like $\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x}\\,dx = \\frac{\\pi}{4}$ in two lines.",
+                "**Hidden $dv = dx$ in IBP:** For $\\int \\arctan x\\,dx$, $\\int \\arcsin x\\,dx$, or $\\int \\ln x\\,dx$, set $u = \\text{function}$ and $dv = 1\\,dx$.",
+                "**Cyclic IBP:** For $\\int e^{ax}\\sin(bx)\\,dx$ or $\\int e^{ax}\\cos(bx)\\,dx$, keep the **same** LIATE choice on both passes, then solve algebraically for $I$."
+              ],
+              "example": "$\\frac{d}{dx}\\int_{x^2}^{3x} \\cos(t^2)\\,dt = 3\\cos(9x^2) - 2x\\cos(x^4)$.",
+              "trap": "Plugging $h(x)$ in without multiplying by $h'(x)$, or forgetting to subtract $f(g(x))g'(x)$.",
+              "problem": "Evaluate $\\frac{d}{dx}\\int_{x^2}^{3x} \\cos(t^2)\\,dt$, and state what substitution clears all fractional roots in $\\int \\frac{dx}{\\sqrt{x} + \\sqrt[3]{x}}$.",
+              "answer": "**$3\\cos(9x^2) - 2x\\cos(x^4)$**; substitute **$x = u^{\\text{LCM}(2,3)} = u^6$** ($dx = 6u^5\\,du$).",
+              "walkthrough": "Apply Generalized FTC Part 1 with $h(x)=3x, h'(x)=3$ and $g(x)=x^2, g'(x)=2x$. For $\\sqrt{x}$ and $\\sqrt[3]{x}$, using $u^{2+3}=u^5$ leaves fractional powers behind; use $\\text{LCM}(2,3)=6$."
+            },
+            {
+              "label": "Total Distance vs. Net Displacement",
+              "eq": "\\text{Total Distance} = \\int_a^b |v(t)|\\,dt \\neq \\int_a^b v(t)\\,dt",
+              "vars": [
+                [
+                  "$v(t)$",
+                  "velocity function on $[a, b]$"
+                ],
+                [
+                  "$|v(t)|$",
+                  "speed (always non-negative; split integral wherever $v(t) = 0$)"
+                ]
+              ],
+              "steps": [
+                "Solve $v(t) = 0$ to find all turning points inside $(a, b)$.",
+                "Split $[a, b]$ at those roots and integrate $|v(t)|$ on each subinterval (flipping the sign where $v(t) < 0$)."
+              ],
+              "example": "For $v(t) = t^2 - 4$ on $[0, 3]$, $\\int_0^3 v(t)\\,dt = -3$ is net displacement. Splitting at $t=2$: $\\int_0^2 (4 - t^2)\\,dt + \\int_2^3 (t^2 - 4)\\,dt = \\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3}\\text{ m}$.",
+              "trap": "Reporting the raw signed integral $\\int_a^b v(t)\\,dt$ when the question asks for **total distance traveled**.",
+              "problem": "A particle has velocity $v(t) = t^2 - 4$ on $[0, 3]$. Why is $\\int_0^3 v(t)\\,dt = -3$ **not** the total distance traveled, and what is the true distance?",
+              "answer": "**$\\frac{23}{3}\\text{ m}$** — $\\int_0^3 v(t)\\,dt$ gives **net displacement**; $v(t)$ changes sign at $t = 2$, so integrating $|v(t)|$ gives $\\frac{16}{3} + \\frac{7}{3} = \\frac{23}{3}\\text{ m}$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Improper Integrals: Type I vs. Type II, Interior Poles & Comparison Tests",
+          "body": "Always check **both** infinite bounds (Type I) and interior vertical asymptotes (Type II) before applying FTC. For doubly infinite integrals $\\int_{-\\infty}^{\\infty} f(x)\\,dx$, both halves must converge **independently**.",
+          "formulas": [
+            {
+              "label": "p-Integral Direction Flip, Interior Poles & Gamma Shortcut",
+              "eq": "\\int_1^\\infty \\frac{dx}{x^p}\\text{ conv. iff } p > 1, \\qquad \\int_0^1 \\frac{dx}{x^p}\\text{ conv. iff } p < 1, \\qquad \\int_0^\\infty x^n e^{-ax}\\,dx = \\frac{n!}{a^{n+1}}",
+              "vars": [
+                [
+                  "$p$",
+                  "power exponent in the denominator"
+                ],
+                [
+                  "$n, a$",
+                  "non-negative integer $n \\ge 0$ and positive decay rate $a > 0$"
+                ]
+              ],
+              "steps": [
+                "Check if the integrand blows up anywhere inside $[a, b]$; if so, split at the pole $c$ and take separate one-sided limits.",
+                "For $\\int_{-\\infty}^\\infty f(x)\\,dx$, split at $c = 0$ and verify both $\\int_{-\\infty}^0$ and $\\int_0^\\infty$ converge independently.",
+                "Use Direct Comparison, Limit Comparison with $x^{-(\\deg_{\\text{den}}-\\deg_{\\text{num}})}$, or Absolute Convergence ($|\\frac{\\sin x}{x^2}| \\le \\frac{1}{x^2}$) for oscillating integrands."
+              ],
+              "variations": [
+                "**Cauchy Principal Value trap:** $\\lim_{R\\to\\infty}\\int_{-R}^R x\\,dx = 0$, but $\\int_{-\\infty}^\\infty x\\,dx$ **diverges** because $\\int_0^\\infty x\\,dx = \\infty$.",
+                "**Interior pole convergence:** $\\int_0^9 (x-1)^{-2/3}\\,dx$ has a pole at $x = 1$ with $p = 2/3 < 1$, so splitting at $x=1$ converges to $3 + 6 = 9$."
+              ],
+              "example": "$\\int_{-1}^2 \\frac{dx}{x^2}$ has an interior pole at $x=0$ with $p=2 \\ge 1$, so **both** $\\int_{-1}^0$ and $\\int_0^2$ diverge ($+\\infty$). Blindly applying FTC gives the bogus negative answer $-3/2$!",
+              "trap": "Applying FTC across an interior vertical asymptote like $x = 0$ in $\\int_{-1}^2 x^{-2}\\,dx$, or confusing the Cauchy Principal Value with true convergence.",
+              "problem": "Classify convergence of (1) $\\int_1^\\infty x^{-1/2}\\,dx$ vs. $\\int_0^1 x^{-1/2}\\,dx$, (2) $\\int_{-1}^2 x^{-2}\\,dx$, and (3) $\\int_{-\\infty}^\\infty x\\,dx$.",
+              "answer": "(1) $p = \\frac{1}{2}$ **diverges** on $[1,\\infty)$ and **converges** to $2$ on $(0,1]$; (2) **diverges** (interior pole at $x=0$, $p=2\\ge 1$); (3) **diverges** (symmetric limit $0$ is only the Cauchy Principal Value)."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Cross-Sections, Polar Inner-Loop & Parametric Retracing Traps",
+          "body": "For solids with known cross-sections of base width $s$, match the shape factor carefully (semicircle diameter vs. radius!). In polar and parametric integrals, always check how many times a curve is traced and where $r(\\theta) = 0$.",
+          "formulas": [
+            {
+              "label": "Cross-Section Areas, Polar Loops & Parametric Arc Length",
+              "eq": "A_{\\text{semi}}(s) = \\frac{\\pi}{8}s^2, \\qquad A_{\\text{polar}} = \\frac{1}{2}\\int_{\\alpha}^{\\beta} r^2\\,d\\theta, \\qquad L_{\\text{polar}} = \\int_{\\alpha}^{\\beta} \\sqrt{r^2 + (r')^2}\\,d\\theta",
+              "vars": [
+                [
+                  "$s$",
+                  "base width (diameter for semicircle, side for square or equilateral triangle)"
+                ],
+                [
+                  "$r(\\theta)$",
+                  "polar radius; solve $r(\\theta) = 0$ to separate outer and inner loops"
+                ]
+              ],
+              "steps": [
+                "Cross-sections with base width $s$: Square $= s^2$; Equilateral $\\triangle = \\frac{\\sqrt{3}}{4}s^2$; Semicircle (diameter $s$) $= \\frac{\\pi}{8}s^2$.",
+                "For polar limaçons with an inner loop ($r = 1 + 2\\cos\\theta$), solve $r(\\theta)=0$ first to separate outer and inner loop bounds.",
+                "For parametric arc length, check if $(x(t), y(t))$ traces the curve $k$ times; divide $\\int \\sqrt{x'^2 + y'^2}\\,dt$ by $k$ for geometric perimeter."
+              ],
+              "example": "If semicircles perpendicular to the $x$-axis have diameter $s = \\sqrt{x}$, then $r = \\frac{s}{2}$ gives $A(x) = \\frac{1}{2}\\pi(\\frac{s}{2})^2 = \\frac{\\pi}{8}x$. For $x = \\cos(2t), y = \\sin(2t)$ on $[0, 2\\pi]$, the circle is traced **twice**, so $\\int_0^{2\\pi}\\sqrt{x'^2+y'^2}\\,dt = 4\\pi$ (distance traveled), while geometric circumference is $2\\pi$.",
+              "trap": "Using $\\frac{1}{2}\\pi s^2$ (treating diameter $s$ as radius) for semicircle cross-sections, or integrating $r^2$ over $[0, 2\\pi]$ and double-counting the inner loop.",
+              "problem": "Why does $\\frac{1}{2}\\int_0^{2\\pi} (1 + 2\\cos\\theta)^2\\,d\\theta$ fail to give the area between the outer and inner loops of $r = 1 + 2\\cos\\theta$, and what is $A(x)$ for semicircular cross-sections of diameter $s = \\sqrt{x}$?",
+              "answer": "$r^2 \\ge 0$ even when $r < 0$, so $[0, 2\\pi]$ **adds the inner loop twice** (solve $r(\\theta)=0$ first); $A(x) = \\frac{\\pi}{8}s^2 = \\frac{\\pi}{8}x$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Physical Applications: Hydrostatic Force, Springs & Tank Pumping",
+          "body": "Because hydrostatic pressure $P = \\gamma h$ is linear in depth, total force on **any** flat vertical plate equals $F = \\gamma \\bar{h} A$. For springs, Hooke's Law $x$ is always measured from **natural unstretched length**.",
+          "formulas": [
+            {
+              "label": "Hydrostatic Force, Spring Work, Tank Pumping & Hanging Cables",
+              "eq": "F = \\gamma \\bar{h} A, \\qquad W_{\\text{spring}} = \\frac{1}{2}k(x_2^2 - x_1^2), \\qquad W_{\\text{pump}} = \\gamma\\int A(y)(y_{\\text{spout}} - y)\\,dy",
+              "vars": [
+                [
+                  "$\\bar{h}$",
+                  "depth of the plate's **centroid** below the fluid surface"
+                ],
+                [
+                  "$x_1, x_2$",
+                  "displacements measured from the spring's **natural length**"
+                ],
+                [
+                  "$y_{\\text{spout}}$",
+                  "elevation of discharge spout (tank height $H + h_0$ if $h_0$ above top)"
+                ]
+              ],
+              "steps": [
+                "For a vertical triangle, locate the centroid at $\\frac{1}{3}H$ from its **base** (not $\\frac{1}{2}H$).",
+                "For incremental spring stretching, integrate $kx\\,dx$ from $x_1$ to $x_2$ (never $\\frac{1}{2}k(\\Delta x)^2$!).",
+                "For a uniform hanging cable of weight density $w$ and length $L$, $W = \\int_0^L w y\\,dy = \\frac{1}{2}w L^2$."
+              ],
+              "example": "A vertical triangular plate (top width $4\\text{ m}$ at surface, height $3\\text{ m}$) has $A = 6\\text{ m}^2$ and $\\bar{h} = 1\\text{ m}$, so $F = \\gamma(1)(6) = 6\\gamma$. Stretching a $k=100\\text{ N/m}$ spring from $0.2\\text{ m}$ an **additional** $0.3\\text{ m}$ requires $W = \\frac{1}{2}(100)(0.5^2 - 0.2^2) = 10.5\\text{ J}$.",
+              "trap": "Using $\\frac{1}{2}k(0.3)^2 = 4.5\\text{ J}$ instead of $\\frac{1}{2}k(0.5^2 - 0.2^2) = 10.5\\text{ J}$, or using $\\bar{h} = \\frac{1}{2}H$ for a triangular plate.",
+              "problem": "A spring ($k = 100\\text{ N/m}$) is already stretched $0.2\\text{ m}$. What work stretches it an **additional** $0.3\\text{ m}$?",
+              "answer": "**$10.5\\text{ J}$** — $W = \\frac{1}{2}(100)(0.5^2 - 0.2^2) = 10.5\\text{ J}$ (not $\\frac{1}{2}(100)(0.3)^2 = 4.5\\text{ J}$)."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Infinite Series Inconclusive Traps, Missing Powers & Taylor Coefficients",
+          "body": "Know which series tests can prove **convergence** versus which are **inconclusive** at boundary values. When a power series skips powers (like $x^{2n}$), apply the full Ratio Test to $|a_{n+1}/a_n|$ instead of $|c_n/c_{n+1}|$.",
+          "formulas": [
+            {
+              "label": "Convergence Test Traps, Radius of Convergence & Taylor Derivatives",
+              "eq": "L = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|, \\qquad |R_n| \\le b_{n+1}, \\qquad c_n = \\frac{f^{(n)}(a)}{n!}",
+              "vars": [
+                [
+                  "$L$",
+                  "Ratio/Root Test limit ($L<1$ abs. conv., $L>1$ div., $L=1$ **inconclusive**)"
+                ],
+                [
+                  "$b_{n+1}$",
+                  "first omitted term bound for Alternating Series remainder"
+                ],
+                [
+                  "$c_n$",
+                  "coefficient of $(x - a)^n$ in the Taylor series"
+                ]
+              ],
+              "steps": [
+                "**$n$th-Term Test:** $\\lim a_n \\neq 0 \\implies$ diverges; $\\lim a_n = 0 \\implies$ **inconclusive** (e.g., $\\sum 1/n$ diverges!).",
+                "**Ratio Test:** $L = 1$ is **inconclusive** (e.g., $\\sum 1/n^2$ has $L=1$ yet converges); switch to $p$-series or Integral Test.",
+                "**Taylor derivative recovery:** Multiply the coefficient $c_n$ by $n!$ to get $f^{(n)}(a) = n!\\,c_n$."
+              ],
+              "example": "For $\\sum_{n=0}^\\infty \\frac{x^{2n}}{4^n}$, full Ratio Test gives $\\frac{|x|^2}{4} < 1 \\implies |x| < 2$ ($R = 2$, not $4$). Given Taylor series $\\sum_{n=0}^\\infty \\frac{3^n}{n+1}(x-2)^n$, $c_4 = \\frac{81}{5}$, so $f^{(4)}(2) = 4!\\cdot\\frac{81}{5} = \\frac{1944}{5}$.",
+              "trap": "Claiming $\\lim a_n = 0$ proves convergence, using $|c_n/c_{n+1}| = 4$ when powers of $x$ are skipped ($x^{2n}$), or forgetting $n!$ when extracting $f^{(n)}(a)$.",
+              "problem": "Find the radius of convergence of $\\sum_{n=0}^\\infty \\frac{x^{2n}}{4^n}$, and find $f^{(4)}(2)$ for $\\sum_{n=0}^\\infty \\frac{3^n}{n+1}(x-2)^n$.",
+              "answer": "**$R = 2$** (from $|x|^2/4 < 1$) and **$f^{(4)}(2) = 4!\\cdot\\frac{81}{5} = \\frac{1944}{5}$**."
             }
           ]
         }

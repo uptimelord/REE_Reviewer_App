@@ -1,0 +1,834 @@
+/* ==========================================================================
+   REE Mastery Studio — Private Resource Library Styles
+   Matches styles.css design tokens, light-dark() theme, and 390x844 mobile.
+   ========================================================================== */
+
+#view-resources {
+  --res-card-radius: 14px;
+  --res-bar-bg: var(--surface);
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.res-shell {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* -------------------- Unlock / Auth Gate -------------------- */
+.res-auth-card {
+  max-width: 28rem;
+  margin: 3.5rem auto;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--res-card-radius);
+}
+
+.res-auth-card h1 {
+  margin: 0 0 0.45rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.res-auth-card p {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.res-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.res-input {
+  font: inherit;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.res-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.res-error {
+  color: var(--bad);
+  background: var(--bad-soft);
+  border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+/* -------------------- Catalog Browser Header & Filters -------------------- */
+.res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.res-head h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.res-meta {
+  color: var(--muted);
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+}
+
+.res-search-wrap {
+  width: min(100%, 26rem);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.res-search-wrap:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+.res-search-wrap input {
+  font: inherit;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.res-search-clear {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  font-size: 1rem;
+  line-height: 1;
+  border-radius: 6px;
+}
+
+.res-search-clear:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.res-filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1.25rem 0 1.4rem;
+}
+
+.res-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.res-filter-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.res-pill-btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 550;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 2rem;
+  padding: 0.38rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.res-pill-btn:hover {
+  border-color: var(--accent);
+}
+
+.res-pill-btn[aria-pressed="true"] {
+  background: light-dark(var(--accent), #383838);
+  color: light-dark(var(--accent-text), var(--text));
+  border-color: light-dark(var(--accent), #757575);
+}
+
+/* -------------------- Catalog Grid & Cards -------------------- */
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.res-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--res-card-radius);
+  background: var(--surface);
+  color: var(--text);
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.res-card:hover {
+  border-color: var(--border-strong);
+}
+
+.res-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.res-format-tag {
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.res-bookmark-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
+}
+
+.res-bookmark-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.res-bookmark-btn[aria-pressed="true"] {
+  color: var(--warn);
+}
+
+.res-card-title {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.res-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.res-card-title a:hover {
+  color: var(--accent);
+}
+
+.res-card-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.res-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.res-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.res-badge--good {
+  background: var(--good-soft);
+  color: var(--good);
+  border-color: color-mix(in srgb, var(--good) 28%, transparent);
+}
+
+.res-badge--warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 28%, transparent);
+}
+
+.res-badge--bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 28%, transparent);
+}
+
+.res-badge--accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.res-snippet {
+  font-size: 0.83rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.res-snippet mark {
+  background: var(--warn-soft);
+  color: var(--text);
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+.res-card-foot {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.res-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* -------------------- Viewer Layout & Shared Header -------------------- */
+.res-viewer-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.res-viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.res-viewer-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.res-viewer-title-row h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.res-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.res-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 550;
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.res-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.res-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.9rem;
+}
+
+.res-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.res-toolbar-spacer {
+  flex: 1;
+}
+
+.res-page-input {
+  width: 4.2rem;
+  font: inherit;
+  font-size: 0.86rem;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+
+.res-select {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.32rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* -------------------- PDF Viewer & Paired Split -------------------- */
+.res-pdf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.res-pdf-layout.has-drawer {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.res-pdf-stage {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: auto;
+  min-height: 62vh;
+  max-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.75rem;
+}
+
+.res-pdf-page-wrap {
+  position: relative;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  max-width: 100%;
+}
+
+.res-pdf-page-wrap canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.res-pdf-iframe {
+  width: 100%;
+  height: 75vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.res-drawer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.res-drawer h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.res-text-page {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  background: var(--bg);
+}
+
+.res-text-page.is-current {
+  border-color: var(--accent);
+}
+
+.res-text-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.res-text-page pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* -------------------- Video Player -------------------- */
+.res-video-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.res-video-box {
+  background: #000000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.res-video-box video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+}
+
+.res-chapter-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.res-chapter-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.res-chapter-btn:hover,
+.res-chapter-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.res-chapter-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  flex: none;
+}
+
+/* -------------------- Anki & G-Forms Cards -------------------- */
+.res-deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.res-item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.res-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.res-item-prompt {
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.res-item-prompt img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  margin: 0.5rem 0;
+  cursor: zoom-in;
+}
+
+.res-choices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.res-choice-row {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 0.93rem;
+}
+
+.res-choice-row.is-correct {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.res-answer-panel {
+  border-top: 1px dashed var(--border-strong);
+  padding-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.91rem;
+}
+
+/* -------------------- DOCX & Markdown Document Viewer -------------------- */
+.res-doc-paper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 3vw, 2rem);
+  max-width: 54rem;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.res-doc-paper h1,
+.res-doc-paper h2,
+.res-doc-paper h3,
+.res-doc-paper h4 {
+  margin: 1.35rem 0 0.55rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.res-doc-paper h1:first-child {
+  margin-top: 0;
+}
+
+.res-doc-paper p {
+  margin: 0.6rem 0;
+}
+
+.res-doc-paper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.89rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.res-doc-paper th,
+.res-doc-paper td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.res-doc-paper th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.res-doc-paper blockquote {
+  margin: 0.85rem 0;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.res-doc-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.85rem;
+  margin: 0.85rem 0;
+}
+
+.res-doc-img-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.res-doc-img-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+/* -------------------- Image / Scan Gallery -------------------- */
+.res-image-stage {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 55vh;
+  max-height: 78vh;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.res-image-stage img {
+  max-width: 100%;
+  height: auto;
+  transform-origin: center center;
+  transition: transform 150ms ease;
+}
+
+/* -------------------- Lightbox Dialog -------------------- */
+.res-lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95dvh;
+}
+
+.res-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.res-lightbox-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.res-lightbox-inner img {
+  max-width: 90vw;
+  max-height: 82dvh;
+  object-fit: contain;
+}
+
+/* -------------------- Responsive (390x844 mobile) -------------------- */
+@media (max-width: 960px) {
+  .res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .res-pdf-layout.has-drawer,
+  .res-video-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .res-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .res-search-wrap {
+    width: 100%;
+  }
+  .res-toolbar {
+    padding: 0.55rem;
+  }
+  .res-pdf-stage {
+    min-height: 52vh;
+    padding: 0.35rem;
+  }
+}

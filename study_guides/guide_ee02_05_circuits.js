@@ -1187,11 +1187,11 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "deep-cuts",
       "heading": "7. Deep-Cut Terms, Quirky Facts & Board-Exam Twists",
-      "lead": "Excel's EE 02–05 banks love sharp conceptual traps on wire gauges, power nonlinearity, continuity rules, resonance magnification, and wattmeter sign flips—lock in all 12 below.",
+      "lead": "Excel's EE 02–05 banks love sharp conceptual traps on wire gauges, power nonlinearity, continuity rules, mutual inductance, resonance magnification, and wattmeter sign flips—lock in all 15 below.",
       "blocks": [
         {
           "type": "deepcuts",
-          "title": "12 High-Yield Circuits, Transients & Polyphase Exam Deep Cuts",
+          "title": "15 High-Yield Circuits, Transients & Polyphase Exam Deep Cuts",
           "items": [
             {
               "term": "American Wire Gauge (AWG / Brown & Sharpe) Scaling Rule",
@@ -1300,6 +1300,33 @@ window.REE_STUDY_GUIDES.push({
               "twist": "Swapping **two** wires reverses phase sequence ($ABC \\to ACB$); cycling all **three** wires ($A \\to B \\to C \\to A$) keeps the **exact same** phase sequence ($ABC = BCA = CAB$)!",
               "problem": "What happens to 3-phase sequence when you swap any two supply wires versus cycling all three wires ($A \\to B \\to C \\to A$), and which equipment is affected?",
               "answer": "Swapping **two** wires reverses phase sequence ($ABC \\to ACB$), reversing 3-phase motor rotation and altering unbalanced reactive currents; cycling all **three** preserves sequence ($ABC = BCA = CAB$)."
+            },
+            {
+              "term": "Mutual Inductance: Dot Convention, $M = (L_{\\text{aid}} - L_{\\text{opp}})/4$ & Reflected Impedance",
+              "tag": "Coupled Coils",
+              "meaning": "By the **dot convention**, if both currents **enter** (or both **leave**) dotted terminals, fluxes aid ($+M$); if one enters and one leaves, fluxes oppose ($-M$). Coupling coefficient $k = M/\\sqrt{L_1 L_2} \\le 1$. Series aiding ($L_1+L_2+2M$) minus series opposing ($L_1+L_2-2M$) equals **$4M$**. Reflected impedance $Z_r = \\omega^2 M^2 / Z_2$ **flips** the sign of the secondary's reactance.",
+              "application": "Featured in the **April 2026 REE Board Audit**: lab technicians measure $L_{\\text{aid}}$ and $L_{\\text{opp}}$ on an LCR meter to extract $M = (L_{\\text{aid}} - L_{\\text{opp}})/4$ without opening the transformer tank.",
+              "twist": "Watch two classic traps: (1) divide $(L_{\\text{aid}} - L_{\\text{opp}})$ by **$4$** (not $2$); (2) an **inductive** secondary ($+jX_2$) reflects a **capacitive** ($-j$) reactance back to the primary!",
+              "problem": "Two coupled coils measure $52\\text{ mH}$ in series-aiding and $20\\text{ mH}$ in series-opposing. What is $M$, and what type of reactance does an inductive secondary reflect into the primary?",
+              "answer": "$M = (52 - 20)/4 = \\mathbf{8.0\\text{ mH}}$; an inductive secondary reflects **capacitive ($-j$)** reactance ($Z_r = \\omega^2 M^2 / Z_2$)."
+            },
+            {
+              "term": "Admittance Susceptance Sign ($Y = G + jB$) & Reactive Power",
+              "tag": "April 2026 Lead",
+              "meaning": "Taking the reciprocal $Y = 1/Z$ flips the imaginary sign: an **inductive** load ($Z = R + jX_L$) has **negative** susceptance ($Y = G - jB_L$), whereas a **capacitive** load ($Z = R - jX_C$) has **positive** susceptance ($Y = G + jB_C$). Given RMS current $I$ and admittance $Y$, convert $Z = 1/Y$ first so $Q = I^2 X$ (negative for capacitive $+jB$!).",
+              "application": "Featured in the **April 2026 REE Board Audit** ($I = 3\\text{ A}, Y = 0.4 + j0.5\\text{ S} \\implies Q = -11\\text{ var}$): nodal AC solvers work in admittance $Y$ where parallel branches simply add.",
+              "twist": "Use $Q = -V^2 B$ when **voltage $V$** is given, and $Q = I^2\\,\\text{Im}(1/Y)$ when **current $I$** is given—NEVER compute $I^2 B$!",
+              "problem": "Is a load with admittance $Y = 0.30 + j0.40\\text{ S}$ inductive or capacitive, and how do you find its reactive power $Q$ when given RMS current $I$?",
+              "answer": "**Capacitive** ($+jB$ means leading current). Invert $Z = 1/Y = 1.20 - j1.60\\,\\Omega$, then compute $Q = I^2 X < 0$ (negative var)."
+            },
+            {
+              "term": "Millman's Theorem & Reciprocity Theorem Scope",
+              "tag": "Network Theorems",
+              "meaning": "**Millman's theorem** finds the common bus voltage of parallel practical sources in one line: $V_{\\text{bus}} = \\frac{\\sum E_k G_k}{\\sum G_k}$ (weighting each voltage by conductance $G_k = 1/r_k$). **Reciprocity** lets you swap a single source and ammeter/voltmeter in a linear **passive** bilateral network—**failing** whenever dependent sources or nonlinear devices are present.",
+              "application": "Millman's theorem solves parallel DC battery banks and 3-phase floating-neutral shift ($V_{NO}$) in seconds without setting up a matrix.",
+              "twist": "Always check before using Reciprocity: if ANY **dependent source** ($2v_x, 3i_x$) is in the circuit, Reciprocity is **invalid**!",
+              "problem": "When does the Reciprocity theorem fail, and what weighting factor does Millman's theorem use for parallel voltage-source branches?",
+              "answer": "Reciprocity fails if **dependent sources** or nonlinear elements exist; Millman's theorem weights each branch voltage by its **conductance** $G_k = 1/r_k$."
             }
           ]
         }

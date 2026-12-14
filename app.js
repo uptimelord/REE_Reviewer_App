@@ -12,13 +12,20 @@
   const STORAGE_SCHEME = "color-scheme";
   const STORAGE_SYNC_KEY = "ree_cloud_sync_key_v1";
   const LETTERS = ["A", "B", "C", "D"];
+  const DEFAULT_GOAL = 94;
+  const BOARD_START = new Date("2027-04-26T00:00:00+08:00");
+  const BOARD_END = new Date("2027-04-27T00:00:00+08:00");
+  const activity = window.REEActivity;
+  let progressRevision = 0;
 
   // -------------------- State --------------------
   const state = {
     packs: [],
     progress: {
       questions: {}, // { [qId]: { attempts, correct, lastCorrect, lastChoice, lastSeen } }
-      sessions: []
+      sessions: [],
+      activity: {},
+      goal: null
     },
     packFilter: "all",
     reviewFilter: "all",
@@ -46,6 +53,7 @@
       accessCodeRequired: false,
       syncKey: "",
       syncing: false,
+      pendingSync: null,
       lastSyncedAt: null,
       lastError: null,
       syncTimer: null
@@ -65,7 +73,13 @@
   function safeSet(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
-    } catch (_) {}
+      return true;
+    } catch (_) {
+      if (key === STORAGE_PROGRESS) {
+        showToast("Couldn’t save on this device. Export a backup in Settings before closing.");
+      }
+      return false;
+    }
   }
 
   // -------------------- Safe Rich Text + KaTeX Renderer --------------------
@@ -324,29 +338,56 @@
     return n;
   }
 
+  function remapChoiceIdxV2(qId, idx) {
+    if (idx === null || idx === undefined) return idx;
+    const n = Number(idx);
+    const remaps = window.REE_CHOICE_REMAPS_V2;
+    const perm = remaps && remaps[qId];
+    if (Array.isArray(perm) && n >= 0 && n < perm.length) return perm[n];
+    return n;
+  }
+
   function migrateSessionChoiceRemaps(sess) {
     if (!sess || typeof sess !== "object") return false;
-    if (sess.choiceRemapV1) return false;
-    if (!Array.isArray(sess.items) || sess.items.length === 0) {
-      sess.choiceRemapV1 = 1;
-      return false;
-    }
-    const alreadyV2 = sess.items.some((it) => it && Number(it.v) >= 2);
     let changed = false;
-    if (!alreadyV2) {
-      for (const it of sess.items) {
-        if (!it || !it.id) continue;
-        if (it.choice !== null && it.choice !== undefined) {
-          const next = remapChoiceIdx(it.id, it.choice);
-          if (next !== it.choice) {
-            it.choice = next;
-            changed = true;
+    if (!sess.choiceRemapV1) {
+      if (!Array.isArray(sess.items) || sess.items.length === 0) {
+        sess.choiceRemapV1 = 1;
+      } else {
+        const alreadyV2 = sess.items.some((it) => it && Number(it.v) >= 2);
+        if (!alreadyV2) {
+          for (const it of sess.items) {
+            if (!it || !it.id) continue;
+            if (it.choice !== null && it.choice !== undefined) {
+              const next = remapChoiceIdx(it.id, it.choice);
+              if (next !== it.choice) {
+                it.choice = next;
+                changed = true;
+              }
+            }
+            it.v = 2;
           }
         }
-        it.v = 2;
+        sess.choiceRemapV1 = 1;
       }
     }
-    sess.choiceRemapV1 = 1;
+    if (!sess.choiceRemapV2) {
+      if (Array.isArray(sess.items) && sess.items.length > 0) {
+        const remapsV2 = window.REE_CHOICE_REMAPS_V2;
+        for (const it of sess.items) {
+          if (!it || !it.id || Number(it.v || 0) >= 3) continue;
+          if (remapsV2 && it.choice !== null && it.choice !== undefined) {
+            const next = remapChoiceIdxV2(it.id, it.choice);
+            if (next !== it.choice) {
+              it.choice = next;
+              changed = true;
+            }
+          }
+          it.v = 3;
+        }
+      }
+      sess.choiceRemapV2 = 1;
+    }
     return changed;
   }
 
@@ -355,12 +396,25 @@
     const fromCloud = Boolean(opts && opts.fromCloud);
     let changed = false;
     const remaps = window.REE_CHOICE_REMAPS_V1;
+    const remapsV2 = window.REE_CHOICE_REMAPS_V2;
 
     if (Array.isArray(prog.sessions)) {
       for (const sess of prog.sessions) {
         if (migrateSessionChoiceRemaps(sess)) changed = true;
       }
     }
+
+    let qAns = null;
+    const getQAns = () => {
+      if (qAns) return qAns;
+      qAns = new Map();
+      for (const pack of state.packs) {
+        for (const q of pack.questions) {
+          if (!qAns.has(q.id)) qAns.set(q.id, q.answerIndex);
+        }
+      }
+      return qAns;
+    };
 
     if (prog.questions && typeof prog.questions === "object" && remaps) {
       if (!fromCloud && !prog.choiceRemapV1) {
@@ -374,17 +428,38 @@
         }
       } else if (fromCloud) {
         // Cloud D1 omits top-level choiceRemapV1; only fix unmistakable pre-overhaul records without double-remapping.
-        const qAns = new Map();
-        for (const pack of state.packs) {
-          for (const q of pack.questions) {
-            if (!qAns.has(q.id)) qAns.set(q.id, q.answerIndex);
-          }
-        }
+        const ansMap = getQAns();
         for (const [qId, rec] of Object.entries(prog.questions)) {
           if (!rec || rec.lastChoice === null || rec.lastChoice === undefined) continue;
-          const ans = qAns.get(qId);
+          const ans = ansMap.get(qId);
           if (ans !== undefined && rec.lastCorrect === true && Number(rec.lastChoice) !== ans) {
             const next = remapChoiceIdx(qId, rec.lastChoice);
+            if (next === ans) {
+              rec.lastChoice = next;
+              changed = true;
+            }
+          }
+        }
+      }
+    }
+
+    if (prog.questions && typeof prog.questions === "object" && remapsV2) {
+      if (!fromCloud && !prog.choiceRemapV2) {
+        for (const [qId, rec] of Object.entries(prog.questions)) {
+          if (!rec || rec.lastChoice === null || rec.lastChoice === undefined) continue;
+          const next = remapChoiceIdxV2(qId, rec.lastChoice);
+          if (next !== rec.lastChoice) {
+            rec.lastChoice = next;
+            changed = true;
+          }
+        }
+      } else if (fromCloud) {
+        const ansMap = getQAns();
+        for (const [qId, rec] of Object.entries(prog.questions)) {
+          if (!rec || rec.lastChoice === null || rec.lastChoice === undefined) continue;
+          const ans = ansMap.get(qId);
+          if (ans !== undefined && rec.lastCorrect === true && Number(rec.lastChoice) !== ans) {
+            const next = remapChoiceIdxV2(qId, rec.lastChoice);
             if (next === ans) {
               rec.lastChoice = next;
               changed = true;
@@ -398,42 +473,60 @@
       prog.choiceRemapV1 = 1;
       changed = true;
     }
+    if (!prog.choiceRemapV2) {
+      prog.choiceRemapV2 = 1;
+      changed = true;
+    }
     return changed;
+  }
+
+  function restoreProgress(saved, fromCloud = false) {
+    const goal = saved.goal;
+    const progress = {
+      questions: saved.questions || {},
+      sessions: Array.isArray(saved.sessions) ? saved.sessions : [],
+      goal: Number.isFinite(goal?.percent) && goal.percent >= 1 && goal.percent <= 100 &&
+        Number.isSafeInteger(goal.updatedAt) ? { percent: goal.percent, updatedAt: goal.updatedAt } : null,
+      ...(saved.choiceRemapV1 ? { choiceRemapV1: saved.choiceRemapV1 } : {}),
+      ...(saved.choiceRemapV2 ? { choiceRemapV2: saved.choiceRemapV2 } : {})
+    };
+    progress.activity = activity.restore({ ...progress, activity: saved.activity });
+    const migrated = migrateProgressChoiceRemaps(progress, { fromCloud });
+    state.progress = progress;
+    return migrated || !saved.activity;
   }
 
   function loadProgress() {
     const saved = safeGet(STORAGE_PROGRESS, null);
-    if (saved && saved.questions && typeof saved.questions === "object") {
-      state.progress = {
-        questions: saved.questions,
-        sessions: Array.isArray(saved.sessions) ? saved.sessions : [],
-        ...(saved.choiceRemapV1 ? { choiceRemapV1: saved.choiceRemapV1 } : {})
-      };
-      if (migrateProgressChoiceRemaps(state.progress)) {
-        safeSet(STORAGE_PROGRESS, state.progress);
-      }
-    } else {
-      state.progress = { questions: {}, sessions: [], choiceRemapV1: 1 };
-    }
+    progressRevision++;
+    if (saved?.questions && typeof saved.questions === "object") {
+      if (restoreProgress(saved)) safeSet(STORAGE_PROGRESS, state.progress);
+    } else restoreProgress({});
   }
 
   function saveProgress(opts) {
-    safeSet(STORAGE_PROGRESS, state.progress);
+    progressRevision++;
+    const saved = safeSet(STORAGE_PROGRESS, state.progress);
     if (!opts || opts.skipCloud !== true) {
       scheduleCloudSync({ immediate: Boolean(opts && opts.syncImmediate) });
     }
+    return saved;
   }
 
-  function recordQuestionAttempt(qId, choiceIdx, isCorrect) {
+  function recordQuestionAttempt(qId, choiceIdx, isCorrect, submittedAt = null) {
+    const when = submittedAt || new Date();
     const prev = state.progress.questions[qId] || { attempts: 0, correct: 0 };
     state.progress.questions[qId] = {
       attempts: prev.attempts + 1,
       correct: prev.correct + (isCorrect ? 1 : 0),
       lastCorrect: isCorrect,
       lastChoice: choiceIdx,
-      lastSeen: new Date().toISOString()
+      lastSeen: when.toISOString()
     };
-    saveProgress();
+    // An unanswered exam item affects the score but isn't practice activity.
+    if (choiceIdx != null) activity.record(state.progress.activity, qId, Number(isCorrect), when);
+    // A full submission saves the complete batch together with its scorecard.
+    if (!submittedAt) saveProgress();
   }
 
   function getAllQuestionsFlat() {
@@ -466,7 +559,6 @@
     { key: "ESAS", short: "ESAS", weight: 0.30, weightLabel: "30%" },
     { key: "EE Professional Subjects", short: "EE", weight: 0.45, weightLabel: "45%" }
   ];
-  const TOP1_TARGET_PCT = 94;
   const SUBJECT_FULL = {
     "Mathematics": "Mathematics",
     "ESAS": "Engineering Sciences & Allied Subjects",
@@ -788,6 +880,18 @@
       state.pushedPractice = false;
     }
 
+    if (h === "#/resources" || h.startsWith("#/resources/")) {
+      disconnectGuideReader();
+      state.currentGuide = null;
+      state.returnHash = h;
+      syncTopNav("resources");
+      showView("resources");
+      if (window.REEResourceLibrary && typeof window.REEResourceLibrary.openRoute === "function") {
+        window.REEResourceLibrary.openRoute(h);
+      }
+      return;
+    }
+
     if (h === "#/guides" || h.startsWith("#/guides/")) {
       state.returnHash = h;
       syncTopNav("guides");
@@ -831,19 +935,27 @@
     }
     state.currentNode = node;
     const isRoot = node.path.length === 0;
+    document.getElementById("view-study").classList.toggle("is-home", isRoot);
 
     renderCrumbs(node);
 
+    const actions = document.getElementById("study-actions");
+    const body = document.getElementById("study-body");
+    const selectedDay = body.querySelector('.activity-day[aria-pressed="true"]:not([aria-current])')?.dataset.day;
+    actions.replaceChildren();
+    body.replaceChildren();
+    if (isRoot) {
+      renderHome(body, root, actions, selectedDay);
+      return;
+    }
+
     const st = nodeStats(node.questions);
-    document.getElementById("study-eyebrow").textContent = isRoot
-      ? "REE Board Exam Review"
-      : node.code || (node.path.length === 1 ? (SUBJECT_FULL[node.label] || "Subject") : node.path[node.path.length - 2]);
-    document.getElementById("study-heading").textContent = isRoot ? "What do you want to study?" : node.label;
+    document.getElementById("study-eyebrow").textContent =
+      node.code || (node.path.length === 1 ? (SUBJECT_FULL[node.label] || "Subject") : node.path[node.path.length - 2]);
+    document.getElementById("study-heading").textContent = node.label;
 
     let meta;
-    if (isRoot) {
-      meta = `${plural(st.total, "question")} across ${plural(state.packs.length, "pack")} · ${st.mastered} mastered`;
-    } else if (!isLeaf(node)) {
+    if (!isLeaf(node)) {
       const scopeWord = node.path.length === 1 ? "topic" : "subtopic";
       const scopeCount = node.path.length === 1 ? node.children.size : countLeaves(node);
       meta = `${plural(st.total, "question")} across ${plural(scopeCount, scopeWord)} · ${st.mastered} mastered`;
@@ -853,9 +965,7 @@
     if (st.missed > 0) meta += ` · ${st.missed} to review`;
     document.getElementById("study-meta").textContent = meta;
 
-    const actions = document.getElementById("study-actions");
-    actions.replaceChildren();
-    if (!isRoot && st.total > 0) {
+    if (st.total > 0) {
       const unseen = getUnseenQuestions(node.questions);
       if (unseen.length > 0 && unseen.length < st.total) {
         actions.append(
@@ -882,10 +992,7 @@
       actions.appendChild(makeButton("Print", "btn btn-ghost", () => openPdfModal(nodeKey(node))));
     }
 
-    const body = document.getElementById("study-body");
-    body.replaceChildren();
-    if (isRoot) renderHome(body, root);
-    else renderNodeChildren(body, node);
+    renderNodeChildren(body, node);
   }
 
   function renderCrumbs(node) {
@@ -1046,17 +1153,14 @@
           const tAttempted = tst.mastered + tst.missed;
           const tMasteryPct = (tst.mastered / tst.total) * 100;
           const tAccPct = tAttempted > 0 ? (tst.mastered / tAttempted) * 100 : null;
-          if (tMasteryPct < 90 || (tAccPct !== null && tAccPct < 90)) {
+          if (tst.missed > 0 && tAccPct < 90) {
             weakTopics.push({
               node: topicNode,
-              subjectKey: meta.key,
               subjectShort: meta.short,
               weight: meta.weight,
               hasCode: Boolean(topicNode.code),
               total: tst.total,
-              mastered: tst.mastered,
               missed: tst.missed,
-              attempted: tAttempted,
               masteryPct: tMasteryPct,
               accPct: tAccPct
             });
@@ -1074,14 +1178,8 @@
       : null;
 
     weakTopics.sort((a, b) => {
-      // Prioritize topics with missed items first (lowest accuracy, then most missed)
-      const aHasMissed = a.missed > 0 ? 1 : 0;
-      const bHasMissed = b.missed > 0 ? 1 : 0;
-      if (aHasMissed !== bHasMissed) return bHasMissed - aHasMissed;
-      if (aHasMissed && bHasMissed) {
-        if (a.accPct !== b.accPct) return a.accPct - b.accPct;
-        if (a.missed !== b.missed) return b.missed - a.missed;
-      }
+      if (a.accPct !== b.accPct) return a.accPct - b.accPct;
+      if (a.missed !== b.missed) return b.missed - a.missed;
       if (a.masteryPct !== b.masteryPct) return a.masteryPct - b.masteryPct;
       if (a.hasCode !== b.hasCode) return (b.hasCode ? 1 : 0) - (a.hasCode ? 1 : 0);
       if (a.weight !== b.weight) return b.weight - a.weight;
@@ -1093,7 +1191,6 @@
       weightedMastery,
       weightedAccuracy,
       totalAttempted,
-      attemptedSubjCount: attemptedSubjs.length,
       weakestTopic: weakTopics.length > 0 ? weakTopics[0] : null
     };
   }
@@ -1185,13 +1282,13 @@
     };
 
     pullWeighted(unattemptedBySubj);
-    // 3. Fallback to mastered items if missed + unattempted < 25
+    // 3. Fill any remaining slots with mastered questions.
     if (selected.length < cap) pullWeighted(masteredBySubj);
 
     return scopePack(
-      "top1_weakest_25",
-      `Drill Weakest (${selected.length})`,
-      "EE 45% · ESAS 30% · Math 25%",
+      root.path.length ? `drill::${nodeKey(root)}::${cap}` : `top1_weakest_${cap}`,
+      root.path.length ? `${root.label} drill (${selected.length})` : `Daily practice (${selected.length})`,
+      root.path.length ? root.label : "EE 45% · ESAS 30% · Math 25%",
       selected,
       Math.max(15, Math.round(selected.length * 1.8))
     );
@@ -1281,17 +1378,54 @@
     );
   }
 
-  function timedMockPack(root, subjectKey, shortLabel, maxItems = 100) {
-    const subjNode = root.children.get(subjectKey);
-    const pool = subjNode ? subjNode.questions : [];
-    const seen = new Set();
+  const PRC_ANNEX_A_WEIGHTS = {
+    "EE Professional Subjects": [
+      ["A. Electromagnetism", 10],
+      ["B. Electric Circuits 1 (DC & Network Theorems)", 10],
+      ["C. Electric Circuits 2 (AC, Transients & Polyphase)", 10],
+      ["D. Electronic Communications, Electronics 1 & 2", 5],
+      ["E. Electrical Apparatus & Devices, Industrial Electronics", 5],
+      ["F. Electrical Machinery 1 (DC Machines & Transformers)", 5],
+      ["G. Electrical Machinery 2 (AC Machinery)", 10],
+      ["H. Instrumentation & Control, Feedback Control & Research Methods", 10],
+      ["I. Electrical Systems & Illumination Engineering Design (incl. PEC)", 10],
+      ["J. Power Plant Engineering Design, Distribution & Substation Design", 5],
+      ["K. Power System Analysis", 20]
+    ],
+    "ESAS": [
+      ["A. Chemistry (incl. Energy/Batteries/Solar/Renewables)", 5],
+      ["B. Physics", 15],
+      ["C. Computer Programming, Microprocessor Systems & Logic Circuits", 15],
+      ["D. Materials Science & Environmental Science/Engineering", 5],
+      ["E. Fluid Mechanics", 5],
+      ["F. Mechanics of Deformable Bodies & Engineering Mechanics", 5],
+      ["G. Basic Thermodynamics", 5],
+      ["H. EE Laws, Codes, Ethics, BOSH & Electrical Standards", 20],
+      ["I. Engineering Economics", 15],
+      ["J. Technopreneurship 101 & Engineering / Project Management", 10]
+    ],
+    "Mathematics": [
+      ["A. Algebra (College, Linear/Matrices & Discrete)", 5],
+      ["B. Trigonometry", 5],
+      ["C. Analytic, Plane & Solid Geometry", 5],
+      ["D. Probability, Statistics & Advanced Math (Complex/Vector/Series)", 5],
+      ["E. Calculus 1 (Differential Calculus)", 15],
+      ["F. Calculus 2 (Integral Calculus)", 15],
+      ["G. Engineering Data Analysis", 20],
+      ["H. Differential Equations", 15],
+      ["I. Numerical Methods & Analysis", 15]
+    ]
+  };
+
+  function normalizeMockPrompt(text) {
+    return String(text || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function orderBucketByMastery(items) {
     const unseen = [];
     const missed = [];
     const mastered = [];
-
-    for (const q of pool) {
-      if (seen.has(q.id)) continue;
-      seen.add(q.id);
+    for (const q of items) {
       const rec = state.progress.questions[q.id];
       if (!rec || rec.attempts === 0) {
         unseen.push(q);
@@ -1301,266 +1435,352 @@
         mastered.push({ q, lastMs: Date.parse(rec.lastSeen) || 0, rand: Math.random() });
       }
     }
-
-    const totalUnique = unseen.length + missed.length + mastered.length;
-    const count = Math.min(maxItems, totalUnique);
-
     mastered.sort((a, b) => (a.lastMs !== b.lastMs ? a.lastMs - b.lastMs : a.rand - b.rand));
+    return [...shuffleArray(unseen), ...shuffleArray(missed), ...mastered.map((x) => x.q)];
+  }
 
-    const picked = [
-      ...shuffleArray(unseen),
-      ...shuffleArray(missed),
-      ...mastered.map((x) => x.q)
-    ].slice(0, count);
+  function timedMockPack(root, subjectKey, shortLabel, maxItems = 100) {
+    const topicMap = window.REE_PRC_TOPIC_MAP || {};
+    const subjPools = [];
+    const seenPoolIds = new Set();
 
-    const unseenUsed = Math.min(unseen.length, count);
+    // Build subject pool from all packs using primary PRC subject classification (fallback to path[0])
+    for (const pack of state.packs) {
+      for (const q of pack.questions) {
+        if (seenPoolIds.has(q.id)) continue;
+        const meta = topicMap[q.id];
+        const qSubj = (meta && meta.s) || (q.path && q.path[0]);
+        if (qSubj === subjectKey) {
+          seenPoolIds.add(q.id);
+          subjPools.push(q);
+        }
+      }
+    }
+    if (subjPools.length === 0 && root && root.children && root.children.has(subjectKey)) {
+      for (const q of root.children.get(subjectKey).questions) {
+        if (!seenPoolIds.has(q.id)) {
+          seenPoolIds.add(q.id);
+          subjPools.push(q);
+        }
+      }
+    }
+
+    const weights = PRC_ANNEX_A_WEIGHTS[subjectKey] || [];
+    const count = Math.min(maxItems, subjPools.length);
+    const usedIds = new Set();
+    const usedPrompts = new Set();
+    const usedVariants = new Set();
+
+    const canPick = (q) => {
+      if (usedIds.has(q.id)) return false;
+      const normP = normalizeMockPrompt(q.prompt);
+      if (normP && usedPrompts.has(normP)) return false;
+      const meta = topicMap[q.id];
+      const vg = (meta && meta.v) || (q.variantGroupId && !String(q.variantGroupId).startsWith("solo-") ? q.variantGroupId : null);
+      if (vg && usedVariants.has(vg)) return false;
+      return true;
+    };
+
+    const markPicked = (q) => {
+      usedIds.add(q.id);
+      const normP = normalizeMockPrompt(q.prompt);
+      if (normP) usedPrompts.add(normP);
+      const meta = topicMap[q.id];
+      const vg = (meta && meta.v) || (q.variantGroupId && !String(q.variantGroupId).startsWith("solo-") ? q.variantGroupId : null);
+      if (vg) usedVariants.add(vg);
+    };
+
+    const byTopic = new Map();
+    for (const q of subjPools) {
+      const meta = topicMap[q.id];
+      const t = (meta && meta.t) || q.prcTopic || "Uncategorized";
+      if (!byTopic.has(t)) byTopic.set(t, []);
+      byTopic.get(t).push(q);
+    }
+
+    const picked = [];
+    const shortfalls = [];
+
+    if (weights.length > 0 && count > 0) {
+      for (const [topicName, rawWeight] of weights) {
+        const quota = maxItems === 100 ? rawWeight : Math.round((rawWeight * count) / 100);
+        const bucket = orderBucketByMastery(byTopic.get(topicName) || []);
+        let taken = 0;
+        for (const q of bucket) {
+          if (taken >= quota || picked.length >= count) break;
+          if (!canPick(q)) continue;
+          markPicked(q);
+          picked.push(q);
+          taken++;
+        }
+        if (taken < quota) {
+          shortfalls.push({ topic: topicName, quota, picked: taken, shortfall: quota - taken });
+        }
+      }
+    }
+
+    // Deterministic backfill if any topic fell short (or if no weights)
+    if (picked.length < count) {
+      const remaining = orderBucketByMastery(subjPools);
+      for (const q of remaining) {
+        if (picked.length >= count) break;
+        if (!canPick(q)) continue;
+        markPicked(q);
+        picked.push(q);
+      }
+    }
+    // Last-resort backfill ignoring variant/prompt dedup only if pool itself was constrained
+    if (picked.length < count) {
+      for (const q of orderBucketByMastery(subjPools)) {
+        if (picked.length >= count) break;
+        if (usedIds.has(q.id)) continue;
+        usedIds.add(q.id);
+        picked.push(q);
+      }
+    }
+
+    let unseenUsed = 0;
+    for (const q of picked) {
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) unseenUsed++;
+    }
+
     const sampled = shuffleArray(picked);
     const subjLabel = SUBJECT_FULL[subjectKey] || subjectKey;
+    const totalShortfall = shortfalls.reduce((sum, s) => sum + s.shortfall, 0);
+    const shortfallNote = totalShortfall === 0 ? "0 shortages" : `${totalShortfall} topic shortage(s)`;
     const subtitle =
-      unseenUsed === count
-        ? `${subjLabel} · All ${count} unseen`
-        : `${subjLabel} · ${unseenUsed} unseen, ${count - unseenUsed} review`;
+      unseenUsed === sampled.length
+        ? `${subjLabel} · All ${sampled.length} unseen · PRC Annex A (${shortfallNote})`
+        : `${subjLabel} · ${unseenUsed} unseen, ${sampled.length - unseenUsed} review · PRC Annex A (${shortfallNote})`;
 
-    return scopePack(
-      `top1_mock_${shortLabel.toLowerCase()}_${count}`,
-      `Mock: ${shortLabel} ${count} (PRC Timed Board)`,
+    const pack = scopePack(
+      `top1_mock_${shortLabel.toLowerCase()}_${sampled.length}`,
+      `Mock: ${shortLabel} ${sampled.length} (PRC Timed Board)`,
       subtitle,
       sampled,
       240
     );
+    pack.shortfalls = shortfalls;
+    return pack;
   }
 
-  function buildBoardReadinessCard(root) {
-    const data = computeBoardReadiness(root);
-    const missed = getMissedQuestions();
-    const dueSummary = getDueReviewSummary(root);
+  // -------------------- Practice home --------------------
+  function homeEl(tag, className, label) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (label != null) el.textContent = label;
+    return el;
+  }
 
-    const card = document.createElement("article");
-    card.className = "readiness-card";
-    card.setAttribute("aria-labelledby", "readiness-heading");
+  function homeIcon(name) {
+    const ns = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    icon.setAttribute("class", "line-icon");
+    icon.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#icon-" + name);
+    icon.append(use);
+    return icon;
+  }
 
-    // Top header + live PRC weighted scores
-    const top = document.createElement("div");
-    top.className = "readiness-top";
+  function homeSection(title, extra) {
+    const section = homeEl("section", "home-section");
+    const head = homeEl("div", "home-section-head");
+    head.append(homeEl("h2", "", title));
+    if (extra) head.append(extra);
+    section.append(head);
+    return section;
+  }
 
-    const titleGroup = document.createElement("div");
-    titleGroup.className = "readiness-title-group";
-    const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = "Top-1 Board Readiness";
-    const heading = document.createElement("h2");
-    heading.id = "readiness-heading";
-    heading.className = "readiness-heading";
-    heading.textContent = "PRC Weighted Projection";
-    const sub = document.createElement("p");
-    sub.className = "readiness-sub";
-    sub.textContent = "0.25 Math + 0.30 ESAS + 0.45 EE · 94% Top-1 target";
-    titleGroup.append(eyebrow, heading, sub);
+  function formatRate(rate) {
+    if (rate == null) return "—";
+    if (rate > 0 && rate < 1) return "<1%";
+    if (rate > 99 && rate < 100) return ">99%";
+    return Math.round(rate) + "%";
+  }
 
-    const scoreGroup = document.createElement("div");
-    scoreGroup.className = "readiness-score-group";
+  // The board schedule follows Philippine midnights, even when studying abroad.
+  function boardCountdown(now) {
+    const days = Math.ceil((BOARD_START - now) / 86400000);
+    if (days > 1) return `${days} days to boards`;
+    if (days === 1) return "Boards tomorrow";
+    if (now < BOARD_END.getTime() + 86400000) return `Board exam day ${1 - days}`;
+    return "";
+  }
 
-    const covMetric = document.createElement("div");
-    covMetric.className = "readiness-metric";
-    const covVal = document.createElement("span");
-    covVal.className = "readiness-metric-val" + (data.weightedMastery >= TOP1_TARGET_PCT ? " is-target-met" : "");
-    covVal.textContent = `${data.weightedMastery.toFixed(1)}%`;
-    const covLbl = document.createElement("span");
-    covLbl.className = "readiness-metric-lbl";
-    covLbl.textContent = "Mastery coverage";
-    covMetric.append(covVal, covLbl);
-    scoreGroup.appendChild(covMetric);
-
-    if (data.weightedAccuracy !== null) {
-      const accMetric = document.createElement("div");
-      accMetric.className = "readiness-metric readiness-metric-acc";
-      const accVal = document.createElement("span");
-      accVal.className = "readiness-metric-val" + (data.weightedAccuracy >= TOP1_TARGET_PCT ? " is-target-met" : "");
-      accVal.textContent = `${data.weightedAccuracy.toFixed(1)}%`;
-      const accLbl = document.createElement("span");
-      accLbl.className = "readiness-metric-lbl";
-      accLbl.textContent = data.attemptedSubjCount === 3
-        ? "Attempted accuracy"
-        : `Attempted (${data.attemptedSubjCount}/3 subj)`;
-      accMetric.append(accVal, accLbl);
-      scoreGroup.appendChild(accMetric);
+  function watchHomeDates() {
+    const dateKey = now => activity.dayKey(now) + boardCountdown(now);
+    let last = dateKey(new Date());
+    function checkDate() {
+      const next = dateKey(new Date());
+      if (last === next) return;
+      last = next;
+      if (document.querySelector("#view-study.is-active.is-home")) refreshStudy();
     }
+    document.addEventListener("visibilitychange", checkDate);
+    setInterval(checkDate, 60_000);
+  }
 
-    top.append(titleGroup, scoreGroup);
-    card.appendChild(top);
+  function renderDailyPractice(root, actions) {
+    const now = new Date();
+    const countdown = boardCountdown(now);
+    const date = countdown ? new Intl.DateTimeFormat("en-US", {
+      month: "long", day: "numeric", year: "numeric", timeZone: "Asia/Manila"
+    }).formatRange(BOARD_START, BOARD_END).replace(/\s*–\s*/, "–") : new Intl.DateTimeFormat("en-US", {
+      weekday: "long", month: "long", day: "numeric"
+    }).format(now);
+    const eyebrow = document.getElementById("study-eyebrow");
+    eyebrow.replaceChildren(homeIcon("calendar"));
+    if (countdown) eyebrow.append(homeEl("strong", "", countdown), " · ");
+    eyebrow.append(homeEl("span", "", date));
+    document.getElementById("study-heading").textContent = "Daily practice";
+    const size = Math.min(25, root.questions.length);
+    document.getElementById("study-meta").textContent = size
+      ? `${plural(size, "question")}  ·  All subjects  ·  Untimed`
+      : "Upload a question set in Settings to get started.";
+    if (!size) return;
 
-    // Calm progress bar with 94% Top-1 target tick
-    const trackWrap = document.createElement("div");
-    trackWrap.className = "readiness-track-wrap";
-    const track = document.createElement("div");
-    track.className = "readiness-track";
-    track.setAttribute("role", "progressbar");
-    track.setAttribute("aria-label", "PRC weighted mastery coverage");
-    track.setAttribute("aria-valuemin", "0");
-    track.setAttribute("aria-valuemax", "100");
-    track.setAttribute("aria-valuenow", data.weightedMastery.toFixed(1));
-
-    const fill = document.createElement("div");
-    fill.className = "readiness-fill" + (data.weightedMastery >= TOP1_TARGET_PCT ? " is-target-met" : "");
-    fill.style.width = `${Math.min(100, Math.max(0, data.weightedMastery)).toFixed(1)}%`;
-    const tick = document.createElement("span");
-    tick.className = "readiness-target-tick";
-    tick.style.left = `${TOP1_TARGET_PCT}%`;
-    tick.setAttribute("aria-hidden", "true");
-    track.append(fill, tick);
-
-    const trackLabels = document.createElement("div");
-    trackLabels.className = "readiness-track-labels";
-    const gapText = document.createElement("span");
-    if (data.weightedMastery >= TOP1_TARGET_PCT) {
-      gapText.className = "readiness-status-good";
-      gapText.textContent = `On Top-1 pace (≥ ${TOP1_TARGET_PCT}%)`;
-    } else {
-      const gap = (TOP1_TARGET_PCT - data.weightedMastery).toFixed(1);
-      gapText.textContent = `${gap} pts to ${TOP1_TARGET_PCT}% Top-1 target`;
-    }
-    const targetMark = document.createElement("span");
-    targetMark.textContent = `Target ${TOP1_TARGET_PCT}%`;
-    trackLabels.append(gapText, targetMark);
-    trackWrap.append(track, trackLabels);
-    card.appendChild(trackWrap);
-
-    // Compact 3-subject row (Math 25%, ESAS 30%, EE 45%)
-    const subjGrid = document.createElement("div");
-    subjGrid.className = "readiness-subjects";
-    for (const s of data.subjects) {
-      const tile = document.createElement("a");
-      tile.className = "readiness-subj";
-      tile.href = hashFor([s.key]);
-
-      const head = document.createElement("div");
-      head.className = "readiness-subj-head";
-      const name = document.createElement("span");
-      name.className = "readiness-subj-name";
-      name.textContent = `${s.short} · ${s.weightLabel}`;
-      const pct = document.createElement("span");
-      pct.className = "readiness-subj-pct";
-      pct.textContent = `${Math.round(s.masteryPct)}%`;
-      head.append(name, pct);
-
-      const meter = document.createElement("span");
-      meter.className = "meter readiness-subj-meter";
-      meter.setAttribute("aria-hidden", "true");
-      const mFill = document.createElement("span");
-      mFill.style.width = `${Math.min(100, Math.round(s.masteryPct))}%`;
-      meter.appendChild(mFill);
-
-      const metaLine = document.createElement("span");
-      metaLine.className = "readiness-subj-meta";
-      let metaStr = `${s.mastered}/${s.total}`;
-      if (s.accPct !== null) metaStr += ` · ${Math.round(s.accPct)}% acc`;
-      else metaStr += " mastered";
-      metaLine.textContent = metaStr;
-
-      tile.append(head, meter, metaLine);
-      subjGrid.appendChild(tile);
-    }
-    card.appendChild(subjGrid);
-
-    // Weakest topic < 90% flag (if applicable)
-    if (data.weakestTopic) {
-      const wt = data.weakestTopic;
-      const weakBar = document.createElement("div");
-      weakBar.className = "readiness-weak-bar";
-
-      const tag = document.createElement("span");
-      tag.className = "readiness-weak-tag";
-      tag.textContent = "Weakest < 90%";
-
-      const link = document.createElement("a");
-      link.className = "readiness-weak-link";
-      link.href = hashFor(wt.node.path);
-      link.textContent = `${wt.subjectShort}: ${wt.node.label}`;
-
-      const stat = document.createElement("span");
-      stat.className = "readiness-weak-stat";
-      stat.textContent = wt.missed > 0
-        ? `${Math.round(wt.accPct)}% acc · ${wt.missed} missed`
-        : `${wt.mastered}/${wt.total} · ${Math.round(wt.masteryPct)}%`;
-
-      weakBar.append(tag, link, stat);
-      card.appendChild(weakBar);
-    } else if (root.questions.length > 0) {
-      const goodBar = document.createElement("div");
-      goodBar.className = "readiness-weak-bar is-clear";
-      goodBar.textContent = "All syllabus topics are at or above 90% mastery.";
-      card.appendChild(goodBar);
-    }
-
-    // 3 crisp action controls
-    const controls = document.createElement("div");
-    controls.className = "readiness-controls";
-
-    const drillsRow = document.createElement("div");
-    drillsRow.className = "readiness-drills";
-
-    const weakBtn = makeButton("Drill Weakest (25)", "btn btn-primary btn-sm", () => {
-      startSession(weakestDrillPack(root, 25), "tutor", { forceView: "paper" });
-    });
-    weakBtn.disabled = root.questions.length === 0;
-
-    const dueLabel =
-      dueSummary.totalDue > 0
-        ? `Due for Review (${dueSummary.totalDue})`
-        : dueSummary.nextDueAtMs
-          ? `0 due · next in ${formatUntilDue(dueSummary.nextDueAtMs)}`
-          : "Due for Review (0)";
-    const dueBtn = makeButton(dueLabel, "btn btn-secondary btn-sm", () => {
-      if (dueSummary.totalDue === 0) return;
-      startSession(dueReviewPack(root, 25), "tutor", { forceView: "paper" });
-    });
-    dueBtn.disabled = dueSummary.totalDue === 0;
-    dueBtn.title = "Spaced repetition (1d → 3d → 7d → 14d): missed items + mastered items ready to refresh";
-
-    const missedBtn = makeButton(
-      missed.length > 0 ? `Drill Missed (${missed.length})` : "No missed items yet",
-      "btn btn-secondary btn-sm",
-      () => {
-        if (missed.length === 0) return;
-        startSession(missedPack(), "tutor", { forceView: "paper" });
-      }
+    const start = makeButton("Start drill", "btn btn-primary", () =>
+      startSession(weakestDrillPack(root), "tutor", { forceView: "paper" })
     );
-    missedBtn.disabled = missed.length === 0;
+    start.append(homeIcon("arrow"));
+    const customize = makeButton("Customize", "btn btn-ghost", () => {
+      const subject = document.getElementById("drill-subject");
+      subject.replaceChildren(new Option("All subjects", ""));
+      for (const node of sortedChildren(root)) subject.add(new Option(node.label, node.label));
+      document.getElementById("drill-count").value = "25";
+      document.getElementById("dialog-drill").showModal();
+    });
+    customize.title = "Customize practice";
+    customize.setAttribute("aria-haspopup", "dialog");
+    customize.prepend(homeIcon("adjust"));
+    actions.append(start, customize);
+  }
 
-    drillsRow.append(weakBtn, dueBtn, missedBtn);
-    if (missed.length > 0) {
-      drillsRow.appendChild(makeButton("Copy report", "btn btn-ghost btn-sm", () => copyWeakSpotReport()));
+  function buildSubjectSection(root, data) {
+    const totals = `${root.questions.length.toLocaleString("en-US")} questions · ${plural(state.packs.length, "pack")}`;
+    const section = homeSection("Subjects", homeEl("span", "home-note", totals));
+    const panel = homeEl("div", "home-panel home-subjects");
+    const symbols = { Math: "math", ESAS: "science", EE: "power" };
+    for (const node of sortedChildren(root)) {
+      const subject = data.subjects.find(s => s.node === node);
+      const { mastered, total } = subject || nodeStats(node.questions);
+      const symbol = symbols[subject?.short] || "book";
+      const link = homeEl("a", "home-subject");
+      link.href = hashFor(node.path);
+      const icon = homeEl("span", "home-symbol is-" + symbol);
+      icon.append(homeIcon(symbol));
+      const name = homeEl("span", "home-row-text");
+      const title = subject?.short === "EE" ? "Electrical Engineering" :
+        subject?.short === "ESAS" ? "Engineering Sciences (ESAS)" : node.label;
+      const meta = [plural(node.children.size, "topic")];
+      if (subject) meta.push(subject.weightLabel + " of exam");
+      name.append(homeEl("strong", "", title), homeEl("span", "home-note", meta.join(" · ")));
+
+      const stats = homeEl("span", "home-subject-progress");
+      const progress = homeEl("progress");
+      progress.max = total;
+      progress.value = mastered;
+      progress.setAttribute("aria-label", title + " mastery");
+      stats.append(homeEl("span", "", `${mastered.toLocaleString("en-US")} / ${total.toLocaleString("en-US")} mastered`), progress);
+      link.append(icon, name, stats, homeIcon("next"));
+      panel.append(link);
     }
+    section.append(panel);
+    return section;
+  }
 
-    const mocksWrap = document.createElement("div");
-    mocksWrap.className = "readiness-mocks";
-    mocksWrap.setAttribute("role", "group");
-    mocksWrap.setAttribute("aria-label", "100-item timed mock board exams");
+  function masteryGoal() {
+    return state.progress.goal?.percent ?? DEFAULT_GOAL;
+  }
 
-    const mocksLabel = document.createElement("span");
-    mocksLabel.className = "readiness-mocks-label";
-    mocksLabel.textContent = "100-Item Timed Mock · 240 min · Unseen first";
-
-    const mockBtns = document.createElement("div");
-    mockBtns.className = "readiness-mock-btns";
+  function showProgressDetails(data, editGoal = false) {
+    const panel = document.getElementById("progress-breakdown");
+    panel.replaceChildren();
     for (const s of data.subjects) {
-      const capCount = Math.min(100, s.total);
-      const unseenCount = s.node ? getUnseenQuestions(s.node.questions).length : 0;
-      const label = capCount > 0 ? `Mock: ${s.short} ${capCount}` : `Mock: ${s.short} 100`;
-      const btn = makeButton(label, "btn btn-secondary btn-sm", () => {
-        if (s.total === 0) return;
-        startSession(timedMockPack(root, s.key, s.short, 100), "exam", { forceView: "paper" });
-      });
-      btn.disabled = s.total === 0;
-      btn.title = `Unseen first: ${unseenCount} fresh ${s.short} question${unseenCount === 1 ? "" : "s"} remaining`;
-      mockBtns.appendChild(btn);
+      const row = homeEl("div", "home-breakdown-row");
+      row.append(homeEl("strong", "", s.short + " · " + s.weightLabel),
+        homeEl("span", "", `${s.mastered.toLocaleString("en-US")} / ${s.total.toLocaleString("en-US")} mastered`),
+        homeEl("span", "", s.attempted ? formatRate(s.accPct) + " accuracy" : "Untried"));
+      panel.append(row);
     }
-    mocksWrap.append(mocksLabel, mockBtns);
+    const mastered = data.subjects.reduce((total, s) => total + s.mastered, 0);
+    panel.append(homeEl("span", "home-breakdown-total",
+      `${mastered.toLocaleString("en-US")} mastered across all three exam subjects`));
+    const total = document.getElementById("goal-gap");
+    const input = document.getElementById("mastery-goal");
+    input.value = masteryGoal();
+    input.oninput = () => {
+      const gap = input.valueAsNumber - data.weightedMastery;
+      total.textContent = `${data.weightedMastery.toFixed(2)}% weighted mastery`;
+      if (input.validity.valid) {
+        total.textContent += gap > 0 ? ` · ${gap.toFixed(2)} points to goal` : " · Practice goal reached";
+      }
+    };
+    input.oninput();
+    document.getElementById("dialog-progress").showModal();
+    if (editGoal) {
+      input.focus();
+      input.select();
+    }
+  }
 
-    controls.append(drillsRow, mocksWrap);
-    card.appendChild(controls);
+  function buildProgressSection(root, data) {
+    const info = makeButton("", "home-info", () => showProgressDetails(data));
+    info.setAttribute("aria-label", "How progress is calculated");
+    info.setAttribute("aria-haspopup", "dialog");
+    info.append(homeIcon("info"));
+    const section = homeSection("Your progress", info);
+    const panel = homeEl("div", "home-panel home-progress");
+    const summary = homeEl("div", "home-summary");
+    const ring = homeEl("span", "home-ring", formatRate(data.weightedMastery));
+    ring.style.setProperty("--mastery", data.weightedMastery + "%");
+    const details = homeEl("div", "home-row-text");
+    const goal = makeButton(`Goal ${masteryGoal()}%`, "home-goal", () => showProgressDetails(data, true));
+    goal.append(homeIcon("edit"));
+    goal.setAttribute("aria-haspopup", "dialog");
+    goal.setAttribute("aria-label", `Edit mastery goal, currently ${masteryGoal()}%`);
+    details.append(homeEl("strong", "", "Weighted mastery"), goal);
+    summary.append(ring, details);
+    const accuracy = homeEl("div", "home-accuracy");
+    const label = data.totalAttempted ? `Accuracy · ${plural(data.totalAttempted, "question")} tried` : "Accuracy";
+    accuracy.append(homeEl("span", "", label),
+      homeEl("strong", "", data.totalAttempted ? formatRate(data.weightedAccuracy) : "No attempts yet"));
+    panel.append(summary, accuracy);
 
-    return card;
+    function reviewButton(icon, label, count, launch) {
+      const button = makeButton("", "home-review", launch);
+      button.disabled = !count;
+      button.append(homeIcon(icon), homeEl("span", "", label), homeEl("strong", "", count), homeIcon("next"));
+      panel.append(button);
+      return button;
+    }
+    const due = getDueReviewSummary(root);
+    const review = reviewButton("replay", "Due for review", due.totalDue, () =>
+      startSession(dueReviewPack(root), "tutor", { forceView: "paper" })
+    );
+    if (!due.totalDue && due.nextDueAtMs) {
+      review.querySelector("span").textContent = "Next review in " + formatUntilDue(due.nextDueAtMs);
+    }
+    const missed = getMissedQuestions();
+    reviewButton("missed", "Missed questions", missed.length, () =>
+      startSession(missedPack(), "tutor", { forceView: "paper" })
+    );
+    if (missed.length) {
+      const focus = homeEl("div", "home-focus");
+      const topic = data.weakestTopic;
+      if (topic) {
+        const link = homeEl("a", "", `Review ${topic.subjectShort} · ${topic.node.label}`);
+        link.href = hashFor(topic.node.path);
+        link.title = `${formatRate(topic.accPct)} accuracy · ${topic.missed} missed`;
+        focus.append(link);
+      }
+      focus.append(makeButton("Copy report", "btn btn-ghost btn-sm", () => copyWeakSpotReport()));
+      panel.append(focus);
+    }
+    section.append(panel);
+    return section;
   }
 
   function formatSessionDate(isoStr) {
@@ -1578,82 +1798,43 @@
     }
   }
 
-  function appendRecentResultsSection(body) {
+  function buildRecentResults() {
     const sessions = Array.isArray(state.progress.sessions) ? state.progress.sessions : [];
-    const toggleBtn =
-      sessions.length > 5
-        ? makeButton(
-            state.showAllHistory ? "Show latest 5" : `Show all (${sessions.length})`,
-            "btn btn-ghost btn-sm",
-            () => {
-              state.showAllHistory = !state.showAllHistory;
-              refreshStudy();
-            }
-          )
-        : null;
-
-    body.appendChild(
-      listLabel(
-        "Recent exam results",
-        sessions.length > 0 ? plural(sessions.length, "saved exam") : null,
-        toggleBtn
-      )
-    );
-
-    if (sessions.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "history-empty";
-      empty.textContent =
-        "No finished exams yet — submit any drill or timed exam and your full scorecards will stay right here.";
-      body.appendChild(empty);
-      return;
+    const toggle = sessions.length > 5 ? makeButton(
+      state.showAllHistory ? "Show latest 5" : `Show all (${sessions.length})`,
+      "btn btn-ghost btn-sm",
+      () => {
+        state.showAllHistory = !state.showAllHistory;
+        refreshStudy();
+      }
+    ) : null;
+    const section = homeSection("Recent results", toggle);
+    const panel = homeEl("div", "home-panel home-results");
+    section.append(panel);
+    if (!sessions.length) {
+      const empty = homeEl("div", "home-empty");
+      empty.append(homeIcon("report"), homeEl("span", "", "Finish a drill or exam to see your results here."));
+      panel.append(empty);
+      return section;
     }
 
-    const visible = state.showAllHistory ? sessions : sessions.slice(0, 5);
-    const list = rowList();
-    list.classList.add("history-list");
-
-    for (const sess of visible) {
+    for (const sess of state.showAllHistory ? sessions : sessions.slice(0, 5)) {
       const total = Math.max(1, Number(sess.total) || 1);
       const score = Math.max(0, Math.min(total, Number(sess.score) || 0));
-      const pct = Math.round((score / total) * 100);
-      const modeLabel = sess.mode === "exam" ? "Timed exam" : "Tutor";
-      const dateStr = formatSessionDate(sess.date);
-      const durStr = formatTime(Number(sess.durationSec) || 0);
-      const subParts = [dateStr, durStr].filter(Boolean);
-      const hasSnapshot = Array.isArray(sess.items) && sess.items.length > 0;
-      if (!hasSnapshot) subParts.push("Summary only");
-
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "row row-leaf history-row";
-      btn.appendChild(rowMain(sess.packTitle || "Practice Exam", modeLabel, subParts.join(" · ")));
-
-      const scoreWrap = document.createElement("span");
-      scoreWrap.className = "history-score-wrap";
-
-      const pill = document.createElement("span");
-      pill.className =
-        "history-score-pill " + (pct >= 80 ? "is-good" : pct >= 70 ? "is-warn" : "is-bad");
-      pill.textContent = `${pct}%`;
-
-      const frac = document.createElement("span");
-      frac.className = "history-frac";
-      frac.textContent = `${score}/${total}`;
-
-      scoreWrap.append(pill, frac);
-      btn.appendChild(scoreWrap);
-
-      const act = document.createElement("span");
-      act.className = "row-action";
-      act.textContent = hasSnapshot ? "View results" : "Retake";
-      btn.appendChild(act);
-
-      btn.addEventListener("click", () => openSavedSessionResult(sess));
-      list.appendChild(btn);
+      const canReview = Array.isArray(sess.items) && sess.items.length > 0;
+      const btn = makeButton("", "home-result", () => openSavedSessionResult(sess));
+      const name = homeEl("span", "home-row-text");
+      const meta = [formatSessionDate(sess.date), formatTime(Number(sess.durationSec) || 0)];
+      if (!canReview) meta.push("Summary only");
+      name.append(homeEl("strong", "", sess.packTitle || "Practice"),
+        homeEl("span", "home-note", meta.filter(Boolean).join(" · ")));
+      const stat = homeEl("span", "home-result-score");
+      stat.append(homeEl("strong", "", Math.round(score / total * 100) + "%"),
+        homeEl("span", "home-note", `${score}/${total}`));
+      btn.append(name, stat, homeIcon("next"));
+      panel.append(btn);
     }
-
-    body.appendChild(list);
+    return section;
   }
 
   function openSavedSessionResult(sess) {
@@ -1747,93 +1928,66 @@
     }
   }
 
-  function renderHome(body, root) {
-    if (root.questions.length > 0) {
-      body.appendChild(buildBoardReadinessCard(root));
-    }
+  function renderHome(body, root, actions, selectedDay) {
+    renderDailyPractice(root, actions);
+    if (!root.questions.length) return;
+    const data = computeBoardReadiness(root);
+    body.append(buildSubjectSection(root, data), buildProgressSection(root, data),
+      buildExamSection(data, root), buildRecentResults(), activity.build(state.progress.activity, selectedDay));
 
-    for (const mock of getMockExams()) body.appendChild(buildMockCard(mock));
-
-    appendRecentResultsSection(body);
-
-    body.appendChild(listLabel("Subjects"));
-    const subjects = sortedChildren(root);
-    if (subjects.length === 0) {
-      const p = document.createElement("p");
-      p.className = "muted";
-      p.textContent = "No questions yet. Upload a question set from Settings.";
-      body.appendChild(p);
-      return;
-    }
-    const list = rowList();
-    for (const subj of subjects) {
-      const full = SUBJECT_FULL[subj.label];
-      list.appendChild(buildNavRow(subj, full && full !== subj.label ? full : null));
-    }
-    body.appendChild(list);
-
-    if (state.guides.length > 0) {
-      body.appendChild(listLabel("Study guides"));
-      const gList = rowList();
-      const a = document.createElement("a");
-      a.className = "row";
-      a.href = "#/guides";
-      const subjSet = new Set(state.guides.map((g) => g.subject));
-      a.appendChild(
-        rowMain(
-          "Read full study guides",
-          "Rendered paper",
-          `${plural(state.guides.length, "paper")} across ${plural(subjSet.size, "subject")} · formulas, plain-English notes & traps`
-        )
-      );
-      const chev = document.createElement("span");
-      chev.className = "row-chevron";
-      chev.setAttribute("aria-hidden", "true");
-      chev.textContent = "›";
-      a.appendChild(chev);
-      gList.appendChild(a);
-      body.appendChild(gList);
+    if (state.guides.length) {
+      const guides = homeEl("a", "home-guide-link", `Explore ${state.guides.length} study guides`);
+      guides.href = "#/guides";
+      guides.prepend(homeIcon("book"));
+      guides.append(homeIcon("arrow"));
+      body.append(guides);
     }
   }
 
-  function buildMockCard(mock) {
-    const card = document.createElement("article");
-    card.className = "exam-card";
+  function examRow(icon, title, meta) {
+    const row = homeEl("div", "home-exam");
+    const label = homeEl("div", "home-row-text");
+    label.append(homeEl("strong", "", title), homeEl("span", "home-note", meta));
+    row.append(homeIcon(icon), label);
+    return row;
+  }
 
-    const text = document.createElement("div");
-    text.className = "exam-card-text";
-    const eyebrow = document.createElement("p");
-    eyebrow.className = "eyebrow";
-    eyebrow.textContent = "Next exam";
-    const h = document.createElement("h2");
-    h.textContent = mock.title;
-    const meta = document.createElement("p");
-    meta.className = "exam-card-meta";
-    meta.textContent = [mock.date, plural(mock.questions.length, "question"), `~${mock.minutes} min`].filter(Boolean).join(" · ");
-    text.append(eyebrow, h, meta);
-
-    if (mock.codes.length) {
-      const ul = document.createElement("ul");
-      ul.className = "code-list";
-      ul.setAttribute("aria-label", "Coverage");
-      for (const c of mock.codes) {
-        const li = document.createElement("li");
-        li.className = "code";
-        li.textContent = c;
-        ul.appendChild(li);
-      }
-      text.appendChild(ul);
+  function buildExamSection(data, root) {
+    const section = homeSection("Timed exams");
+    const panel = homeEl("div", "home-panel home-exams");
+    const mock = examRow("clock", "Board mock", "100 questions · 240 min · Unseen first");
+    const buttons = homeEl("div", "home-exam-actions");
+    for (const s of data.subjects) {
+      const btn = makeButton(s.short, "btn btn-secondary btn-sm", () =>
+        startSession(timedMockPack(root, s.key, s.short), "exam", { forceView: "paper" })
+      );
+      btn.disabled = !s.total;
+      btn.setAttribute("aria-label", `Start ${s.short} mock exam, ${Math.min(s.total, 100)} questions`);
+      btn.title = `${s.total - s.attempted} unseen ${s.short} questions remaining`;
+      buttons.append(btn);
     }
-
-    const acts = document.createElement("div");
-    acts.className = "exam-card-actions";
-    acts.append(
-      makeButton("Start mock exam", "btn btn-primary", () => startSession(mockPack(mock), "exam")),
-      makeButton("Print", "btn btn-ghost", () => openPdfModal(`mock::${mock.name}`))
-    );
-
-    card.append(text, acts);
-    return card;
+    mock.append(buttons);
+    panel.append(mock);
+    for (const exam of getMockExams()) {
+      const meta = [exam.date, plural(exam.questions.length, "question"), `${exam.minutes} min`];
+      const row = examRow("calendar", exam.title, meta.filter(Boolean).join(" · "));
+      if (exam.codes.length) {
+        const coverage = homeEl("details", "home-coverage");
+        coverage.append(homeEl("summary", "", "Coverage"), exam.codes.join(" · "));
+        row.querySelector(".home-row-text").append(coverage);
+      }
+      const controls = homeEl("div", "home-exam-actions");
+      const print = makeButton("", "btn btn-ghost btn-sm", () => openPdfModal("mock::" + exam.name));
+      print.setAttribute("aria-label", "Print " + exam.title);
+      print.title = "Print " + exam.title;
+      print.append(homeIcon("print"));
+      controls.append(print, makeButton("Start exam", "btn btn-secondary btn-sm", () =>
+        startSession(mockPack(exam), "exam")));
+      row.append(controls);
+      panel.append(row);
+    }
+    section.append(panel);
+    return section;
   }
 
   function renderNodeChildren(body, node) {
@@ -2264,6 +2418,31 @@
         footActions.appendChild(nLink);
       }
       if (footActions.childElementCount > 0) foot.appendChild(footActions);
+
+      if (window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForGuide === "function") {
+        const sourcesDetails = document.createElement("details");
+        sourcesDetails.className = "guide-sources";
+        sourcesDetails.hidden = true;
+        const srcSummary = document.createElement("summary");
+        srcSummary.textContent = "Original Sources & Videos";
+        const srcList = document.createElement("div");
+        srcList.className = "guide-sources-list";
+        sourcesDetails.append(srcSummary, srcList);
+        foot.appendChild(sourcesDetails);
+
+        window.REEResourceLibrary.getResourcesForGuide(guide.id).then((items) => {
+          if (!Array.isArray(items) || items.length === 0) return;
+          srcList.replaceChildren();
+          for (const it of items.slice(0, 12)) {
+            const a = document.createElement("a");
+            a.className = "guide-source-chip";
+            a.href = `#/resources/${encodeURIComponent(it.id)}`;
+            a.textContent = it.title || it.id;
+            srcList.appendChild(a);
+          }
+          sourcesDetails.hidden = false;
+        }).catch(() => {});
+      }
     }
 
     container.appendChild(foot);
@@ -2950,6 +3129,7 @@
       renderRichText(document.getElementById("feedback-solution"), q.solution);
       renderRichText(document.getElementById("feedback-calc"), q.calculatorTip || "No special shortcut needed.");
       renderRichText(document.getElementById("feedback-trap"), q.trap || "Watch sign, unit, and wording details.");
+      appendSourceAndGuideRow(fb, q);
     } else {
       fb.hidden = true;
     }
@@ -3033,23 +3213,14 @@
 
     if (s.mode === "exam") {
       const unanswered = s.answers.filter((a) => a === null).length;
-      if (unanswered > 0) {
-        const ok = window.confirm(`You still have ${unanswered} unanswered question(s). Submit exam anyway?`);
-        if (!ok) return;
-      }
-      s.questions.forEach((q, idx) => {
-        s.checked[idx] = true;
-        recordQuestionAttempt(q.id, s.answers[idx], s.answers[idx] === q.answerIndex);
-      });
-    } else {
-      // Tutor: count any shaded-but-unchecked answers when the drill is finished
-      s.questions.forEach((q, idx) => {
-        if (!s.checked[idx] && s.answers[idx] !== null) {
-          s.checked[idx] = true;
-          recordQuestionAttempt(q.id, s.answers[idx], s.answers[idx] === q.answerIndex);
-        }
-      });
+      if (unanswered && !window.confirm(`You still have ${unanswered} unanswered question(s). Submit exam anyway?`)) return;
     }
+    const submittedAt = new Date();
+    s.questions.forEach((q, idx) => {
+      if (s.mode === "tutor" && (s.checked[idx] || s.answers[idx] === null)) return;
+      s.checked[idx] = true;
+      recordQuestionAttempt(q.id, s.answers[idx], s.answers[idx] === q.answerIndex, submittedAt);
+    });
 
     s.submitted = true;
     s.paused = true;
@@ -3064,7 +3235,7 @@
     const correctCount = s.questions.filter((q, i) => s.answers[i] === q.answerIndex).length;
     const total = s.questions.length;
     const pct = Math.round((correctCount / total) * 100);
-    const nowIso = new Date().toISOString();
+    const nowIso = submittedAt.toISOString();
     const sessionId =
       typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
         ? crypto.randomUUID()
@@ -3080,11 +3251,12 @@
       total,
       durationSec: s.elapsedSec,
       choiceRemapV1: 1,
+      choiceRemapV2: 1,
       items: s.questions.map((q, i) => ({
         id: q.id,
         choice: s.answers[i],
         correct: s.answers[i] === q.answerIndex,
-        v: 2
+        v: 3
       }))
     });
     state.progress.sessions = state.progress.sessions.slice(0, 100);
@@ -3498,6 +3670,59 @@
     grid.append(calc, trap);
 
     body.append(ans, tags, sol, grid);
+    appendSourceAndGuideRow(body, q);
+  }
+
+  function findGuideIdForQuestion(q) {
+    if (!q || !Array.isArray(q.path)) return null;
+    for (let i = 1; i < q.path.length; i++) {
+      if (TOPIC_GUIDE_MAP[q.path[i]]) return TOPIC_GUIDE_MAP[q.path[i]];
+    }
+    return null;
+  }
+
+  function appendSourceAndGuideRow(container, q) {
+    if (!container || !q) return;
+    const prev = container.querySelector(".q-source-guide-row");
+    if (prev) prev.remove();
+
+    const row = document.createElement("div");
+    row.className = "q-source-guide-row muted small";
+    row.hidden = true;
+
+    const label = document.createElement("strong");
+    label.textContent = "Source & Guide: ";
+    row.appendChild(label);
+
+    let hasAny = false;
+    const guideId = findGuideIdForQuestion(q);
+    if (guideId) {
+      const g = state.guides.find((x) => x.id === guideId);
+      const a = document.createElement("a");
+      a.className = "q-sg-link";
+      a.href = `#/guides/${encodeURIComponent(guideId)}`;
+      a.textContent = g ? `${g.code || g.title}` : "Study Guide";
+      row.appendChild(a);
+      hasAny = true;
+    }
+
+    if (hasAny) row.hidden = false;
+    container.appendChild(row);
+
+    if (window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForQuestion === "function") {
+      window.REEResourceLibrary.getResourcesForQuestion(q).then((items) => {
+        if (!Array.isArray(items) || items.length === 0) return;
+        for (const it of items.slice(0, 3)) {
+          if (row.childElementCount > 1) row.appendChild(document.createTextNode(" · "));
+          const a = document.createElement("a");
+          a.className = "q-sg-link";
+          a.href = `#/resources/${encodeURIComponent(it.id)}`;
+          a.textContent = it.title || it.id;
+          row.appendChild(a);
+        }
+        row.hidden = false;
+      }).catch(() => {});
+    }
   }
 
   function buildSheetRow(i) {
@@ -4149,6 +4374,27 @@
 
   // -------------------- Event Wiring --------------------
   function wireEvents() {
+    document.getElementById("goal-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const percent = document.getElementById("mastery-goal").valueAsNumber;
+      state.progress.goal = { percent, updatedAt: Date.now() };
+      const saved = saveProgress({ syncImmediate: true });
+      document.getElementById("dialog-progress").close();
+      refreshStudy();
+      document.querySelector(".home-goal")?.focus({ preventScroll: true });
+      if (saved) showToast(`Mastery goal saved at ${percent}%`);
+    });
+
+    document.getElementById("drill-form").addEventListener("submit", (e) => {
+      if (e.submitter?.value !== "start") return;
+      const subject = document.getElementById("drill-subject").value;
+      const count = Number(document.getElementById("drill-count").value);
+      const scope = subject ? state.tree.children.get(subject) : state.tree;
+      if (scope?.questions.length) {
+        startSession(weakestDrillPack(scope, count), "tutor", { forceView: "paper" });
+      }
+    });
+
     // Arena back / results done
     document.getElementById("btn-arena-back").addEventListener("click", leavePractice);
     document.getElementById("btn-summary-home").addEventListener("click", leavePractice);
@@ -4389,16 +4635,12 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || ""));
-          if (!parsed || typeof parsed.questions !== "object") throw new Error("Bad format");
-          state.progress = {
-            questions: parsed.questions,
-            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-            ...(parsed.choiceRemapV1 ? { choiceRemapV1: parsed.choiceRemapV1 } : {})
-          };
-          migrateProgressChoiceRemaps(state.progress);
-          saveProgress({ syncImmediate: true });
+          if (!parsed?.questions || typeof parsed.questions !== "object") throw new Error("Bad format");
+          restoreProgress({ ...parsed, goal: parsed.goal ?? state.progress.goal });
+          if (parsed.goal && state.progress.goal) state.progress.goal.updatedAt = Date.now();
+          const saved = saveProgress({ syncImmediate: true });
           refreshStudy();
-          showToast("Progress backup restored!");
+          if (saved) showToast("Progress backup restored!");
         } catch (_) {
           showToast("Invalid progress backup file.");
         }
@@ -4408,15 +4650,15 @@
     });
 
     document.getElementById("btn-reset-progress").addEventListener("click", () => {
-      if (!window.confirm("Reset all progress? Your uploaded question sets will stay.")) return;
-      state.progress = { questions: {}, sessions: [], choiceRemapV1: 1 };
-      saveProgress({ skipCloud: true });
+      if (!window.confirm("Clear progress, results, and practice activity? Your goal and uploaded sets will stay.")) return;
+      restoreProgress({ goal: state.progress.goal });
+      const saved = saveProgress({ skipCloud: true });
       if (state.cloud.dbBound && state.cloud.syncKey) {
         syncWithCloud("reset", { silent: true });
       }
       refreshStudy();
       document.getElementById("dialog-settings").close();
-      showToast("Progress cleared.");
+      if (saved) showToast("Progress cleared.");
     });
 
     wireCloudSyncEvents();
@@ -4596,42 +4838,66 @@
     }, delay);
   }
 
+  async function postSync(syncKey, body) {
+    const res = await fetch("/api/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Sync-Key": syncKey },
+      body,
+      signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(data.error || `Sync failed (HTTP ${res.status}).`);
+    return data;
+  }
+
   async function syncWithCloud(action = "merge", opts = {}) {
     const c = state.cloud;
     if (!c.dbBound || !c.syncKey) return false;
-    if (c.syncing) return false;
+    if (c.syncing) {
+      if (c.pendingSync !== "reset") c.pendingSync = action;
+      return false;
+    }
 
+    const revision = progressRevision;
+    const syncKey = c.syncKey;
     c.syncing = true;
     c.lastError = null;
     updateCloudSyncUI();
 
     try {
-      const customPacks = safeGet(STORAGE_PACKS, []);
-      const res = await fetch("/api/sync", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Sync-Key": c.syncKey
-        },
-        body: JSON.stringify({
-          action,
-          progress: state.progress,
-          customPacks
-        }),
-        signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined
-      });
-
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || `Sync failed (HTTP ${res.status}).`);
+      const { activity: localDays, ...progress } = state.progress;
+      const today = activity.dayKey(new Date());
+      const merge = action === "merge" || action === "push";
+      if (localDays[today]) progress.activity = { [today]: localDays[today] };
+      const payload = merge ? { action, progress, customPacks: safeGet(STORAGE_PACKS, []) } : { action };
+      let body = JSON.stringify(payload);
+      if (merge && progress.activity && new TextEncoder().encode(body).length > 1_500_000) {
+        delete progress.activity;
+        body = JSON.stringify(payload);
+      }
+      let data = await postSync(syncKey, body);
+      if (merge && data.progress?.activity) {
+        for (const batch of activity.pendingBatches(localDays, data.progress.activity)) {
+          if (syncKey !== c.syncKey || revision !== progressRevision) break;
+          data = await postSync(syncKey, JSON.stringify({ action: "merge", progress: { activity: batch } }));
+        }
       }
 
+      // Never replace an answer or a goal saved while this request was in flight.
+      if (syncKey !== c.syncKey) return false;
+      if (revision !== progressRevision) {
+        c.pendingSync ||= "merge";
+        return false;
+      }
       if (data.progress && typeof data.progress === "object") {
-        state.progress = {
-          questions: data.progress.questions || {},
-          sessions: Array.isArray(data.progress.sessions) ? data.progress.sessions : []
-        };
-        migrateProgressChoiceRemaps(state.progress, { fromCloud: true });
+        const remote = data.progress;
+        const days = remote.activity ?? state.progress.activity;
+        restoreProgress({
+          ...remote,
+          goal: remote.goal ?? state.progress.goal,
+          // Older profiles have only sessions and last-seen question records.
+          activity: Object.keys(days).length ? days : undefined
+        }, true);
         saveProgress({ skipCloud: true });
       }
 
@@ -4667,6 +4933,12 @@
     } finally {
       c.syncing = false;
       updateCloudSyncUI();
+      if (c.pendingSync) {
+        const pending = c.pendingSync;
+        c.pendingSync = null;
+        clearTimeout(c.syncTimer);
+        syncWithCloud(pending, { silent: true });
+      }
     }
   }
 
@@ -4800,6 +5072,8 @@
     loadProgress();
     syncThemeUI();
     wireEvents();
+    activity.watchSize(() => state.progress.activity);
+    watchHomeDates();
     window.addEventListener("hashchange", route);
     if (location.hash === "#/practice") location.replace("#/");
     route();
