@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="styles.css?v=20261214i">
   <link rel="stylesheet" href="guide-notebook.css?v=20261214f">
   <link rel="stylesheet" href="resource-library.css?v=20261214w2">
+  <link rel="stylesheet" href="guide-tts.css?v=20261214t3">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -34,6 +35,12 @@
     <symbol id="icon-report" viewBox="0 0 24 24"><path d="M8 4H5v17h14V4h-3M9 16v-3m3 3V9m3 7v-5"/><rect x="8" y="2" width="8" height="4" rx="1.5"/></symbol>
     <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
     <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1 1-6ZM13 6l5 5"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="icon-audio-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+    <symbol id="icon-audio-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="icon-audio-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7Z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+    <symbol id="icon-audio-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-audio-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
   </svg>
   <div class="app-shell" id="app-shell">
     <header class="topbar">
@@ -115,6 +122,10 @@
                 <option value="continuous">Scroll</option>
               </select>
             </label>
+            <button type="button" class="btn btn-ghost btn-sm guide-listen-btn" id="btn-guide-listen" aria-controls="guide-tts-bar" aria-label="Listen to this guide">
+              <svg class="line-icon" aria-hidden="true"><use href="#icon-volume"/></svg>
+              <span>Listen</span>
+            </button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-guide-options" aria-controls="guide-actions" aria-expanded="false">Reading options</button>
             <div class="guide-toolbar-actions" id="guide-actions">
               <div class="view-switch" id="guide-mode-switch" role="group" aria-label="Study guide layout" hidden>
@@ -163,6 +174,71 @@
               </nav>
             </div>
           </div>
+
+          <aside class="guide-tts-bar" id="guide-tts-bar" aria-label="Study guide audio player" hidden>
+            <div class="guide-tts-main">
+              <div class="tts-transport">
+                <button type="button" id="tts-prev" aria-label="Previous passage" title="Previous passage">
+                  <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-next"/></svg>
+                </button>
+                <button type="button" id="tts-play-pause" aria-label="Play audio">
+                  <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-play"/></svg>
+                </button>
+                <button type="button" id="tts-next" aria-label="Next passage" title="Next passage">
+                  <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-next"/></svg>
+                </button>
+              </div>
+              <div class="tts-track-info">
+                <button type="button" id="tts-now-label" title="Show current passage"></button>
+                <span id="tts-status-text" role="status"></span>
+              </div>
+              <div class="tts-timeline">
+                <span id="tts-elapsed">0:00</span>
+                <input id="tts-seek" type="range" aria-label="Position in current passage" min="0" max="1" step="0.1" value="0" disabled>
+                <span id="tts-duration">–:––</span>
+              </div>
+              <label class="tts-speed">
+                <span aria-hidden="true" id="tts-speed-label">1×</span>
+                <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-down"/></svg>
+                <select id="tts-speed-btn" aria-label="Playback speed"></select>
+              </label>
+              <button type="button" id="tts-opts-btn" aria-controls="tts-options-popover" aria-expanded="false" aria-label="Playback settings" title="Playback settings">
+                <svg class="line-icon" aria-hidden="true"><use href="#icon-adjust"/></svg>
+              </button>
+              <button type="button" id="tts-fold" aria-expanded="true" aria-label="Minimize player" title="Minimize player">
+                <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-down"/></svg>
+              </button>
+              <button type="button" id="tts-close" aria-label="Close audio player" title="Close audio player">
+                <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-close"/></svg>
+              </button>
+            </div>
+            <div class="tts-fallback-row" id="tts-fallback-row" hidden>
+              <span id="tts-fallback-msg" role="status"></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="tts-use-browser">Use browser voice</button>
+            </div>
+            <section id="tts-options-popover" class="tts-popover" aria-label="Playback settings" hidden>
+              <div class="tts-settings-heading">
+                <strong>Playback settings</strong>
+                <button type="button" id="tts-settings-close" aria-label="Close playback settings">
+                  <svg class="line-icon" aria-hidden="true"><use href="#icon-audio-close"/></svg>
+                </button>
+              </div>
+              <div class="tts-pop-row">
+                <label for="tts-voice-select">Voice</label>
+                <select id="tts-voice-select">
+                  <option value="af_heart" selected>Heart · US</option>
+                  <option value="af_bella">Bella · US</option>
+                  <option value="am_michael">Michael · US</option>
+                  <option value="bm_george">George · UK</option>
+                  <option value="browser">Browser voice</option>
+                </select>
+              </div>
+              <label class="tts-pop-row">Skip equations <input type="checkbox" id="tts-skip-eq" checked></label>
+              <label class="tts-pop-row">Pause before answers <input type="checkbox" id="tts-pause-answer"></label>
+              <label class="tts-pop-row">Turn pages automatically <input type="checkbox" id="tts-auto-turn" checked></label>
+              <p class="tts-pop-foot" id="tts-engine-meta"></p>
+            </section>
+          </aside>
         </div>
       </section>
 
@@ -617,9 +693,10 @@
   <script src="study_guides/guide_math08_10_de_adv_disc.js"></script>
   <script src="question_sets/choice_remaps_v1.js"></script>
   <script src="question_sets/choice_remaps_v2.js"></script>
-  <script src="guide-notebook.js?v=20261214e"></script>
+  <script src="guide-notebook.js?v=20261214t3"></script>
+  <script src="guide-tts.js?v=20261214t3"></script>
   <script src="resource-library.js?v=20261214w2"></script>
   <script src="practice-activity.js?v=20261214i"></script>
-  <script src="app.js?v=20261214w2"></script>
+  <script src="app.js?v=20261214t3"></script>
 </body>
 </html>

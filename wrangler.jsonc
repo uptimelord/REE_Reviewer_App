@@ -14,6 +14,12 @@
       "database_id": "785cd221-2966-481e-98ba-2ae79cf9c531"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "ree-studio-audio"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

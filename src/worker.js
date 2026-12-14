@@ -11,10 +11,66 @@ import {
 const MAX_BODY_BYTES = 1_500_000;
 const MAX_CUSTOM_PACKS = 20;
 
+export const R2_FREE_CAPS = {
+  storageBytes: 8_000_000_000,   // 8.0 GB safety cap (below 10 GB R2 free tier)
+  dailyClassB: 50_000,           // 50k reads/day (below 100k D1/Workers daily free tier)
+  monthlyClassB: 8_000_000,      // 8M reads/month (below 10M R2 Class B free tier)
+  monthlyClassA: 800_000,        // 800k writes/month (Worker itself performs 0 Class A ops)
+};
+const TTS_CLIP_HASH_RE = /^([a-f0-9]{64})\.mp3$/;
+
+function getUtcPeriodKeys(now = new Date()) {
+  const iso = now.toISOString();
+  const day = iso.slice(0, 10);
+  const month = iso.slice(0, 7);
+  return { day, month, dayKey: `day:${day}`, monthKey: `month:${month}` };
+}
+
+async function readR2Usage(db, now = new Date()) {
+  await ensureSchema(db);
+  const { day, month, dayKey, monthKey } = getUtcPeriodKeys(now);
+  const [dayRow, monthRow] = await Promise.all([
+    db.prepare("SELECT class_b_ops FROM r2_usage_caps WHERE period_key = ?").bind(dayKey).first(),
+    db.prepare("SELECT class_b_ops FROM r2_usage_caps WHERE period_key = ?").bind(monthKey).first(),
+  ]);
+  return {
+    day,
+    dayReads: Number(dayRow?.class_b_ops) || 0,
+    month,
+    monthReads: Number(monthRow?.class_b_ops) || 0,
+  };
+}
+
+async function consumeR2ClassBQuota(db, now = new Date()) {
+  const usage = await readR2Usage(db, now);
+  if (usage.dayReads >= R2_FREE_CAPS.dailyClassB || usage.monthReads >= R2_FREE_CAPS.monthlyClassB) {
+    return { allowed: false, ...usage };
+  }
+  const { dayKey, monthKey } = getUtcPeriodKeys(now);
+  const updatedAt = now.toISOString();
+  const upsertSql = `INSERT INTO r2_usage_caps (period_key, period_type, class_b_ops, bytes_served, updated_at)
+    VALUES (?, ?, 1, 0, ?)
+    ON CONFLICT(period_key) DO UPDATE SET
+      class_b_ops = class_b_ops + 1,
+      updated_at = excluded.updated_at`;
+  await db.batch([
+    db.prepare(upsertSql).bind(dayKey, "day", updatedAt),
+    db.prepare(upsertSql).bind(monthKey, "month", updatedAt),
+  ]);
+  return {
+    allowed: true,
+    day: usage.day,
+    dayReads: usage.dayReads + 1,
+    month: usage.month,
+    monthReads: usage.monthReads + 1,
+  };
+}
+
 async function handleHealth(env) {
   const dbBound = Boolean(env && env.DB && typeof env.DB.prepare === "function");
   const accessCodeRequired = Boolean(env && env.ACCESS_CODE);
   const libraryBound = Boolean(env && env.LIBRARY_BUCKET);
+  const audioBucketBound = Boolean(env && env.AUDIO_BUCKET);
 
   if (!dbBound) {
     return jsonResponse({
@@ -23,6 +79,7 @@ async function handleHealth(env) {
       dbBound: false,
       accessCodeRequired,
       libraryBound,
+      audioBucketBound,
       message: "Attach a D1 SQLite database binding named DB to enable cross-device sync.",
     });
   }
@@ -36,6 +93,7 @@ async function handleHealth(env) {
       dbBound: true,
       accessCodeRequired,
       libraryBound,
+      audioBucketBound,
     });
   } catch (err) {
     console.error(JSON.stringify({ event: "d1_health_error", message: String(err?.message || err) }));
@@ -46,6 +104,7 @@ async function handleHealth(env) {
         dbBound: true,
         accessCodeRequired,
         libraryBound,
+        audioBucketBound,
         error: "Could not reach the D1 SQLite database.",
       },
       503
@@ -648,8 +707,93 @@ async function handleLibraryObject(request, env, objectKey) {
   });
 }
 
+async function handleTtsStatus(env) {
+  if (!env || !env.AUDIO_BUCKET || typeof env.AUDIO_BUCKET.get !== "function") {
+    return jsonResponse({ ok: true, available: false, mode: "cloudflare-r2-unbound", engine: "none" });
+  }
+  if (!env.DB || typeof env.DB.prepare !== "function") {
+    return jsonResponse({
+      ok: true,
+      available: false,
+      mode: "cloudflare-r2-no-db",
+      engine: "none",
+      error: "D1 database required to enforce free-tier R2 cap.",
+    });
+  }
+  const usage = await readR2Usage(env.DB);
+  return jsonResponse({
+    ok: true,
+    available: true,
+    mode: "cloudflare-r2-cache",
+    engine: "kokoro-r2-cache",
+    defaultVoice: "af_heart",
+    defaultMathMode: "skip",
+    voices: ["af_heart", "af_bella", "am_michael", "bm_george"],
+    caps: { ...R2_FREE_CAPS },
+    usage,
+  });
+}
+
+async function handleTtsClip(request, env, ctx, clipSegment) {
+  const match = TTS_CLIP_HASH_RE.exec(String(clipSegment || ""));
+  if (!match) {
+    return jsonResponse({ ok: false, error: "Only cached MP3 audio clips are allowed." }, 400);
+  }
+  if (!env || !env.AUDIO_BUCKET || typeof env.AUDIO_BUCKET.get !== "function" || !env.DB || typeof env.DB.prepare !== "function") {
+    return jsonResponse({ ok: false, error: "Audio bucket or D1 cap database is not bound." }, 503);
+  }
+
+  const hash = match[1];
+  const edgeCache = globalThis.caches?.default;
+  const cacheKey = new Request(`https://tts-cache.internal/v2/${hash}.mp3`, { method: "GET" });
+
+  if (request.method === "GET" && edgeCache) {
+    const cached = await edgeCache.match(cacheKey);
+    if (cached) {
+      const headers = new Headers(cached.headers);
+      headers.set("X-TTS-Cache", "edge-hit");
+      return new Response(cached.body, { status: cached.status, headers });
+    }
+  }
+
+  const quota = await consumeR2ClassBQuota(env.DB);
+  if (!quota.allowed) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: "R2 free-tier safety cap reached. Audio will use browser fallback until quota resets.",
+        caps: R2_FREE_CAPS,
+        usage: { day: quota.day, dayReads: quota.dayReads, month: quota.month, monthReads: quota.monthReads },
+      },
+      429
+    );
+  }
+
+  const obj = await env.AUDIO_BUCKET.get(`tts_cache/${hash}.mp3`);
+  if (!obj) {
+    return jsonResponse({ ok: false, error: "Audio clip not uploaded yet." }, 404);
+  }
+
+  const headers = {
+    "Content-Type": "audio/mpeg",
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "X-TTS-Cache": "r2-hit",
+  };
+  if (Number.isFinite(obj.size)) {
+    headers["Content-Length"] = String(obj.size);
+  }
+
+  const res = new Response(request.method === "HEAD" ? null : obj.body, { status: 200, headers });
+  if (request.method === "GET" && edgeCache) {
+    const putPromise = edgeCache.put(cacheKey, res.clone());
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
+    else await putPromise;
+  }
+  return res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/private_library" || url.pathname.startsWith("/private_library/")) {
@@ -664,6 +808,18 @@ export default {
     if (url.pathname === "/api/sync") {
       if (request.method === "POST") return handleSync(request, env);
       return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname === "/api/tts/status") {
+      if (request.method === "GET") return handleTtsStatus(env);
+      return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+    }
+
+    if (url.pathname.startsWith("/api/tts/clip/")) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return jsonResponse({ ok: false, error: "Method not allowed." }, 405);
+      }
+      return handleTtsClip(request, env, ctx, url.pathname.slice("/api/tts/clip/".length));
     }
 
     if (url.pathname === "/api/library/auth") {

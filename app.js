@@ -48,6 +48,7 @@
     showAllHistory: false,
     cloud: {
       httpHosted: location.protocol === "http:" || location.protocol === "https:",
+      localPortable: false,
       apiReachable: false,
       dbBound: false,
       accessCodeRequired: false,
@@ -2026,6 +2027,7 @@
 
   // -------------------- Study Guides (Rendered Paper) --------------------
   function disconnectGuideReader() {
+    window.REEGuideTTS?.stop?.();
     state.notebook?.destroy();
     state.notebook = null;
     if (state.guideObserver) {
@@ -2244,6 +2246,7 @@
         }
         el.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
         el.focus({ preventScroll: true });
+        window.REEGuideTTS?.onManualPageChange?.(el);
       };
 
       for (const list of [tocList, mobList]) {
@@ -2278,9 +2281,10 @@
         allowSpread: state.guideLayout === "notebook",
         code: guide.code || guide.subject,
         reducedMotion,
-        onChange(index, section) {
+        onChange(index, section, refresh) {
           state.guidePage = index;
           setActiveToc(section.id);
+          if (!refresh) window.REEGuideTTS?.onManualPageChange?.();
         }
       });
     } else if ("IntersectionObserver" in window && secEls.length > 0) {
@@ -2296,6 +2300,12 @@
       );
       secEls.forEach(({ el }) => state.guideObserver.observe(el));
     }
+
+    window.REEGuideTTS?.onGuideRendered?.(guide, paper, {
+      notebook: state.notebook,
+      hideSolutions: state.guideHideSolutions,
+      mode: state.guideMode,
+    });
   }
 
   function buildGuidePaperContent(container, guide, { forPrint }) {
@@ -2366,12 +2376,22 @@
       const h2 = document.createElement("h2");
       h2.className = "gp-h2";
       renderInline(h2, sec.heading);
+      if (!forPrint && sec.heading) {
+        h2.dataset.ttsRaw = String(sec.heading).trim();
+        h2.dataset.ttsKind = "heading";
+        h2.dataset.ttsLabel = String(sec.heading).trim();
+      }
       secHead.appendChild(h2);
 
       if (sec.lead) {
         const lead = document.createElement("p");
         lead.className = "gp-lead";
         renderInline(lead, sec.lead);
+        if (!forPrint) {
+          lead.dataset.ttsRaw = String(sec.lead).trim();
+          lead.dataset.ttsKind = "prose";
+          lead.dataset.ttsLabel = String(sec.heading || "Introduction").trim();
+        }
         secHead.appendChild(lead);
       }
 
@@ -2452,6 +2472,16 @@
     const pf = Boolean(ctx && ctx.problemFirst);
     const hideSol = Boolean(ctx && ctx.hideSolutions);
 
+    const tagTts = (el, raw, kind = "prose", label = "") => {
+      if (ctx.forPrint || !el || !raw) return el;
+      const t = String(raw).trim();
+      if (!t) return el;
+      el.dataset.ttsRaw = t;
+      el.dataset.ttsKind = kind;
+      if (label) el.dataset.ttsLabel = label;
+      return el;
+    };
+
     const buildSubList = (headingText, items, ordered) => {
       const part = document.createElement("div");
       part.className = "gp-fcard-part";
@@ -2466,6 +2496,7 @@
         list.appendChild(li);
       }
       part.append(sub, list);
+      tagTts(part, `${headingText}. ${items.join(" ")}`, "prose", headingText);
       return part;
     };
 
@@ -2528,9 +2559,13 @@
       promptP.className = "gp-prob-prompt";
       renderInline(promptP, problem);
       pBox.appendChild(promptP);
+      const probTitle = topic ? `Problem ${numStr} · ${topic}` : `Problem ${numStr}`;
+      tagTts(pBox, `${topic ? topic + ". " : ""}Sample problem. ${problem}`, "prose", probTitle);
 
       if (problemCode) {
-        pBox.appendChild(buildCodePre(problemCode));
+        const codePre = buildCodePre(problemCode);
+        tagTts(codePre, "See the code example on screen.", "code", topic || "Code");
+        pBox.appendChild(codePre);
       }
       card.appendChild(pBox);
 
@@ -2545,6 +2580,7 @@
         label.textContent = "Answer: ";
         line.append(label);
         renderInline(line, answer);
+        tagTts(line, `Answer. ${answer}`, "prose", `Answer · ${probTitle}`);
         answerBlock.append(line);
       }
 
@@ -2556,6 +2592,7 @@
         for (const line of String(walkthrough).split(/\n+/)) {
           if (line.trim()) walk.append(inline("p", "", line.trim()));
         }
+        tagTts(walk, `Walkthrough. ${walkthrough}`, "prose", `Walkthrough · ${probTitle}`);
         // Keep the walkthrough beside the answer on printed pages.
         (ctx.forPrint ? answerBlock : notes).append(walk);
       }
@@ -2603,6 +2640,7 @@
         }
         box.appendChild(ul);
       }
+      tagTts(box, [blk.title, blk.body, ...(blk.bullets || [])].filter(Boolean).join(". "), "prose", blk.title || "Note");
       return box;
     }
 
@@ -2662,6 +2700,7 @@
         const nt = document.createElement("p");
         nt.className = "gp-table-note";
         renderInline(nt, blk.note);
+        tagTts(nt, blk.note, "prose", blk.caption || "Table note");
         wrap.appendChild(nt);
       }
       if (pf && blk.problem) {
@@ -2719,6 +2758,7 @@
         }
 
         if (pf && item.problem) {
+          tagTts(rows, fields.map(([lbl, val]) => val ? `${lbl}. ${val}` : "").filter(Boolean).join(" "), "prose", item.term || "Explanation");
           grid.appendChild(
             wrapProblemCard({
               topic: item.tag ? `${item.tag} · ${item.term}` : item.term,
@@ -2746,6 +2786,8 @@
           tag.textContent = item.tag;
           head.appendChild(tag);
         }
+        const dcText = [item.term ? `${item.term}.` : "", ...fields.map(([lbl, val]) => val ? `${lbl}. ${val}` : "")].filter(Boolean).join(" ");
+        tagTts(rows, dcText, "prose", item.term || "Term");
         cardEl.append(head, rows);
         grid.appendChild(cardEl);
       }
@@ -2771,13 +2813,19 @@
         const list = document.createElement("ul");
         list.className = "gp-list";
         for (const bullet of item.bullets) list.append(inline("li", "", bullet));
+        tagTts(list, item.bullets.join(" "), "prose", "Key points");
         method.append(list);
       }
       if (includeExample && item.example) {
         const example = buildNoteBox("gp-example", hideSol ? "" : "Worked example: ", item.example);
+        tagTts(example, `Worked example. ${item.example}`, "prose", "Worked example");
         parent.append(hideSol ? disclosure("gp-example-toggle", "Worked example", example) : example);
       }
-      if (item.trap) method.append(buildNoteBox("gp-trap", "Watch out: ", item.trap));
+      if (item.trap) {
+        const trapBox = buildNoteBox("gp-trap", "Watch out: ", item.trap);
+        tagTts(trapBox, `Watch out. ${item.trap}`, "prose", "Watch out");
+        method.append(trapBox);
+      }
       if (foldMethod && method.childElementCount) {
         method.className = "gp-explain-body";
         parent.append(disclosure("gp-notes", "Steps and exam notes", method));
@@ -2792,6 +2840,7 @@
         const strip = document.createElement("div");
         strip.className = "gp-formula";
         renderMathNode(strip, equation, true);
+        tagTts(strip, equation, "eq", item.label || "Formula");
         card.append(strip);
       }
       if (item.vars?.length) card.append(buildVarKey(item.vars));
@@ -2814,12 +2863,17 @@
       card.className = "gp-concept";
       const problem = pf && blk.problem && !blk.formulas?.some(item => item.problem);
       if (problem) {
-        if (blk.body) card.append(inline("p", "gp-body", blk.body));
+        if (blk.body) {
+          const bodyP = inline("p", "gp-body", blk.body);
+          tagTts(bodyP, blk.body, "prose", blk.title || "Overview");
+          card.append(bodyP);
+        }
       } else if (blk.title || blk.body) {
         const head = document.createElement("div");
         head.className = "gp-concept-head";
         if (blk.title) head.append(inline("h3", "gp-h3", blk.title));
         if (blk.body) head.append(inline("p", "gp-body", blk.body));
+        tagTts(head, [blk.title, blk.body].filter(Boolean).join(". "), "prose", blk.title || "Concept");
         card.append(head);
       }
       if (blk.formula || blk.formula2) card.append(formulaCard(blk, [blk.formula, blk.formula2]));
@@ -2830,7 +2884,11 @@
         card.append(stack);
       }
       if (!blk.formula && !blk.formula2 && blk.vars?.length) card.append(buildVarKey(blk.vars));
-      if (blk.code && !(problem && blk.problemCode)) card.append(buildCodePre(blk.code));
+      if (blk.code && !(problem && blk.problemCode)) {
+        const codePre = buildCodePre(blk.code);
+        tagTts(codePre, "See the code example on screen.", "code", blk.title || "Code");
+        card.append(codePre);
+      }
       appendMethod(card, blk, !problem);
       if (!problem) return card;
       return wrapProblemCard({
@@ -2861,6 +2919,11 @@
       dl.append(dt, dd);
     }
     wrap.append(head, dl);
+    if (Array.isArray(vars) && vars.length) {
+      wrap.dataset.ttsRaw = vars.map(([k, v]) => `${k}: ${v}`).join(". ");
+      wrap.dataset.ttsKind = "vars";
+      wrap.dataset.ttsLabel = "Variables";
+    }
     return wrap;
   }
 
@@ -4767,6 +4830,16 @@
       return;
     }
 
+    if (c.localPortable) {
+      pill.hidden = true;
+      statusEl.textContent =
+        "Local desktop mode (Start_REE_Studio.bat). Progress saves in this browser; open your live Cloudflare URL to sync across devices via D1 SQLite.";
+      connectBtn.disabled = true;
+      nowBtn.hidden = true;
+      discBtn.hidden = true;
+      return;
+    }
+
     if (!c.apiReachable) {
       pill.hidden = true;
       statusEl.textContent =
@@ -4957,6 +5030,11 @@
       if (!res.ok) return;
       const data = await res.json().catch(() => null);
       if (!data || !data.mode) return;
+      if (String(data.mode).startsWith("portable-")) {
+        c.localPortable = true;
+        updateCloudSyncUI();
+        return;
+      }
       c.apiReachable = true;
       c.dbBound = Boolean(data.dbBound);
       c.accessCodeRequired = Boolean(data.accessCodeRequired);

@@ -1,0 +1,314 @@
+/* Reading controls use the same ink and quiet green as the rest of the app. */
+#guides-reader {
+  --audio-ink: light-dark(#16625c, #99cec3);
+  --audio-tint: light-dark(#16625c10, #99cec315);
+  --player-height: 0px;
+}
+.guide-listen-btn { gap: .42rem; }
+.guide-listen-btn[data-playing] { color: var(--audio-ink); background: var(--audio-tint); }
+#guides-reader.has-tts-bar { padding-bottom: var(--player-height); }
+.has-tts-bar .guide-pages { bottom: var(--player-height); }
+.has-tts-bar .guide-toc { max-height: calc(100dvh - var(--topbar-h) - var(--player-height) - 2rem); }
+.has-tts-bar .is-notebook .book-page {
+  min-height: clamp(24rem, calc(100svh - 16rem - var(--player-height)), 46rem);
+}
+
+/* The shortcut sits in the heading margin without adding a row to every card. */
+@media screen {
+  #guide-paper :is(.gp-prob-meta, .gp-sec-head, .gp-dc-head, .gp-concept-head):has(> .tts-card-play) {
+    position: relative;
+    padding-inline-end: 2.1rem;
+  }
+  #guide-paper .gp-sec-head:has(.tts-card-play) > .gp-lead,
+  .is-spread .gp-prob-meta:has(.tts-card-play) > .gp-prob-topic { margin-inline-end: -2.1rem; }
+  .tts-card-play {
+    position: absolute;
+    right: -.35rem;
+    top: -.4rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    background: none;
+    color: var(--paper-muted, var(--muted));
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .tts-card-play .line-icon { width: 1.05rem; height: 1.05rem; }
+  .tts-card-play:is(:hover,:focus-visible,.is-active) { color: var(--audio-ink); background: var(--audio-tint); }
+  .has-tts-bar [data-tts-raw] {
+    scroll-margin-top: calc(var(--topbar-h) + 4rem);
+    scroll-margin-bottom: calc(var(--player-height) + 5rem);
+  }
+  .is-tts-speaking { position: relative; }
+  .is-tts-speaking::after {
+    content: "";
+    position: absolute;
+    inset: -.18rem -.36rem -.18rem -.58rem;
+    pointer-events: none;
+    border-radius: 3px 6px 6px 3px;
+    border-left: 2px solid var(--audio-ink);
+    background: var(--audio-tint);
+  }
+}
+
+/* Keep notebook pagination above the dock, including when its height changes. */
+.guide-tts-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 45;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 -5px 22px light-dark(#203c3410, #0003);
+  padding: .85rem 1.25rem calc(.85rem + env(safe-area-inset-bottom));
+  font-size: .9rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  --dock-width: 68rem;
+}
+.guide-tts-main, .tts-fallback-row {
+  max-width: var(--dock-width);
+  margin-inline: auto;
+}
+.guide-tts-main {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "transport info speed options close"
+                       "transport time speed options close";
+  gap: .1rem .45rem;
+}
+.guide-tts-bar button:not(.btn), .tts-speed {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+.guide-tts-bar button:enabled:not(.btn):hover,
+#tts-opts-btn[aria-expanded=true], .tts-speed:hover { background: var(--surface-2); }
+.guide-tts-bar button:disabled { opacity: .32; cursor: default; }
+.guide-tts-bar :is(button, input, select):focus-visible,
+.tts-card-play:focus-visible, .tts-speed:focus-within {
+  outline: 2px solid var(--audio-ink);
+  outline-offset: 2px;
+}
+.tts-transport { grid-area: transport; display: flex; align-items: center; gap: .3rem; }
+#tts-prev svg { transform: rotate(180deg); }
+#tts-play-pause {
+  width: 2.82rem;
+  height: 2.82rem;
+  background: var(--audio-ink);
+  color: var(--surface);
+}
+#tts-play-pause:enabled:hover { background: color-mix(in srgb, var(--audio-ink), var(--text) 24%); }
+#tts-play-pause svg { width: 1.42rem; height: 1.42rem; }
+.tts-track-info, .tts-timeline {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: .75rem;
+  margin: 0 1.25rem 0 1rem;
+}
+.tts-track-info { grid-area: info; justify-content: space-between; }
+#tts-now-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  border-radius: 3px;
+  font-weight: 600;
+}
+#tts-now-label:enabled:hover { background: none; color: var(--audio-ink); text-decoration: underline; text-underline-offset: 3px; }
+#tts-now-label .katex { font-size: 1.04em; }
+#tts-status-text, .tts-timeline, #tts-close, #tts-fold {
+  font-size: .785rem;
+  color: var(--muted);
+}
+#tts-status-text { flex-shrink: 0; }
+@media (min-width: 761px) {
+  #tts-status-text[data-count]::before { content: "Passage "; }
+}
+.tts-timeline { grid-area: time; gap: .6rem; }
+#tts-seek {
+  --played: 0%;
+  --track: linear-gradient(to right, var(--audio-ink) var(--played), var(--border) var(--played));
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  height: 1.5rem;
+  cursor: pointer;
+  accent-color: var(--audio-ink);
+  touch-action: pan-y;
+}
+#tts-seek::-webkit-slider-runnable-track { height: 4px; background: var(--track); border-radius: 4px; }
+#tts-seek::-moz-range-track { height: 4px; background: var(--track); border-radius: 4px; }
+#tts-seek::-webkit-slider-thumb {
+  appearance: none;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 50%;
+  margin-top: calc(2px - .375rem);
+  background: var(--audio-ink);
+}
+#tts-seek::-moz-range-thumb { width: .75rem; height: .75rem; border: none; background: var(--audio-ink); }
+#tts-seek:disabled { cursor: default; opacity: .45; }
+.tts-speed {
+  grid-area: speed;
+  position: relative;
+  gap: .28rem;
+  font-weight: 600;
+  border-radius: .6rem;
+  width: 4.4rem;
+}
+.tts-speed .line-icon { width: .88rem; height: .88rem; }
+#tts-speed-btn { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 1rem; }
+#tts-opts-btn { grid-area: options; }
+#tts-close { grid-area: close; }
+#tts-fold { grid-area: fold; display: none; }
+.tts-fallback-row {
+  margin-top: .5rem;
+  padding-top: .5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  font-size: .85rem;
+}
+#tts-use-browser { color: var(--audio-ink); background: var(--audio-tint); font-weight: 600; }
+.tts-popover {
+  position: absolute;
+  bottom: calc(100% + .55rem);
+  right: max(1rem, (100% - var(--dock-width)) / 2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .95rem;
+  padding: .65rem 1.2rem .9rem;
+  width: min(20rem, 100% - 2rem);
+  max-height: calc(100dvh - var(--player-height) - 1.5rem);
+  overflow: auto;
+  box-shadow: 0 8px 32px light-dark(#182b2824, #0008);
+}
+.tts-settings-heading, .tts-pop-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 2.8rem;
+  gap: .5rem;
+}
+.tts-settings-heading { font-size: 1rem; padding-bottom: .25rem; border-bottom: 1px solid var(--border); margin-bottom: .45rem; }
+#tts-settings-close { margin-right: -.62rem; }
+.tts-pop-row select {
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  padding: .4rem .55rem;
+  max-width: 72%;
+}
+.tts-pop-row, .tts-pop-row input, .tts-pop-row select { cursor: pointer; }
+.tts-pop-row input {
+  appearance: none;
+  width: 2.25rem;
+  height: 1.32rem;
+  flex: none;
+  padding: .16rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: light-dark(#aaaead, #606360);
+}
+.tts-pop-row input::before {
+  content: "";
+  display: block;
+  height: 1rem;
+  width: 1rem;
+  background: var(--surface);
+  border-radius: 50%;
+}
+.tts-pop-row input:checked { background: var(--audio-ink); }
+.tts-pop-row input:checked::before { transform: translateX(.93rem); }
+.tts-pop-foot {
+  margin: .4rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--border);
+  font-size: .8rem;
+  color: var(--muted);
+}
+@media (min-width: 1001px) and (max-width: 1200px) {
+  #guides-reader .guide-toolbar { gap: .35rem; }
+  #guides-reader .guide-toolbar-actions { gap: .25rem; }
+  #guides-reader .guide-toolbar .btn { padding-inline: .5rem; }
+}
+@media (max-width: 760px) {
+  .guide-tts-bar { padding: .32rem .75rem calc(.6rem + env(safe-area-inset-bottom)); }
+  .guide-tts-main {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto minmax(0, 1fr) 2.5rem;
+    grid-template-areas: "fold info info info close"
+                         "time time time time time"
+                         "speed speed transport options options";
+    gap: 0;
+  }
+  .tts-track-info { margin-inline: .14rem; font-size: .86rem; gap: .5rem; }
+  .tts-timeline { margin: -.15rem .5rem .38rem; }
+  .tts-transport { gap: .65rem; }
+  #tts-opts-btn { justify-self: end; margin-right: .28rem; }
+  #tts-fold { display: inline-flex; }
+  .is-mini .guide-tts-main {
+    grid-template-areas: "transport info fold close";
+    grid-template-columns: auto minmax(0,1fr) auto auto;
+    gap: .25rem;
+  }
+  .is-mini #tts-fold svg { transform: rotate(180deg); }
+  .is-mini :is(#tts-prev,#tts-next,.tts-timeline,.tts-speed,#tts-opts-btn,#tts-status-text) { display: none; }
+  .is-mini #tts-play-pause { width: 2.45rem; height: 2.45rem; }
+  .is-mini .tts-track-info { margin-left: .5rem; }
+  .is-mini { padding-block: .55rem calc(.55rem + env(safe-area-inset-bottom)); }
+  .has-tts-bar .guide-pages { padding-block: .22rem; }
+}
+@media (max-width: 640px) {
+  .gp-prob-meta:has(.tts-card-play) > .gp-prob-topic { margin-inline-end: -2.1rem; }
+}
+@media (max-width: 480px) {
+  #btn-guide-listen { width: 2.35rem; padding-inline: 0; }
+  #btn-guide-listen span { display: none; }
+  #btn-guide-listen svg { width: 1.18rem; height: 1.18rem; }
+  .tts-transport { gap: .35rem; }
+  .guide-tts-bar #tts-status-text { font-size: .735rem; }
+  .tts-popover { right: .75rem; width: calc(100% - 1.5rem); }
+}
+@media (max-width: 360px) {
+  #btn-guide-options { font-size: 0; gap: .3rem; padding-inline: .12rem; }
+  #btn-guide-options::before { content: "Options" / ""; font-size: .75rem; }
+  #btn-guide-options::after { width: .5rem; height: .5rem; }
+  .tts-speed { width: 3.7rem; font-size: .82rem; }
+  .tts-transport { gap: .1rem; }
+}
+@media (forced-colors: active) {
+  .tts-pop-row input, #tts-seek { appearance: auto; }
+  .tts-pop-row input::before { display: none; }
+}
+@media print {
+  .guide-tts-bar, .tts-card-play, #btn-guide-listen { display: none !important; }
+  #guides-reader.has-tts-bar { padding-bottom: 0; }
+}

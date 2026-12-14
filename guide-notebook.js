@@ -174,7 +174,7 @@
         : `Page ${index + 1} of ${pages.length}`;
       if (copies.length) flip(index > current);
       current = index;
-      onChange(index, page.section);
+      onChange(index, page.section, refresh);
     }
 
     function layout() {
@@ -244,6 +244,14 @@
     layout();
     return {
       goToSection(section) { go(firstPage(section)); },
+      goToElement(el) {
+        if (!el) return;
+        const idx = pages.findIndex((p) => p.leaf.contains(el));
+        if (idx >= 0 && !visible.includes(pages[idx].leaf)) go(idx);
+      },
+      getCurrentPageElements() {
+        return visible.slice();
+      },
       destroy() {
         events.abort();
         stopTurn();
