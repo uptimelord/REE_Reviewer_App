@@ -5029,8 +5029,11 @@
     const link = document.querySelector('.top-nav-link[data-nav="resources"]');
     const show = isResourcesLibraryAvailable();
     if (link) link.hidden = !show;
-    if (!show && (location.hash === "#/resources" || location.hash.startsWith("#/resources/"))) {
-      location.replace("#/");
+    if (!show) {
+      document.getElementById("view-resources")?.replaceChildren();
+      if (location.hash === "#/resources" || location.hash.startsWith("#/resources/")) {
+        location.replace("#/");
+      }
     }
   }
 
