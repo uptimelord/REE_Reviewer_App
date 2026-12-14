@@ -49,6 +49,8 @@
     cloud: {
       httpHosted: location.protocol === "http:" || location.protocol === "https:",
       localPortable: false,
+      healthChecked: false,
+      libraryBound: true,
       apiReachable: false,
       dbBound: false,
       accessCodeRequired: false,
@@ -882,6 +884,10 @@
     }
 
     if (h === "#/resources" || h.startsWith("#/resources/")) {
+      if (!isResourcesLibraryAvailable()) {
+        location.replace("#/");
+        return;
+      }
       disconnectGuideReader();
       state.currentGuide = null;
       state.returnHash = h;
@@ -2439,7 +2445,7 @@
       }
       if (footActions.childElementCount > 0) foot.appendChild(footActions);
 
-      if (window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForGuide === "function") {
+      if (isResourcesLibraryAvailable() && window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForGuide === "function") {
         const sourcesDetails = document.createElement("details");
         sourcesDetails.className = "guide-sources";
         sourcesDetails.hidden = true;
@@ -3772,7 +3778,7 @@
     if (hasAny) row.hidden = false;
     container.appendChild(row);
 
-    if (window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForQuestion === "function") {
+    if (isResourcesLibraryAvailable() && window.REEResourceLibrary && typeof window.REEResourceLibrary.getResourcesForQuestion === "function") {
       window.REEResourceLibrary.getResourcesForQuestion(q).then((items) => {
         if (!Array.isArray(items) || items.length === 0) return;
         for (const it of items.slice(0, 3)) {
@@ -5015,6 +5021,19 @@
     }
   }
 
+  function isResourcesLibraryAvailable() {
+    return !state.cloud.httpHosted || !state.cloud.healthChecked || state.cloud.libraryBound;
+  }
+
+  function syncResourcesVisibility() {
+    const link = document.querySelector('.top-nav-link[data-nav="resources"]');
+    const show = isResourcesLibraryAvailable();
+    if (link) link.hidden = !show;
+    if (!show && (location.hash === "#/resources" || location.hash.startsWith("#/resources/"))) {
+      location.replace("#/");
+    }
+  }
+
   async function probeCloudBackend() {
     const c = state.cloud;
     c.syncKey = getStoredSyncKey();
@@ -5030,6 +5049,9 @@
       if (!res.ok) return;
       const data = await res.json().catch(() => null);
       if (!data || !data.mode) return;
+      c.healthChecked = true;
+      c.libraryBound = Boolean(data.libraryBound);
+      syncResourcesVisibility();
       if (String(data.mode).startsWith("portable-")) {
         c.localPortable = true;
         updateCloudSyncUI();
