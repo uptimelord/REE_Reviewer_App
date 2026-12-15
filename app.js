@@ -1572,6 +1572,177 @@
     return pack;
   }
 
+  const WE6_PACK_IDS = new Set([
+    "we6_01_esas04_deformable_bodies",
+    "we6_02_esas05_basic_thermo",
+    "we6_03_math_eda2_numerical"
+  ]);
+
+  function isDeformableBodiesQuestion(q) {
+    if (q.packId === "we6_01_esas04_deformable_bodies") return true;
+    const text = `${(q.path || []).join(" ")} ${q.subtopic || ""}`;
+    return /Strength of Materials|Deformable|Axial|Punching Shear|Single vs\. Double Shear|Hooke|Self-Weight|Composite Axial|Thermal Stress|Poisson|Elastic Constants|Pressure Vessel|Torsion|Helical Spring|Beam Bending|Flexure|Transverse Shear|Shear & Bending Moment|Beam Deflection|Combined Axial|Combined Bending|Combined Loading|Mohr|Euler Column|Buckling|Stress–Strain|Factor of Safety & True Stress/i.test(text);
+  }
+
+  function weeklyExam6DrillPack() {
+    const items = [];
+    const seen = new Set();
+    for (const pack of state.packs) {
+      if (!WE6_PACK_IDS.has(pack.id)) continue;
+      for (const q of pack.questions) {
+        if (seen.has(q.id)) continue;
+        seen.add(q.id);
+        items.push({ ...q, path: questionPath(q, pack), packId: pack.id, packTitle: pack.shortTitle });
+      }
+    }
+    const ordered = orderBucketByMastery(items);
+    let unseenCount = 0;
+    for (const q of ordered) {
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) unseenCount++;
+    }
+    return scopePack(
+      "we6_new_topics_drill",
+      "Weekly Exam 6 — New Topics Drill (Deformable Bodies, Basic Thermo, EDA 2 & Numerical)",
+      `${ordered.length} items · ${unseenCount} unseen · ESAS 04, ESAS 05, Math 09/10/12`,
+      ordered,
+      150
+    );
+  }
+
+  function weeklyExam6MockPack() {
+    const topicMap = window.REE_PRC_TOPIC_MAP || {};
+    const mathPool = [];
+    const esasPool = [];
+    const seenPoolIds = new Set();
+
+    for (const pack of state.packs) {
+      for (const q of pack.questions) {
+        if (seenPoolIds.has(q.id)) continue;
+        const meta = topicMap[q.id];
+        const qSubj = (meta && meta.s) || (q.path && q.path[0]);
+        if (qSubj === "Mathematics" || qSubj === "ESAS") {
+          seenPoolIds.add(q.id);
+          const item = { ...q, path: questionPath(q, pack), packId: pack.id, packTitle: pack.shortTitle };
+          if (qSubj === "Mathematics") mathPool.push(item);
+          else esasPool.push(item);
+        }
+      }
+    }
+
+    const usedIds = new Set();
+    const usedPrompts = new Set();
+    const usedVariants = new Set();
+
+    const canPick = (q) => {
+      if (usedIds.has(q.id)) return false;
+      const normP = normalizeMockPrompt(q.prompt);
+      if (normP && usedPrompts.has(normP)) return false;
+      const meta = topicMap[q.id];
+      const vg = (meta && meta.v) || (q.variantGroupId && !String(q.variantGroupId).startsWith("solo-") ? q.variantGroupId : null);
+      if (vg && usedVariants.has(vg)) return false;
+      return true;
+    };
+
+    const markPicked = (q) => {
+      usedIds.add(q.id);
+      const normP = normalizeMockPrompt(q.prompt);
+      if (normP) usedPrompts.add(normP);
+      const meta = topicMap[q.id];
+      const vg = (meta && meta.v) || (q.variantGroupId && !String(q.variantGroupId).startsWith("solo-") ? q.variantGroupId : null);
+      if (vg) usedVariants.add(vg);
+    };
+
+    const takeFrom = (candidates, quota, target) => {
+      let taken = 0;
+      for (const q of orderBucketByMastery(candidates)) {
+        if (taken >= quota) break;
+        if (!canPick(q)) continue;
+        markPicked(q);
+        target.push(q);
+        taken++;
+      }
+      return taken;
+    };
+
+    const groupByTopic = (pool) => {
+      const m = new Map();
+      for (const q of pool) {
+        const meta = topicMap[q.id];
+        const t = (meta && meta.t) || q.prcTopic || "Uncategorized";
+        if (!m.has(t)) m.set(t, []);
+        m.get(t).push(q);
+      }
+      return m;
+    };
+
+    // 50 Mathematics: 15 EDA 1–2 + 15 Numerical Methods + 20 balanced across all previous Math topics
+    const mathByTopic = groupByTopic(mathPool);
+    const mathQuotas = [
+      ["G. Engineering Data Analysis", 15],
+      ["I. Numerical Methods & Analysis", 15],
+      ["A. Algebra (College, Linear/Matrices & Discrete)", 3],
+      ["B. Trigonometry", 2],
+      ["C. Analytic, Plane & Solid Geometry", 2],
+      ["D. Probability, Statistics & Advanced Math (Complex/Vector/Series)", 3],
+      ["E. Calculus 1 (Differential Calculus)", 3],
+      ["F. Calculus 2 (Integral Calculus)", 4],
+      ["H. Differential Equations", 3]
+    ];
+    const mathPicked = [];
+    for (const [topicName, quota] of mathQuotas) {
+      takeFrom(mathByTopic.get(topicName) || [], quota, mathPicked);
+    }
+    if (mathPicked.length < 50) {
+      takeFrom(mathPool, 50 - mathPicked.length, mathPicked);
+    }
+
+    // 50 ESAS: 15 Deformable Bodies + 15 Basic Thermo + 20 balanced across all previous ESAS topics
+    const esasByTopic = groupByTopic(esasPool);
+    const topicF = esasByTopic.get("F. Mechanics of Deformable Bodies & Engineering Mechanics") || [];
+    const deformablePool = topicF.filter(isDeformableBodiesQuestion);
+    const mechanicsOtherPool = topicF.filter((q) => !isDeformableBodiesQuestion(q));
+    const esasPicked = [];
+    const defTaken = takeFrom(deformablePool, 15, esasPicked);
+    if (defTaken < 15) takeFrom(topicF, 15 - defTaken, esasPicked);
+    takeFrom(esasByTopic.get("G. Basic Thermodynamics") || [], 15, esasPicked);
+    const prevEsasQuotas = [
+      ["A. Chemistry (incl. Energy/Batteries/Solar/Renewables)", 2],
+      ["B. Physics", 3],
+      ["C. Computer Programming, Microprocessor Systems & Logic Circuits", 3],
+      ["D. Materials Science & Environmental Science/Engineering", 2],
+      ["E. Fluid Mechanics", 2],
+      ["H. EE Laws, Codes, Ethics, BOSH & Electrical Standards", 3],
+      ["I. Engineering Economics", 2],
+      ["J. Technopreneurship 101 & Engineering / Project Management", 1]
+    ];
+    takeFrom(mechanicsOtherPool, 2, esasPicked);
+    for (const [topicName, quota] of prevEsasQuotas) {
+      takeFrom(esasByTopic.get(topicName) || [], quota, esasPicked);
+    }
+    if (esasPicked.length < 50) {
+      takeFrom(esasPool, 50 - esasPicked.length, esasPicked);
+    }
+
+    // Items 1–50: Mathematics (cold-shuffled); Items 51–100: ESAS (cold-shuffled)
+    const sampled = [...shuffleArray(mathPicked), ...shuffleArray(esasPicked)];
+    let unseenUsed = 0;
+    for (const q of sampled) {
+      const rec = state.progress.questions[q.id];
+      if (!rec || rec.attempts === 0) unseenUsed++;
+    }
+    const subtitle =
+      `${mathPicked.length} Math (EDA 1–2, Numerical + prev) · ${esasPicked.length} ESAS (Deformable, Basic Thermo + prev) · ${unseenUsed} unseen`;
+
+    return scopePack(
+      "we6_cebu_mock_100",
+      "Weekly Exam 6 — EE Cebu (50 Math & 50 ESAS)",
+      subtitle,
+      sampled,
+      240
+    );
+  }
+
   // -------------------- Practice home --------------------
   function homeEl(tag, className, label) {
     const el = document.createElement(tag);
@@ -1975,6 +2146,35 @@
     }
     mock.append(buttons);
     panel.append(mock);
+
+    const we6Row = examRow(
+      "calendar",
+      "Weekly Exam 6 — EE Cebu",
+      "100 questions (50 Math · 50 ESAS) · 240 min · Unseen first"
+    );
+    const we6Cov = homeEl("details", "home-coverage");
+    we6Cov.append(
+      homeEl("summary", "", "Coverage"),
+      "Math 09 EDA 1 · Math 10 EDA 2 · Math 12 Numerical Methods (+ previous Math) · ESAS 04 Deformable Bodies · ESAS 05 Basic Thermo (+ previous ESAS)"
+    );
+    we6Row.querySelector(".home-row-text").append(we6Cov);
+    const we6Controls = homeEl("div", "home-exam-actions");
+    const we6Print = makeButton("", "btn btn-ghost btn-sm", () => openPdfModal("mock::we6_cebu_100"));
+    we6Print.setAttribute("aria-label", "Print Weekly Exam 6 — EE Cebu");
+    we6Print.title = "Print Weekly Exam 6 (50 Math & 50 ESAS)";
+    we6Print.append(homeIcon("print"));
+    const we6DrillBtn = makeButton("Drill 90", "btn btn-ghost btn-sm", () =>
+      startSession(weeklyExam6DrillPack(), "tutor", { forceView: "paper" })
+    );
+    we6DrillBtn.title = "Practice the 90 new Weekly Exam 6 items (Deformable Bodies, Basic Thermo, EDA 2 & Numerical)";
+    const we6StartBtn = makeButton("Start exam", "btn btn-secondary btn-sm", () =>
+      startSession(weeklyExam6MockPack(), "exam", { forceView: "paper" })
+    );
+    we6StartBtn.setAttribute("aria-label", "Start Weekly Exam 6 mock exam, 50 Math and 50 ESAS");
+    we6Controls.append(we6Print, we6DrillBtn, we6StartBtn);
+    we6Row.append(we6Controls);
+    panel.append(we6Row);
+
     for (const exam of getMockExams()) {
       const meta = [exam.date, plural(exam.questions.length, "question"), `${exam.minutes} min`];
       const row = examRow("calendar", exam.title, meta.filter(Boolean).join(" · "));
@@ -4183,6 +4383,16 @@
     if (state.session) {
       scopes.set("__session__", { group: "Current drill", label: state.session.pack.title, pack: state.session.pack });
     }
+    scopes.set("mock::we6_cebu_100", {
+      group: "Exams",
+      label: "Weekly Exam 6 — EE Cebu (50 Math & 50 ESAS, 100)",
+      pack: weeklyExam6MockPack()
+    });
+    scopes.set("mock::we6_new_90", {
+      group: "Exams",
+      label: "Weekly Exam 6 — New Topics Drill (90)",
+      pack: weeklyExam6DrillPack()
+    });
     for (const mock of getMockExams()) {
       scopes.set(`mock::${mock.name}`, {
         group: "Exams",
