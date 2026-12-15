@@ -2076,6 +2076,7 @@
         document.getElementById("arena-pack-title").textContent = packObj.title;
         document.getElementById("btn-submit-exam").hidden = true;
         document.getElementById("btn-view-results").hidden = false;
+        document.getElementById("arena-timer").hidden = state.session.mode !== "exam";
         document.getElementById("btn-toggle-timer").hidden = true;
         document.getElementById("btn-reset-timer").hidden = true;
         updateTimerDisplay();
@@ -3212,17 +3213,19 @@
     document.getElementById("practice-summary").hidden = true;
     document.getElementById("practice-active").hidden = false;
 
+    const isExam = mode === "exam";
     document.getElementById("arena-mode-badge").textContent =
-      mode === "exam" ? "Timed exam" : "Tutor";
+      isExam ? "Timed exam" : "Tutor";
     document.getElementById("arena-pack-title").textContent = pack.title;
-    document.getElementById("btn-submit-exam").hidden = mode !== "exam";
+    document.getElementById("btn-submit-exam").hidden = !isExam;
     document.getElementById("btn-view-results").hidden = true;
-    document.getElementById("btn-toggle-timer").hidden = false;
-    document.getElementById("btn-reset-timer").hidden = false;
+    document.getElementById("arena-timer").hidden = !isExam;
+    document.getElementById("btn-toggle-timer").hidden = !isExam;
+    document.getElementById("btn-reset-timer").hidden = !isExam;
     setSessionPaused(false);
 
     resetPaper();
-    startTimer();
+    if (isExam) startTimer();
     if (location.hash !== "#/practice") {
       state.returnHash = location.hash || "#/";
       state.pushedPractice = true;
@@ -3275,7 +3278,8 @@
 
   function resetSessionTimer() {
     const s = state.session;
-    if (!s || s.submitted) return;
+    if (!s || s.mode !== "exam" || s.submitted) return;
+    stopTimer();
     s.elapsedSec = 0;
     s.paused = false;
     s.autoPaused = false;
@@ -3284,11 +3288,11 @@
       btn.textContent = "Pause";
       btn.setAttribute("aria-pressed", "false");
     }
-    updateTimerDisplay();
+    startTimer();
     showToast(
-      s.mode === "exam" && s.limitSec
+      s.limitSec
         ? `Exam timer reset to ${formatTime(s.limitSec)} — your answers are still kept.`
-        : "Timer reset to 00:00 — your answers are still kept."
+        : "Exam timer reset to 00:00 — your answers are still kept."
     );
   }
 
@@ -3552,8 +3556,9 @@
       s.mode === "exam" ? "Timed exam" : "Tutor drill";
     document.getElementById("summary-title").textContent = s.pack.title;
     const dateSuffix = completedIso ? ` · ${formatSessionDate(completedIso)}` : "";
+    const timePrefix = s.mode === "exam" || s.elapsedSec > 0 ? `Completed in ${formatTime(s.elapsedSec)} · ` : "";
     document.getElementById("summary-subtitle").textContent =
-      `Completed in ${formatTime(s.elapsedSec)} · ${correctCount} correct, ${total - correctCount} missed${dateSuffix}.`;
+      `${timePrefix}${correctCount} correct, ${total - correctCount} missed${dateSuffix}.`;
     document.getElementById("summary-pct").textContent = `${pct}%`;
     document.getElementById("summary-frac").textContent = `${correctCount} / ${total}`;
 
@@ -4710,15 +4715,15 @@
       renderCurrentQuestion();
     });
     document.getElementById("btn-toggle-timer").addEventListener("click", () => {
-      if (!state.session || state.session.submitted) return;
+      if (!state.session || state.session.mode !== "exam" || state.session.submitted) return;
       setSessionPaused(!state.session.paused, { auto: false });
     });
     document.getElementById("btn-reset-timer").addEventListener("click", resetSessionTimer);
 
-    // Auto-pause active exam/drill timer whenever the user leaves the tab or locks screen
+    // Auto-pause active timed exam timer whenever the user leaves the tab or locks screen
     document.addEventListener("visibilitychange", () => {
       const s = state.session;
-      if (!s || s.submitted) return;
+      if (!s || s.mode !== "exam" || s.submitted) return;
       const arenaActive = document.getElementById("view-practice").classList.contains("is-active");
       if (!arenaActive) return;
 
@@ -4730,7 +4735,7 @@
     });
     window.addEventListener("pagehide", () => {
       const s = state.session;
-      if (s && !s.submitted && !s.paused) {
+      if (s && s.mode === "exam" && !s.submitted && !s.paused) {
         setSessionPaused(true, { auto: true });
       }
     });
