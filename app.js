@@ -2360,13 +2360,31 @@
     updateLibrary();
   }
 
+  // Remember the last notebook page per guide (and per layout mode) on this device.
+  const GUIDE_POS_KEY = "ree_guide_position_v1";
+  function guidePosKey(guide) {
+    return `${guide.id}:${guide.problemFirst && state.guideMode === "problem" ? "problem" : "reference"}`;
+  }
+  function readGuidePos(guide) {
+    const all = safeGet(GUIDE_POS_KEY, {});
+    const rec = all && all[guidePosKey(guide)];
+    return rec && Number.isInteger(rec.page) && rec.page > 0 ? rec : null;
+  }
+  function saveGuidePos(guide, page, total) {
+    const all = safeGet(GUIDE_POS_KEY, {}) || {};
+    all[guidePosKey(guide)] = { page, total, at: Date.now() };
+    try { localStorage.setItem(GUIDE_POS_KEY, JSON.stringify(all)); } catch (_) {}
+  }
+
   function buildGuideTile(guide) {
     const tile = document.getElementById("guide-tile").content.firstElementChild.cloneNode(true);
     tile.href = `#/guides/${encodeURIComponent(guide.id)}`;
     tile.querySelector(".tile-code").textContent = guide.code || guide.subject;
     tile.querySelector("h3").textContent = guide.title;
     tile.querySelector(".tile-description").textContent = guide.subtitle;
-    tile.querySelector(".tile-info").textContent = guideStats(guide);
+    const pos = readGuidePos(guide);
+    tile.querySelector(".tile-info").textContent = guideStats(guide) +
+      (pos ? ` · Resume page ${pos.page + 1}${pos.total ? ` of ${pos.total}` : ""}` : "");
     return tile;
   }
 
@@ -2383,7 +2401,8 @@
       return;
     }
     if (guide !== state.currentGuide) {
-      state.guidePage = 0;
+      const saved = readGuidePos(guide);
+      state.guidePage = saved ? saved.page : 0;
       document.getElementById("btn-guide-options").setAttribute("aria-expanded", "false");
     }
     state.currentGuide = guide;
@@ -2490,6 +2509,7 @@
         reducedMotion,
         onChange(index, section, refresh) {
           state.guidePage = index;
+          saveGuidePos(guide, index, document.getElementById("guide-page-select").options.length);
           setActiveToc(section.id);
           if (!refresh) window.REEGuideTTS?.onManualPageChange?.();
         }
