@@ -1,0 +1,374 @@
+/* ==========================================================================
+   REE Mastery Studio — Accessible Offline Study Guide Diagrams
+   Adapts automatically to light mode, dark mode, notebook leaves, mobile
+   (375px, 0px overflow), forced-colors mode, and @media print.
+   ========================================================================== */
+
+.gp-diagram-block {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.gp-diagram {
+  --dg-bg: var(--surface);
+  --dg-surface: var(--surface-2);
+  --dg-ink: var(--text);
+  --dg-muted: var(--muted);
+  --dg-line: var(--border-strong);
+  --dg-accent: var(--accent);
+  --dg-accent-soft: var(--accent-soft);
+  --dg-warn: var(--warn);
+  --dg-warn-soft: var(--warn-soft);
+  --dg-good: var(--good);
+  --dg-good-soft: var(--good-soft);
+  --dg-bad: var(--bad);
+  --dg-bad-soft: var(--bad-soft);
+  --dg-gap: var(--gap);
+  --dg-gap-soft: var(--gap-soft);
+
+  margin: 0.25rem 0 0.15rem;
+  padding: 0.7rem 0.85rem 0.65rem;
+  background: var(--dg-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.gp-diagram-title {
+  justify-self: start;
+  width: 100%;
+  font-size: 0.88em;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--dg-ink);
+}
+
+.gp-diagram-svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  color: var(--dg-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gp-diagram-cap {
+  justify-self: start;
+  width: 100%;
+  max-width: 64ch;
+  font-size: 0.84em;
+  line-height: 1.48;
+  color: var(--dg-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Semantic SVG Stroke / Fill / Text Classes ---------- */
+.gp-diagram-svg .dg-ink {
+  stroke: var(--dg-ink);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-ink-fill {
+  fill: var(--dg-ink);
+  stroke: none;
+}
+.gp-diagram-svg .dg-muted-stroke {
+  stroke: var(--dg-muted);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-muted-fill {
+  fill: var(--dg-muted);
+  stroke: none;
+}
+.gp-diagram-svg .dg-grid {
+  stroke: var(--dg-line);
+  fill: none;
+  stroke-width: 1;
+}
+.gp-diagram-svg .dg-panel {
+  fill: var(--dg-surface);
+  stroke: var(--dg-line);
+  stroke-width: 1.1;
+}
+.gp-diagram-svg .dg-box {
+  fill: var(--dg-bg);
+  stroke: var(--dg-ink);
+  stroke-width: 1.6;
+}
+.gp-diagram-svg .dg-box-accent {
+  fill: var(--dg-accent-soft);
+  stroke: var(--dg-accent);
+  stroke-width: 1.6;
+}
+.gp-diagram-svg .dg-box-warn {
+  fill: var(--dg-warn-soft);
+  stroke: var(--dg-warn);
+  stroke-width: 1.6;
+}
+.gp-diagram-svg .dg-box-good {
+  fill: var(--dg-good-soft);
+  stroke: var(--dg-good);
+  stroke-width: 1.6;
+}
+.gp-diagram-svg .dg-box-bad {
+  fill: var(--dg-bad-soft);
+  stroke: var(--dg-bad);
+  stroke-width: 1.6;
+}
+.gp-diagram-svg .dg-box-gap {
+  fill: var(--dg-gap-soft);
+  stroke: var(--dg-gap);
+  stroke-width: 1.6;
+}
+
+.gp-diagram-svg .dg-accent {
+  stroke: var(--dg-accent);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-accent-fill {
+  fill: var(--dg-accent);
+  stroke: none;
+}
+.gp-diagram-svg .dg-accent-soft {
+  fill: var(--dg-accent-soft);
+  stroke: none;
+}
+
+.gp-diagram-svg .dg-warn {
+  stroke: var(--dg-warn);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-warn-fill {
+  fill: var(--dg-warn);
+  stroke: none;
+}
+.gp-diagram-svg .dg-warn-soft {
+  fill: var(--dg-warn-soft);
+  stroke: none;
+}
+
+.gp-diagram-svg .dg-good {
+  stroke: var(--dg-good);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-good-fill {
+  fill: var(--dg-good);
+  stroke: none;
+}
+.gp-diagram-svg .dg-good-soft {
+  fill: var(--dg-good-soft);
+  stroke: none;
+}
+
+.gp-diagram-svg .dg-bad {
+  stroke: var(--dg-bad);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-bad-fill {
+  fill: var(--dg-bad);
+  stroke: none;
+}
+.gp-diagram-svg .dg-bad-soft {
+  fill: var(--dg-bad-soft);
+  stroke: none;
+}
+
+.gp-diagram-svg .dg-gap {
+  stroke: var(--dg-gap);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gp-diagram-svg .dg-gap-fill {
+  fill: var(--dg-gap);
+  stroke: none;
+}
+.gp-diagram-svg .dg-gap-soft {
+  fill: var(--dg-gap-soft);
+  stroke: none;
+}
+
+.gp-diagram-svg .dg-node-open {
+  fill: var(--dg-bg);
+  stroke: var(--dg-ink);
+  stroke-width: 1.8;
+}
+
+/* Text classes */
+.gp-diagram-svg text {
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  fill: var(--dg-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.gp-diagram-svg .dg-head {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--dg-ink);
+}
+.gp-diagram-svg .dg-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--dg-ink);
+}
+.gp-diagram-svg .dg-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--dg-muted);
+}
+.gp-diagram-svg .dg-lbl-accent {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--dg-accent);
+}
+.gp-diagram-svg .dg-lbl-warn {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--dg-warn);
+}
+.gp-diagram-svg .dg-lbl-good {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--dg-good);
+}
+.gp-diagram-svg .dg-lbl-bad {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--dg-bad);
+}
+.gp-diagram-svg .dg-lbl-gap {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--dg-gap);
+}
+
+/* ---------- Notebook Leaf Integration ---------- */
+@media screen {
+  .is-notebook .gp-diagram {
+    border-color: var(--edge, var(--border));
+    background: var(--surface);
+  }
+  .is-spread .gp-diagram {
+    padding: 0.6rem 0.7rem 0.55rem;
+  }
+}
+
+/* ---------- Mobile Reflow (375px, 0px horizontal overflow) ---------- */
+@media screen and (max-width: 640px) {
+  .gp-diagram {
+    padding: 0.55rem 0.55rem 0.5rem;
+    border-radius: 8px;
+  }
+  .gp-diagram-cap {
+    font-size: 0.82em;
+  }
+}
+
+/* ---------- Forced Colors Mode (Windows High Contrast) ---------- */
+@media (forced-colors: active) {
+  .gp-diagram {
+    --dg-bg: Canvas;
+    --dg-surface: Canvas;
+    --dg-ink: CanvasText;
+    --dg-muted: CanvasText;
+    --dg-line: CanvasText;
+    --dg-accent: Highlight;
+    --dg-accent-soft: Canvas;
+    --dg-warn: Highlight;
+    --dg-warn-soft: Canvas;
+    --dg-good: CanvasText;
+    --dg-good-soft: Canvas;
+    --dg-bad: Highlight;
+    --dg-bad-soft: Canvas;
+    --dg-gap: CanvasText;
+    --dg-gap-soft: Canvas;
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ---------- Print / PDF Formatting ---------- */
+@media print {
+  .gp-diagram-block,
+  .ps-guide .gp-diagram-block {
+    display: block !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 5pt;
+  }
+
+  .gp-diagram,
+  .ps-guide .gp-diagram {
+    --dg-bg: #ffffff;
+    --dg-surface: #f6f6f6;
+    --dg-ink: #111111;
+    --dg-muted: #444444;
+    --dg-line: #888888;
+    --dg-accent: #0f5f7a;
+    --dg-accent-soft: #eef7fa;
+    --dg-warn: #9a4508;
+    --dg-warn-soft: #fdf5e6;
+    --dg-good: #146a3a;
+    --dg-good-soft: #edf8f1;
+    --dg-bad: #9e1a1a;
+    --dg-bad-soft: #fceeee;
+    --dg-gap: #5b21b6;
+    --dg-gap-soft: #f4eeff;
+
+    display: block !important;
+    background: #ffffff !important;
+    border: 0.6pt solid #999999 !important;
+    border-radius: 4pt;
+    padding: 5pt 7pt 4.5pt;
+    margin: 4.5pt 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .gp-diagram-svg,
+  .ps-guide .gp-diagram-svg {
+    display: block;
+    width: 100%;
+    max-width: 390pt;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  .gp-diagram-title,
+  .ps-guide .gp-diagram-title {
+    font-size: 8.5pt;
+    color: #000000;
+    margin-bottom: 3pt;
+  }
+
+  .gp-diagram-cap,
+  .ps-guide .gp-diagram-cap {
+    font-size: 8pt;
+    line-height: 1.35;
+    color: #333333;
+    margin-top: 3.5pt;
+    max-width: none;
+  }
+}

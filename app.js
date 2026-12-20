@@ -2629,7 +2629,8 @@
         const blocksWrap = document.createElement("div");
         blocksWrap.className = "gp-sec-blocks";
         for (const blk of blocks) {
-          blocksWrap.appendChild(buildGuideBlock(blk));
+          const built = buildGuideBlock(blk);
+          if (built) blocksWrap.appendChild(built);
         }
         secEl.appendChild(blocksWrap);
       }
@@ -2707,6 +2708,26 @@
       el.dataset.ttsKind = kind;
       if (label) el.dataset.ttsLabel = label;
       return el;
+    };
+
+    const renderDiagram = (spec, extraOpts = {}) => {
+      if (!spec || !window.REEGuideDiagrams || typeof window.REEGuideDiagrams.render !== "function") {
+        return null;
+      }
+      return window.REEGuideDiagrams.render(spec, {
+        forPrint: Boolean(ctx.forPrint),
+        renderInline,
+        ...extraOpts,
+      });
+    };
+
+    const appendDiagrams = (parent, spec, extraOpts = {}) => {
+      if (!parent || !spec) return;
+      const list = Array.isArray(spec) ? spec : [spec];
+      for (const item of list) {
+        const fig = renderDiagram(item, extraOpts);
+        if (fig) parent.appendChild(fig);
+      }
     };
 
     const buildSubList = (headingText, items, ordered) => {
@@ -2923,6 +2944,9 @@
       if (Array.isArray(blk.vars) && blk.vars.length) {
         wrap.appendChild(buildVarKey(blk.vars));
       }
+      if (blk.diagram) {
+        appendDiagrams(wrap, blk.diagram);
+      }
       if (blk.note) {
         const nt = document.createElement("p");
         nt.className = "gp-table-note";
@@ -2986,13 +3010,18 @@
 
         if (pf && item.problem) {
           tagTts(rows, fields.map(([lbl, val]) => val ? `${lbl}. ${val}` : "").filter(Boolean).join(" "), "prose", item.term || "Explanation");
+          const dcExplain = [rows];
+          if (item.diagram) {
+            const fig = renderDiagram(item.diagram);
+            if (fig) dcExplain.push(fig);
+          }
           grid.appendChild(
             wrapProblemCard({
               topic: item.tag ? `${item.tag} · ${item.term}` : item.term,
               problem: item.problem,
               answer: item.answer,
               explainLabel: "Explanation and exam tips",
-              explainNodes: [rows]
+              explainNodes: dcExplain
             })
           );
           continue;
@@ -3016,6 +3045,7 @@
         const dcText = [item.term ? `${item.term}.` : "", ...fields.map(([lbl, val]) => val ? `${lbl}. ${val}` : "")].filter(Boolean).join(" ");
         tagTts(rows, dcText, "prose", item.term || "Term");
         cardEl.append(head, rows);
+        if (item.diagram) appendDiagrams(cardEl, item.diagram);
         grid.appendChild(cardEl);
       }
       wrap.appendChild(grid);
@@ -3059,6 +3089,22 @@
       }
     }
 
+    function diagramBlock(blk) {
+      const spec = blk.diagram || { id: blk.id, caption: blk.caption, title: blk.title, alt: blk.alt };
+      const fig = renderDiagram(spec, { hideTitle: Boolean(blk.title) });
+      if (!fig) return null;
+      const wrap = document.createElement("div");
+      wrap.className = "gp-diagram-block";
+      if (blk.title) {
+        const h3 = document.createElement("h3");
+        h3.className = "gp-h3";
+        renderInline(h3, blk.title);
+        wrap.appendChild(h3);
+      }
+      wrap.appendChild(fig);
+      return wrap;
+    }
+
     function formulaCard(item, equations) {
       const card = document.createElement("div");
       card.className = "gp-fcard";
@@ -3071,6 +3117,7 @@
         card.append(strip);
       }
       if (item.vars?.length) card.append(buildVarKey(item.vars));
+      if (item.diagram) appendDiagrams(card, item.diagram);
       return card;
     }
 
@@ -3104,6 +3151,7 @@
         card.append(head);
       }
       if (blk.formula || blk.formula2) card.append(formulaCard(blk, [blk.formula, blk.formula2]));
+      if (!blk.formula && !blk.formula2 && blk.diagram) appendDiagrams(card, blk.diagram);
       if (blk.formulas?.length) {
         const stack = document.createElement("div");
         stack.className = "gp-fcards";
@@ -3125,7 +3173,8 @@
     }
 
     const blocks = new Map([
-      ["alert", alertBlock], ["table", tableBlock], ["deepcuts", deepcutsBlock], ["concept", conceptBlock]
+      ["alert", alertBlock], ["table", tableBlock], ["deepcuts", deepcutsBlock],
+      ["diagram", diagramBlock], ["concept", conceptBlock]
     ]);
     return block => (blocks.get(block.type) || conceptBlock)(block);
   }

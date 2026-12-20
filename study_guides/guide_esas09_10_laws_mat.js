@@ -4,24 +4,24 @@ window.REE_STUDY_GUIDES.push({
   "subject": "ESAS",
   "code": "ESAS 10–12",
   "title": "EE Laws, Ethics, Safety, Tech 101, Environment & Materials",
-  "subtitle": "Plain-English guide to R.A. 7920, PRC BEE Res. 40 & 65 (s. 2024), Res. 07 (s. 2025), BOSH & R.A. 11058, IEEE/IEC/NEMA standards, Technopreneurship 101, Environmental Engineering, Project Management, and Material Science.",
+  "subtitle": "Plain-English guide to Republic Act (R.A.) 7920, PRC BEE Resolutions 40 & 65 (s. 2024) and 07 (s. 2025), Basic Occupational Safety and Health (BOSH) and R.A. 11058, IEEE/IEC/NEMA standards, Technopreneurship 101, Environmental Engineering, Project Management, and Material Science.",
   "examTag": "PRC BEE Res. 40, s. 2024 · ESAS",
-  "readMinutes": 30,
+  "readMinutes": 32,
   "practiceHash": "#/ESAS/EE%20Laws%2C%20Safety%2C%20Management%20%26%20Material%20Science",
-  "intro": "Covers the highest-weight ESAS topics under **PRC BEE Res. No. 40, s. 2024**: EE Laws, the **Revised Code of Ethics (Res. 65, s. 2024)**, **Optional PEE Dry Seal QR Code (Res. 07, s. 2025)**, **BOSH / R.A. 11058 / Electrical Safety & Standards**, **Technopreneurship 101 & Project Management**, **Environmental Science & Engineering**, and **Material Science**. Key terms are paired into real decision scenarios where two similar choices lead to different engineering or legal actions.",
+  "intro": "Covers the highest-weight Engineering Sciences and Allied Subjects (ESAS) topics under **Professional Regulation Commission (PRC) Board of Electrical Engineering (BEE) Resolution No. 40, s. 2024**: Electrical Engineering Laws, the **Revised Code of Ethics (Resolution No. 65, s. 2024)**, the **Optional Professional Electrical Engineer (PEE) Dry Seal QR Code (Resolution No. 07, s. 2025)**, **Basic Occupational Safety and Health (BOSH) / R.A. 11058 / Electrical Safety & Standards**, **Technopreneurship 101 & Project Management**, **Environmental Science & Engineering**, and **Material Science**. Confusable terms are paired into real engineering decision scenarios so you can trace both the legal rule and the numbers cleanly.",
   "sections": [
     {
       "id": "ra-7920-laws",
       "heading": "1. R.A. 7920, PRC Res. 65 Ethics, Res. 07 QR Seal & Energy Laws",
-      "lead": "Know who may seal plans, supervise operations, handle ethical dilemmas, and comply with Philippine power and efficiency statutes.",
+      "lead": "Know who may seal electrical plans, supervise installations, resolve ethical dilemmas, and comply with Philippine power and energy-efficiency statutes.",
       "blocks": [
         {
           "type": "alert",
           "title": "Notes Errata Watch — Excel R.A. 7920 Notes Page 3 (Wrong Seal Box!)",
-          "body": "Page 3 of the standard Excel R.A. 7920 handout includes a box titled **Seal of Board (Section 29)** mentioning 48 mm / 28 mm circles, an orange/navy-blue atom, and the text **BOARD OF ELECTRONICS ENGINEERING**. That text was accidentally copied from the **Electronics Engineering Law (R.A. 9292)** IRR!",
+          "body": "Page 3 of the standard Excel Republic Act (R.A.) 7920 handout prints a callout box titled **Seal of Board (Section 29)** describing 48 mm and 28 mm circles, an orange-and-navy-blue atom emblem, and the legend **BOARD OF ELECTRONICS ENGINEERING**. That text was accidentally pasted from the Implementing Rules and Regulations (IRR) of the **Electronics Engineering Law (R.A. 9292)**—not the Electrical Engineering Law!",
           "bullets": [
-            "In **R.A. 7920**, **Section 29** is actually **Revocation of Certificates of Registration and Suspension** (15-day appeal window to PRC).",
-            "In **R.A. 7920**, the engineer's seal rule is **Section 26 (Seal of Professional Electrical Engineer)**—only PEEs stamp electrical plans."
+            "In **R.A. 7920**, **Section 29** actually governs **Revocation of Certificates of Registration and Suspension from the Practice of the Profession** (with a 15-day appeal window to the Professional Regulation Commission).",
+            "In **R.A. 7920**, the engineer's seal provision is **Section 26 (Seal of Professional Electrical Engineer)**—only a licensed Professional Electrical Engineer (PEE) stamps and seals electrical plans."
           ]
         },
         {
@@ -34,75 +34,79 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Short Title & Law Repealed**",
-              "**New Electrical Engineering Law**; repealed **R.A. No. 184** (Old EE Law of 1947)."
+              "**New Electrical Engineering Law**; formally repealed **Republic Act (R.A.) No. 184** (the Old Electrical Engineering Law of 1947)."
             ],
             [
               "**Approval & Structure**",
-              "Approved **February 24, 1995** by Pres. **Fidel V. Ramos** (HB 11063 / SB 1766); **6 Articles**, **45 Sections**."
+              "Approved **February 24, 1995** by President **Fidel V. Ramos** (House Bill 11063 / Senate Bill 1766); organized into **6 Articles** and **45 Sections**."
             ],
             [
-              "**Board Composition (Sec. 3)**",
-              "**1 Chairman + 2 Members** (3 total), appointed by the President of the Philippines from PRC recommendees nominated by IIEE."
+              "**Board Composition (Section 3)**",
+              "**1 Chairman and 2 Members** (3 total), appointed by the President of the Philippines from Professional Regulation Commission (PRC) recommendees nominated by the accredited national organization, the Institute of Integrated Electrical Engineers of the Philippines (IIEE)."
             ],
             [
-              "**Board Qualifications (Sec. 5)**",
-              "Natural-born Filipino; PH resident **$\\ge 5$ consecutive years**; age **$\\ge 35$**; BSEE graduate; PEE with **$\\ge 10$ years** practice; no moral turpitude conviction; **not** a school official/faculty for **$\\ge 3$ years** before appointment."
+              "**Board Qualifications (Section 5)**",
+              "Natural-born Filipino citizen; Philippine resident for **at least 5 consecutive years**; at least **35 years old**; Bachelor of Science in Electrical Engineering (BSEE) graduate; licensed **Professional Electrical Engineer (PEE)** with **at least 10 years** of active practice; no conviction involving moral turpitude; and **not** a member of any engineering school faculty or administration for **at least 3 years** prior to appointment."
             ],
             [
-              "**Term & Removal (Secs. 6–7)**",
-              "**3-year term**, renewable for a **2nd term** (vacancy filled for unexpired term only). Removable by the President (on PRC recommendation) for neglect, incompetence, malpractice, exam irregularities, or unethical conduct."
+              "**Term & Removal (Sections 6–7)**",
+              "**3-year term**, renewable for a **second term** (a mid-term vacancy is filled for the unexpired portion only). Removable by the President upon PRC recommendation for neglect of duty, incompetence, malpractice, examination irregularities, or unethical conduct."
             ],
             [
-              "**Pay & Executive Officer (Secs. 8–9)**",
-              "Base pay $\\ge$ **₱12,000/month** (Chairman gets **+10%**, updated via GAA). **PRC Commissioner** is Executive Officer; **Secretary of Justice** (Sec. 39) is legal adviser."
+              "**Compensation & Executive Officer (Sections 8–9)**",
+              "Base compensation of at least **₱12,000 per month** (the Chairman receives **+10%**, updated through the General Appropriations Act). The **PRC Commissioner** serves as Executive Officer, and the **Secretary of Justice** (Section 39) acts as the Board's legal adviser."
             ],
             [
-              "**CPD Council Chair (R.A. 10912)**",
-              "Under R.A. 10912 Sec. 7, the EE **CPD Council Chairperson** must be a **PRBEE board member** (joined by IIEE president and national EE deans' president)."
+              "**CPD Council Chairperson (R.A. 10912)**",
+              "Under Republic Act No. 10912 Section 7, the Electrical Engineering **Continuing Professional Development (CPD) Council Chairperson** must be a **Board of Electrical Engineering (PRBEE) member**, joined by the IIEE national president and the national electrical engineering deans' president."
             ],
             [
-              "**Penalty Clause (Sec. 40)**",
-              "Misdemeanor punishable by fine of **₱10,000 to ₱50,000**, OR imprisonment of **6 months to 5 years**, OR **both** at the court's discretion."
+              "**Penalty Clause (Section 40)**",
+              "Violations constitute a misdemeanor punishable by a fine of **₱10,000 to ₱50,000**, OR imprisonment of **6 months to 5 years**, OR **both** at the court's discretion."
             ]
           ],
           "problem": "Under **R.A. 7920**, what are the minimum age, years of PEE practice, and school-separation wait required for a **Board of Electrical Engineering (PRBEE)** member—and who acts as the Board's Executive Officer versus its legal adviser?",
           "answer": "Age **$\\ge 35$**, **$\\ge 10$ years** practice as PEE, **$\\ge 3$ years** away from EE school faculty/admin; **PRC Commissioner** is Executive Officer, and **Secretary of Justice** is legal adviser.",
-          "walkthrough": "R.A. 7920 Sec. 3 sets 1 Chairman + 2 Members; Sec. 5 sets natural-born Filipino, 5-year PH residence, age 35+, BSEE + PEE with 10+ years practice, and 3+ years away from school office. Sec. 9 designates the PRC Commissioner as Executive Officer, and Sec. 39 names the Secretary of Justice as legal adviser."
+          "walkthrough": "Walk through the exact sections of **Republic Act (R.A.) No. 7920** one by one:\n1. **Board Qualifications (Section 5):** Every member of the 3-person Professional Regulatory Board of Electrical Engineering (PRBEE, created under Section 3 with 1 Chairman and 2 Members) must be a natural-born Filipino citizen, a Philippine resident for at least 5 consecutive years, at least **35 years old**, a Bachelor of Science in Electrical Engineering (BSEE) graduate, a licensed Professional Electrical Engineer (PEE) with at least **10 years** of practice, free of moral-turpitude convictions, and separated from any electrical engineering school faculty or administration for at least **3 years** prior to appointment.\n2. **Executive Officer vs. Legal Adviser:** **Section 9** designates the **Professional Regulation Commission (PRC) Commissioner** as the Board's Executive Officer, while **Section 39** explicitly names the **Secretary of Justice** as the Board's legal adviser."
         },
         {
           "type": "table",
           "caption": "PEE vs. REE vs. RME: Qualifications, Scope & Exact Voltage/kVA Limits",
+          "diagram": {
+            "id": "law-ra7920-ladder",
+            "caption": "The R.A. 7920 license ladder: Registered Master Electricians (RME) work up to 600 V and 500 kVA, Registered Electrical Engineers (REE) supervise any voltage or kVA, and only Professional Electrical Engineers (PEE) hold plan-sealing authority."
+          },
           "headers": [
             "License Grade",
-            "How You Qualify (Secs. 16–18)",
-            "Legal Scope & Hard Limits (Secs. 26, 31, 33)"
+            "How You Qualify (Sections 16–18)",
+            "Legal Scope & Hard Limits (Sections 26, 31, 33)"
           ],
           "rows": [
             [
-              "**PEE** (Professional Electrical Engineer)",
-              "Filipino citizen; BSEE; valid **REE** license; **$\\ge 4$ years** active practice counted from REE registration; Technical Engineering Report + oral defense (no written board exam).",
-              "**SOLE authority** to sign and **seal** electrical plans, designs, specs, valuations, and estimates (Sec. 26). Full EE practice at **unlimited voltage and kVA**."
+              "**Professional Electrical Engineer (PEE)**",
+              "Filipino citizen; BSEE graduate; valid **Registered Electrical Engineer (REE)** license; **at least 4 years** of active electrical engineering practice counted from REE registration; submission of a Technical Engineering Report plus oral defense (no written board exam).",
+              "**SOLE legal authority** to sign and **seal** electrical plans, designs, specifications, valuations, and estimates (Section 26). Full engineering practice at **unlimited voltage and kVA**."
             ],
             [
-              "**REE** (Registered Electrical Engineer)",
-              "Filipino citizen; age **$\\ge 21$**; BSEE graduate; pass REE Board Exam (**Math 25%, ESAS 30%, EE 45%**).",
-              "Supervise erection, installation, O&M, manufacture/repair, teaching EE subjects, and technical sales for **ANY voltage and ANY kVA**—but **CANNOT sign/seal electrical plans**."
+              "**Registered Electrical Engineer (REE)**",
+              "Filipino citizen; at least **21 years old**; BSEE graduate; pass the REE Licensure Examination (**Mathematics 25%, ESAS 30%, Electrical Engineering Professional Subjects 45%**).",
+              "May supervise erection, installation, operation, maintenance, manufacture, repair, teaching of electrical engineering subjects, and technical sales at **ANY voltage and ANY kVA**—but **CANNOT sign or seal electrical plans**."
             ],
             [
-              "**RME** (Registered Master Electrician)",
-              "Filipino citizen; age **$\\ge 18$**; pass RME Exam (**Technical 50%, PEC 50%**); plus background: 3-yr BSEE/EET + **1 yr**, OR 2-yr course + **2 yrs**, OR 1-yr course + **3 yrs**, OR HS grad + **5 yrs** apprenticeship.",
-              "Install, wire, operate, maintain, and repair electrical equipment **ONLY up to 600 V AND up to 500 kVA** (or **500 kW** DC on watercraft). If **either** exceeds **600 V** OR **500 kVA**, a **PEE or REE** must supervise!"
+              "**Registered Master Electrician (RME)**",
+              "Filipino citizen; at least **18 years old**; pass the RME Examination (**Technical Subjects 50%, Philippine Electrical Code 50%**); plus practical experience: 3-year BSEE/Electrical Engineering Technology + **1 year**, OR 2-year course + **2 years**, OR 1-year course + **3 years**, OR high school graduate + **5 years** apprenticeship.",
+              "May install, wire, operate, maintain, and repair electrical equipment **ONLY up to 600 V AND up to 500 kVA** (or **500 kW** direct current on watercraft). If **either** voltage exceeds **600 V** OR load exceeds **500 kVA**, a **PEE or REE** must supervise!"
             ]
           ],
-          "note": "**Section 14 Exemptions (No License Required):** **Sec. 14(a)** Foreign electrical/commissioning specialists under a PRC Special Permit (**6 months**, renewable for **another 6 months**) paired with **1 Filipino understudy**; **Sec. 14(b)** Students/apprentices working under a licensee, AND operators of a private generating set **$\\le 250\\text{ V}$ AND $\\le 50\\text{ kVA}$** inspected at intervals of **not more than 1 year** by a PEE, REE, or authorized government inspector.",
+          "note": "**Section 14 Exemptions (When No Philippine License Is Required):** **Section 14(a)** covers foreign electrical or commissioning specialists holding a PRC Special Permit valid for **6 months** (renewable for **another 6 months**), who must work alongside **1 Filipino understudy**; **Section 14(b)** covers students and apprentices under a licensed practitioner's supervision, AND operators of a private generating set rated **$\\le 250\\text{ V}$ AND $\\le 50\\text{ kVA}$** inspected at intervals of **not more than 1 year** by a PEE, REE, or authorized government inspector.",
           "problem": "**Decision Pair (PEE vs. REE vs. RME):** Case A is a $480\\text{ V}$, $560\\text{ kVA}$ warehouse needing an operations supervisor. Case B is a tiny $230\\text{ V}$, $30\\text{ kVA}$ cafe needing electrical layout plans signed for a building permit. Which license grade is the minimum required for each case?",
           "answer": "Case A needs at least a **PEE or REE** (560 kVA exceeds the RME 500 kVA cap even though voltage is under 600 V); Case B requires a **PEE only** (sole plan-sealing authority).",
-          "walkthrough": "RME supervision requires BOTH $\\le 600\\text{ V}$ AND $\\le 500\\text{ kVA}$—exceeding either limit disqualifies an RME. Signing and sealing electrical plans under Sec. 26 and Sec. 31(1) belongs strictly to a **PEE** regardless of how small the load is."
+          "walkthrough": "Test each scenario directly against the statutory boundaries of **Republic Act (R.A.) 7920**:\n1. **Case A ($480\\text{ V}$, $560\\text{ kVA}$ warehouse supervision):** Under Sections 31 and 33, a Registered Master Electrician (RME) may supervise an installation ONLY when **BOTH** conditions stay within limits: voltage $\\le 600\\text{ V}$ **AND** capacity $\\le 500\\text{ kVA}$. Even though $480\\text{ V} \\le 600\\text{ V}$, the capacity of $560\\text{ kVA}$ exceeds the $500\\text{ kVA}$ ceiling, disqualifying an RME. Therefore, Case A requires at least a **Registered Electrical Engineer (REE)** or a **Professional Electrical Engineer (PEE)**.\n2. **Case B ($230\\text{ V}$, $30\\text{ kVA}$ cafe electrical plans):** Under Section 26 and Section 31(1), signing and sealing electrical plans for a building permit belongs exclusively to a **Professional Electrical Engineer (PEE)**—regardless of how small the voltage or load is."
         },
         {
           "type": "concept",
           "title": "REE Licensure Exam Weights, Passing Rule & Removal Exam (Secs. 19–21)",
-          "body": "Every PRC REE examinee takes three subjects over two days. Because **EE Professional Subjects carry 45%**, every point in EE moves your final average almost twice as much as a point in Math (25%).",
+          "body": "Every Professional Regulation Commission (PRC) Registered Electrical Engineer (REE) licensure examinee takes three subjects over two exam days. Because **Electrical Engineering Professional Subjects carry 45%** of the total grade, every point gained in EE Professional Subjects shifts your weighted general average nearly twice as much as a point in Mathematics (25%).",
           "formulas": [
             {
               "label": "REE Weighted General Average & Passing Cutoff",
@@ -110,38 +114,38 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$G$",
-                  "weighted general average (must be **$\\ge 70\\%$** to pass)"
+                  "weighted general average across all three subjects (must be **$\\ge 70\\%$** to pass)"
                 ],
                 [
                   "$M$",
-                  "Mathematics score ($0\\text{–}100$, weight **$25\\%$**)"
+                  "Mathematics score ($0$ to $100$, statutory weight **$25\\%$**)"
                 ],
                 [
                   "$E$",
-                  "ESAS score ($0\\text{–}100$, weight **$30\\%$**)"
+                  "Engineering Sciences and Allied Subjects (ESAS) score ($0$ to $100$, statutory weight **$30\\%$**)"
                 ],
                 [
                   "$P$",
-                  "EE Professional Subjects score ($0\\text{–}100$, weight **$45\\%$**)"
+                  "Electrical Engineering Professional Subjects score ($0$ to $100$, statutory weight **$45\\%$**)"
                 ]
               ],
               "steps": [
-                "Multiply each subject's score by its exact statutory weight: Math $\\times 0.25$, ESAS $\\times 0.30$, EE $\\times 0.45$.",
-                "Add the three weighted terms to get the general average $G$.",
-                "Check BOTH passing conditions: **$G \\ge 70\\%$** AND **every single subject $\\ge 50\\%$**.",
-                "If $G \\ge 70\\%$ but one subject is below $50\\%$, apply **Section 21**: retake ONLY that failed subject (**any number of times** under the verbatim Sec. 21 text; administered under PRC's **2-year** conditional filing window) and score at least **$70\\%$**."
+                "Multiply each subject's percentage score by its exact statutory weight: Mathematics $\\times 0.25$, ESAS $\\times 0.30$, and EE Professional Subjects $\\times 0.45$.",
+                "Add the three weighted contributions together to obtain the general average $G$.",
+                "Verify BOTH passing rules under Section 19: **$G \\ge 70\\%$** AND **no individual subject below $50\\%$**.",
+                "If $G \\ge 70\\%$ yet one subject drops below $50\\%$, apply **Section 21 (Removal Examination)**: the examinee retakes ONLY that failed subject (**any number of times** under the verbatim Section 21 text, administered under PRC's **2-year** conditional filing window) and must earn at least **$70\\%$** on the removal exam."
               ],
               "variations": [
-                "**Clean Pass:** $G \\ge 70\\%$ and all three subjects $\\ge 50\\%$.",
-                "**Conditional / Removal (Sec. 21):** $G \\ge 70\\%$ with one subject $< 50\\%$ $\\to$ retake only the failed subject (**any number of times** in verbatim Sec. 21; **2-year** PRC administrative filing window), needing **$\\ge 70\\%$** to pass.",
-                "**Full Fail:** $G < 70\\%$ (even if all subjects are $\\ge 50\\%$) $\\to$ must retake all three subjects.",
-                "**Exam Weighting Tip:** Scoring $94\\%$ overall requires pushing the $45\\%$ EE subject and $30\\%$ ESAS subject into the mid-90s."
+                "**Clean Pass:** $G \\ge 70\\%$ and every single subject is at least $50\\%$.",
+                "**Conditional / Removal Status (Section 21):** $G \\ge 70\\%$ with a subject $< 50\\%$ means you retake only the failed subject (**any number of times** in the verbatim Section 21 statute, within PRC's **2-year** administrative filing window) and must score **$\\ge 70\\%$** to pass.",
+                "**Full Failure:** $G < 70\\%$—even if all three subjects are above $50\\%$—requires retaking all three subjects.",
+                "**Topnotcher strategy:** Reaching a mid-90s general average depends heavily on pushing the $45\\%$ EE Professional Subjects and $30\\%$ ESAS scores into the mid-90s."
               ],
-              "example": "Examinee A scores Math $= 72\\%$, ESAS $= 74\\%$, EE $= 78\\%$: $G = 0.25(72) + 0.30(74) + 0.45(78) = 18.0 + 22.2 + 35.1 =$ **`75.3%`** (all $\\ge 50\\%$ $\\to$ **PASS**). Examinee B scores Math $= 48\\%$, ESAS $= 78\\%$, EE $= 80\\%$: $G = 0.25(48) + 0.30(78) + 0.45(80) = 12.0 + 23.4 + 36.0 =$ **`71.4%`** ($\\ge 70\\%$, but Math $< 50\\%$ $\\to$ **Conditional removal in Math only**—Sec. 21 allows retaking any number of times under PRC's 2-year filing window, needing $\\ge 70\\%$).",
-              "trap": "Do not mix up the **minimum floor per subject (50%)** with the **required passing score on a removal retake (70%)**!",
+              "example": "Examinee A earns Math $= 72\\%$, ESAS $= 74\\%$, EE $= 78\\%$: $G = 0.25(72) + 0.30(74) + 0.45(78) = 18.0 + 22.2 + 35.1 =$ **`75.3%`** (all subjects $\\ge 50\\%$, so **PASS**). Examinee B earns Math $= 48\\%$, ESAS $= 78\\%$, EE $= 80\\%$: $G = 12.0 + 23.4 + 36.0 =$ **`71.4%`** ($\\ge 70\\%$, but Math $< 50\\%$, triggering **Conditional removal in Math only** needing $\\ge 70\\%$).",
+              "trap": "Do not confuse the **minimum floor per subject ($50\\%$)** during the full exam with the **required passing grade on a removal exam ($70\\%$)**!",
               "problem": "An REE examinee scores **Math = $76\\%$**, **ESAS = $46\\%$**, and **EE Professional Subjects = $84\\%$**. Compute the weighted general average and state the examinee's status under **R.A. 7920 Secs. 19 & 21**.",
               "answer": "**$70.6\\%$ — Conditional**; retake **ESAS only** (Sec. 21 allows any number of retakes under PRC's 2-yr filing window) and score at least **$70\\%$**.",
-              "walkthrough": "$G = 0.25(76) + 0.30(46) + 0.45(84) = 19.0 + 13.8 + 37.8 = 70.6\\%$. Although $G \\ge 70\\%$, ESAS fell below the $50\\%$ subject floor ($46\\%$), triggering conditional removal in ESAS only requiring $\\ge 70\\%$ to pass (verbatim Sec. 21 sets no cap on attempts; PRC applies a 2-year administrative filing window)."
+              "walkthrough": "We are given subject scores of Mathematics $M = 76\\%$, Engineering Sciences and Allied Subjects (ESAS) $E = 46\\%$, and Electrical Engineering Professional Subjects $P = 84\\%$. Step 1: Multiply each score by its statutory weight from R.A. 7920: Math $= 0.25(76) = 19.0$, ESAS $= 0.30(46) = 13.8$, and EE $= 0.45(84) = 37.8$. Step 2: Sum all three weighted terms: $G = 19.0 + 13.8 + 37.8 =$ **$70.6\\%$**. Step 3: Check BOTH Section 19 conditions: although the general average $70.6\\%$ clears the $70\\%$ threshold, the ESAS score of $46\\%$ dropped below the mandatory $50\\%$ subject floor. Step 4: Apply **Section 21**: the examinee is **Conditional**, keeps the passing Math and EE grades, retakes **ESAS only** (verbatim Section 21 allows any number of retakes, administered under PRC's 2-year filing window), and must achieve at least **$70\\%$** in ESAS to pass."
             }
           ]
         },
@@ -154,41 +158,41 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**Sec. 22 & 23**",
-              "**Oath** (mandatory before practicing) and **Issuance of Certificate of Registration & Professional License**."
+              "**Sections 22 & 23**",
+              "**Oath** (mandatory professional oath before practicing) and **Issuance of Certificate of Registration and Professional License**."
             ],
             [
-              "**Sec. 24 & 25**",
-              "**CPE/CPD Program** and **Integration** of EE professions into one accredited national organization (**IIEE**)."
+              "**Sections 24 & 25**",
+              "**Continuing Professional Education / Development (CPE/CPD) Program** and **Integration** of electrical engineering practitioners into one accredited national organization (**Institute of Integrated Electrical Engineers of the Philippines, IIEE**)."
             ],
             [
-              "**Sec. 26**",
-              "**Seal of PEE:** Must bear name, certificate number, and \"Professional Electrical Engineer\" legend; stamp every sheet. Illegal to stamp after license expires or delisting."
+              "**Section 26**",
+              "**Seal of Professional Electrical Engineer (PEE):** Must display the engineer's name, registration number, and the legend \"Professional Electrical Engineer\", stamped on every sheet of plans and specifications. Stamping plans after license expiration or delisting is illegal."
             ],
             [
-              "**Sec. 28, 29 & 30**",
-              "**Refusal** (written reason; reviewable after 1 yr), **Revocation/Suspension** (appeal to PRC within **15 days**, then **Court of Appeals**), **Re-issuance** (entertained after **1 year** from revocation)."
+              "**Sections 28, 29 & 30**",
+              "**Refusal to Register** (written reason provided; reviewable after 1 year), **Revocation or Suspension** (appealable to the Professional Regulation Commission within **15 days**, and thereafter to the **Court of Appeals**), and **Re-issuance of Revoked Certificate** (Board may entertain a petition after **1 year** from revocation)."
             ],
             [
-              "**Sec. 32 & 34**",
-              "**Prohibitions** (no unlicensed practice, no signing plans on behalf of a PEE, no false credentials) and **Application of PEC**."
+              "**Sections 32 & 34**",
+              "**Prohibitions** (no unlicensed practice, no signing plans on behalf of a PEE, no falsified credentials) and **Application of the Philippine Electrical Code (PEC)**."
             ],
             [
-              "**Sec. 35, 36 & 37**",
-              "**No license for firms/corporations** (EE is an individual personal qualification); **Post certificates** visibly at workplace; **Certificate of Specialty** for IIEE-screened PEEs."
+              "**Sections 35, 36 & 37**",
+              "**No license for firms or corporations** (electrical engineering practice is an individual personal qualification); **Posting of Certificates** visibly at the workplace; and **Certificate of Specialty** for IIEE-screened PEEs."
             ],
             [
-              "**Sec. 38**",
-              "**Foreign Reciprocity:** A foreigner can take the PH exam or register ONLY if their home country grants Filipino engineers the exact same practice rights."
+              "**Section 38**",
+              "**Foreign Reciprocity:** A foreign citizen may take the Philippine licensure exam or register ONLY if their home country grants Filipino electrical engineers the exact same practice privileges."
             ],
             [
-              "**Res. 65, s. 2024**",
-              "**Revised Code of Ethics** (Sept 27, 2024; repealed Res. 08, s. 2011): 4 Articles — **Art. I** Professional Life, **Art. II** Client & Employer, **Art. III** Fellow Engineers, **Art. IV** Penal Provisions (PRB-OEE sanctions)."
+              "**PRC BEE Res. No. 65, s. 2024**",
+              "**Revised Code of Ethics** (approved September 27, 2024; repealed Resolution No. 08, s. 2011): 4 Articles — **Article I** Professional Life, **Article II** Client & Employer, **Article III** Fellow Engineers, and **Article IV** Penal Provisions (Professional Regulatory Board of Electrical Engineering sanctions)."
             ]
           ],
           "problem": "After a PRBEE order suspends a practitioner's license, how many days do they have to appeal to the PRC under **Sec. 29**—and if a certificate is revoked, how long must they wait before petitioning for re-issuance under **Sec. 30**?",
           "answer": "**15 days** to appeal to the PRC (Sec. 29); **1 year** wait to petition for re-issuance (Sec. 30).",
-          "walkthrough": "Sec. 29 makes Board suspension/revocation orders final unless appealed to the Commission within **15 days** (then appealable to the Court of Appeals). Sec. 30 permits the Board to entertain re-issuance after **1 year** for equity and justice."
+          "walkthrough": "Keep these two consecutive disciplinary sections of **R.A. 7920** distinct:\n1. **Section 29 (Appeal of Suspension or Revocation):** A Board of Electrical Engineering (PRBEE) order suspending or revoking a certificate becomes final and executory unless the practitioner files an appeal with the **Professional Regulation Commission (PRC)** within **15 days** of receiving notice (and PRC's decision may then be appealed to the **Court of Appeals**).\n2. **Section 30 (Re-issuance of Revoked Certificate):** Once a certificate has been revoked, the practitioner must wait at least **1 year** from the date of revocation before the Board may entertain an application for re-issuance for reasons of equity and justice."
         },
         {
           "type": "table",
@@ -199,38 +203,38 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**Article I: Professional Life** (Secs. 1–8 + 6 new)",
-              "1. **Integrity & Honesty** (no cheating, honest technical reports); 2. **Professional Conduct** (due diligence, ensuring safety, QA); 3. **Ethical Decision-Making** (transparency); 4. **Continuous Learning & Mentorship**; 5. **Maintaining Competence**; 6. **Social Media Conduct** (responsible online use; never leak client details or disparage peers)."
+              "**Article I: Professional Life** (Sections 1–8 + 6 new)",
+              "1. **Integrity and Honesty** (no cheating, honest technical reports); 2. **Professional Conduct** (due diligence, safeguarding public safety, quality assurance); 3. **Ethical Decision-Making** (transparency); 4. **Continuous Learning and Mentorship**; 5. **Maintaining Competence**; 6. **Social Media Conduct** (responsible online behavior; never disclose confidential client information or publicly disparage fellow engineers)."
             ],
             [
-              "**Article II: Client & Employer** (Secs. 1–9 + 6 new)",
-              "1. **Non-Disclosure & Confidentiality**; 2. **Plagiarism** (no copying uncredited designs/reports); 3. **Ethical Business Practices** (no bid-rigging/collusion, honest advertising); 4. **Handling Conflicts of Interest** (disclose financial ties in writing, recuse/decline); 5. **Intellectual Property**; 6. **Collaboration & Teamwork**."
+              "**Article II: Client & Employer** (Sections 1–9 + 6 new)",
+              "1. **Non-Disclosure and Confidentiality**; 2. **Plagiarism** (no copying uncredited designs, reports, or calculations); 3. **Ethical Business Practices** (no bid-rigging or collusion, truthful advertising); 4. **Handling Conflicts of Interest** (disclose financial ties in writing and recuse or decline); 5. **Intellectual Property**; 6. **Collaboration and Teamwork**."
             ],
             [
-              "**Article III: Fellow Engineers** (Secs. 1–5 + 5 new)",
-              "1. **Respect for Diversity & Inclusion**; 2. **Social Responsibility**; 3. **Environmental Responsibility** (sustainable practices); 4. **Professional Accountability & Reporting Unethical Conduct** (report credible misconduct to PRB-OEE); 5. **Global Responsibility**."
+              "**Article III: Fellow Engineers** (Sections 1–5 + 5 new)",
+              "1. **Respect for Diversity and Inclusion**; 2. **Social Responsibility**; 3. **Environmental Responsibility** (promoting sustainable engineering practices); 4. **Professional Accountability and Reporting Unethical Conduct** (report credible misconduct through proper channels to PRB-OEE); 5. **Global Responsibility**."
             ],
             [
-              "**Article IV: Penal Provisions** (Sec. 1)",
-              "Violation constitutes **unethical, unprofessional, and dishonorable conduct** subject to disciplinary action by **PRB-OEE**, **without prejudice** to civil, criminal, or administrative liability under other laws."
+              "**Article IV: Penal Provisions** (Section 1)",
+              "Any violation constitutes **unethical, unprofessional, and dishonorable conduct** subject to administrative disciplinary action by the **Professional Regulatory Board of Electrical Engineering (PRB-OEE)**, **without prejudice** to separate civil, criminal, or administrative liability under other laws."
             ]
           ],
-          "note": "**Issuance History:** Approved **Sept 27, 2024** (filed UP Law Center **Nov 5, 2024**). Explicitly **repeals Board Res. No. 08, s. 2011**, which had replaced **BEE Res. No. 22, s. 1995**.",
+          "note": "**Issuance History:** Approved **September 27, 2024** and filed at the University of the Philippines (UP) Law Center on **November 5, 2024**. It explicitly **repeals Board Resolution No. 08, s. 2011**, which had earlier superseded **BEE Resolution No. 22, s. 1995**.",
           "problem": "**Decision Pair (Confidentiality vs. Safety Hazard):** Under **PRC BEE Res. No. 65, s. 2024**, an REE signs a client NDA, then discovers a live substation fire hazard that management refuses to fix. Does Article II confidentiality forbid reporting the hazard—and what if the REE instead posts client panel photos publicly on Facebook?",
           "answer": "Public safety (**Art. I**) overrides NDA silence when an uncorrected hazard threatens life, so refuse sign-off and escalate to authorities. Posting client data publicly on Facebook violates **Art. I Social Media Conduct** and **Art. II Confidentiality**.",
-          "walkthrough": "Article II NDA protects lawful business secrets, never an active danger to life/property. Report through proper regulatory/safety channels rather than social media."
+          "walkthrough": "Evaluate both parts of the ethical dilemma under **PRC BEE Resolution No. 65, s. 2024**:\n1. **Reporting an uncorrected life-safety hazard:** Article II Non-Disclosure Agreements (NDAs) protect legitimate business secrets and proprietary designs, NEVER an active threat to human life or public safety. Under **Article I (Professional Conduct)**, protecting public safety takes paramount priority—so the Registered Electrical Engineer (REE) must refuse to sign off on the unsafe substation, document the hazard formally, and escalate it to the proper safety or regulatory authorities.\n2. **Posting client photos publicly on Facebook:** Airing confidential client equipment photos on social media violates both **Article I (Social Media Conduct)** and **Article II (Non-Disclosure and Confidentiality)**, even if the engineer had good intentions. Escalation must always go through official regulatory channels, never public social media."
         },
         {
           "type": "concept",
           "title": "PRC BEE Res. No. 07, s. 2025 (Optional Dry Seal QR Code) & Res. No. 40, s. 2024 (ESAS TOS)",
-          "body": "Two recent PRC BEE resolutions directly reshape modern board exams and PEE plan signing:",
+          "body": "Two recent Professional Regulation Commission (PRC) Board of Electrical Engineering (BEE) resolutions directly update both modern board-exam topic weights and how Professional Electrical Engineers (PEEs) authenticate plans:",
           "bullets": [
-            "**PRC BEE Res. No. 07, s. 2025 (May 7, 2025):** Authorizes the **optional** use of a **QR code** as a supplementary feature beside the **mandatory PEE dry seal** (R.A. 7920 Sec. 26 & IRR Rule 2) during a **1-year trial** monitored by IIEE, UPEEP, MAPEE, and LGU OBOs. Place the QR code **adjacent** without obscuring the dry seal; **non-use does NOT affect plan validity**, and a QR code alone **cannot** replace the embossed dry seal.",
-            "**PRC BEE Res. No. 40, s. 2024 (May 22, 2024):** Supersedes Res. No. 23, s. 2011 (aligned with CHED CMO No. 88, s. 2017). Inside the **30% ESAS** subject: **H. EE Laws/Codes/Ethics/BOSH/Standards (20%)**, **B. Physics (15%)**, **C. Comp Prog/Microprocessor/Logic (15%)**, **I. Eng Econ (15%)**, **J. Technopreneurship 101 & Project Mgmt (10%)**, and **5% each** for **A. Chemistry** (solar cells, batteries, storage, photosynthesis, renewables), **D. MatSci & EnvSci**, **E. Fluids**, **F. Deformable Bodies**, and **G. Thermodynamics**."
+            "**PRC BEE Resolution No. 07, s. 2025 (May 7, 2025):** Authorizes the **optional** use of a **Quick Response (QR) code** as a supplementary verification feature placed alongside the **mandatory PEE embossed dry seal** (R.A. 7920 Section 26 and IRR Rule 2) during a **1-year trial period** monitored by the IIEE, UPEEP, MAPEE, and Local Government Unit Offices of the Building Official (LGU OBOs). The QR code must be placed **adjacent** to—never obscuring—the dry seal; **omitting a QR code does NOT affect plan validity**, and a QR code alone **can never replace** the embossed dry seal.",
+            "**PRC BEE Resolution No. 40, s. 2024 (May 22, 2024):** Supersedes Resolution No. 23, s. 2011 and aligns the REE Table of Specifications (TOS) with Commission on Higher Education (CHED) Memorandum Order No. 88, s. 2017. Inside the **30% ESAS** subject, topic weights are: **H. EE Laws, Codes, Ethics, BOSH & Standards (20%)**, **B. Physics (15%)**, **C. Computer Programming, Microprocessors & Logic (15%)**, **I. Engineering Economics (15%)**, **J. Technopreneurship 101 & Project Management (10%)**, and **5% each** for **A. Chemistry** (including solar cells, batteries, energy storage, photosynthesis, and renewables), **D. Material Science & Environmental Science**, **E. Fluid Mechanics**, **F. Mechanics of Deformable Bodies**, and **G. Thermodynamics**."
           ],
           "problem": "**Decision Pair (Res. 07, s. 2025):** Plan 1 has a valid PEE signature and embossed dry seal but NO QR code. Plan 2 has a printed QR code linked to a PEE profile but NO embossed dry seal. Under **PRC BEE Res. No. 07, s. 2025**, which plan is legally valid for OBO filing?",
           "answer": "**Plan 1 is valid**; **Plan 2 is invalid**.",
-          "walkthrough": "Under **Res. No. 07, s. 2025**, the QR code is strictly optional and supplementary—omitting it never invalidates properly dry-sealed plans. Conversely, the embossed PEE dry seal (R.A. 7920 Sec. 26) remains mandatory and cannot be replaced by a QR code."
+          "walkthrough": "Apply the two explicit legal rules of **PRC BEE Resolution No. 07, s. 2025** directly to each plan submitted to the Office of the Building Official (OBO):\n1. **Plan 1 (valid PEE signature + embossed dry seal, no QR code):** Resolution No. 07, s. 2025 explicitly defines the QR code as **optional and supplementary** during its 1-year trial, stating that non-use of a QR code has zero effect on the legal validity of properly signed and dry-sealed plans. Therefore, **Plan 1 is fully valid**.\n2. **Plan 2 (printed QR code, no embossed dry seal):** **R.A. 7920 Section 26** makes the Professional Electrical Engineer's embossed dry seal mandatory on every sheet, and Resolution No. 07, s. 2025 clarifies that a QR code cannot substitute for it. Therefore, **Plan 2 is legally invalid**."
         },
         {
           "type": "table",
@@ -242,65 +246,65 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**R.A. 7920** (Feb 24, 1995)",
+              "**R.A. 7920** (February 24, 1995)",
               "**New Electrical Engineering Law**",
-              "Licensing, exams, PEE/REE/RME scopes (600 V / 500 kVA), PRBEE, and penalties (₱10k–₱50k / 6 mo–5 yr). Repealed R.A. 184."
+              "Licensing, board exams, PEE/REE/RME scopes (600 V / 500 kVA cap), PRBEE governance, and penalties (₱10,000–₱50,000 fine or 6 months–5 years imprisonment). Repealed R.A. 184."
             ],
             [
               "**R.A. 9136** (June 8, 2001)",
               "**EPIRA** (Electric Power Industry Reform Act of 2001)",
-              "Restructured and unbundled power into **Generation, Transmission, Distribution, Supply**; created **ERC**, **PSALM**, **TRANSCO**, and **WESM**; Open Access (RCOA)."
+              "Restructured and unbundled the electric power industry into four sectors—**Generation, Transmission, Distribution, and Supply**—and created the **Energy Regulatory Commission (ERC)**, **Power Sector Assets and Liabilities Management Corporation (PSALM)**, **National Transmission Corporation (TRANSCO)**, and **Wholesale Electricity Spot Market (WESM)**, plus **Retail Competition and Open Access (RCOA)**."
             ],
             [
-              "**R.A. 11285** (Apr 12, 2019)",
-              "**EEC Act** (Energy Efficiency & Conservation Act)",
-              "Institutionalizes energy efficiency; **Type 1** Designated Establishments ($0.5\\text{–}4\\text{ M kWh/yr}$ $\\to$ **CECO**); **Type 2** ($>4\\text{ M kWh/yr}$ $\\to$ **CEM**); mandatory audits & MEP labels."
+              "**R.A. 11285** (April 12, 2019)",
+              "**EEC Act** (Energy Efficiency and Conservation Act)",
+              "Institutionalizes national energy conservation: **Type 1** Designated Establishments ($500{,}000$ to $4{,}000{,}000\\text{ kWh/year}$) must appoint a **Certified Energy Conservation Officer (CECO)**; **Type 2** ($> 4{,}000{,}000\\text{ kWh/year}$) must appoint a **Certified Energy Manager (CEM)** and undergo periodic energy audits plus Minimum Energy Performance (MEP) labeling."
             ],
             [
-              "**R.A. 7832** (Dec 8, 1994)",
-              "**Anti-Pilferage Act** (Anti-Electricity & Transmission Lines/Materials Pilferage Act)",
-              "Criminalizes illegal jumpers, meter tampering, and stealing power lines/materials; sets **prima facie** evidence rules and utility system-loss caps."
+              "**R.A. 7832** (December 8, 1994)",
+              "**Anti-Pilferage Act** (Anti-Electricity and Electric Transmission Lines/Materials Pilferage Act)",
+              "Criminalizes illegal jumpers, meter tampering, and theft of power lines or materials; establishes **prima facie** evidence rules and utility system-loss caps."
             ],
             [
-              "**R.A. 9513** (Dec 16, 2008)",
+              "**R.A. 9513** (December 16, 2008)",
               "**Renewable Energy Act**",
-              "**Net-Metering** ($\\le 100\\text{ kW}$ rooftop export credited at blended generation rate), **GEOP** ($\\ge 100\\text{ kW}$ green supplier choice), **RPS** utility quota, **FiT**."
+              "Establishes **Net-Metering** (rooftop systems $\\le 100\\text{ kW}$ credited at the blended generation rate), **Green Energy Option Program (GEOP)** (end-users $\\ge 100\\text{ kW}$ choosing a renewable supplier), **Renewable Portfolio Standards (RPS)** utility quotas, and **Feed-in Tariff (FiT)**."
             ],
             [
-              "**R.A. 11361** (Aug 8, 2019)",
+              "**R.A. 11361** (August 8, 2019)",
               "**Anti-Obstruction of Power Lines Act**",
-              "Bans hazardous structures and tall plants inside the **power line corridor**; authorizes utility clearing/pruning."
+              "Prohibits hazardous buildings, structures, and tall vegetation inside the **power line corridor**, authorizing utilities to clear or prune obstructions safely."
             ],
             [
               "**R.A. 10912** (July 21, 2016) & **R.A. 8981** (2000)",
               "**CPD Act** & **PRC Modernization Act**",
-              "R.A. 10912 mandates **CPD credit units** for PIC renewal; R.A. 8981 modernized PRC (repealing **P.D. 223** of 1973)."
+              "R.A. 10912 mandates **Continuing Professional Development (CPD)** credit units for renewing the Professional Identification Card (PIC); R.A. 8981 modernized the PRC (repealing Presidential Decree No. 223 of 1973)."
             ]
           ],
           "problem": "**Decision Pair (R.A. 11285 CECO vs. CEM):** Plant X consumes $2.8\\text{ million kWh/yr}$, while Plant Y consumes $4.6\\text{ million kWh/yr}$. Under **R.A. 11285 (EEC Act)**, how is each plant classified and which certified officer must it appoint?",
           "answer": "Plant X is **Type 1** ($0.5\\text{–}4\\text{ M kWh/yr}$) $\\to$ **CECO**; Plant Y is **Type 2** ($>4\\text{ M kWh/yr}$) $\\to$ **CEM** plus periodic energy audits.",
-          "walkthrough": "The R.A. 11285 threshold is **$4{,}000{,}000\\text{ kWh/yr}$**: $500\\text{k}\\text{–}4\\text{M kWh/yr}$ = Type 1 (Certified Energy Conservation Officer); above $4\\text{M kWh/yr}$ = Type 2 (Certified Energy Manager)."
+          "walkthrough": "Check each plant's annual electricity consumption against the statutory cutoffs of **Republic Act (R.A.) 11285** (the Energy Efficiency and Conservation Act):\n1. **Plant X ($2.8\\text{ million kWh/year}$):** Because $2.8\\text{ million}$ falls inside the $500{,}000$ to $4{,}000{,}000\\text{ kWh/year}$ bracket, Plant X is classified as a **Type 1 Designated Establishment** and is legally required to appoint a **Certified Energy Conservation Officer (CECO)**.\n2. **Plant Y ($4.6\\text{ million kWh/year}$):** Because $4.6\\text{ million}$ exceeds the **$4{,}000{,}000\\text{ kWh/year}$** threshold, Plant Y is classified as a **Type 2 Designated Establishment** and must employ a **Certified Energy Manager (CEM)** in addition to conducting periodic energy audits and filing annual energy utilization reports with the Department of Energy (DOE)."
         }
       ]
     },
     {
       "id": "safety-management-pert",
       "heading": "2. BOSH, R.A. 11058, Electrical Safety, Standards & PERT/CPM",
-      "lead": "Apply R.A. 11058 and electrical safety rules cleanly, match IEEE/IEC/NEMA standards to site hazards, and schedule projects with PERT/CPM.",
+      "lead": "Apply R.A. 11058 and electrical safety rules accurately, match IEEE/IEC/NEMA standards to site hazards, and schedule engineering projects using PERT and CPM.",
       "blocks": [
         {
           "type": "concept",
           "title": "OSH Standards: MSDS/SDS & Incident (Near-Miss) vs. Accident",
-          "body": "Under Philippine **OSH Standards** (DOLE OSHS & R.A. 11058), every engineer must distinguish two safety documents and two event labels that appear repeatedly in ESAS board questions:",
+          "body": "Under Philippine **Occupational Safety and Health (OSH) Standards** (Department of Labor and Employment OSHS and Republic Act No. 11058), every engineer must clearly distinguish four safety terms that appear repeatedly on ESAS board exams:",
           "bullets": [
-            "**MSDS / SDS (Material Safety Data Sheet / Safety Data Sheet):** A standardized 16-section document supplied by chemical manufacturers listing substance identity, physical & health hazards, safe handling/storage, exposure limits, PPE, spill response, and **emergency first-aid procedures**.",
-            "**Incident (Near-Miss):** An unplanned, undesired event that **could have** caused injury or property damage, but fortunately caused **NO injury and NO damage** (example: a jeepney's brakes fail, yet the driver stops safely without hitting anyone).",
-            "**Accident:** An unplanned event that **actually causes** personal injury, illness, fatality, or property/equipment damage.",
-            "**LOTO (Lockout / Tagout):** Before touching any electrical panel or motor, you must de-energize, physically **lock** the breaker open, attach your personal warning **tag**, and **verify zero voltage** with a rated meter."
+            "**Material Safety Data Sheet / Safety Data Sheet (MSDS / SDS):** A standardized 16-section document provided by chemical manufacturers detailing substance identity, physical and health hazards, safe handling and storage, exposure limits, Personal Protective Equipment (PPE), spill cleanup, and **emergency first-aid procedures**.",
+            "**Incident (Near-Miss):** An unplanned, undesired event that **could have** resulted in injury or property damage under slightly different timing, yet fortunately caused **ZERO injury and ZERO damage** (for example, a vehicle's brakes fail, yet the driver coasts to a safe stop without hitting anyone).",
+            "**Accident:** An unplanned, undesired event that **actually results in** personal injury, illness, fatality, or property and equipment damage.",
+            "**Lockout / Tagout (LOTO):** Before working on any electrical panel, transformer, or motor, you must de-energize the circuit, physically **lock** the isolating switch open with your personal padlock, attach your personal warning **tag**, discharge stored capacitor energy, and **verify zero voltage** with a properly rated voltmeter."
           ],
           "problem": "**Decision Pair (LOTO vs. Breaker-Off):** While servicing a $480\\text{ V}$ motor starter, Worker A flips the feeder breaker OFF and tapes a warning note on the door. Worker B applies a personal padlock + tag, drains capacitors, and runs a Live–Dead–Live meter check. Why does Worker A's shortcut fail **LOTO**—and what distinguishes a **near-miss incident** from an **accident**?",
           "answer": "Tape does not prevent accidental re-energization or prove dead blades/no backfeed; full LOTO requires **personal lock + tag + Live–Dead–Live check**. A **near-miss incident** causes zero injury/damage, whereas an **accident** causes actual injury or damage.",
-          "walkthrough": "Always verify your voltmeter on a known live source, test the isolated busbar dead, then re-test on the known live source (Live–Dead–Live). In Group LOTO, every exposed worker attaches and removes only their own personal padlock on a hasp or lockbox."
+          "walkthrough": "Address both safety concepts cleanly:\n1. **Why Worker A fails Lockout/Tagout (LOTO):** Adhesive tape and a paper note offer zero physical restraint—another technician can easily flip the breaker back ON—and flipping a handle never proves that internal contacts opened cleanly or that no backfeed voltage exists. Worker B follows proper LOTO: isolate energy, apply a **personal padlock and tag** (under Group LOTO, every exposed worker attaches and removes only their own padlock on a hasp or lockbox), drain stored capacitor charge, and execute a **Live–Dead–Live** voltmeter test (verify the meter reads live on a known energized source, test the isolated $480\\text{ V}$ busbar dead, then re-verify on the known live source to prove the meter did not fail).\n2. **Near-Miss Incident vs. Accident:** A **near-miss incident** is a close call that produces **zero injury and zero property damage**, whereas an **accident** causes actual harm, illness, or damage."
         },
         {
           "type": "table",
@@ -311,38 +315,38 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**Right to Refuse Unsafe Work (R.A. 11058 Sec. 6)**",
-              "**Imminent danger** (immediate risk of death/serious harm, e.g., live HV climb without PPE) $\\to$ worker may **refuse immediately without retaliation or pay loss**. Routine non-imminent hazards follow supervisor/Safety Committee reporting."
+              "**Right to Refuse Unsafe Work (R.A. 11058 Section 6)**",
+              "Whenever an **imminent danger** exists (an immediate risk of death or serious physical harm, such as climbing live high-voltage lines without insulated gear), a worker may **refuse work immediately without retaliation or loss of pay**. Routine non-imminent hazards follow normal supervisor and Safety Committee reporting channels."
             ],
             [
-              "**Safety Officers (DOLE D.O. 198-18)**",
-              "**All workers:** mandatory **8-h OSH orientation** (free). **SO1:** 8-h OSH + 2-h TOT. **SO2:** 40-h BOSH/COSH. **SO3:** +48-h advanced + 2 yrs exp. **SO4:** +80-h advanced + 4 yrs as SO3."
+              "**Safety Officers (DOLE Department Order 198-18)**",
+              "**All workers:** mandatory **8-hour OSH orientation** (free of charge). **Safety Officer 1 (SO1):** 8-hour OSH orientation + 2-hour trainer's training. **SO2:** 40-hour Basic/Construction OSH (BOSH/COSH). **SO3:** 40-hour BOSH/COSH + 48 hours advanced OSH + 2 years experience. **SO4:** additional 80 hours advanced OSH + 4 years as SO3."
             ],
             [
-              "**Free PPE & Fines (R.A. 11058 Secs. 8, 28)**",
-              "Employer/contractor must provide required **PPE 100% free** (no wage deductions). Willful refusal to comply carries administrative fines up to **₱100,000 per day**."
+              "**Free PPE & Fines (R.A. 11058 Sections 8 & 28)**",
+              "Employers and contractors must furnish all required **Personal Protective Equipment (PPE) 100% free** (zero wage deductions allowed). Willful failure or refusal to comply carries administrative fines of up to **₱100,000 per day**."
             ],
             [
-              "**NFPA 70E Boundaries & Shock Thresholds**",
-              "**Arc Flash Boundary:** **$1.2\\text{ cal/cm}^2$** (2nd-degree burn onset; AR PPE required). **Restricted Approach:** shock risk (qualified + insulated PPE). **60 Hz AC body effects:** ~1 mA feel, **10–20 mA** let-go limit, **50–100+ mA** ventricular fibrillation."
+              "**NFPA 70E Boundaries & 60 Hz Body Shock Thresholds**",
+              "**Arc Flash Boundary:** **$1.2\\text{ cal/cm}^2$** (onset of a curable 2nd-degree burn; arc-rated PPE required inside). **Restricted Approach Boundary:** shock hazard zone requiring qualified personnel and insulated PPE. **60 Hz AC body effects:** $\\approx 1\\text{ mA}$ threshold of perception, **10–20 mA** let-go limit, and **50–100+ mA** potentially fatal ventricular fibrillation."
             ],
             [
-              "**GFCI vs. AFCI vs. Breaker & Step Potential**",
-              "**GFCI** trips at **4–6 mA** (protects humans from shock); **AFCI** detects arcing (prevents fires); **breaker** protects wires from overload/SC. Near a downed HV line, **shuffle/hop with feet together** to avoid **step potential**."
+              "**GFCI vs. AFCI vs. Circuit Breaker & Step Potential**",
+              "A **Ground-Fault Circuit Interrupter (GFCI)** trips at **4–6 mA** to protect **people** from electric shock; an **Arc-Fault Circuit Interrupter (AFCI)** detects dangerous electrical arcing to prevent **fires**; a **circuit breaker** protects **conductors** against overload and short circuits. Near a downed high-voltage line, **shuffle or hop with both feet touching** to avoid deadly **step potential** across the ground."
             ],
             [
-              "**Confined Space & GHS SDS**",
-              "Safe atmosphere: **$\\text{O}_2$ = 19.5%–23.5%**, **LEL < 10%**; never enter unequipped to rescue. GHS SDS has **16 sections** and two signal words: **Danger** (worse) vs. **Warning**."
+              "**Confined Space & GHS Safety Data Sheet**",
+              "Safe confined-space air requires **oxygen ($\\text{O}_2$) between $19.5\\%$ and $23.5\\%$** and flammable gases below **$10\\%$ Lower Explosive Limit (LEL)**; never enter unequipped to attempt a rescue. A Globally Harmonized System (GHS) Safety Data Sheet has **16 standardized sections** and two signal words: **Danger** (more severe) versus **Warning** (less severe)."
             ]
           ],
           "problem": "**Decision Pair (R.A. 11058 Stop-Work vs. Routine Hazard):** A crew is ordered to work live inside a wet $480\\text{ V}$ switchgear cabinet without insulated gloves or LOTO, while another area has a flickering hallway lamp. Under **R.A. 11058**, which situation justifies immediate work refusal—and can a contractor charge workers for arc-rated PPE?",
           "answer": "The wet live $480\\text{ V}$ task is an **imminent danger** justifying immediate work refusal without retaliation; the flickering lamp is a routine hazard reported through channels. Charging for PPE is **illegal** (PPE must be 100% free).",
-          "walkthrough": "R.A. 11058 Sec. 6 empowers workers directly against imminent danger, while Sec. 8 mandates employer-provided PPE at zero cost to workers (and Sec. 28 imposes up to ₱100,000/day for willful non-compliance)."
+          "walkthrough": "Evaluate both questions directly under **Republic Act (R.A.) 11058** (the Occupational Safety and Health Standards Law):\n1. **Right to Refuse Unsafe Work (Section 6):** Working live inside a wet $480\\text{ V}$ switchgear cabinet without Lockout/Tagout (LOTO) or insulated gloves creates an **imminent danger** of fatal electrocution or arc flash, so workers have the explicit statutory right to refuse the task immediately without retaliation or loss of wages. A flickering hallway lamp poses no immediate threat of death or serious injury, so it is a routine maintenance hazard handled through supervisor or Safety Committee reporting.\n2. **Cost of PPE (Sections 8 and 28):** Employers and contractors must provide all required Personal Protective Equipment (PPE)—including arc-rated gear—**100% free of charge**. Deducting PPE costs from wages is illegal, and willful refusal to comply carries Department of Labor and Employment (DOLE) fines up to **₱100,000 per day**."
         },
         {
           "type": "concept",
           "title": "OSH Safety Metrics: Frequency/Severity Rates & Permissible Noise Dose",
-          "body": "Two standard DOLE OSHS calculations appear regularly on board exams: injury rates (per million employee-hours) and cumulative shift noise dose.",
+          "body": "Two standard Department of Labor and Employment (DOLE) Occupational Safety and Health Standards (OSHS) calculations appear frequently in ESAS board exams: workplace injury rates (scaled per 1,000,000 employee-hours) and cumulative daily noise exposure dose.",
           "formulas": [
             {
               "label": "DOLE Rule 1050 Injury Frequency Rate (FR) & Severity Rate (SR)",
@@ -350,30 +354,30 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$N_{\\text{inj}}$",
-                  "number of disabling injuries in the period"
+                  "number of disabling workplace injuries recorded during the period"
                 ],
                 [
                   "$D_{\\text{lost}}$",
-                  "total workdays lost or charged"
+                  "total employee workdays lost or charged due to those injuries"
                 ],
                 [
                   "$H$",
-                  "total employee-hours worked ($\\text{workers} \\times \\text{hours/worker}$)"
+                  "total employee-hours of exposure worked ($\\text{number of workers} \\times \\text{hours per worker}$)"
                 ]
               ],
               "steps": [
-                "Compute total exposure hours $H = \\text{workers} \\times \\text{hours worked per worker}$.",
-                "Multiply disabling injuries by $1{,}000{,}000$ and divide by $H$ for **FR**.",
-                "Multiply lost days by $1{,}000{,}000$ and divide by $H$ for **SR**."
+                "Multiply the number of employees by the hours worked per employee to get total exposure hours $H$.",
+                "For **Frequency Rate (FR)**, multiply disabling injuries $N_{\\text{inj}}$ by $1{,}000{,}000$ ($10^6$) and divide by $H$.",
+                "For **Severity Rate (SR)**, multiply total lost workdays $D_{\\text{lost}}$ by $1{,}000{,}000$ ($10^6$) and divide by $H$."
               ],
               "variations": [
-                "Philippine **DOLE Rule 1050** (ANSI Z16.1) uses **$10^6$ employee-hours**; US OSHA TRIR uses $200{,}000$ hours—check which standard the stem names."
+                "**DOLE Rule 1050 vs. U.S. OSHA base:** Philippine **DOLE OSHS Rule 1050** (following ANSI Z16.1) always scales to **$1{,}000{,}000$ ($10^6$) employee-hours**, whereas U.S. OSHA Total Recordable Incident Rate (TRIR) scales to $200{,}000$ hours—always check which standard the question cites."
               ],
-              "example": "400 workers logging $2{,}000\\text{ h}$ each ($H = 800{,}000\\text{ h}$) with 6 disabling injuries and 160 lost days give $\\text{FR} = 6 \\times 10^6 / 800{,}000 =$ **`7.5`** and $\\text{SR} = 160 \\times 10^6 / 800{,}000 =$ **`200`**.",
-              "trap": "Do not substitute US OSHA's $200{,}000$ base when the question specifies DOLE OSHS Rule 1050 ($1{,}000{,}000$ base).",
+              "example": "A plant with $400$ workers logging $2{,}000$ hours each has $H = 400 \\times 2{,}000 = 800{,}000$ employee-hours. With $6$ disabling injuries and $160$ lost workdays, $\\text{FR} = 6 \\times 10^6 / 800{,}000 =$ **`7.5`** and $\\text{SR} = 160 \\times 10^6 / 800{,}000 =$ **`200`**.",
+              "trap": "Do not plug in U.S. OSHA's $200{,}000$ multiplier when the problem specifies Philippine **DOLE OSHS Rule 1050**, which strictly uses **$1{,}000{,}000$ ($10^6$)**!",
               "problem": "A plant with **$400$ employees** working **$2{,}000\\text{ h/yr}$** each logs **$6$ disabling injuries** and **$160$ lost workdays**. Compute its DOLE Rule 1050 **FR** and **SR**.",
               "answer": "**$\\text{FR} = 7.5$** and **$\\text{SR} = 200.0$**.",
-              "walkthrough": "$H = 400 \\times 2{,}000 = 800{,}000\\text{ h}$. Then $\\text{FR} = 6(10^6)/800{,}000 = 7.5$ and $\\text{SR} = 160(10^6)/800{,}000 = 200.0$."
+              "walkthrough": "We are given $400$ employees each working $2{,}000$ hours per year, $N_{\\text{inj}} = 6$ disabling injuries, and $D_{\\text{lost}} = 160$ lost workdays under **DOLE OSHS Rule 1050** (which uses the $10^6$ employee-hour base).\n1. **Total exposure hours ($H$):** Multiply workers by annual hours per worker: $H = 400 \\times 2{,}000 = 800{,}000$ employee-hours.\n2. **Frequency Rate (FR):** Substitute into $\\text{FR} = (N_{\\text{inj}} \\times 10^6) / H$: $\\text{FR} = (6 \\times 1{,}000{,}000) / 800{,}000 = 6{,}000{,}000 / 800{,}000 =$ **`7.5`** disabling injuries per million hours worked.\n3. **Severity Rate (SR):** Substitute into $\\text{SR} = (D_{\\text{lost}} \\times 10^6) / H$: $\\text{SR} = (160 \\times 1{,}000{,}000) / 800{,}000 = 160{,}000{,}000 / 800{,}000 =$ **`200.0`** lost days per million hours worked."
             },
             {
               "label": "DOLE Rule 1074 Cumulative Noise Dose (5 dBA Exchange Rate)",
@@ -381,30 +385,30 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$C_i$",
-                  "actual exposure duration at noise level $i$ (hours)"
+                  "actual exposure duration spent at noise level $i$ (hours)"
                 ],
                 [
                   "$T_i$",
-                  "permissible duration at noise level $i$: $90\\text{ dBA}=8\\text{ h},\\; 95=4\\text{ h},\\; 100=2\\text{ h},\\; 105=1\\text{ h}$"
+                  "maximum permissible duration at noise level $i$: $90\\text{ dBA} = 8\\text{ hours}$, $95\\text{ dBA} = 4\\text{ hours}$, $100\\text{ dBA} = 2\\text{ hours}$, $105\\text{ dBA} = 1\\text{ hour}$"
                 ],
                 [
                   "$D$",
-                  "cumulative daily noise dose (must be $\\le 1.0$, or $\\le 100\\%$)"
+                  "cumulative daily noise dose (must remain $\\le 1.0$, or $\\le 100\\%$)"
                 ]
               ],
               "steps": [
-                "Read permissible time $T_i$ for each sound level using the $+5\\text{ dBA}$ halving rule starting from $90\\text{ dBA} = 8\\text{ h}$.",
-                "Divide actual exposure $C_i$ by $T_i$ for every noisy task and sum all fractions.",
-                "If $D > 1.0$, exposure exceeds the legal limit even if every single task stayed under its individual cap."
+                "Find the permissible time limit $T_i$ for each sound level using the $+5\\text{ dBA}$ halving rule anchored at $90\\text{ dBA} = 8\\text{ hours}$.",
+                "Divide the technician's actual exposure time $C_i$ by $T_i$ for every noisy task, then add all fractions together to get $D$.",
+                "Compare $D$ against $1.0$: if $D > 1.0$, the shift violates the permissible exposure limit even though each individual task stayed below its own ceiling."
               ],
               "variations": [
-                "NIOSH uses a stricter $85\\text{ dBA}$ / $3\\text{ dBA}$ exchange rate, whereas Philippine DOLE OSHS Rule 1074 uses **$90\\text{ dBA}$ / $5\\text{ dBA}$**."
+                "**DOLE Rule 1074 vs. NIOSH:** The U.S. National Institute for Occupational Safety and Health (NIOSH) recommends a stricter $85\\text{ dBA}$ limit with a $3\\text{ dBA}$ exchange rate, whereas Philippine **DOLE OSHS Rule 1074** enforces **$90\\text{ dBA}$ for 8 hours** with a **$5\\text{ dBA}$** halving exchange rate."
               ],
-              "example": "Working $4\\text{ h}$ at $90\\text{ dBA}$, $1\\text{ h}$ at $95\\text{ dBA}$, and $0.5\\text{ h}$ at $100\\text{ dBA}$ gives $D = 4/8 + 1/4 + 0.5/2 = 0.50 + 0.25 + 0.25 =$ **`1.00`** (right at the legal ceiling).",
-              "trap": "Always sum the fractions $C_i / T_i$ across the whole shift—never check each sound level in isolation.",
+              "example": "Spending $4\\text{ hours}$ at $90\\text{ dBA}$ ($T = 8\\text{ hours}$), $1\\text{ hour}$ at $95\\text{ dBA}$ ($T = 4\\text{ hours}$), and $0.5\\text{ hours}$ at $100\\text{ dBA}$ ($T = 2\\text{ hours}$) produces $D = 4/8 + 1/4 + 0.5/2 = 0.50 + 0.25 + 0.25 =$ **`1.00`** (exactly $100\\%$, right at the legal ceiling).",
+              "trap": "Never check each noisy task in isolation! Always sum all partial doses $\\sum (C_i / T_i)$ across the entire work shift.",
               "problem": "Under **DOLE Rule 1074**, a technician spends **$4\\text{ h}$ at $90\\text{ dBA}$**, **$1\\text{ h}$ at $95\\text{ dBA}$**, and **$0.5\\text{ h}$ at $100\\text{ dBA}$**. Compute the cumulative daily noise dose $D$.",
               "answer": "**$D = 1.00$** ($100\\%$, right at the permissible limit).",
-              "walkthrough": "Permissible times are $8\\text{ h}$ ($90\\text{ dBA}$), $4\\text{ h}$ ($95\\text{ dBA}$), and $2\\text{ h}$ ($100\\text{ dBA}$). $D = 4/8 + 1/4 + 0.5/2 = 0.50 + 0.25 + 0.25 = 1.00$."
+              "walkthrough": "Under **DOLE OSHS Rule 1074**, the baseline permissible exposure is $8\\text{ hours}$ at $90\\text{ dBA}$, and every $+5\\text{ dBA}$ increase cuts the allowable duration in half.\n1. **Find each permissible limit $T_i$:** At $90\\text{ dBA}$, $T_1 = 8\\text{ hours}$; at $95\\text{ dBA}$ ($+5\\text{ dBA}$), $T_2 = 8/2 = 4\\text{ hours}$; at $100\\text{ dBA}$ ($+10\\text{ dBA}$), $T_3 = 4/2 = 2\\text{ hours}$.\n2. **Compute each partial dose $C_i / T_i$:** $4/8 = 0.50$, $1/4 = 0.25$, and $0.5/2 = 0.25$.\n3. **Sum all fractions:** $D = 0.50 + 0.25 + 0.25 =$ **`1.00`** ($100\\%$). Even though each individual exposure looked safe on its own, together they reach the exact maximum permissible daily noise ceiling."
             }
           ]
         },
@@ -417,29 +421,33 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**IEC 60529 (IP Codes)**",
-              "**Digit 1 (0–6):** solids/dust (`6` = dust-tight). **Digit 2 (0–9):** water (`4` = splash, `5` = water jets, `6` = powerful jets, **`7` = temp immersion 1 m/30 min**, `8` = continuous immersion)."
+              "**IEC 60529 (Ingress Protection, IP Codes)**",
+              "**First digit (0–6):** solid objects and dust (`6` = completely dust-tight). **Second digit (0–9):** water ingress (`4` = splashing water, `5` = water jets, `6` = powerful water jets, **`7` = temporary immersion 1 m for 30 minutes**, `8` = continuous immersion)."
             ],
             [
               "**NEMA 250 Enclosures**",
-              "**1** = indoor basic; **3R** = outdoor rainproof; **4** = watertight hose-down; **4X** = watertight + **corrosion-resistant** (coastal/chemical); **7** = indoor Class I gas explosion-proof; **12** = indoor dust/oil drip."
+              "**Type 1** = basic indoor general purpose; **Type 3R** = outdoor rainproof; **Type 4** = watertight against hose-directed water; **Type 4X** = watertight plus **corrosion-resistant** (coastal salt air or chemical plants); **Type 7** = indoor Class I flammable-gas explosion-proof; **Type 12** = indoor dust and oil-drip protection."
             ],
             [
               "**IEEE / ANSI Power Standards**",
-              "**IEEE 80** = Substation grounding safety; **IEEE 519** = Harmonics; **IEEE 1584** = Arc-flash energy calculations; **IEEE C37.2** = Relay device numbers (`27` UV, `50/51` OC, `59` OV, `87` Diff)."
+              "**IEEE 80** = AC substation grounding safety; **IEEE 519** = harmonic control in power systems; **IEEE 1584** = arc-flash incident-energy calculations; **IEEE C37.2** = protective relay device numbers (`27` Undervoltage, `50/51` Instantaneous/Time Overcurrent, `59` Overvoltage, `87` Differential)."
             ],
             [
-              "**PEC 2017 & NFPA**",
-              "**PEC Part 1** (based on NFPA 70/NEC) = premises wiring inside buildings; **PEC Part 2** (based on NESC) = utility overhead/underground lines; **NFPA 70E** = workplace electrical safety practices."
+              "**Philippine Electrical Code (PEC) 2017 & NFPA**",
+              "**PEC Part 1** (modeled on National Fire Protection Association NFPA 70 / NEC) governs premises wiring inside buildings; **PEC Part 2** (modeled on NESC) governs electric utility overhead and underground lines; **NFPA 70E** governs electrical safety practices in the workplace."
             ]
           ],
           "problem": "**Decision Pair (NEMA vs. IP Rating):** Specify (1) an IEC IP rating for a flood-prone junction box surviving temporary 1 m immersion versus a washdown box facing hose jets, and (2) a NEMA type for a salty coastal walkway versus an indoor flammable-gas room.",
           "answer": "(1) **IP67** (temp immersion) vs. **IP65** (water jets); (2) **NEMA 4X** (watertight + corrosion-resistant) vs. **NEMA 7** (Class I indoor explosion-proof).",
-          "walkthrough": "IP65 covers jets (`5`) while IP67 covers temporary immersion (`7`). NEMA 3R only stops falling rain—coastal salt spray needs the `X` corrosion resistance of **NEMA 4X**, while flammable gases require **NEMA 7**."
+          "walkthrough": "Decode both the International Electrotechnical Commission (IEC) Ingress Protection (IP) digits and National Electrical Manufacturers Association (NEMA) enclosure numbers:\n1. **IEC 60529 IP ratings:** Both outdoor boxes need dust-tight protection (`6` as the first digit). For the water digit, **temporary 1-meter immersion for 30 minutes** corresponds to digit `7` (**IP67**), whereas **hose-down water jets** correspond to digit `5` (**IP65**).\n2. **NEMA 250 enclosure types:** Standard **NEMA 3R** only sheds falling rain—it fails against salty coastal mist and hose spray, so coastal corrosion requires the `X` suffix of **NEMA 4X** (watertight plus corrosion-resistant). Inside a hazardous Class I flammable-gas room, an ignition-containing explosion-proof enclosure (**NEMA 7**) is required."
         },
         {
           "type": "table",
           "caption": "Hierarchy of Hazard Controls (Most Effective to Least Effective)",
+          "diagram": {
+            "id": "safety-bosh-pyramid",
+            "caption": "The 5-tier BOSH / NIOSH Hierarchy of Controls inverted pyramid ranks physical hazard removal (Elimination) at the top as most effective and Personal Protective Equipment (PPE) at the narrow bottom as last resort."
+          },
           "headers": [
             "Rank",
             "Control Level",
@@ -447,34 +455,34 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**1 (Best)**",
+              "**1 (Most Effective)**",
               "**Elimination**",
-              "Physically remove the hazard completely (e.g., de-energize a circuit before working on it)."
+              "Physically remove the hazard altogether (for example, completely de-energizing and isolating a circuit before servicing it)."
             ],
             [
               "**2**",
               "**Substitution**",
-              "Replace a dangerous material or voltage with a safer one (e.g., 24 V control coils instead of 230 V, or non-toxic cleaner)."
+              "Replace a high-risk energy source or material with a safer alternative (for example, switching from $230\\text{ V}$ control coils to $24\\text{ V}$ extra-low-voltage coils, or replacing a toxic solvent)."
             ],
             [
               "**3**",
               "**Engineering Controls**",
-              "Isolate workers from the hazard using hardware (insulated busbar barriers, safety interlocks, exhaust fans, GFCI)."
+              "Physically isolate people from the hazard using built-in hardware (insulated busbar barriers, interlocked enclosure doors, exhaust ventilation, Ground-Fault Circuit Interrupters)."
             ],
             [
               "**4**",
               "**Administrative Controls**",
-              "Change how people work via rules and training (work permits, safety signs, job rotation, SOPs)."
+              "Change how people work through procedures, scheduling, and signage (work permits, safety warning signs, job rotation, Standard Operating Procedures)."
             ],
             [
-              "**5 (Last)**",
-              "**PPE** (Personal Protective Equipment)",
-              "Gear worn on the body (arc-flash suit, rubber insulating gloves, hard hat). **Least effective**—only protects if everything else fails!"
+              "**5 (Least Effective)**",
+              "**Personal Protective Equipment (PPE)**",
+              "Protective gear worn on the worker's body (arc-flash suit, rubber insulating gloves, safety glasses, hard hat). **Last resort**—the hazard stays fully active and fails if the gear tears or is worn incorrectly."
             ]
           ],
           "problem": "Replacing a noisy $230\\text{ V}$ open relay with an enclosed $24\\text{ V}$ interlocked control cabinet combines which tiers of the **Hierarchy of Controls**—and why does **PPE** always rank last?",
           "answer": "**Substitution** (safer 24 V voltage) + **Engineering Control** (physical enclosure/interlock); **PPE** ranks last because the hazard stays active and fails if worn improperly or damaged.",
-          "walkthrough": "Follow E-S-E-A-P from most to least effective: Elimination > Substitution > Engineering > Administrative > PPE. Interlocks physically isolate people (Engineering), while warning signs rely on behavior (Administrative)."
+          "walkthrough": "Map each upgrade directly onto the five-tier **Hierarchy of Controls** (remember the top-to-bottom acronym **E-S-E-A-P**: Elimination, Substitution, Engineering, Administrative, PPE):\n1. Stepping the control voltage down from hazardous $230\\text{ V}$ to much safer $24\\text{ V}$ replaces a high-energy hazard with a lower-energy one—that is **Substitution** (Tier 2).\n2. Wrapping the relay inside a physical cabinet with a door interlock physically separates technicians from live parts without relying on human memory—that is an **Engineering Control** (Tier 3).\n3. **Personal Protective Equipment (PPE)** always sits at Tier 5 (last resort) because it neither removes nor isolates the hazard at its source; it only softens harm if every higher tier fails, and it depends completely on proper fit, maintenance, and consistent worker compliance."
         },
         {
           "type": "table",
@@ -487,33 +495,33 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Class A**",
-              "Ordinary solid combustibles (wood, paper, cloth, trash, plastics)",
-              "Water, foam, or multipurpose ABC dry chemical (cools glowing embers)."
+              "Ordinary solid combustibles (wood, paper, cloth, cardboard, common plastics)",
+              "Water, foam, or multipurpose ABC dry chemical (cools deep-seated glowing embers)."
             ],
             [
               "**Class B**",
-              "Flammable liquids & gases (gasoline, transformer oil, paint, LPG)",
-              "$\\text{CO}_2$, foam, or dry chemical. **NEVER use water**—burning oil floats and spreads!"
+              "Flammable liquids and gases (gasoline, transformer insulating oil, paint, Liquefied Petroleum Gas)",
+              "Carbon dioxide ($\\text{CO}_2$), foam, or dry chemical. **NEVER spray plain water**—burning oil floats on water and spreads the fire!"
             ],
             [
               "**Class C**",
-              "**Energized electrical equipment** (live panels, motors, switchgear)",
-              "**Non-conductive** agents only: **$\\text{CO}_2$**, clean agent, or dry chemical. **NEVER water or conductive foam** (electrocution hazard!)."
+              "**Energized electrical equipment** (live panels, motors, transformers, switchgear)",
+              "**Non-conductive** extinguishing agents ONLY: **$\\text{CO}_2$**, clean agent, or dry chemical. **NEVER use water or conductive foam** (severe electrocution hazard!)."
             ],
             [
               "**Class D**",
-              "Combustible metals (magnesium, sodium, titanium, lithium)",
-              "Special Class D dry powder (smothers metal; water reacts violently!)."
+              "Combustible metals (magnesium, sodium, potassium, titanium, lithium)",
+              "Specialized **Class D dry powder** that smothers the metal safely (water reacts violently and can explode!)."
             ],
             [
               "**Class K**",
-              "Commercial kitchen cooking oils & deep-fat fryers",
-              "Wet chemical (potassium acetate forms a soapy blanket via saponification)."
+              "Commercial kitchen cooking oils, grease, and deep-fat fryers",
+              "**Wet chemical** agent (potassium acetate creates a cooling soapy foam blanket via saponification)."
             ]
           ],
           "problem": "**Decision Pair (Fire Classes):** Why is pressurized water dangerous on **both** an energized $480\\text{ V}$ MCC fire and a burning magnesium metal fire—and what extinguishing agent fits each?",
           "answer": "Water conducts electricity on energized **Class C** gear (use **$\\text{CO}_2$** or dry chemical) and reacts explosively with burning **Class D** metals (use **Class D dry powder**).",
-          "walkthrough": "Match fuel to agent: Class A (wood/paper -> water), Class B (flammable liquids -> foam/$\\text{CO}_2$/dry chem), Class C (live electrical -> non-conductive $\\text{CO}_2$/clean agent/dry chem), Class D (combustible metals -> Class D dry powder), Class K (cooking oil -> wet chemical)."
+          "walkthrough": "Classify each fire by its exact fuel before picking an extinguishing agent:\n1. **Energized $480\\text{ V}$ Motor Control Center (MCC) fire:** Because live electrical energy is present, this is a **Class C** fire. Pressurized water conducts electric current straight back along the stream to the operator, creating a fatal electrocution risk; instead use a **non-conductive agent** such as **carbon dioxide ($\\text{CO}_2$)**, clean agent, or dry chemical (and de-energize the feeder safely when possible).\n2. **Burning magnesium metal fire:** Combustible metals belong to **Class D**. Spraying water onto burning magnesium triggers a violent chemical reaction that releases explosive hydrogen gas and scatters molten metal; always smother it with specialized **Class D dry powder**."
         },
         {
           "type": "table",
@@ -525,25 +533,25 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**4 Functions (POLC)**",
-              "**Planning** (deciding goals & actions ahead of time), **Organizing** (assigning roles & resources), **Leading / Directing** (motivating & guiding staff), **Controlling** (measuring actual results vs. plan and correcting gaps)."
+              "**Planning** (setting goals and courses of action ahead of time), **Organizing** (structuring teams, roles, and resources), **Leading / Directing** (motivating and guiding personnel), and **Controlling** (measuring actual performance against the plan and taking corrective action)."
             ],
             [
               "**3 Management Levels**",
-              "**Top Management** (CEO/VP $\\to$ Strategic long-term planning); **Middle Management** (**Division Manager** $\\to$ Intermediate planning: **sets goals** and subunit targets); **Lower Management** (Supervisor/Foreman $\\to$ Operational day-to-day scheduling)."
+              "**Top Management** (Chief Executive Officer / Vice President $\\to$ Strategic long-range planning); **Middle Management** (**Division Manager** $\\to$ Intermediate planning: **sets goals** and subunit targets); **Lower Management** (Supervisor / Foreman $\\to$ Operational day-to-day task scheduling)."
             ],
             [
               "**Multitasking Trap**",
-              "Repeatedly **starting and stopping** one unfinished project task to jump to another task and returning later. In Critical Chain Project Management, this wastes setup time and delays **every** project."
+              "Repeatedly **starting and stopping** one unfinished project task to jump onto another task and returning later. In Critical Chain Project Management, bad multitasking adds setup/re-orientation delays that make **every** project finish late."
             ]
           ],
           "problem": "A supervisor tracks weekly substation cable-pulling progress against baseline milestones and reassigns technicians to close a 10% delay. Which **POLC** function is this—and how does a **Matrix** structure differ from a **Functional** structure?",
           "answer": "**Controlling** (measure $\\to$ compare to plan $\\to$ correct). A **Matrix** organization uses dual reporting (both functional head and project manager), whereas **Functional** reports to one department boss.",
-          "walkthrough": "Planning sets targets beforehand; Controlling checks live results and fixes gaps. Also watch **Herzberg's Two-Factor Theory**: pay/conditions are **Hygiene factors** (prevent dissatisfaction), whereas achievement/recognition are **Motivators**."
+          "walkthrough": "Break down both Engineering Management questions step by step:\n1. **POLC function (Planning, Organizing, Leading, Controlling):** The supervisor measures actual cable-pulling output, compares it against the baseline schedule (finding a $10\\%$ shortfall), and reassigns technicians to bring progress back on track. That classic three-step loop—**measure, compare to plan, correct**—is the exact definition of **Controlling**.\n2. **Matrix vs. Functional organization:** In a **Functional** organization, every engineer reports to a single department head (such as the Electrical Design Head). In a **Matrix** organization, engineers work under **dual reporting**—reporting both to their technical functional manager and to a cross-functional project manager. (Also keep **Herzberg's Two-Factor Theory** ready: salary and working conditions are **Hygiene factors** that prevent dissatisfaction, whereas achievement and recognition are **Motivators**.)"
         },
         {
           "type": "concept",
           "title": "PERT & CPM Project Scheduling Formulas",
-          "body": "Engineers map complex installations (like building a substation) as a network of connected tasks. **CPM (Critical Path Method)** uses fixed task durations to find the slowest bottleneck chain, while **PERT (Program Evaluation and Review Technique)** handles uncertain durations using three estimates: optimistic ($t_o$), most likely ($t_m$), and pessimistic ($t_p$).",
+          "body": "Engineers map large electrical construction jobs (such as building a substation) as a network of dependent activities. The **Critical Path Method (CPM)** uses single fixed durations to locate the slowest bottleneck chain, while the **Program Evaluation and Review Technique (PERT)** handles uncertain activity times using three estimates: optimistic ($t_o$), most likely ($t_m$), and pessimistic ($t_p$).",
           "formulas": [
             {
               "label": "PERT Expected Activity Time (Weighted Beta Average)",
@@ -551,36 +559,36 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$t_e$",
-                  "expected (average) activity duration (days or weeks)"
+                  "expected (mean) duration of one activity (days or weeks)"
                 ],
                 [
                   "$t_o$",
-                  "optimistic time — shortest possible duration if everything goes smoothly"
+                  "optimistic time: shortest duration if everything goes right"
                 ],
                 [
                   "$t_m$",
-                  "most likely time — normal realistic duration (receives **$4\\times$** weight)"
+                  "most likely time: normal realistic duration (receives **$4\\times$** weight)"
                 ],
                 [
                   "$t_p$",
-                  "pessimistic time — longest duration if major delays occur"
+                  "pessimistic time: longest duration if major setbacks occur"
                 ]
               ],
               "steps": [
-                "Identify the three time estimates $t_o \\le t_m \\le t_p$ in matching units (all days or all weeks).",
+                "Verify that all three time estimates satisfy $t_o \\le t_m \\le t_p$ in matching units (all days or all weeks).",
                 "Multiply the most likely time $t_m$ by $4$, then add $t_o$ and $t_p$.",
-                "Divide the total by $6$ to get the expected duration $t_e$."
+                "Divide the weighted sum by $6$ (the sum of the weights $1 + 4 + 1 = 6$) to obtain $t_e$."
               ],
               "variations": [
-                "**Symmetric estimates:** If $t_m$ sits exactly halfway between $t_o$ and $t_p$, then $t_e = t_m$ immediately.",
-                "**Skewed estimates:** A long pessimistic tail pulls $t_e$ slightly above $t_m$.",
-                "**Total project expected time ($T_E$):** Sum $t_e$ strictly along the **critical path** (longest path)."
+                "**Symmetric estimates:** Whenever $t_m$ lies halfway between $t_o$ and $t_p$, $t_e$ equals $t_m$ automatically.",
+                "**Skewed pessimistic tail:** When $t_p$ stretches far above $t_m$, the weighted mean $t_e$ shifts slightly above $t_m$.",
+                "**Expected project duration ($T_E$):** Add individual $t_e$ values strictly along the **critical path** (the longest path through the network)."
               ],
-              "example": "Transformer rigging has $t_o = 4\\text{ d}$, $t_m = 7\\text{ d}$, $t_p = 16\\text{ d}$. Plug in: $t_e = (4 + 4(7) + 16)/6 = 48/6 =$ **`8.0 days`**.",
-              "trap": "Never take a plain average $(t_o + t_m + t_p)/3$! PERT always weights $t_m$ four times and divides by **6**.",
+              "example": "A transformer rigging task with $t_o = 4\\text{ days}$, $t_m = 7\\text{ days}$, and $t_p = 16\\text{ days}$ gives $t_e = [4 + 4(7) + 16] / 6 = (4 + 28 + 16)/6 = 48/6 =$ **`8.0 days`**.",
+              "trap": "Never take an unweighted average $(t_o + t_m + t_p)/3$! PERT always weights $t_m$ four times and divides by **6**.",
               "problem": "An outdoor transformer rigging task has optimistic $t_o = 3\\text{ d}$, most likely $t_m = 6\\text{ d}$, and pessimistic $t_p = 15\\text{ d}$. Find its PERT expected time $t_e$.",
               "answer": "**$7.0\\text{ days}$**",
-              "walkthrough": "$t_e = (3 + 4(6) + 15) / 6 = 42 / 6 = 7.0\\text{ days}$."
+              "walkthrough": "We are given three Program Evaluation and Review Technique (PERT) duration estimates for transformer rigging: optimistic $t_o = 3$ days, most likely $t_m = 6$ days, and pessimistic $t_p = 15$ days. Apply the PERT weighted beta-average formula $t_e = (t_o + 4 t_m + t_p) / 6$. Step 1: Multiply the most likely duration by 4: $4 t_m = 4 \\times 6 = 24$ days. Step 2: Add the optimistic and pessimistic bounds: $3 + 24 + 15 = 42$ days. Step 3: Divide by the total weight of $6$: $t_e = 42 / 6 =$ **`7.0 days`** (pulled 1 day above $t_m = 6$ because the pessimistic tail stretches 9 days past $t_m$)."
             },
             {
               "label": "PERT Activity Standard Deviation & Critical-Path Variance",
@@ -588,32 +596,32 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\sigma$",
-                  "standard deviation (uncertainty spread) of one activity"
+                  "standard deviation (uncertainty spread) of one individual activity"
                 ],
                 [
                   "$\\sigma^2$",
-                  "variance of one activity: $((t_p - t_o)/6)^2$"
+                  "variance of one activity, equal to $[(t_p - t_o)/6]^2$"
                 ],
                 [
                   "$\\sigma_{\\text{path}}^2$",
-                  "total variance along the critical path (sum of critical activity variances)"
+                  "total variance of the critical path (sum of variances along the critical path)"
                 ]
               ],
               "steps": [
-                "For each activity on the critical path, compute $\\sigma_i = (t_p - t_o)/6$.",
+                "For each activity **on the critical path**, compute its standard deviation $\\sigma_i = (t_p - t_o) / 6$.",
                 "Square each $\\sigma_i$ to get its variance $\\sigma_i^2$.",
-                "Add the variances of all **critical-path** activities: $\\sigma_{\\text{path}}^2 = \\sum \\sigma_i^2$.",
-                "Take the square root at the very end to find path standard deviation: $\\sigma_{\\text{path}} = \\sqrt{\\sum \\sigma_i^2}$."
+                "Sum the variances of all critical-path activities: $\\sigma_{\\text{path}}^2 = \\sum \\sigma_i^2$.",
+                "Take the square root at the very end to find the critical-path standard deviation: $\\sigma_{\\text{path}} = \\sqrt{\\sum \\sigma_i^2}$."
               ],
               "variations": [
-                "**Notice $t_m$ does not appear** in $\\sigma = (t_p - t_o)/6$—only the total spread $(t_p - t_o)$ matters!",
-                "**Non-critical activities** are excluded when computing the critical path's variance."
+                "**Most likely time $t_m$ is unused:** Notice $t_m$ does not enter $\\sigma = (t_p - t_o)/6$—only the full optimistic-to-pessimistic spread matters.",
+                "**Exclude non-critical tasks:** Variances of activities off the critical path are NOT added into the critical path's variance."
               ],
-              "example": "Three critical activities have $(t_o, t_p) = (4,10)$, $(6,18)$, and $(3,15)$ days. Their $\\sigma_i$ values are $6/6 = 1$, $12/6 = 2$, and $12/6 = 2$. Sum variances: $\\sigma_{\\text{path}}^2 = 1^2 + 2^2 + 2^2 =$ **`9 days²`**, so $\\sigma_{\\text{path}} = \\sqrt{9} =$ **`3.0 days`**.",
-              "trap": "NEVER add standard deviations directly ($1 + 2 + 2 = 5$ is WRONG!). Always **square, add, then take the square root**.",
+              "example": "Three critical activities with $(t_o, t_p) = (4, 10)$, $(6, 18)$, and $(3, 15)$ days have individual standard deviations of $6/6 = 1$, $12/6 = 2$, and $12/6 = 2$ days. Summing variances gives $1^2 + 2^2 + 2^2 = 1 + 4 + 4 =$ **`9 days²`**, so $\\sigma_{\\text{path}} = \\sqrt{9} =$ **`3.0 days`**.",
+              "trap": "NEVER add standard deviations straight together ($1 + 2 + 2 = 5$ is WRONG!). Independent uncertainties combine by **adding variances**, then taking the square root.",
               "problem": "Three sequential critical-path activities have $(t_o, t_p)$ spreads of $(6, 12)$, $(8, 20)$, and $(4, 16)$ days. Compute the critical-path variance and standard deviation $\\sigma_{\\text{path}}$.",
               "answer": "$\\sigma_{\\text{path}}^2 = 9\\text{ d}^2$, **$\\sigma_{\\text{path}} = 3.0\\text{ days}$**.",
-              "walkthrough": "Individual $\\sigma_i = (t_p - t_o)/6$ are $1, 2, 2$. Sum **variances**: $1^2 + 2^2 + 2^2 = 9 \\implies \\sigma_{\\text{path}} = \\sqrt{9} = 3.0\\text{ d}$ (never add $1+2+2=5$!)."
+              "walkthrough": "We are given three sequential critical-path activities with optimistic-to-pessimistic ranges of $(6, 12)$, $(8, 20)$, and $(4, 16)$ days. Step 1: Compute each activity's standard deviation using $\\sigma_i = (t_p - t_o) / 6$: Activity 1 has $\\sigma_1 = (12 - 6)/6 = 6/6 = 1.0\\text{ day}$; Activity 2 has $\\sigma_2 = (20 - 8)/6 = 12/6 = 2.0\\text{ days}$; Activity 3 has $\\sigma_3 = (16 - 4)/6 = 12/6 = 2.0\\text{ days}$. Step 2: Square each value and sum **variances** (never add raw standard deviations!): $\\sigma_{\\text{path}}^2 = 1^2 + 2^2 + 2^2 = 1 + 4 + 4 =$ **`9 days²`**. Step 3: Take the square root to obtain the path standard deviation: $\\sigma_{\\text{path}} = \\sqrt{9} =$ **`3.0 days`**."
             },
             {
               "label": "PERT Probability of Finishing by Target Date (Z-Score)",
@@ -621,11 +629,11 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$Z$",
-                  "standard normal score (look up area to the left in a $Z$-table)"
+                  "standard normal score (read the cumulative left-tail area from a $Z$-table)"
                 ],
                 [
                   "$T_S$",
-                  "scheduled / target deadline (days or weeks)"
+                  "scheduled or contractual target deadline (days or weeks)"
                 ],
                 [
                   "$T_E$",
@@ -633,22 +641,22 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$\\sigma_{\\text{path}}$",
-                  "standard deviation of the critical path ($\\sqrt{\\sum \\sigma_i^2}$)"
+                  "critical-path standard deviation ($\\sqrt{\\sum \\sigma_i^2}$)"
                 ]
               ],
               "steps": [
-                "Find total expected duration $T_E$ and critical-path standard deviation $\\sigma_{\\text{path}}$.",
-                "Subtract expected time from the deadline: $T_S - T_E$.",
-                "Divide by $\\sigma_{\\text{path}}$ to get $Z$, then read probability $P(T \\le T_S)$ from the normal curve."
+                "Compute the critical path's expected duration $T_E$ and standard deviation $\\sigma_{\\text{path}}$.",
+                "Subtract expected duration from the target deadline: $(T_S - T_E)$.",
+                "Divide by $\\sigma_{\\text{path}}$ to find $Z$, then look up the cumulative probability $P(T \\le T_S)$ on the standard normal curve."
               ],
               "variations": [
-                "**If $T_S = T_E$:** $Z = 0$, so the chance of finishing on time is exactly **$50\\%$**.",
-                "**Handy normal anchors:** $Z = +1 \\approx 84.1\\%$; $Z = +2 \\approx 97.7\\%$; $Z = -1 \\approx 15.9\\%$."
+                "**When deadline matches expected time ($T_S = T_E$):** $Z = 0$, giving an exact **$50\\%$** chance of finishing on time.",
+                "**High-yield normal benchmarks to memorize:** $Z = +1.0 \\approx 84.1\\%$; $Z = +2.0 \\approx 97.7\\%$; $Z = -1.0 \\approx 15.9\\%$; $Z = -2.0 \\approx 2.3\\%$."
               ],
-              "example": "With $T_E = 24\\text{ d}$ and $\\sigma_{\\text{path}} = 3.0\\text{ d}$, what is the $Z$-score for a deadline $T_S = 27\\text{ d}$? $Z = (27 - 24)/3.0 =$ **`+1.00`** ($\\approx 84.1\\%$ chance of finishing on time).",
+              "example": "With $T_E = 24\\text{ days}$ and $\\sigma_{\\text{path}} = 3.0\\text{ days}$, a deadline of $T_S = 27\\text{ days}$ yields $Z = (27 - 24)/3.0 = 3/3 =$ **`+1.00`**, corresponding to approximately **$84.1\\%$** on-time probability.",
               "problem": "A critical path has expected duration $T_E = 26\\text{ days}$ and $\\sigma_{\\text{path}} = 2.0\\text{ days}$. Find the $Z$-score and approximate probability of finishing within $T_S = 30\\text{ days}$.",
               "answer": "**$Z = +2.00$** ($\\approx 97.7\\%$ probability).",
-              "walkthrough": "$Z = (30 - 26) / 2.0 = +2.00$. By the standard normal curve, $Z = +2.0$ leaves only $\\approx 2.3\\%$ in the upper tail, giving $\\approx 97.7\\%$ on-time probability."
+              "walkthrough": "We are given an expected critical-path duration of $T_E = 26$ days, a critical-path standard deviation of $\\sigma_{\\text{path}} = 2.0$ days, and a target deadline of $T_S = 30$ days. Apply the PERT normal $Z$-score formula $Z = (T_S - T_E) / \\sigma_{\\text{path}}$. Step 1: Compute the schedule cushion above the mean: $T_S - T_E = 30 - 26 = +4$ days. Step 2: Express that cushion in standard deviations: $Z = 4 / 2.0 =$ **`+2.00`**. Step 3: Interpret on the standard normal bell curve: by the empirical rule, $95.4\\%$ lies within $\\pm 2\\sigma$, leaving $4.6\\%$ split evenly between both tails ($2.3\\%$ in the upper tail above $+2\\sigma$). Thus the probability of finishing within 30 days is $100\\% - 2.3\\% \\approx$ **`97.7%`**."
             },
             {
               "label": "CPM Activity Slack (Float) & Critical Path Rule",
@@ -656,31 +664,31 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$ES, EF$",
-                  "Earliest Start and Earliest Finish ($EF = ES + t$, forward pass taking **MAX** at merges)"
+                  "Earliest Start and Earliest Finish ($EF = ES + t$; during the forward pass, take the **MAXIMUM** incoming $EF$ where paths merge)"
                 ],
                 [
                   "$LS, LF$",
-                  "Latest Start and Latest Finish ($LS = LF - t$, backward pass taking **MIN** at bursts)"
+                  "Latest Start and Latest Finish ($LS = LF - t$; during the backward pass, take the **MINIMUM** outgoing $LS$ where paths split)"
                 ],
                 [
                   "$\\text{Slack}$",
-                  "maximum delay an activity can absorb without delaying the whole project"
+                  "total float: maximum delay an activity can absorb without delaying the overall project finish date"
                 ]
               ],
               "steps": [
-                "**Forward pass:** Start at $ES = 0$; add durations forward. Where two arrows merge into one task, pick the **LARGEST** incoming $EF$.",
-                "**Backward pass:** Set project $LF = EF_{\\text{end}}$; subtract durations backward. Where arrows split, pick the **SMALLEST** $LS$.",
-                "Compute $\\text{Slack} = LS - ES$ for every activity.",
-                "Every activity with **$\\text{Slack} = 0$** sits on the **Critical Path** (the longest-duration path through the network)."
+                "**Forward pass:** Start at $ES = 0$ and add each duration forward ($EF = ES + t$). Whenever multiple predecessor arrows merge into one task, choose the **LARGEST** incoming $EF$.",
+                "**Backward pass:** Set the project's Latest Finish equal to its Earliest Finish ($LF = EF_{\\text{end}}$) and subtract durations backward ($LS = LF - t$). Where arrows branch out, choose the **SMALLEST** $LS$.",
+                "Compute $\\text{Slack} = LS - ES$ (or $LF - EF$) for every activity.",
+                "Every activity with **$\\text{Slack} = 0$** sits on the **Critical Path**—the longest duration path through the project network."
               ],
               "variations": [
-                "**Fast check on simple networks:** Simply add durations along every start-to-finish path—the **LONGEST** path is the critical path, and any shorter path's slack equals $(\\text{Critical length} - \\text{that path's length})$."
+                "**Quick shortcut on parallel-path networks:** Add total durations along each path from Start to Finish. The **LONGEST** path is the critical path, and any shorter parallel path has slack equal to $(\\text{Critical path length} - \\text{that path's length})$."
               ],
-              "example": "Path 1 takes $14\\text{ d}$ (critical). Activity D sits on parallel Path 2 ($11\\text{ d}$) with $ES = 4$, $EF = 11$, $LS = 7$, $LF = 14$. Its slack is $LS - ES = 7 - 4 =$ **`3 days`** (check: $14 - 11 = 3$).",
-              "trap": "Students often think the critical path is the \"shortest\" path—WRONG! It is always the **LONGEST** path because the whole project cannot finish until the slowest chain finishes.",
+              "example": "Suppose Path 1 takes $14\\text{ days}$ (critical) and Activity D sits on parallel Path 2 ($11\\text{ days}$) with $ES = 4, EF = 11, LS = 7, LF = 14$. Its slack is $LS - ES = 7 - 4 =$ **`3 days`** (matching $LF - EF = 14 - 11 = 3$ days).",
+              "trap": "Never assume the critical path is the \"shortest\" path! The critical path is ALWAYS the **LONGEST** path through the network because the whole project cannot finish until its slowest bottleneck chain completes.",
               "problem": "In a two-path network, Path 1 takes $18\\text{ days}$ and parallel Path 2 takes $13\\text{ days}$. Which path is critical, and how much slack does an activity on Path 2 have?",
               "answer": "**Path 1** is critical (slack $= 0$); Path 2 activities have **$5\\text{ days}$ of slack**.",
-              "walkthrough": "The critical path is always the **longest** path ($18\\text{ d}$). Parallel Path 2 can slip by $18 - 13 = 5\\text{ days}$ before delaying project completion."
+              "walkthrough": "We have two parallel paths from project Start to Finish: Path 1 requires $18$ days and Path 2 requires $13$ days. Under the Critical Path Method (CPM), the project cannot complete until **both** parallel chains finish, so the overall project duration is governed by the **longest** path—making **Path 1** ($18$ days) the **Critical Path** with **0 days of slack**. Because Path 2 finishes in only $13$ days while Path 1 runs for $18$ days, an activity on Path 2 can slip by $18 - 13 =$ **`5 days`** before it delays the overall project completion date."
             },
             {
               "label": "CPM Project Crashing Cost Slope",
@@ -692,26 +700,26 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$t_n, t_c$",
-                  "normal duration and shortest crashed duration (days or weeks)"
+                  "normal activity duration and shortest crashed duration (days or weeks)"
                 ],
                 [
                   "$\\text{Crash Slope}$",
-                  "extra cost per unit time saved (₱/day or ₱/week)"
+                  "extra direct cost required per unit of time saved (₱ per day or ₱ per week)"
                 ]
               ],
               "steps": [
-                "Compute the crash cost per day for each activity using $(C_c - C_n)/(t_n - t_c)$.",
-                "Identify which activities are on the **current Critical Path**.",
-                "Crash the **cheapest critical-path activity** first, checking after each step whether a parallel path also becomes critical."
+                "Compute each crashable activity's crash cost slope using $(C_c - C_n) / (t_n - t_c)$.",
+                "Identify which activities currently lie on the **Critical Path**.",
+                "Accelerate (crash) the **cheapest critical-path activity** first, checking after every day saved whether a parallel path also becomes critical."
               ],
               "variations": [
-                "**Dual critical paths:** Once two parallel paths tie as critical, you must crash **both paths simultaneously** to cut another day off the project."
+                "**When two parallel paths tie as critical:** Once a second path reaches zero slack, cutting another day off the project requires crashing **both critical paths simultaneously**."
               ],
-              "example": "Activity B normally takes $t_n = 10\\text{ d}$ at ₱42,000, and can be crashed to $t_c = 7\\text{ d}$ for ₱66,000. Crash slope $= (66{,}000 - 42{,}000)/(10 - 7) = 24{,}000 / 3 =$ **`₱8,000/day`**.",
-              "trap": "NEVER crash a non-critical activity—even if it is cheaper per day, shortening a path that already has slack does **zero** to speed up the project!",
+              "example": "Activity B normally takes $t_n = 10\\text{ days}$ at $C_n = \\text{₱42,000}$ and crashes to $t_c = 7\\text{ days}$ for $C_c = \\text{₱66,000}$. Extra cost is $66{,}000 - 42{,}000 = \\text{₱24,000}$ to save $10 - 7 = 3\\text{ days}$, giving a crash slope of $24{,}000 / 3 =$ **`₱8,000 per day`**.",
+              "trap": "NEVER crash a non-critical activity! Even if its daily crash slope looks cheap, speeding up a path that already has slack reduces total project duration by **zero**.",
               "problem": "Critical Activity K normally takes $12\\text{ days}$ at ₱54,000 and can be crashed to $9\\text{ days}$ for ₱84,000. Compute its crash cost slope per day saved.",
               "answer": "**₱10,000/day**.",
-              "walkthrough": "$\\text{Slope} = (84{,}000 - 54{,}000)/(12 - 9) = 30{,}000 / 3 = \\text{₱}10{,}000/\\text{day}$. Always crash the cheapest activity strictly **on the critical path**."
+              "walkthrough": "We are given a critical-path activity with normal time $t_n = 12$ days, crashed time $t_c = 9$ days, normal cost $C_n = \\text{₱54,000}$, and crashed cost $C_c = \\text{₱84,000}$. Because Activity K lies on the critical path, crashing it directly shortens the project. Apply the CPM Crash Cost Slope formula $(C_c - C_n) / (t_n - t_c)$. Step 1: Find the extra direct cost required to crash: $C_c - C_n = 84{,}000 - 54{,}000 = \\text{₱30,000}$. Step 2: Find the maximum days saved: $t_n - t_c = 12 - 9 = 3$ days. Step 3: Divide extra cost by days saved: $30{,}000 / 3 =$ **₱10,000 per day**."
             }
           ]
         }
@@ -720,7 +728,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "technopreneurship-101",
       "heading": "3. Technopreneurship 101 & Project Control (PRC 2024-40 Section J)",
-      "lead": "Technopreneurship pairs engineering innovation with validated customer demand, intellectual property strategy, and lean financial discipline.",
+      "lead": "Technopreneurship pairs engineering innovation with validated customer demand, strategic Intellectual Property (IP) protection, and disciplined startup finance.",
       "blocks": [
         {
           "type": "table",
@@ -733,51 +741,51 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Invention Patent**",
-              "New, inventive, industrially applicable technical product or process (e.g., novel breaker topology).",
-              "**20 years** from filing (non-renewable). Requires **public technical disclosure**."
+              "A new, inventive, and industrially applicable technical product or process (for example, a novel solid-state circuit breaker topology).",
+              "**20 years** from filing date (non-renewable). Requires **full public technical disclosure** of how it works."
             ],
             [
               "**Utility Model** ('Petty Patent')",
-              "New, practical technical improvement **without** requiring a high inventive step.",
-              "**7 years** from filing (non-renewable); faster and cheaper than a full patent."
+              "A new, practical technical improvement that does **not** require a high inventive step.",
+              "**7 years** from filing date (non-renewable); faster and cheaper to secure than a full invention patent."
             ],
             [
               "**Industrial Design**",
-              "Ornamental or aesthetic shape/appearance of a product (non-functional look).",
-              "**5 years**, renewable twice (max **15 years**)."
+              "The ornamental or aesthetic external shape and appearance of an industrial product (purely visual, non-functional look).",
+              "**5 years**, renewable twice for a maximum of **15 years**."
             ],
             [
               "**Trademark**",
-              "Distinctive brand name, logo, or slogan identifying commercial origin.",
-              "**10 years**, **indefinitely renewable** with ongoing commercial use."
+              "A distinctive brand name, logo, symbol, or slogan identifying commercial origin in the marketplace.",
+              "**10 years**, **indefinitely renewable** as long as commercial use continues."
             ],
             [
               "**Copyright**",
-              "Original literary/artistic expression, including **software source code** & manuals.",
-              "**Author's lifetime + 50 years** (protects expression, not underlying physics ideas)."
+              "Original literary, artistic, or technical expression—explicitly including **computer software source code** and user manuals.",
+              "**Author's lifetime + 50 years** (protects the specific written code or text, NOT the underlying physics principle)."
             ],
             [
               "**Trade Secret**",
-              "Confidential back-end formula, algorithm, or process invisible to buyers.",
-              "**Indefinite** as long as kept secret (no public disclosure; lost if independently reverse-engineered)."
+              "Confidential internal formulas, manufacturing parameters, or server-side algorithms never visible to customers.",
+              "**Indefinite** for as long as secrecy is maintained (zero public disclosure, but offers no legal block if a rival independently invents or reverse-engineers it)."
             ]
           ],
           "problem": "**Decision Pair (Patent vs. Trademark vs. Copyright vs. Trade Secret):** An EE startup builds (a) a novel solid-state breaker circuit, (b) its C firmware code, (c) its company logo, and (d) a private server-side fault-prediction algorithm never exposed to clients. Match each asset to the best **R.A. 8293** IP protection.",
           "answer": "(a) **Invention Patent** (20 yr); (b) **Copyright** (life + 50 yr); (c) **Trademark** (10 yr, renewable); (d) **Trade Secret** (indefinite if kept confidential).",
-          "walkthrough": "Patents force public disclosure, making Trade Secret better for private back-end algorithms that cannot be reverse-engineered. Exposed novel hardware needs a Patent (or 7-year Utility Model for incremental improvements), source code uses Copyright, and brand identity uses Trademark."
+          "walkthrough": "Match each technical or business asset to its exact Intellectual Property (IP) instrument under **Republic Act (R.A.) 8293** (the IP Code of the Philippines):\n- **(a) Novel solid-state breaker circuit:** Because physical hardware sold to customers can be opened and inspected, protect the new, inventive circuit with an **Invention Patent** (20 years from filing, or a 7-year Utility Model if it is an incremental improvement).\n- **(b) C firmware source code:** Written computer programs are legally protected as literary expression under **Copyright** (author's lifetime + 50 years).\n- **(c) Company logo:** Visual brand identity identifying commercial origin uses a **Trademark** (10 years, indefinitely renewable).\n- **(d) Private server-side algorithm:** Because a patent forces public technical disclosure, keeping an invisible back-end algorithm confidential as a **Trade Secret** provides indefinite protection without revealing how it works."
         },
         {
           "type": "concept",
           "title": "Design Thinking, Lean Startup (MVP & Pivot) & Business Model Canvas",
-          "body": "Modern technopreneurship validates the **customer problem** before spending capital on mass production:",
+          "body": "Modern technopreneurship validates the **customer problem and willingness to pay** before spending scarce capital on factory tooling or mass production:",
           "bullets": [
-            "**Design Thinking (5 Stages — E-D-I-P-T):** **Empathize** (observe/interview users) $\\to$ **Define** (sharp problem statement) $\\to$ **Ideate** (brainstorm solutions) $\\to$ **Prototype** (cheap mockups) $\\to$ **Test** (iterate with users).",
-            "**Lean Startup (Build–Measure–Learn):** Launch a **Minimum Viable Product (MVP)**—the smallest functional version that tests your riskiest assumption—measure real user behavior, then **Pivot** (structured strategic shift) or **Persevere** (stay the course).",
-            "**Business Model Canvas (Osterwalder's 9 Blocks):** Customer Segments, **Value Propositions** (pain solved), **Channels** (delivery/sales paths), Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partnerships, and Cost Structure."
+            "**Design Thinking (5 Stages — E-D-I-P-T):** **Empathize** (interview and observe real users) $\\to$ **Define** (write a sharp, user-centered problem statement) $\\to$ **Ideate** (generate many candidate solutions) $\\to$ **Prototype** (build fast, inexpensive mockups) $\\to$ **Test** (gather real feedback and iterate).",
+            "**Lean Startup (Build–Measure–Learn loop):** Ship a **Minimum Viable Product (MVP)**—the smallest working version capable of testing your riskiest customer assumption—measure real user behavior, and decide objectively whether to **Pivot** (make a structured strategic change in direction) or **Persevere** (scale the validated path).",
+            "**Business Model Canvas (Osterwalder's 9 Building Blocks):** Customer Segments, **Value Propositions** (exact pain relieved), **Channels** (how you reach and deliver to buyers), Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partnerships, and Cost Structure."
           ],
           "problem": "In Lean Startup and Design Thinking, why do founders build a **Minimum Viable Product (MVP)** after **Empathize & Define** rather than jumping straight to full commercial manufacturing?",
           "answer": "To test the riskiest customer-value hypothesis quickly with minimum cash burn, generating validated learning to **Pivot** or **Persevere** before committing manufacturing capital.",
-          "walkthrough": "Jumping straight from idea to factory tooling risks building an over-engineered product nobody wants. Empathize + Define locks in the real pain point, and an MVP tests real willingness to pay."
+          "walkthrough": "Connect both startup methodologies into one logical workflow. First, the **Empathize** and **Define** stages of **Design Thinking** ensure the founding engineers understand an actual customer pain point instead of guessing in isolation. Second, rather than immediately paying for expensive molds, printed-circuit-board (PCB) production runs, and inventory, the **Lean Startup** method builds a **Minimum Viable Product (MVP)** to test the venture's riskiest demand assumption with minimal time and cash burn. Measuring real customer behavior supplies validated learning so founders can either **Pivot** cheaply if the assumption fails or **Persevere** confidently before committing heavy manufacturing capital."
         },
         {
           "type": "table",
@@ -789,33 +797,33 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Bootstrapping**",
-              "Funded by personal savings & early revenue: **0% dilution**, **0 debt**, slower scaling."
+              "Self-funded using founders' personal savings and early customer revenue: **0% ownership dilution** and **zero bank debt**, though growth is slower."
             ],
             [
-              "**Debt (Bank Loan)**",
-              "**Preserves 100% equity**, but requires **fixed principal + interest payments** even during lean months."
+              "**Debt Financing (Bank Loan)**",
+              "**Preserves 100% founder ownership**, but legally obligates the business to make **fixed principal and interest repayments** even during slow revenue months."
             ],
             [
-              "**Equity (Angel / VC)**",
-              "**No fixed debt payments** plus mentorship/network, but **dilutes founder equity** and adds investor governance."
+              "**Equity Financing (Angel Investor / Venture Capital)**",
+              "**Zero mandatory monthly loan repayments** plus strategic mentorship and industry networks, in exchange for **diluting founder ownership percentage** and sharing governance."
             ],
             [
               "**DTI Sole Proprietorship**",
-              "Fast/simple registration, but **unlimited personal liability** (personal assets exposed to business debts)."
+              "Registered quickly through the Department of Trade and Industry (DTI), but carries **unlimited personal liability**—creditors can pursue the owner's personal home and savings if the business defaults."
             ],
             [
-              "**SEC One Person Corp (OPC, R.A. 11232)**",
-              "Single stockholder gets **separate legal personality** and **limited liability** (note: EE plan sealing still belongs strictly to individual licensed PEEs under R.A. 7920 Sec. 35)."
+              "**SEC One Person Corporation (OPC, R.A. 11232)**",
+              "Registered with the Securities and Exchange Commission (SEC) under the Revised Corporation Code: grants a single stockholder **separate legal personality** and **limited liability** (note: under R.A. 7920 Section 35, electrical engineering plan sealing still belongs strictly to individual licensed PEEs)."
             ]
           ],
           "problem": "**Decision Pair (DTI Sole Prop vs. SEC OPC & Debt vs. VC):** A solo hardware founder wants personal assets shielded from company debts AND wants growth capital without monthly loan repayments. Which Philippine legal form and funding type fit?",
           "answer": "**SEC One Person Corporation (OPC)** under R.A. 11232 (limited liability) and **Equity financing (Angel/VC)** (trades ownership stake for cash with no fixed loan repayments).",
-          "walkthrough": "DTI Sole Proprietorship leaves personal assets exposed; debt financing imposes fixed repayments regardless of monthly revenue."
+          "walkthrough": "Match each of the solo founder's two requirements against the exact legal and financial trade-offs:\n1. **Shielding personal assets:** A Department of Trade and Industry (DTI) Sole Proprietorship is quick to set up, but it imposes **unlimited personal liability** on the owner. Registering a **Securities and Exchange Commission (SEC) One Person Corporation (OPC)** under **R.A. 11232** lets a single founder enjoy separate corporate legal personality and **limited liability**.\n2. **Growth cash without fixed monthly payments:** Bank debt preserves equity but enforces strict monthly principal-and-interest payments even when cash flow dips. **Equity financing** (from an Angel Investor or Venture Capital fund) trades a share of ownership for cash with **no fixed debt repayments**."
         },
         {
           "type": "concept",
           "title": "Startup Unit Economics, Runway, Equity Valuation & Earned Value (EVM)",
-          "body": "Technopreneurs and project managers track four concise financial and control equations:",
+          "body": "Technopreneurs and project managers monitor venture health and project cost-schedule performance using three core sets of equations:",
           "formulas": [
             {
               "label": "Customer Acquisition Cost (CAC) & Lifetime Value (LTV)",
@@ -823,34 +831,34 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$N_{\\text{new}}$",
-                  "number of new paying customers acquired in the period"
+                  "number of new paying customers won during the period"
                 ],
                 [
                   "$\\text{ARPU}$",
-                  "average revenue per user per month"
+                  "Average Revenue Per User per month (₱ per month)"
                 ],
                 [
                   "$\\text{GM}$",
-                  "gross margin fraction (e.g., $0.75$ for $75\\%$)"
+                  "Gross Margin fraction (decimal, for example $0.75$ for $75\\%$)"
                 ],
                 [
                   "$L_{\\text{mo}}$",
-                  "average customer lifetime in months"
+                  "average paying customer lifetime (months)"
                 ]
               ],
               "steps": [
-                "Sum BOTH sales and marketing expenses, then divide by new customers acquired to find **CAC**.",
-                "Multiply monthly revenue per user by **gross margin** and average lifetime months to find **LTV**.",
-                "Check ratio $\\text{LTV} / \\text{CAC}$ (healthy recurring ventures generally target $\\ge 3.0$)."
+                "Add total sales and marketing expenses, then divide by the number of new paying customers ($N_{\\text{new}}$) to obtain **Customer Acquisition Cost (CAC)**.",
+                "Multiply monthly revenue per user ($\\text{ARPU}$) by the **Gross Margin ($\\text{GM}$)** and average customer lifetime ($L_{\\text{mo}}$) to obtain **Lifetime Value (LTV)**.",
+                "Divide $\\text{LTV}$ by $\\text{CAC}$ to inspect unit-economics health (sustainable subscription ventures generally aim for $\\text{LTV} / \\text{CAC} \\ge 3.0$)."
               ],
               "variations": [
-                "**CAC Payback Period:** $\\text{CAC} / (\\text{ARPU} \\times \\text{GM})$ months to recover acquisition spend."
+                "**CAC Payback Period:** Compute $\\text{CAC} / (\\text{ARPU} \\times \\text{GM})$ to find how many months it takes one new customer to earn back their acquisition cost."
               ],
-              "example": "Spending ₱150,000 to win 30 clients gives $\\text{CAC} = \\text{₱}5{,}000$. At ₱2,000/mo, $75\\%$ gross margin, and 16-month lifetime, $\\text{LTV} = 2{,}000(0.75)(16) =$ **`₱24,000`** ($\\text{LTV:CAC} = 4.8$).",
-              "trap": "Always include **gross margin** inside LTV—using gross revenue overstates how much cash each customer actually contributes.",
+              "example": "Spending ₱150,000 on sales and marketing to win $30$ clients yields $\\text{CAC} = 150{,}000 / 30 =$ **`₱5,000`**. At $\\text{ARPU} = \\text{₱2,000}$ per month, $75\\%$ gross margin, and a $16$-month lifetime, $\\text{LTV} = 2{,}000(0.75)(16) = 1{,}500(16) =$ **`₱24,000`**, giving $\\text{LTV:CAC} = 24{,}000 / 5{,}000 =$ **`4.8`**.",
+              "trap": "Always multiply by **Gross Margin (GM)** when computing Lifetime Value—using raw revenue ignores direct service/delivery costs and inflates true customer profit!",
               "problem": "A startup spends **₱150,000** on sales and marketing to acquire **$30$ clients** paying **₱2,000/month** at **$75\\%$ gross margin** for **$16\\text{ months}$**. Compute **CAC**, **LTV**, and **LTV:CAC**.",
               "answer": "**$\\text{CAC} = \\text{₱}5{,}000$**, **$\\text{LTV} = \\text{₱}24{,}000$**, **$\\text{LTV:CAC} = 4.8$**.",
-              "walkthrough": "$\\text{CAC} = 150{,}000/30 = \\text{₱}5{,}000$; $\\text{LTV} = 2{,}000(0.75)(16) = \\text{₱}24{,}000$; $\\text{LTV:CAC} = 24{,}000/5{,}000 = 4.8$."
+              "walkthrough": "We are given ₱150,000 in sales and marketing spend, $N_{\\text{new}} = 30$ newly acquired clients, Average Revenue Per User $\\text{ARPU} = \\text{₱2,000}$ per month, Gross Margin $\\text{GM} = 75\\% = 0.75$, and average customer lifetime $L_{\\text{mo}} = 16$ months.\n1. **Customer Acquisition Cost (CAC):** Divide total acquisition spend by new clients: $\\text{CAC} = 150{,}000 / 30 =$ **₱5,000** per customer.\n2. **Lifetime Value (LTV):** First compute each client's monthly gross profit: $2{,}000 \\times 0.75 = \\text{₱1,500}$ per month. Multiply by the 16-month lifetime: $\\text{LTV} = 1{,}500 \\times 16 =$ **₱24,000**.\n3. **LTV-to-CAC Ratio:** Divide LTV by CAC: $24{,}000 / 5{,}000 =$ **`4.8`** (well above the healthy $3.0$ benchmark)."
             },
             {
               "label": "Cash Runway (Net Burn) & Post-Money Equity Stake",
@@ -858,30 +866,30 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\text{Expenses} - \\text{Revenue}$",
-                  "monthly **net burn rate** (cash lost per month)"
+                  "monthly **Net Burn Rate**: net cash drained from the bank each month (₱ per month)"
                 ],
                 [
                   "$I$",
-                  "new investor cash injected in the round"
+                  "new investor cash injected during the funding round (₱)"
                 ],
                 [
                   "$V_{\\text{pre}} + I$",
-                  "**post-money valuation** ($V_{\\text{post}}$)"
+                  "**Post-Money Valuation ($V_{\\text{post}}$)**: company value immediately after the new cash lands in the bank (₱)"
                 ]
               ],
               "steps": [
-                "Subtract monthly cash revenue from monthly operating expenses to get **Net Burn**.",
-                "Divide current cash balance by Net Burn for **Runway** (months).",
-                "Add investment $I$ to pre-money valuation $V_{\\text{pre}}$ to get $V_{\\text{post}}$, then compute $I / V_{\\text{post}}$."
+                "Subtract monthly cash revenue from monthly operating expenses to find the monthly **Net Burn Rate**.",
+                "Divide the current cash balance by monthly Net Burn Rate to get **Cash Runway** in months.",
+                "Add the new investment $I$ onto the pre-money valuation $V_{\\text{pre}}$ to form the **Post-Money Valuation ($V_{\\text{post}} = V_{\\text{pre}} + I$)**, then divide $I / V_{\\text{post}}$ for investor ownership percentage."
               ],
               "variations": [
-                "If a startup is pre-revenue, Net Burn equals Gross Burn (total monthly spend)."
+                "**Pre-revenue startup:** When monthly revenue is ₱0, Net Burn equals Gross Burn (total monthly spending)."
               ],
-              "example": "With ₱4.5M cash, ₱500k/mo spend, and ₱200k/mo revenue, net burn $= \\text{₱}300\\text{k/mo}$ so runway $= 4.5/0.3 =$ **`15 months`**. Raising ₱3M at ₱12M pre-money gives $V_{\\text{post}} = \\text{₱}15\\text{M}$ and investor equity $= 3/15 =$ **`20%`**.",
-              "trap": "Never divide investment $I$ by **pre-money** valuation ($3/12 = 25\\%$ is wrong)—ownership is always a fraction of **post-money** ($V_{\\text{pre}} + I$)!",
+              "example": "With ₱4.5M cash, ₱500,000/month expenses, and ₱200,000/month revenue, Net Burn is $500{,}000 - 200{,}000 = \\text{₱300,000}$ per month, giving Runway $= 4{,}500{,}000 / 300{,}000 =$ **`15 months`**. Raising $I = \\text{₱3M}$ at $V_{\\text{pre}} = \\text{₱12M}$ gives $V_{\\text{post}} = 12\\text{M} + 3\\text{M} = \\text{₱15M}$ and investor equity $= 3 / 15 =$ **`20.0%`**.",
+              "trap": "NEVER divide new investment $I$ by **pre-money** valuation ($3/12 = 25\\%$ is WRONG!). Investor ownership is always a percentage of the **post-money** valuation ($V_{\\text{pre}} + I$).",
               "problem": "A startup has **₱4.5M cash**, spends **₱500k/mo**, earns **₱200k/mo**, and raises **₱3M** at a **₱12M pre-money valuation**. Find its **cash runway** and the new investors' **equity stake**.",
               "answer": "**$15\\text{ months}$** runway and **$20.0\\%$** investor equity.",
-              "walkthrough": "Net burn $= 500\\text{k} - 200\\text{k} = 300\\text{k/mo} \\implies 4{,}500\\text{k}/300\\text{k} = 15\\text{ mo}$. Post-money $= 12\\text{M} + 3\\text{M} = 15\\text{M} \\implies 3/15 = 20.0\\%$."
+              "walkthrough": "Solve both startup finance metrics cleanly in order:\n1. **Cash Runway:** We have ₱4,500,000 in cash, ₱500,000 per month in operating expenses, and ₱200,000 per month in revenue. First compute monthly **Net Burn**: $500{,}000 - 200{,}000 = \\text{₱300,000}$ per month. Next, divide cash on hand by Net Burn: $\\text{Runway} = 4{,}500{,}000 / 300{,}000 =$ **`15 months`**.\n2. **Investor Equity Stake:** We are given investment $I = \\text{₱3,000,000}$ at pre-money valuation $V_{\\text{pre}} = \\text{₱12,000,000}$. First add the new cash to get the **Post-Money Valuation**: $V_{\\text{post}} = 12\\text{M} + 3\\text{M} = \\text{₱15,000,000}$. Then divide investment by post-money valuation: $\\%\\text{Equity} = 3\\text{M} / 15\\text{M} = 0.20 =$ **`20.0%`**."
             },
             {
               "label": "Earned Value Management (CPI, SPI & Typical EAC)",
@@ -889,34 +897,34 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\text{EV}$",
-                  "Earned Value (budgeted value of work actually completed)"
+                  "Earned Value: budgeted value of the physical work actually completed so far (₱)"
                 ],
                 [
                   "$\\text{AC}$",
-                  "Actual Cost spent so far"
+                  "Actual Cost: real cash spent on the project so far (₱)"
                 ],
                 [
                   "$\\text{PV}$",
-                  "Planned Value scheduled to be finished by today"
+                  "Planned Value: budgeted value of work scheduled to be finished by today (₱)"
                 ],
                 [
                   "$\\text{BAC}$",
-                  "Budget at Completion (total baseline budget)"
+                  "Budget at Completion: total original baseline budget for the entire project (₱)"
                 ]
               ],
               "steps": [
-                "Put **EV** in the numerator for both CPI (divide by AC) and SPI (divide by PV).",
-                "Interpret cleanly: **$< 1.0$** is unfavorable (over budget / behind schedule); **$> 1.0$** is favorable.",
-                "Forecast final cost at current efficiency using $\\text{EAC} = \\text{BAC} / \\text{CPI}$."
+                "Always place **Earned Value (EV)** in the numerator: divide by Actual Cost ($\\text{AC}$) for **Cost Performance Index (CPI)**, and divide by Planned Value ($\\text{PV}$) for **Schedule Performance Index (SPI)**.",
+                "Interpret both ratios against $1.0$: **below $1.0$** is unfavorable (over budget or behind schedule), while **above $1.0$** is favorable (under budget or ahead of schedule).",
+                "Forecast final project cost assuming current cost efficiency continues using **Estimate at Completion**: $\\text{EAC} = \\text{BAC} / \\text{CPI}$."
               ],
               "variations": [
-                "Variances also start with EV: Cost Variance $CV = EV - AC$, Schedule Variance $SV = EV - PV$ (negative = unfavorable)."
+                "**Peso variances also start with EV:** Cost Variance is $CV = EV - AC$ and Schedule Variance is $SV = EV - PV$ (a negative variance always means unfavorable—over budget or behind schedule)."
               ],
-              "example": "At midpoint of a $\\text{BAC} = \\text{₱}2.0\\text{M}$ project, $\\text{PV} = \\text{₱}1.0\\text{M}$, $\\text{EV} = \\text{₱}0.9\\text{M}$, $\\text{AC} = \\text{₱}1.0\\text{M}$: $\\text{CPI} = 0.90$, $\\text{SPI} = 0.90$ (over budget & behind schedule), $\\text{EAC} = 2.0\\text{M}/0.90 =$ **`₱2.22M`**.",
-              "trap": "Comparing AC directly to PV misses actual progress—spending what you planned while delivering less work means **over budget** ($\\text{CPI} < 1$)!",
+              "example": "Midway through a $\\text{BAC} = \\text{₱2.0M}$ project with $\\text{PV} = \\text{₱1.0M}$, $\\text{EV} = \\text{₱0.9M}$, and $\\text{AC} = \\text{₱1.0M}$: $\\text{CPI} = 0.9/1.0 = 0.90$, $\\text{SPI} = 0.9/1.0 = 0.90$ (both $< 1.0$: over budget and behind schedule), and $\\text{EAC} = 2.0\\text{M} / 0.90 =$ **`₱2.22M`**.",
+              "trap": "Comparing Actual Cost ($\\text{AC}$) directly to Planned Value ($\\text{PV}$) creates a dangerous illusion—here $\\text{AC} = \\text{PV} = \\text{₱1.0M}$ looks \"on budget\", yet only ₱0.9M of work was actually earned, proving the project is **over budget** ($\\text{CPI} = 0.90 < 1$)!",
               "problem": "A **$\\text{BAC} = \\text{₱}2.0\\text{M}$** project reports **$\\text{PV} = \\text{₱}1.0\\text{M}$**, **$\\text{EV} = \\text{₱}0.9\\text{M}$**, and **$\\text{AC} = \\text{₱}1.0\\text{M}$**. Compute **CPI**, **SPI**, status, and **EAC**.",
               "answer": "**$\\text{CPI} = 0.90$**, **$\\text{SPI} = 0.90$** (over budget & behind schedule), **$\\text{EAC} \\approx \\text{₱}2.22\\text{M}$**.",
-              "walkthrough": "$\\text{CPI} = 0.9/1.0 = 0.90 < 1$ (over budget); $\\text{SPI} = 0.9/1.0 = 0.90 < 1$ (behind schedule); $\\text{EAC} = 2.0\\text{M}/0.90 = \\text{₱}2{,}222{,}222$."
+              "walkthrough": "We are given Budget at Completion $\\text{BAC} = \\text{₱2,000,000}$, Planned Value $\\text{PV} = \\text{₱1,000,000}$, Earned Value $\\text{EV} = \\text{₱900,000}$, and Actual Cost $\\text{AC} = \\text{₱1,000,000}$.\n1. **Cost Performance Index (CPI):** Divide Earned Value by Actual Cost: $\\text{CPI} = 0.9\\text{M} / 1.0\\text{M} =$ **`0.90`**. Because $\\text{CPI} < 1.0$, the project earns only ₱0.90 of value per ₱1.00 spent—it is **over budget**.\n2. **Schedule Performance Index (SPI):** Divide Earned Value by Planned Value: $\\text{SPI} = 0.9\\text{M} / 1.0\\text{M} =$ **`0.90`**. Because $\\text{SPI} < 1.0$, the team completed only $90\\%$ of the planned work—it is **behind schedule**.\n3. **Estimate at Completion (EAC):** Divide total baseline budget by current cost efficiency: $\\text{EAC} = \\text{BAC} / \\text{CPI} = 2{,}000{,}000 / 0.90 = \\text{₱2,222,222.22} \\approx$ **₱2.22M**."
             }
           ]
         }
@@ -925,7 +933,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "environmental-sci-eng",
       "heading": "4. Environmental Science & Engineering (PRC 2024-40 Section D)",
-      "lead": "Match Philippine environmental laws to real industrial wastes, distinguish BOD from COD, and select air and water pollution controls.",
+      "lead": "Match Philippine environmental statutes to industrial wastes, separate BOD from COD cleanly, and pick the right air and water pollution controls.",
       "blocks": [
         {
           "type": "table",
@@ -937,28 +945,28 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**R.A. 8749** (1999)",
-              "**Philippine Clean Air Act:** Ambient air standards, vehicle/stack emissions, sulfur fuel caps, ban on waste incineration."
+              "**Philippine Clean Air Act:** Sets ambient air-quality guidelines, stack and vehicle emission limits, fuel sulfur caps, and bans municipal/medical waste incineration."
             ],
             [
               "**R.A. 9275** (2004)",
-              "**Philippine Clean Water Act:** Surface/groundwater protection, wastewater discharge permits, BOD/effluent standards."
+              "**Philippine Clean Water Act:** Protects surface water and groundwater, enforces wastewater discharge permits, and sets effluent Biochemical Oxygen Demand (BOD) standards."
             ],
             [
               "**R.A. 9003** (2000)",
-              "**Ecological Solid Waste Management Act:** Source segregation, Material Recovery Facilities (MRFs), sanitary landfills, closure of open dumpsites."
+              "**Ecological Solid Waste Management Act:** Mandates waste segregation at the source, Material Recovery Facilities (MRFs), engineered sanitary landfills, and closure of open dumpsites."
             ],
             [
               "**R.A. 6969** (1990)",
-              "**Toxic Substances & Hazardous/Nuclear Wastes Act:** Strictly regulates **PCB transformer oils**, **mercury lamps**, **spent lead-acid batteries**, and e-waste via manifests & accredited **TSD** facilities."
+              "**Toxic Substances and Hazardous and Nuclear Wastes Control Act:** Strictly governs **Polychlorinated Biphenyl (PCB) transformer oils**, **mercury fluorescent lamps**, **spent lead-acid batteries**, and electronic waste through hazardous-waste manifests and accredited **Treatment, Storage, and Disposal (TSD)** facilities."
             ],
             [
               "**P.D. 1586** (1978)",
-              "**Philippine EIS System:** **ECC** (Environmental Compliance Certificate) mandatory for Environmentally Critical Projects/Areas (e.g., power plants); **CNC** (Certificate of Non-Coverage) for low-impact non-covered projects."
+              "**Philippine Environmental Impact Statement (EIS) System:** Requires an **Environmental Compliance Certificate (ECC)** from the Department of Environment and Natural Resources–Environmental Management Bureau (DENR-EMB) for Environmentally Critical Projects or Areas (such as large power plants), and issues a **Certificate of Non-Coverage (CNC)** for low-impact non-covered projects."
             ]
           ],
           "problem": "**Decision Pair (R.A. 6969 vs. R.A. 9003 & ECC vs. CNC):** A substation disposes of old PCB-filled transformer oil and fluorescent lamps, while planning a new $150\\text{ MW}$ power plant versus a small office repainting. Which laws and DENR-EMB certificates apply?",
           "answer": "PCB oil and mercury lamps fall under **R.A. 6969** (accredited TSD, never municipal R.A. 9003 trash). Under **P.D. 1586**, the $150\\text{ MW}$ plant needs an **ECC**, while the small office qualifies for a **CNC**.",
-          "walkthrough": "Keep the four big R.A. numbers locked in: **6969** = Toxics/Hazardous, **8749** = Air, **9003** = Solid Waste, **9275** = Water."
+          "walkthrough": "Match each waste stream and construction project to its exact Philippine environmental statute:\n1. **Hazardous waste vs. municipal solid waste:** Polychlorinated Biphenyl (PCB) insulating oil and mercury-bearing fluorescent lamps are toxic hazardous wastes governed by **R.A. 6969**—they must be tracked on manifests and sent to a DENR-accredited Treatment, Storage, and Disposal (TSD) facility, NEVER thrown into regular municipal solid waste under **R.A. 9003**.\n2. **ECC vs. CNC under Presidential Decree (P.D.) 1586:** A new $150\\text{ MW}$ power plant is an Environmentally Critical Project requiring a full Environmental Impact Assessment and an **Environmental Compliance Certificate (ECC)**, whereas a low-impact office repainting qualifies for a **Certificate of Non-Coverage (CNC)**. (Lock in all four major R.A. numbers: **6969** = Toxics/Hazardous, **8749** = Clean Air, **9003** = Solid Waste, **9275** = Clean Water.)"
         },
         {
           "type": "table",
@@ -970,33 +978,33 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**$\\text{BOD}_5$ vs. COD**",
-              "**$\\text{BOD}_5$** (5 days, $20^\\circ\\text{C}$) = oxygen microbes use on **biodegradable** organics. **COD** (~2 h, chemical dichromate) = oxidizes **biodegradable + non-biodegradable** organics $\\implies$ **$\\text{COD} \\ge \\text{BOD}_5$** always! Low $\\text{BOD}/\\text{COD} < 0.3$ = hard to biodegrade."
+              "**Five-Day Biochemical Oxygen Demand ($\\text{BOD}_5$)** (measured over 5 days at $20^\\circ\\text{C}$) tracks oxygen consumed by microbes digesting **biodegradable** organic matter. **Chemical Oxygen Demand (COD)** (measured in ~2 hours using strong chemical dichromate) oxidizes **both biodegradable AND non-biodegradable** organics—so **$\\text{COD} \\ge \\text{BOD}_5$** always! A low ratio ($\\text{BOD}/\\text{COD} < 0.3$) signals hard-to-biodegrade industrial waste."
             ],
             [
-              "**Wastewater Treatment**",
-              "**Primary** = physical screening/settling (suspended solids); **Secondary** = biological activated sludge/trickling filters (dissolved BOD); **Tertiary** = advanced N/P nutrient removal & disinfection."
+              "**Wastewater Treatment Stages**",
+              "**Primary treatment** uses physical screening and gravity settling to remove suspended solids; **Secondary treatment** uses biological microbes (activated sludge or trickling filters) to remove dissolved BOD; **Tertiary treatment** performs advanced nitrogen/phosphorus removal and disinfection."
             ],
             [
               "**Eutrophication**",
-              "Excess **N and P** runoff $\\to$ algal bloom $\\to$ algae die $\\to$ **aerobic bacteria decompose dead algae**, stripping dissolved oxygen (**hypoxia**) and killing fish."
+              "Excess **nitrogen (N) and phosphorus (P)** runoff triggers massive algal blooms; when those algae die, **aerobic bacteria decompose the dead algae**, depleting dissolved oxygen (**hypoxia**) and causing fish kills."
             ],
             [
-              "**Ozone Hole vs. Global Warming**",
-              "**Ozone Depletion:** **CFCs** destroy stratospheric $\\text{O}_3$ letting **UV-B** through (**Montreal Protocol**). **Greenhouse Effect:** **$\\text{CO}_2, \\text{CH}_4, \\text{N}_2\\text{O}, \\text{SF}_6$** trap outgoing **IR** heat (**Kyoto/Paris**). Switchgear **$\\text{SF}_6$** has $\\text{GWP}_{100} \\approx 23{,}500$."
+              "**Ozone Depletion vs. Global Warming**",
+              "**Ozone Depletion:** **Chlorofluorocarbons (CFCs)** destroy stratospheric ozone ($\\text{O}_3$), letting harmful **ultraviolet-B (UV-B)** radiation reach Earth (**Montreal Protocol**). **Greenhouse Effect:** **$\\text{CO}_2, \\text{CH}_4, \\text{N}_2\\text{O},$ and switchgear $\\text{SF}_6$** trap outgoing **infrared (IR)** heat (**Kyoto Protocol / Paris Agreement**). Sulfur hexafluoride ($\\text{SF}_6$) has a 100-year Global Warming Potential ($\\text{GWP}_{100}$) of roughly **$23{,}500$**."
             ],
             [
-              "**Stack Controls & Ecology**",
-              "**ESP / Baghouse** = fine particulate fly ash; **FGD Wet Scrubber** = $\\text{SO}_2$; **SCR** = $\\text{NO}_x$. **Tropospheric $\\text{O}_3$** = secondary smog pollutant. **Bioaccumulation** = one organism over time; **Biomagnification** = concentrates UP trophic levels."
+              "**Power-Plant Stack Controls & Ecology**",
+              "**Electrostatic Precipitator (ESP)** and **Baghouse** capture solid fly-ash particulates; **Flue-Gas Desulfurization (FGD) Wet Limestone Scrubber** removes acidic sulfur dioxide ($\\text{SO}_2$); **Selective Catalytic Reduction (SCR)** removes nitrogen oxides ($\\text{NO}_x$). Ground-level (**tropospheric**) ozone is a secondary smog pollutant. **Bioaccumulation** builds toxins inside one organism over time; **Biomagnification** concentrates toxins upward through successive food-chain trophic levels."
             ]
           ],
           "problem": "**Decision Pair (BOD vs. COD & Stack Control):** Why must $\\text{COD} \\ge \\text{BOD}_5$ for any effluent sample, and why does a coal plant install an **Electrostatic Precipitator (ESP)** separately from a **Wet Limestone Scrubber (FGD)**?",
           "answer": "COD oxidizes both biodegradable and refractory organics chemically (whereas BOD measures biodegradable organics only). An **ESP** captures solid **fly ash particulates**, while **FGD** chemically scrubs acidic **$\\text{SO}_2$ gas**.",
-          "walkthrough": "Never mix particulate control (ESP/baghouse) with acid-gas scrubbing (FGD for $\\text{SO}_2$, SCR for $\\text{NO}_x$), and remember living algae produce $\\text{O}_2$—it is microbial decomposition of dead algae that causes hypoxia."
+          "walkthrough": "Keep both environmental contrasts crystal clear:\n1. **Why $\\text{COD} \\ge \\text{BOD}_5$:** Five-Day Biochemical Oxygen Demand ($\\text{BOD}_5$) relies on living bacteria, which can only digest **biodegradable** organic matter in 5 days. Chemical Oxygen Demand (COD) uses a powerful chemical oxidant (potassium dichromate in hot acid) that oxidizes **both biodegradable AND refractory (non-biodegradable)** organics. Because everything bacteria digest is a subset of what strong acid oxidizes, $\\text{COD}$ is always greater than or equal to $\\text{BOD}_5$.\n2. **ESP vs. FGD in a coal power plant:** An **Electrostatic Precipitator (ESP)** charges and collects **solid fly-ash particles** onto plates, whereas a **Wet Limestone Scrubber (Flue-Gas Desulfurization, FGD)** chemically absorbs acidic **sulfur dioxide ($\\text{SO}_2$) gas**—each device removes a completely different physical phase of pollution (and Selective Catalytic Reduction, SCR, targets $\\text{NO}_x$)."
         },
         {
           "type": "concept",
           "title": "Quantitative Environmental Checks: $\\text{BOD}_5$ Dilution & $\\text{CO}_2\\text{e}$ Emissions",
-          "body": "Two quick formulas let you check wastewater strength and greenhouse-gas equivalence directly:",
+          "body": "Two straightforward equations let engineers measure wastewater organic strength and quantify the climate impact of leaked switchgear insulating gases:",
           "formulas": [
             {
               "label": "Unseeded $\\text{BOD}_5$ Dilution Formula",
@@ -1004,26 +1012,30 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\text{DO}_i, \\text{DO}_f$",
-                  "initial and 5-day final dissolved oxygen ($\\text{mg/L}$ at $20^\\circ\\text{C}$)"
+                  "initial and 5-day final Dissolved Oxygen readings ($\\text{mg/L}$ after incubating at $20^\\circ\\text{C}$)"
                 ],
                 [
                   "$P$",
-                  "decimal sample dilution fraction (standard bottle $V_{\\text{bottle}} = 300\\text{ mL}$)"
+                  "decimal sample dilution fraction (standard BOD bottle volume is $V_{\\text{bottle}} = 300\\text{ mL}$)"
+                ],
+                [
+                  "$\\text{BOD}_5$",
+                  "Five-Day Biochemical Oxygen Demand of the undiluted wastewater ($\\text{mg/L}$)"
                 ]
               ],
               "steps": [
-                "Compute $P = V_{\\text{sample}} / 300\\text{ mL}$.",
-                "Subtract final DO from initial DO ($\\Delta\\text{DO} = \\text{DO}_i - \\text{DO}_f$, valid when $\\Delta\\text{DO} \\ge 2\\text{ mg/L}$ and $\\text{DO}_f \\ge 1\\text{ mg/L}$).",
-                "Divide $\\Delta\\text{DO}$ by $P$ to scale back to undiluted wastewater $\\text{BOD}_5$."
+                "Calculate the sample dilution fraction $P = V_{\\text{sample}} / 300\\text{ mL}$.",
+                "Subtract final Dissolved Oxygen from initial Dissolved Oxygen: $\\Delta\\text{DO} = \\text{DO}_i - \\text{DO}_f$ (a valid test requires $\\Delta\\text{DO} \\ge 2\\text{ mg/L}$ and residual $\\text{DO}_f \\ge 1\\text{ mg/L}$).",
+                "Divide $\\Delta\\text{DO}$ by $P$ to scale the bottle measurement back up to the true strength of the undiluted wastewater."
               ],
               "variations": [
-                "If given dilution factor $DF = 1/P$ (e.g., $30\\times$), simply multiply $\\Delta\\text{DO} \\times DF$."
+                "**Using a dilution factor ($DF = 1/P$):** If a problem gives a $30\\times$ dilution factor directly, simply multiply $\\Delta\\text{DO} \\times 30$."
               ],
-              "example": "Diluting $10\\text{ mL}$ wastewater to $300\\text{ mL}$ ($P = 1/30$) with $\\text{DO}_i = 8.8\\text{ mg/L}$ and $\\text{DO}_f = 2.8\\text{ mg/L}$ gives $\\text{BOD}_5 = (8.8 - 2.8)/(10/300) = 6.0 \\times 30 =$ **`180 mg/L`**.",
-              "trap": "Never multiply by $P$ instead of dividing—diluting the sample makes the bottle DO drop smaller, so dividing by $P$ restores true strength.",
+              "example": "Diluting $10\\text{ mL}$ of wastewater inside a $300\\text{ mL}$ bottle gives $P = 10/300 = 1/30$. With $\\text{DO}_i = 8.8\\text{ mg/L}$ and $\\text{DO}_f = 2.8\\text{ mg/L}$, oxygen consumed is $6.0\\text{ mg/L}$, so $\\text{BOD}_5 = 6.0 / (1/30) = 6.0 \\times 30 =$ **`180 mg/L`**.",
+              "trap": "Never multiply by $P$ instead of dividing! Diluting wastewater makes the oxygen drop inside the bottle smaller, so you MUST divide by $P$ to recover the stronger undiluted concentration.",
               "problem": "A $10\\text{ mL}$ wastewater sample is diluted in a standard $300\\text{ mL}$ BOD bottle. If $\\text{DO}_i = 8.8\\text{ mg/L}$ and $\\text{DO}_f = 2.8\\text{ mg/L}$ after 5 days at $20^\\circ\\text{C}$, find $\\text{BOD}_5$.",
               "answer": "**$180\\text{ mg/L}$**.",
-              "walkthrough": "$P = 10 / 300 = 1/30$. $\\text{BOD}_5 = (8.8 - 2.8) / (1/30) = 6.0 \\times 30 = 180\\text{ mg/L}$."
+              "walkthrough": "We are given a wastewater volume of $V_{\\text{sample}} = 10\\text{ mL}$ diluted inside a standard $V_{\\text{bottle}} = 300\\text{ mL}$ bottle, with initial Dissolved Oxygen $\\text{DO}_i = 8.8\\text{ mg/L}$ and 5-day final Dissolved Oxygen $\\text{DO}_f = 2.8\\text{ mg/L}$. Step 1: Compute the dilution fraction $P = 10 / 300 = 1/30$. Step 2: Find the Dissolved Oxygen consumed inside the diluted bottle: $\\text{DO}_i - \\text{DO}_f = 8.8 - 2.8 = 6.0\\text{ mg/L}$ (valid since $6.0 \\ge 2.0$ and $\\text{DO}_f = 2.8 \\ge 1.0$). Step 3: Divide by $P = 1/30$ (equivalent to multiplying by $30$): $\\text{BOD}_5 = 6.0 / (1/30) = 6.0 \\times 30 =$ **`180 mg/L`**."
             },
             {
               "label": "Greenhouse Gas Equivalence ($\\text{CO}_2\\text{e}$)",
@@ -1031,29 +1043,29 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$m_{\\text{gas}}$",
-                  "mass of emitted gas (kg)"
+                  "mass of the leaked or emitted greenhouse gas (kg)"
                 ],
                 [
                   "$\\text{GWP}_{100}$",
-                  "100-year Global Warming Potential ($\\text{CO}_2 = 1$, $\\text{SF}_6 \\approx 23{,}500$)"
+                  "100-year Global Warming Potential relative to carbon dioxide ($\\text{CO}_2 = 1$, sulfur hexafluoride $\\text{SF}_6 \\approx 23{,}500$)"
                 ],
                 [
                   "$m_{\\text{CO}_2\\text{e}}$",
-                  "equivalent $\\text{CO}_2$ mass (divide kg by $1{,}000$ for **metric tons**)"
+                  "carbon dioxide equivalent mass (divide kilograms by $1{,}000$ to express in **metric tons / tonnes**)"
                 ]
               ],
               "steps": [
-                "Multiply leaked gas mass (kg) by its $\\text{GWP}_{100}$.",
-                "Divide by $1{,}000$ to convert $\\text{kg CO}_2\\text{e}$ into **metric tons (tonnes) $\\text{CO}_2\\text{e}$**."
+                "Multiply the emitted gas mass $m_{\\text{gas}}$ (in kilograms) by its 100-year Global Warming Potential ($\\text{GWP}_{100}$).",
+                "Check the requested final unit: if the problem asks for **metric tons (tonnes)** of $\\text{CO}_2\\text{e}$, divide the kilogram result by $1{,}000$."
               ],
               "variations": [
-                "For avoided grid emissions from solar PV: multiply annual solar kWh by the grid emission factor (e.g., $\\sim 0.7\\text{ kg CO}_2/\\text{kWh}$)."
+                "**Avoided grid emissions from solar photovoltaics:** Multiply annual solar kilowatt-hours generated by the regional grid emission factor (commonly around $0.7\\text{ kg CO}_2$ per $\\text{kWh}$)."
               ],
-              "example": "A $1.8\\text{ kg}$ leak of $\\text{SF}_6$ ($\\text{GWP}_{100} = 23{,}500$) equals $1.8 \\times 23{,}500 = 42{,}300\\text{ kg} =$ **`42.3 metric tons CO2e`**.",
-              "trap": "Always check whether the question asks for **kg** or **metric tons** (divide kg by $1{,}000$!).",
+              "example": "A $1.8\\text{ kg}$ leak of sulfur hexafluoride ($\\text{SF}_6$, $\\text{GWP}_{100} = 23{,}500$) equals $1.8 \\times 23{,}500 = 42{,}300\\text{ kg CO}_2\\text{e}$. Dividing by $1{,}000\\text{ kg/tonne}$ gives **`42.3 metric tons CO2e`**.",
+              "trap": "Always double-check whether the answer choices are in **kilograms** or **metric tons**—forgetting to divide by $1{,}000$ makes your answer $1{,}000\\times$ too big!",
               "problem": "A high-voltage circuit breaker leaks **$1.8\\text{ kg}$ of $\\text{SF}_6$** ($\\text{GWP}_{100} = 23{,}500$). Express this emission in **metric tons of $\\text{CO}_2\\text{e}$**.",
               "answer": "**$42.3\\text{ metric tons CO}_2\\text{e}$**.",
-              "walkthrough": "$1.8 \\times 23{,}500 = 42{,}300\\text{ kg CO}_2\\text{e}$; dividing by $1{,}000\\text{ kg/tonne}$ gives $42.3\\text{ metric tons CO}_2\\text{e}$."
+              "walkthrough": "We are given a leaked mass of $m_{\\text{gas}} = 1.8\\text{ kg}$ of sulfur hexafluoride ($\\text{SF}_6$) with a 100-year Global Warming Potential of $\\text{GWP}_{100} = 23{,}500$. Step 1: Multiply the leaked mass by $\\text{GWP}_{100}$ to find equivalent carbon dioxide in kilograms: $m_{\\text{CO}_2\\text{e}} = 1.8\\text{ kg} \\times 23{,}500 = 42{,}300\\text{ kg CO}_2\\text{e}$. Step 2: Because the question asks for **metric tons** ($1\\text{ metric ton} = 1{,}000\\text{ kg}$), divide by $1{,}000$: $42{,}300 / 1{,}000 =$ **`42.3 metric tons of CO₂e`**—illustrating why even a tiny breaker gas leak carries a large climate footprint."
             }
           ]
         }
@@ -1062,7 +1074,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "bonding-crystals",
       "heading": "5. Material Science: Atomic Bonding & Crystal Structures",
-      "lead": "How atoms hold hands (bonding) and how neatly they stack in 3D space (crystal lattice) explain why copper stretches into wires while ceramic insulators shatter if dropped.",
+      "lead": "How atoms bond together and how tightly they pack in three-dimensional crystal lattices explain why copper draws easily into long wire while porcelain insulators shatter if dropped.",
       "blocks": [
         {
           "type": "table",
@@ -1075,33 +1087,37 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Ionic**",
-              "Metal **transfers** electrons to nonmetal (positive & negative ions attract).",
-              "**Ceramics** ($\\text{NaCl}$, $\\text{Al}_2\\text{O}_3$, $\\text{MgO}$): hard, brittle, high melting point, electrical insulators as solids."
+              "A metal atom **transfers** valence electrons to a nonmetal atom, creating oppositely charged ions held by electrostatic attraction.",
+              "**Ceramics** ($\\text{NaCl}$, $\\text{Al}_2\\text{O}_3$, $\\text{MgO}$, porcelain): hard, brittle, high melting point, and electrical insulators in the solid state."
             ],
             [
               "**Covalent**",
-              "Neighboring atoms **share** valence electrons in strict directions.",
-              "**Diamond, Silicon, SiC**, polymer backbones: extremely hard in 3D networks; semiconductors (Si, GaAs)."
+              "Neighboring atoms **share** valence electrons along strict geometric directions.",
+              "**Diamond, Silicon, Silicon Carbide (SiC)**, and polymer backbones: extremely hard in 3D covalent networks; forms key semiconductors (Si, GaAs)."
             ],
             [
               "**Metallic**",
-              "Valence electrons form a mobile **sea of free electrons** around positive ion cores (analogy for delocalized bands).",
-              "**Metals** (Cu, Al, Fe, Au): high electrical & thermal conductivity, opaque/shiny, **ductile** (non-directional bonds let atom planes slide)."
+              "Valence electrons delocalize across the entire crystal—as an everyday analogy (not literal liquid), a mobile **sea of free electrons** surrounding positive metal ion cores.",
+              "**Metals** (copper, aluminum, iron, gold): high electrical and thermal conductivity, opaque and lustrous, and **ductile** because non-directional bonds let atomic planes slide without breaking."
             ],
             [
               "**van der Waals & Hydrogen** (Secondary)",
-              "Weak attractions between temporary or permanent molecular dipoles.",
-              "Holds **thermoplastic polymer** chains together: low melting/softening temperatures, flexible, easy to remold."
+              "Weak electrostatic attractions between temporary or permanent molecular dipoles.",
+              "Binds neighboring **thermoplastic polymer** chains together: low melting or softening temperatures, flexible, and easy to remelt."
             ]
           ],
-          "note": "**Crystalline vs. Amorphous Solids:** **Crystals** (metals, quartz, diamond) have long-range 3D repeating order, a **sharp melting point**, and direction-dependent (**anisotropic**) single-crystal properties. **Amorphous** solids (glass, many plastics) lack long-range order, soften over a **range of temperatures**, and are **isotropic** (uniform in all directions). Forming an amorphous metal requires **extremely rapid cooling**.",
+          "note": "**Crystalline vs. Amorphous Solids:** **Crystalline** solids (metals, quartz, diamond) have long-range 3D repeating atomic order, a **sharp melting temperature**, and direction-dependent (**anisotropic**) single-crystal properties. **Amorphous** solids (window glass, many plastics) lack long-range order, soften gradually over a **temperature range**, and are **isotropic** (same properties in every direction). Creating an amorphous metal (metallic glass) requires **extremely rapid cooling** so atoms freeze before arranging into a crystal.",
           "problem": "Why are **metals** malleable and electrically conductive while **ionic ceramics** (like NaCl or porcelain insulators) are brittle and insulating in the solid state?",
           "answer": "Metals have **non-directional** metallic bonds with mobile free electrons; ionic solids have **localized electrons** and rigid opposite-charge lattices that repel and cleave when planes slip.",
-          "walkthrough": "Metallic cations slide past each other inside a shared electron cloud without shattering, whereas shifting an ionic crystal aligns like charges (+/+ and -/-) causing brittle fracture."
+          "walkthrough": "Compare atomic-level electron behavior in both material families:\n1. **Metals (conductive and malleable):** Valence electrons in metals are delocalized across the whole crystal rather than locked onto individual atom pairs. Those mobile electrons carry electric current readily, and because metallic bonding is **non-directional**, rows of positive metal ions can slide past one another smoothly under stress without shattering the crystal.\n2. **Ionic ceramics (insulating and brittle):** Electrons are tightly locked onto negative ions, leaving no free charge carriers to conduct electricity in the solid state. Worse, forcing one crystal plane to slip by just one atomic step pushes like charges ($+/+$ and $-/-$) face to face—generating strong electrostatic repulsion that immediately cracks (cleaves) the ceramic."
         },
         {
           "type": "table",
           "caption": "Crystal Structure Comparison (SC, BCC, FCC, HCP)",
+          "diagram": {
+            "id": "mat-crystal-lattices",
+            "caption": "Cubic unit cells compared: Simple Cubic (SC) touches along edges (1 atom), Body-Centered Cubic (BCC) touches along the 3D body diagonal (2 atoms), and Face-Centered Cubic (FCC) touches along each 2D face diagonal (4 atoms)."
+          },
           "headers": [
             "Crystal Structure",
             "Atoms/Cell ($n$)",
@@ -1125,7 +1141,7 @@ window.REE_STUDY_GUIDES.push({
               "**8**",
               "$4R/\\sqrt{3}$",
               "**68.0%** ($0.680$)",
-              "$\\alpha$-Fe (ferrite), Cr, W, Mo, V, Na — strong, less ductile"
+              "$\\alpha$-iron (ferrite), chromium, tungsten, molybdenum, vanadium, sodium — strong, moderate ductility"
             ],
             [
               "**Face-Centered Cubic (FCC)**",
@@ -1133,26 +1149,26 @@ window.REE_STUDY_GUIDES.push({
               "**12**",
               "$4R/\\sqrt{2}$",
               "**74.0%** ($0.740$)",
-              "**Cu, Al**, Au, Ag, Ni, Pb, $\\gamma$-Fe (austenite) — **very ductile**"
+              "**Copper (Cu), Aluminum (Al)**, gold, silver, nickel, lead, $\\gamma$-iron (austenite) — **very ductile**"
             ],
             [
               "**Hexagonal Close-Packed (HCP)**",
               "**6** ($12\\times\\tfrac{1}{6}+2\\times\\tfrac{1}{2}+3$)",
               "**12**",
-              "$a=2R$, $c/a\\approx 1.633$",
+              "$a = 2R$, $c/a \\approx 1.633$",
               "**74.0%** ($0.740$)",
-              "Mg, Ti, Zn, Cd, Be — close-packed, fewer slip planes (more brittle)"
+              "Magnesium, titanium, zinc, cadmium, beryllium — close-packed, fewer slip planes (more brittle at room temperature)"
             ]
           ],
-          "note": "Board shortcut: **FCC** and **HCP** tie for the highest possible packing density of identical spheres (**74.0%**, $\\text{CN}=12$), leaving $26.0\\%$ empty void space.",
+          "note": "High-yield memory anchor: **Face-Centered Cubic (FCC)** and **Hexagonal Close-Packed (HCP)** tie for the absolute maximum packing density of identical hard spheres (**74.0%**, Coordination Number $\\text{CN} = 12$), leaving $26.0\\%$ empty void space.",
           "problem": "Compare **BCC** (room-temp $\\alpha$-Fe) versus **FCC** (Cu, Al): state the atoms per unit cell $n$, coordination number CN, and Atomic Packing Factor (APF) for each.",
           "answer": "**BCC:** $n=2$, $\\text{CN}=8$, $\\text{APF}=68\\%$; **FCC:** $n=4$, $\\text{CN}=12$, $\\text{APF}=74\\%$.",
-          "walkthrough": "FCC and HCP share the densest hard-sphere packing ($74\\%$, $\\text{CN}=12$), leaving $26\\%$ void space; BCC packs to $68\\%$ ($32\\%$ void space)."
+          "walkthrough": "Count the shared atom fractions inside each cubic unit cell:\n1. **Body-Centered Cubic (BCC, such as room-temperature $\\alpha$-iron):** Each of the 8 corner atoms is shared by 8 adjacent cubes ($8 \\times 1/8 = 1$ atom) plus $1$ unshared atom sitting completely inside the center, giving **$n = 2$ atoms per cell**. The center atom touches all 8 corners, so **Coordination Number $\\text{CN} = 8$**, and its **Atomic Packing Factor (APF) is $68.0\\%$** (leaving $32.0\\%$ empty void space).\n2. **Face-Centered Cubic (FCC, such as copper and aluminum):** Eight corners contribute $8 \\times 1/8 = 1$ atom and six face centers (each shared by 2 cubes) contribute $6 \\times 1/2 = 3$ atoms, giving **$n = 4$ atoms per cell**, **$\\text{CN} = 12$** nearest neighbors, and the maximum close-packed **$\\text{APF} = 74.0\\%$** (leaving $26.0\\%$ void space)."
         },
         {
           "type": "concept",
           "title": "Quantitative Crystal Geometry, Density & X-Ray Diffraction",
-          "body": "Nearly every quantitative crystal problem on the REE board uses one of these four compact formulas. Always convert nanometers ($1\\text{ nm} = 10^{-7}\\text{ cm}$) or angstroms ($1\\text{ \\AA} = 10^{-8}\\text{ cm}$) before cubing $a$ to compute density in $\\text{g/cm}^3$!",
+          "body": "Almost every numerical crystal calculation on the REE board exam relies on one of these four compact equations. Always convert nanometers ($1\\text{ nm} = 10^{-7}\\text{ cm}$) or angstroms ($1\\text{ \\AA} = 10^{-8}\\text{ cm}$) into centimeters BEFORE cubing $a$ to obtain density in $\\text{g/cm}^3$!",
           "formulas": [
             {
               "label": "Cubic Lattice Parameter ($a$) from Atomic Radius ($R$)",
@@ -1160,7 +1176,7 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$a$",
-                  "cube edge length (lattice parameter, in nm or cm)"
+                  "cubic unit-cell edge length (lattice parameter, in nm or cm)"
                 ],
                 [
                   "$R$",
@@ -1168,19 +1184,19 @@ window.REE_STUDY_GUIDES.push({
                 ]
               ],
               "steps": [
-                "Identify the crystal type (SC, BCC, or FCC) from the problem statement or known metal (Cu/Al = FCC, $\\alpha$-Fe = BCC).",
-                "Remember where hard-sphere atoms touch: cube **edge** for SC ($a = 2R$), **body diagonal** for BCC ($a\\sqrt{3} = 4R$), **face diagonal** for FCC ($a\\sqrt{2} = 4R$).",
-                "Solve for $a$ (or reverse-solve for $R$ if $a$ is given)."
+                "Identify the crystal structure (Simple Cubic, Body-Centered Cubic, or Face-Centered Cubic) from the problem text or metal identity (copper and aluminum are FCC; room-temperature iron is BCC).",
+                "Match the touching-sphere line: atoms touch along the cube **edge** in SC ($a = 2R$), along the **3D body diagonal** in BCC ($a\\sqrt{3} = 4R$), and along each **2D face diagonal** in FCC ($a\\sqrt{2} = 4R$).",
+                "Substitute $R$ to solve for $a$ (or solve in reverse for $R$ when $a$ is given)."
               ],
               "variations": [
-                "**Reverse problem (find $R$ from $a$):** SC: $R = a/2$; BCC: $R = a\\sqrt{3}/4$; FCC: $R = a\\sqrt{2}/4$.",
-                "**Unit cell volume:** For any cubic cell, $V_c = a^3$."
+                "**Solving for atomic radius $R$ from edge length $a$:** SC uses $R = a / 2$; BCC uses $R = a\\sqrt{3} / 4$; FCC uses $R = a\\sqrt{2} / 4$.",
+                "**Cubic unit-cell volume:** Simply cube the edge length: $V_c = a^3$."
               ],
-              "example": "Copper (FCC) has $R = 0.128\\text{ nm}$: $a = 4(0.128)/\\sqrt{2} =$ **`0.362 nm`**. Iron ($\\alpha$-Fe, BCC) has $R = 0.124\\text{ nm}$: $a = 4(0.124)/\\sqrt{3} =$ **`0.286 nm`**.",
-              "trap": "Do not swap $\\sqrt{2}$ and $\\sqrt{3}$! A **2D face** diagonal uses $\\sqrt{2}$ (FCC); a **3D body** diagonal uses $\\sqrt{3}$ (BCC).",
+              "example": "Copper (FCC) has $R = 0.128\\text{ nm}$, giving $a = 4(0.128)/\\sqrt{2} =$ **`0.362 nm`**. Room-temperature iron ($\\alpha$-Fe, BCC) has $R = 0.124\\text{ nm}$, giving $a = 4(0.124)/\\sqrt{3} =$ **`0.286 nm`**.",
+              "trap": "Never swap $\\sqrt{2}$ and $\\sqrt{3}$! A **2D face** diagonal uses Pythagoras in 2 dimensions ($\\sqrt{1^2 + 1^2} = \\sqrt{2}$, FCC), while a **3D body** diagonal uses 3 dimensions ($\\sqrt{1^2 + 1^2 + 1^2} = \\sqrt{3}$, BCC).",
               "problem": "Pure aluminum has an **FCC** crystal lattice with atomic radius $R = 0.143\\text{ nm}$. Find its cubic lattice edge length $a$.",
               "answer": "**$a = 0.404\\text{ nm}$**.",
-              "walkthrough": "In FCC, atoms touch along the face diagonal ($a\\sqrt{2} = 4R$): $a = 4(0.143)/\\sqrt{2} = 0.4045\\text{ nm}$."
+              "walkthrough": "We are given pure aluminum, which has a **Face-Centered Cubic (FCC)** lattice and an atomic radius of $R = 0.143\\text{ nm}$. Inside an FCC cube, corner atoms touch the centered face atom tightly along the **2D face diagonal**, spanning 1 corner radius + 1 full center diameter + 1 corner radius $= 4R$. By the Pythagorean theorem across a square face of side $a$, that face diagonal has length $a\\sqrt{2}$, so $a\\sqrt{2} = 4R$ and $a = 4R / \\sqrt{2}$. Step 1: Compute the numerator $4R = 4 \\times 0.143 = 0.572\\text{ nm}$. Step 2: Divide by $\\sqrt{2} \\approx 1.414214$: $a = 0.572 / 1.414214 = 0.404465\\text{ nm} \\approx$ **`0.404 nm`**."
             },
             {
               "label": "Atomic Packing Factor (APF)",
@@ -1188,34 +1204,34 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\text{APF}$",
-                  "fraction of unit-cell volume filled by solid atoms (dimensionless, $0$ to $1$)"
+                  "Atomic Packing Factor: fraction of total unit-cell volume filled by solid atomic spheres (dimensionless, $0$ to $1$)"
                 ],
                 [
                   "$n$",
-                  "effective number of atoms inside one unit cell (SC=1, BCC=2, FCC=4, HCP=6)"
+                  "effective number of atoms inside one unit cell (SC $= 1$, BCC $= 2$, FCC $= 4$, HCP $= 6$)"
                 ],
                 [
                   "$R$",
-                  "atomic radius (cancels out completely for pure single-element crystals!)"
+                  "atomic radius (notice $R^3$ cancels out completely for pure single-element crystals!)"
                 ],
                 [
                   "$V_c$",
-                  "total volume of one unit cell ($a^3$ for cubic cells)"
+                  "total volume of one unit cell ($a^3$ for any cubic structure)"
                 ]
               ],
               "steps": [
-                "Count the atoms per unit cell $n$ (corners $= 1/8$, faces $= 1/2$, body center $= 1$).",
-                "Express $V_c = a^3$ in terms of $R$ using the touching-sphere formula for that lattice.",
-                "Divide total sphere volume $n(4/3)\\pi R^3$ by $V_c$—notice $R^3$ cancels out!"
+                "Count the effective atoms per unit cell $n$ (each corner $= 1/8$, each face $= 1/2$, body center $= 1$).",
+                "Express the unit-cell volume $V_c = a^3$ purely in terms of $R$ using the crystal's touching-sphere equation.",
+                "Divide total atomic sphere volume $n(\\frac{4}{3}\\pi R^3)$ by $V_c$, canceling $R^3$ cleanly."
               ],
               "variations": [
-                "**Exact closed values:** SC $= \\pi/6 \\approx 0.524$, BCC $= \\pi\\sqrt{3}/8 \\approx 0.680$, FCC/HCP $= \\pi\\sqrt{2}/6 \\approx 0.740$.",
-                "**Void (empty space) fraction:** $\\text{Void} = 1 - \\text{APF}$ (e.g., BCC has $1 - 0.680 = 32.0\\%$ empty space)."
+                "**Exact closed-form constants:** Simple Cubic $= \\pi/6 \\approx 0.524$, Body-Centered Cubic $= \\pi\\sqrt{3}/8 \\approx 0.680$, and Face-Centered Cubic / Hexagonal Close-Packed $= \\pi\\sqrt{2}/6 \\approx 0.740$.",
+                "**Empty void fraction:** Subtract APF from $1$: $\\text{Void} = 1 - \\text{APF}$ (for example, BCC has $1 - 0.680 = 32.0\\%$ empty space)."
               ],
-              "example": "For BCC ($n = 2$, $a = 4R/\\sqrt{3}$): $V_c = 64R^3/(3\\sqrt{3})$, so $\\text{APF} = [2(4/3)\\pi R^3] / [64R^3/(3\\sqrt{3})] = \\pi\\sqrt{3}/8 =$ **`0.680` (68.0%)**.",
+              "example": "For Body-Centered Cubic ($n = 2$, $a = 4R/\\sqrt{3}$): $V_c = 64R^3 / (3\\sqrt{3})$ and $V_{\\text{atoms}} = 2(\\frac{4}{3}\\pi R^3) = \\frac{8}{3}\\pi R^3$. Dividing yields $\\text{APF} = \\pi\\sqrt{3}/8 =$ **`0.680` (`68.0%`)**.",
               "problem": "Compute the **Atomic Packing Factor (APF)** and **void percentage** of a **BCC** unit cell ($n = 2$, $a = 4R/\\sqrt{3}$).",
               "answer": "**$\\text{APF} = 68.0\\%$** ($0.680$); **void space $= 32.0\\%$**.",
-              "walkthrough": "$\\text{APF} = [2 \\cdot \\frac{4}{3}\\pi R^3] / (4R/\\sqrt{3})^3 = \\pi\\sqrt{3}/8 \\approx 0.6802$; void space $= 100\\% - 68.0\\% = 32.0\\%$."
+              "walkthrough": "For a **Body-Centered Cubic (BCC)** unit cell, we have $n = 2$ effective atoms and edge length $a = 4R/\\sqrt{3}$.\n1. **Volume of solid atoms:** Multiply $n = 2$ by the volume of one sphere: $V_{\\text{atoms}} = 2 \\times \\frac{4}{3}\\pi R^3 = \\frac{8}{3}\\pi R^3$.\n2. **Volume of the cubic cell:** Cube the edge length: $V_c = (4R/\\sqrt{3})^3 = \\frac{64 R^3}{3\\sqrt{3}}$.\n3. **Atomic Packing Factor (APF):** Divide $V_{\\text{atoms}}$ by $V_c$: the $R^3$ and denominator $3$ cancel cleanly, leaving $\\text{APF} = \\frac{8\\pi\\sqrt{3}}{64} = \\frac{\\pi\\sqrt{3}}{8} \\approx \\frac{3.14159 \\times 1.73205}{8} \\approx 0.6802$, or **`68.0%`**.\n4. **Void percentage:** Subtract solid space from $100\\%$: $100\\% - 68.0\\% =$ **`32.0%`** empty space."
             },
             {
               "label": "Theoretical Crystal Density",
@@ -1223,19 +1239,19 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\rho$",
-                  "theoretical density ($\\text{g/cm}^3$ when $V_c$ is in $\\text{cm}^3$)"
+                  "theoretical crystal density ($\\text{g/cm}^3$ when $V_c$ is expressed in $\\text{cm}^3$)"
                 ],
                 [
                   "$n$",
-                  "atoms per unit cell (SC=1, BCC=2, FCC=4, HCP=6)"
+                  "number of atoms per unit cell (SC $= 1$, BCC $= 2$, FCC $= 4$, HCP $= 6$)"
                 ],
                 [
                   "$A$",
-                  "atomic weight ($\\text{g/mol}$)"
+                  "atomic weight of the element ($\\text{g/mol}$)"
                 ],
                 [
                   "$V_c$",
-                  "unit cell volume ($a^3$ in $\\text{cm}^3$; remember $1\\text{ nm} = 10^{-7}\\text{ cm}$!)"
+                  "unit-cell volume ($a^3$ in $\\text{cm}^3$; remember $1\\text{ nm} = 10^{-7}\\text{ cm}$!)"
                 ],
                 [
                   "$N_A$",
@@ -1243,19 +1259,19 @@ window.REE_STUDY_GUIDES.push({
                 ]
               ],
               "steps": [
-                "Convert lattice edge length $a$ into **centimeters** ($1\\text{ nm} = 10^{-7}\\text{ cm}$, $1\\text{ \\AA} = 10^{-8}\\text{ cm}$).",
-                "Cube $a$ in cm to obtain unit-cell volume $V_c = a^3$ in $\\text{cm}^3$.",
-                "Plug $n$, $A$, $V_c$, and $N_A = 6.022 \\times 10^{23}$ into $\\rho = nA / (V_c N_A)$."
+                "Convert the lattice edge length $a$ into **centimeters** ($1\\text{ nm} = 10^{-7}\\text{ cm}$, $1\\text{ \\AA} = 10^{-8}\\text{ cm}$).",
+                "Cube $a$ in centimeters to obtain unit-cell volume $V_c = a^3$ in $\\text{cm}^3$.",
+                "Substitute $n$, $A$, $V_c$, and $N_A = 6.022 \\times 10^{23}$ into $\\rho = n A / (V_c N_A)$."
               ],
               "variations": [
-                "**Reverse solve for crystal type ($n$):** Given $\\rho$, $A$, and $a$, compute $n = \\rho V_c N_A / A$—if $n \\approx 2$ it is BCC, if $n \\approx 4$ it is FCC.",
-                "**Convert to $\\text{kg/m}^3$:** Multiply $\\text{g/cm}^3$ by **$1000$** (e.g., $8.94\\text{ g/cm}^3 = 8940\\text{ kg/m}^3$)."
+                "**Identifying an unknown crystal type:** Rearrange to $n = \\rho V_c N_A / A$—if the computed $n$ rounds to $2$, the metal is BCC; if it rounds to $4$, it is FCC.",
+                "**Converting to $\\text{kg/m}^3$:** Multiply $\\text{g/cm}^3$ by **$1{,}000$** (for example, $8.94\\text{ g/cm}^3 = 8{,}940\\text{ kg/m}^3$)."
               ],
-              "example": "Copper (FCC, $n = 4$, $A = 63.55\\text{ g/mol}$, $a = 0.3615\\text{ nm} = 3.615 \\times 10^{-8}\\text{ cm}$): $V_c = (3.615 \\times 10^{-8})^3 = 4.724 \\times 10^{-23}\\text{ cm}^3$. $\\rho = (4 \\times 63.55)/(4.724 \\times 10^{-23} \\times 6.022 \\times 10^{23}) =$ **`8.94 g/cm³`**.",
-              "trap": "Forgetting to convert nm to cm before cubing throws your answer off by $(10^7)^3 = 10^{21}$!",
+              "example": "Copper (FCC, $n = 4$, $A = 63.55\\text{ g/mol}$) has $a = 0.3615\\text{ nm} = 3.615 \\times 10^{-8}\\text{ cm}$. Cubing gives $V_c = 4.724 \\times 10^{-23}\\text{ cm}^3$, and $\\rho = (4 \\times 63.55) / (4.724 \\times 10^{-23} \\times 6.022 \\times 10^{23}) = 254.2 / 28.45 =$ **`8.94 g/cm³`**.",
+              "trap": "Forgetting to convert nanometers to centimeters BEFORE cubing $a$ makes your volume wrong by $(10^7)^3 = 10^{21}$!",
               "problem": "Pure copper (FCC, $n = 4$, $A = 63.55\\text{ g/mol}$) has lattice constant $a = 0.3615\\text{ nm}$. Compute its theoretical density $\\rho$ ($N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$).",
               "answer": "**$8.94\\text{ g/cm}^3$**.",
-              "walkthrough": "Convert $a = 3.615 \\times 10^{-8}\\text{ cm}$, $V_c = a^3 = 4.724 \\times 10^{-23}\\text{ cm}^3$, then $\\rho = 4(63.55)/(4.724 \\times 10^{-23} \\times 6.022 \\times 10^{23}) = 8.94\\text{ g/cm}^3$."
+              "walkthrough": "We are given Face-Centered Cubic (FCC) copper with $n = 4$ atoms per cell, atomic weight $A = 63.55\\text{ g/mol}$, lattice edge $a = 0.3615\\text{ nm}$, and Avogadro's number $N_A = 6.022 \\times 10^{23}\\text{ mol}^{-1}$.\n1. **Convert edge length to centimeters:** Using $1\\text{ nm} = 10^{-7}\\text{ cm}$, we get $a = 0.3615 \\times 10^{-7}\\text{ cm} = 3.615 \\times 10^{-8}\\text{ cm}$.\n2. **Compute cubic cell volume:** $V_c = a^3 = (3.615 \\times 10^{-8})^3 \\approx 4.7242 \\times 10^{-23}\\text{ cm}^3$.\n3. **Substitute into $\\rho = n A / (V_c N_A)$:** Numerator $= 4 \\times 63.55 = 254.20\\text{ g/mol}$. Denominator $= (4.7242 \\times 10^{-23})(6.022 \\times 10^{23}) \\approx 28.449\\text{ cm}^3/\\text{mol}$ (notice $10^{-23}$ and $10^{23}$ cancel cleanly!). Dividing gives $\\rho = 254.20 / 28.449 = 8.935\\text{ g/cm}^3 \\approx$ **`8.94 g/cm³`**."
             },
             {
               "label": "Bragg's Law (X-Ray Diffraction / Crystal Spacing)",
@@ -1263,35 +1279,35 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$n$",
-                  "order of diffraction reflection (integer: $1, 2, 3, \\dots$; usually $n = 1$)"
+                  "order of diffraction reflection (positive integer: $1, 2, 3, \\dots$; typically $n = 1$)"
                 ],
                 [
                   "$\\lambda$",
-                  "wavelength of the X-ray beam (nm or $\\text{\\AA}$)"
+                  "wavelength of the incoming X-ray beam (nm or $\\text{\\AA}$)"
                 ],
                 [
                   "$d$",
-                  "interplanar spacing between parallel crystal planes (same unit as $\\lambda$)"
+                  "interplanar spacing between parallel crystal planes (same length unit as $\\lambda$)"
                 ],
                 [
                   "$\\theta$",
-                  "Bragg angle between the incoming X-ray beam and the crystal plane (degrees)"
+                  "Bragg angle between the incident X-ray beam and the crystal plane (degrees)"
                 ]
               ],
               "steps": [
-                "Check whether the problem gives $\\theta$ (Bragg angle) or **$2\\theta$** (diffraction angle)—if $2\\theta$, divide by $2$ first!",
-                "Confirm calculator is in **DEG** mode.",
-                "Solve for $d = n\\lambda / (2\\sin\\theta)$ (or for $\\theta = \\arcsin(n\\lambda / 2d)$)."
+                "Read the stem carefully to check whether you were given $\\theta$ (the Bragg angle) or **$2\\theta$** (the measured diffraction angle)—if given $2\\theta$, divide by $2$ FIRST!",
+                "Confirm your scientific calculator is set to **DEG (degrees)** mode.",
+                "Rearrange Bragg's Law to solve for $d = n\\lambda / (2\\sin\\theta)$, or for $\\theta = \\arcsin(n\\lambda / 2d)$."
               ],
               "variations": [
-                "**Cubic plane spacing:** For cubic planes $(hkl)$, $d_{hkl} = a / \\sqrt{h^2 + k^2 + l^2}$.",
-                "**Non-destructive identification:** XRD identifies unknown crystal structures and detects internal stresses without destroying the sample."
+                "**Cubic interplanar spacing formula:** For cubic Miller planes $(hkl)$, $d_{hkl} = a / \\sqrt{h^2 + k^2 + l^2}$.",
+                "**Non-destructive lab role:** X-Ray Diffraction (XRD) identifies unknown crystal phases and measures residual lattice strain without cutting or destroying the component."
               ],
-              "example": "First-order ($n = 1$) X-rays of $\\lambda = 0.154\\text{ nm}$ diffract at Bragg angle $\\theta = 20^\\circ$ ($2\\theta = 40^\\circ$). Plane spacing $d = (1 \\times 0.154)/(2 \\sin 20^\\circ) =$ **`0.225 nm`**.",
-              "trap": "XRD charts almost always plot **$2\\theta$** on the horizontal axis—plugging $2\\theta$ straight into $\\sin\\theta$ is the classic exam trap!",
+              "example": "First-order ($n = 1$) X-rays of $\\lambda = 0.154\\text{ nm}$ diffract at $2\\theta = 40.0^\\circ$, so $\\theta = 20.0^\\circ$ and $\\sin 20^\\circ = 0.342020$. Plugging in gives $d = 0.154 / (2 \\times 0.342020) = 0.154 / 0.684040 =$ **`0.225 nm`**.",
+              "trap": "X-Ray Diffraction (XRD) graphs almost always plot **$2\\theta$** on the horizontal axis—plugging $2\\theta$ straight into $\\sin\\theta$ without halving it first is the classic exam trap!",
               "problem": "First-order ($n = 1$) X-rays of wavelength $\\lambda = 0.154\\text{ nm}$ produce a diffraction peak at **$2\\theta = 40.0^\\circ$**. Find the interplanar spacing $d$.",
               "answer": "**$d = 0.225\\text{ nm}$**.",
-              "walkthrough": "First halve $2\\theta$: $\\theta = 20.0^\\circ$. Then $d = n\\lambda / (2\\sin\\theta) = 0.154 / (2\\sin 20^\\circ) = 0.225\\text{ nm}$."
+              "walkthrough": "We are given diffraction order $n = 1$, X-ray wavelength $\\lambda = 0.154\\text{ nm}$, and diffraction peak angle **$2\\theta = 40.0^\\circ$**. Apply Bragg's Law, $n\\lambda = 2d\\sin\\theta$, solved for interplanar spacing as $d = n\\lambda / (2\\sin\\theta)$.\n1. **Halve the diffraction angle:** Since $2\\theta = 40.0^\\circ$, the Bragg angle is $\\theta = 40.0^\\circ / 2 = 20.0^\\circ$.\n2. **Compute the denominator:** With the calculator in degree mode, $\\sin(20.0^\\circ) \\approx 0.342020$, so $2\\sin(20.0^\\circ) \\approx 0.684040$.\n3. **Divide to find spacing $d$:** $d = (1 \\times 0.154\\text{ nm}) / 0.684040 = 0.22513\\text{ nm} \\approx$ **`0.225 nm`**."
             }
           ]
         }
@@ -1300,7 +1316,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "defects-stress-strain",
       "heading": "6. Crystal Defects, Strengthening & Mechanical Properties",
-      "lead": "Perfect crystals would be fragilely uniform—real metals get their engineering strength from deliberately controlling microscopic flaws that block atomic slip.",
+      "lead": "Real engineering metals gain their practical strength from deliberately introduced microscopic crystal imperfections that block atomic planes from sliding.",
       "blocks": [
         {
           "type": "table",
@@ -1313,32 +1329,36 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**0D Point Defects** (Vacancies, Interstitials, Substitutionals)",
-              "Missing atoms (vacancies) or foreign atoms squeezed in between (interstitial, like C in Fe) or swapping places (substitutional, like Zn in Cu).",
-              "**Solid-solution strengthening:** Local lattice distortion pins dislocations $\\to$ higher strength, slightly lower conductivity."
+              "Missing lattice atoms (vacancies), tiny foreign atoms wedged into gaps (interstitial, like carbon in iron), or foreign atoms swapping lattice sites (substitutional, like zinc in copper).",
+              "**Solid-solution strengthening:** Local lattice strain pins dislocations, raising strength while slightly reducing electrical conductivity."
             ],
             [
               "**1D Line Defects** (Edge & Screw Dislocations)",
-              "Extra half-planes or spiral shifts of atoms. Metals bend plastically because dislocations glide easily along slip planes.",
-              "**Work / Strain hardening:** Cold-rolling multiplies and tangles dislocations so they block each other $\\to$ harder & stronger, less ductile."
+              "Extra half-planes or spiral offsets of atoms. Metals deform plastically because dislocations glide easily across slip planes.",
+              "**Work / Strain hardening:** Cold-rolling multiplies and tangles dislocations so they block one another—making the metal harder and stronger, yet less ductile."
             ],
             [
               "**2D Surface Defects** (Grain Boundaries)",
-              "Interfaces where differently tilted crystal grains meet. A moving dislocation stops dead at a grain boundary.",
-              "**Grain refinement:** Smaller grains = more boundaries = higher yield strength (see Hall–Petch card below) AND better toughness!"
+              "Interfaces where differently oriented microscopic crystal grains meet. A gliding dislocation stops at a grain boundary.",
+              "**Grain-size refinement:** Smaller grains pack more boundaries per millimeter, raising yield strength (Hall–Petch law below) AND improving fracture toughness!"
             ],
             [
               "**3D Volume Defects** (Precipitates, Pores, Cracks)",
-              "Tiny hard second-phase particles dispersed inside the host metal (or harmful voids/cracks).",
-              "**Precipitation (Age) hardening:** Dispersed particles force dislocations to bow or cut through (used in aircraft Al alloys)."
+              "Fine, hard second-phase particles dispersed inside a softer host matrix (or harmful voids and cracks).",
+              "**Precipitation (Age) hardening:** Dispersed particles force dislocations to bow around or shear through them (widely used in aerospace aluminum alloys)."
             ]
           ],
           "problem": "Why do all four metal-strengthening methods (**grain refinement, solid-solution alloying, strain hardening, precipitation hardening**) raise yield strength—and what typically happens to ductility?",
           "answer": "All four place obstacles that **impede dislocation motion**; yield strength rises while **ductility generally decreases** (except grain refinement, which improves both strength and toughness).",
-          "walkthrough": "Plastic deformation in crystalline metals happens via dislocation slip. Blocking dislocations forces higher stress before permanent yielding begins."
+          "walkthrough": "Permanent (plastic) bending in crystalline metals happens because **dislocations** (1D line defects) glide along atomic slip planes at stresses far below what it would take to shear an entire perfect crystal at once. Every one of the four strengthening mechanisms—foreign solute atoms, tangled cold-worked dislocations, grain boundaries, and hard precipitate particles—places microscopic barriers in the path of moving dislocations. Because higher applied stress is needed to push dislocations past those barriers, **yield strength rises**, while **ductility generally drops** (with **grain refinement** standing out as the prized exception that boosts both yield strength and toughness simultaneously)."
         },
         {
           "type": "table",
           "caption": "Stress–Strain Curve Landmarks & Key Mechanical Properties",
+          "diagram": {
+            "id": "mat-stress-strain-curve",
+            "caption": "Engineering stress-strain plot comparing a ductile steel curve (linear elastic slope $E$, shaded resilience triangle up to yield strength $\\sigma_y$, strain hardening to Ultimate Tensile Strength UTS, necking, and total fracture toughness area) against a steeper dashed brittle curve that snaps early."
+          },
           "headers": [
             "Property / Point",
             "Plain-English Meaning & Test Method"
@@ -1346,45 +1366,45 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Proportional & Elastic Limit**",
-              "Proportional limit = end of straight Hooke's Law line ($\\sigma = E\\varepsilon$). Elastic limit = highest stress where the bar still springs back to exact original length."
+              "**Proportional limit** marks the end of the straight Hooke's Law line ($\\sigma = E\\varepsilon$). **Elastic limit** is the highest stress from which the specimen still springs back completely to its exact original length."
             ],
             [
               "**Yield Strength ($\\sigma_y$)**",
-              "Stress where permanent (plastic) stretching begins (usually found at **$0.2\\%$ offset** strain for metals without a sharp knee)."
+              "Stress at which permanent (plastic) deformation begins—standardized using the **$0.2\\%$ offset strain** ($\\varepsilon = 0.002$) rule for metals without a sharp yield drop."
             ],
             [
               "**Ultimate Tensile Strength (UTS)**",
-              "Highest peak stress on the engineering stress–strain curve (necking starts right after UTS)."
+              "The highest peak stress reached on the engineering stress–strain curve (localized **necking** begins right after UTS)."
             ],
             [
               "**Stiffness ($E$, Young's Modulus)**",
-              "Slope of the straight elastic line ($E = \\sigma/\\varepsilon$). Higher $E$ = harder to stretch elastically (steel $\\approx 200\\text{ GPa}$, Al $\\approx 70\\text{ GPa}$)."
+              "Slope of the straight elastic segment ($E = \\sigma / \\varepsilon$). Higher $E$ means stiffer resistance to elastic stretching (structural steel $\\approx 200\\text{ GPa}$, aluminum $\\approx 70\\text{ GPa}$)."
             ],
             [
               "**Ductility (%EL, %RA)**",
-              "How much plastic stretching a metal endures before snapping (ductile $> 5\\%$ elongation, brittle $< 5\\%$). Essential for drawing wires."
+              "Amount of plastic stretch a material endures before fracturing (generally ductile if $\\%\\text{EL} > 5\\%$, brittle if $< 5\\%$). Essential for drawing electrical wires."
             ],
             [
               "**Resilience vs. Toughness**",
-              "**Resilience** = energy absorbed **elastically** up to yield (small triangle). **Toughness** = total energy absorbed up to **fracture** (entire area under curve; Charpy/Izod impact test)."
+              "**Resilience** is the energy absorbed **elastically** up to yielding (the triangular area under the linear elastic region). **Toughness** is the **total energy absorbed up to fracture** (the entire area under the curve; measured by Charpy or Izod impact tests)."
             ],
             [
               "**Hardness (Brinell, Rockwell, Vickers)**",
-              "Resistance to surface indentation/scratching. **Brinell (HB)** uses a hard ball and diameter; **Rockwell (HRB/HRC)** measures **depth**; **Vickers** uses a diamond pyramid. For steel: $\\text{UTS (MPa)} \\approx 3.45 \\times \\text{HB}$."
+              "Resistance to localized surface indentation or scratching. **Brinell (HB)** uses a hard ball and measures indent diameter; **Rockwell (HRB/HRC)** measures indentation **depth**; **Vickers** uses a diamond pyramid. For steels, $\\text{UTS (MPa)} \\approx 3.45 \\times \\text{HB}$."
             ],
             [
               "**Fatigue & Creep**",
-              "**Fatigue** = failure from repeated cyclic loads **below** yield (endurance limit). **Creep** = slow permanent stretching under constant load at **high temperature** ($> 0.4\\,T_m$)."
+              "**Fatigue** is progressive fracture caused by repeated cyclic loading at stresses **below** yield strength (characterized by an endurance limit). **Creep** is slow, permanent time-dependent stretching under constant load at **high temperature** ($> 0.4\\,T_m$ in Kelvin)."
             ]
           ],
           "problem": "Distinguish **Resilience** from **Toughness** on a stress–strain diagram, and explain how the **$0.2\\%$ offset** rule finds yield strength.",
           "answer": "**Resilience** is the area under the **elastic region only** (recoverable energy); **Toughness** is the **entire area up to fracture**. The $0.2\\%$ offset draws a line parallel to the elastic slope from $\\varepsilon = 0.002$.",
-          "walkthrough": "Stiffness ($E$) is the slope of the linear region, resilience is the elastic triangle area, and toughness is total energy absorbed before breaking."
+          "walkthrough": "Read all three properties directly off the geometry of a tensile stress–strain diagram:\n1. **Resilience vs. Toughness:** **Modulus of Resilience** is the small triangular area strictly under the **elastic straight-line region** up to yield—it measures recoverable spring energy. **Toughness** is the **entire area under the curve** from zero strain all the way to the fracture point—it measures total energy (elastic plus plastic) absorbed before snapping.\n2. **The $0.2\\%$ offset yield rule:** Because many ductile alloys curve smoothly from elastic to plastic behavior without a sharp corner, engineers start at strain $\\varepsilon = 0.002$ ($0.2\\%$) on the horizontal axis, draw a straight line parallel to the initial elastic slope $E$, and read **Yield Strength ($\\sigma_y$)** where that offset line intersects the stress–strain curve."
         },
         {
           "type": "concept",
           "title": "Quantitative Strengthening, Ductility, Resilience & Thermal Stress",
-          "body": "Master these four high-yield mechanical equations—especially constrained thermal stress, which appears in both Material Science and ESAS Board Exams:",
+          "body": "Master these four high-yield mechanical formulas—especially constrained thermal stress, which is tested heavily across both Material Science and Mechanics of Deformable Bodies:",
           "formulas": [
             {
               "label": "Hall–Petch Grain-Refinement Law",
@@ -1396,7 +1416,7 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$\\sigma_0$",
-                  "friction stress of a single large crystal (MPa)"
+                  "lattice friction stress of a very large single crystal (MPa)"
                 ],
                 [
                   "$k_y$",
@@ -1404,23 +1424,23 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$d$",
-                  "average grain diameter (must match length unit inside $k_y$!)"
+                  "average crystal grain diameter (MUST match the length unit hidden inside $k_y$!)"
                 ]
               ],
               "steps": [
-                "Check the length unit hidden inside $k_y$ (meters or millimeters) and convert grain diameter $d$ to that exact unit.",
+                "Inspect the length unit inside $k_y$ (meters or millimeters) and convert the given grain diameter $d$ into that exact unit.",
                 "Take the square root $\\sqrt{d}$ and divide $k_y$ by $\\sqrt{d}$.",
-                "Add $\\sigma_0$ to get the yield strength $\\sigma_y$."
+                "Add $\\sigma_0$ to obtain the polycrystalline yield strength $\\sigma_y$."
               ],
               "variations": [
-                "**Quartering grain size ($d \\to d/4$):** $\\sqrt{d}$ halves, so the strengthening term $k_y/\\sqrt{d}$ **doubles**!",
-                "**Finding constants:** Given two $(d, \\sigma_y)$ pairs, solve two linear equations in $1/\\sqrt{d}$."
+                "**Quartering the grain size ($d \\to d/4$):** Because $\\sqrt{d/4} = \\frac{1}{2}\\sqrt{d}$, the grain-boundary strengthening term $k_y / \\sqrt{d}$ **doubles**!",
+                "**Finding constants from lab data:** Given two $(d, \\sigma_y)$ data points, treat $1/\\sqrt{d}$ as $x$ and solve two linear equations for intercept $\\sigma_0$ and slope $k_y$."
               ],
-              "example": "A copper alloy has $\\sigma_0 = 70\\text{ MPa}$ and $k_y = 0.14\\text{ MPa}\\cdot\\text{m}^{1/2}$. For grain size $d = 25\\text{ }\\mu\\text{m} = 25 \\times 10^{-6}\\text{ m}$ ($\\sqrt{d} = 0.005\\text{ m}^{1/2}$): $\\sigma_y = 70 + 0.14 / 0.005 = 70 + 28 =$ **`98 MPa`**.",
-              "trap": "Always convert $\\mu\\text{m}$ to meters ($1\\text{ }\\mu\\text{m} = 10^{-6}\\text{ m}$) when $k_y$ is in $\\text{MPa}\\cdot\\text{m}^{1/2}$!",
+              "example": "A copper alloy has $\\sigma_0 = 70\\text{ MPa}$ and $k_y = 0.14\\text{ MPa}\\cdot\\text{m}^{1/2}$ at grain size $d = 25\\text{ }\\mu\\text{m} = 25 \\times 10^{-6}\\text{ m}$. Since $\\sqrt{25 \\times 10^{-6}} = 5 \\times 10^{-3} = 0.005\\text{ m}^{1/2}$, $\\sigma_y = 70 + 0.14/0.005 = 70 + 28 =$ **`98 MPa`**.",
+              "trap": "Always convert micrometers ($\\mu\\text{m}$) into meters ($1\\text{ }\\mu\\text{m} = 10^{-6}\\text{ m}$) whenever $k_y$ carries units of $\\text{MPa}\\cdot\\text{m}^{1/2}$!",
               "problem": "A metal follows Hall–Petch ($\\sigma_0 = 60\\text{ MPa}$, $k_y = 0.15\\text{ MPa}\\cdot\\text{m}^{1/2}$). Find its yield strength at grain diameter $d = 36\\text{ }\\mu\\text{m}$.",
               "answer": "**$85\\text{ MPa}$**.",
-              "walkthrough": "$d = 36 \\times 10^{-6}\\text{ m} \\implies \\sqrt{d} = 6 \\times 10^{-3}\\text{ m}^{1/2}$. $\\sigma_y = 60 + 0.15/0.006 = 60 + 25 = 85\\text{ MPa}$."
+              "walkthrough": "We are given Hall–Petch constants $\\sigma_0 = 60\\text{ MPa}$ and $k_y = 0.15\\text{ MPa}\\cdot\\text{m}^{1/2}$, along with an average grain diameter of $d = 36\\text{ }\\mu\\text{m}$.\n1. **Convert grain size to meters to match $k_y$:** $d = 36 \\times 10^{-6}\\text{ m}$.\n2. **Take the square root:** $\\sqrt{36 \\times 10^{-6}\\text{ m}} = 6 \\times 10^{-3}\\text{ m}^{1/2} = 0.006\\text{ m}^{1/2}$.\n3. **Substitute into $\\sigma_y = \\sigma_0 + k_y / \\sqrt{d}$:** Divide $0.15 / 0.006 = 25\\text{ MPa}$ (the extra strength contributed by grain boundaries), then add $\\sigma_0$: $\\sigma_y = 60 + 25 =$ **`85 MPa`**."
             },
             {
               "label": "Ductility: Percent Elongation & Percent Reduction in Area",
@@ -1428,25 +1448,25 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$L_0, L_f$",
-                  "original gauge length and final length after fracture (mm)"
+                  "original gauge length and final length reassembled after fracture (mm)"
                 ],
                 [
                   "$A_0, A_f$",
-                  "original cross-sectional area and narrowed neck area at fracture ($\\text{mm}^2$)"
+                  "original cross-sectional area and narrowed neck area right at the fracture ($\\text{mm}^2$)"
                 ]
               ],
               "steps": [
-                "For $\\%\\text{EL}$, subtract original length $L_0$ from fractured length $L_f$, divide by $L_0$, and multiply by $100\\%$.",
-                "For $\\%\\text{RA}$, subtract final neck area $A_f$ from original area $A_0$, divide by $A_0$, and multiply by $100\\%$."
+                "For **Percent Elongation ($\\%\\text{EL}$)**, subtract original length $L_0$ from final length $L_f$, divide by original length $L_0$, and multiply by $100\\%$.",
+                "For **Percent Reduction in Area ($\\%\\text{RA}$)**, subtract narrowed fracture area $A_f$ from original area $A_0$, divide by original area $A_0$, and multiply by $100\\%$."
               ],
               "variations": [
-                "**Given diameters instead of areas:** Since $A \\propto D^2$, use $\\%\\text{RA} = [1 - (D_f/D_0)^2] \\times 100\\%$.",
-                "**Brittle cutoff:** Materials with $\\%\\text{EL} < 5\\%$ are generally classified as **brittle**."
+                "**When given round-bar diameters ($D_0, D_f$):** Because circular area scales as $D^2$, compute $\\%\\text{RA} = \\left[1 - (D_f/D_0)^2\\right] \\times 100\\%$ directly.",
+                "**Brittle vs. ductile cutoff:** Engineering alloys with $\\%\\text{EL} < 5\\%$ at fracture are generally classified as **brittle**."
               ],
-              "example": "A bar with $L_0 = 50\\text{ mm}$ and $A_0 = 100\\text{ mm}^2$ breaks at $L_f = 62\\text{ mm}$ and $A_f = 64\\text{ mm}^2$. Then $\\%\\text{EL} = (12/50)\\times 100\\% =$ **`24%`** and $\\%\\text{RA} = (36/100)\\times 100\\% =$ **`36%`**.",
+              "example": "A bar with $L_0 = 50\\text{ mm}$ and $A_0 = 100\\text{ mm}^2$ breaks at $L_f = 62\\text{ mm}$ and $A_f = 64\\text{ mm}^2$: $\\%\\text{EL} = (12/50) \\times 100\\% =$ **`24%`**, and $\\%\\text{RA} = (36/100) \\times 100\\% =$ **`36%`**.",
               "problem": "A tensile specimen ($L_0 = 50\\text{ mm}$, $A_0 = 100\\text{ mm}^2$) fractures at $L_f = 62\\text{ mm}$ and $A_f = 64\\text{ mm}^2$. Compute $\\%\\text{EL}$ and $\\%\\text{RA}$.",
               "answer": "**$\\%\\text{EL} = 24\\%$** and **$\\%\\text{RA} = 36\\%$**.",
-              "walkthrough": "Always divide by original dimensions: $\\%\\text{EL} = (62-50)/50 \\times 100\\% = 24\\%$; $\\%\\text{RA} = (100-64)/100 \\times 100\\% = 36\\%$."
+              "walkthrough": "We are given original gauge length $L_0 = 50\\text{ mm}$, fractured length $L_f = 62\\text{ mm}$, original area $A_0 = 100\\text{ mm}^2$, and narrowed fracture area $A_f = 64\\text{ mm}^2$. Both ductility metrics always divide by the **original** specimen dimensions:\n1. **Percent Elongation ($\\%\\text{EL}$):** Length grew by $L_f - L_0 = 62 - 50 = 12\\text{ mm}$. Dividing by $L_0 = 50\\text{ mm}$ gives $12 / 50 = 0.24$, or **`24%`**.\n2. **Percent Reduction in Area ($\\%\\text{RA}$):** Necking shrank the area by $A_0 - A_f = 100 - 64 = 36\\text{ mm}^2$. Dividing by $A_0 = 100\\text{ mm}^2$ gives $36 / 100 = 0.36$, or **`36%`** (confirming a clearly ductile alloy)."
             },
             {
               "label": "Modulus of Resilience (Elastic Strain Energy Capacity)",
@@ -1454,30 +1474,30 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$U_r$",
-                  "modulus of resilience ($\\text{J/m}^3$ or $\\text{Pa}$ — energy per unit volume)"
+                  "Modulus of Resilience: elastic strain energy stored per unit volume up to yield ($\\text{J/m}^3$ or $\\text{Pa}$)"
                 ],
                 [
                   "$\\sigma_y$",
-                  "yield strength (Pa; convert MPa $\\to \\times 10^6\\text{ Pa}$)"
+                  "yield strength ($\\text{Pa}$, or use $\\text{MPa}$ consistently to get $\\text{MJ/m}^3$)"
                 ],
                 [
                   "$E$",
-                  "Young's elastic modulus (Pa; convert GPa $\\to \\times 10^9\\text{ Pa}$)"
+                  "Young's Modulus of elasticity ($\\text{Pa}$, or convert $\\text{GPa} \\to \\times 1{,}000\\text{ MPa}$)"
                 ]
               ],
               "steps": [
-                "Convert $\\sigma_y$ and $E$ into consistent base units (Pa, or keep MPa and get $\\text{MJ/m}^3$ directly!).",
-                "Square $\\sigma_y$ and divide by $2E$.",
-                "Recognize $1\\text{ Pa} = 1\\text{ N/m}^2 = 1\\text{ J/m}^3$ (and $1\\text{ MPa} = 1\\text{ MJ/m}^3$)."
+                "Convert $\\sigma_y$ and $E$ into identical stress units (either both in $\\text{Pa}$, or both in $\\text{MPa}$ since $1\\text{ GPa} = 1{,}000\\text{ MPa}$).",
+                "Square $\\sigma_y$ and divide by $2E$ (representing the right-triangle area $\\frac{1}{2}\\sigma_y\\varepsilon_y$ with $\\varepsilon_y = \\sigma_y / E$).",
+                "Use the exact unit equivalence $1\\text{ Pa} = 1\\text{ N/m}^2 = 1\\text{ J/m}^3$ (so $1\\text{ MPa} = 1\\text{ MJ/m}^3 = 1{,}000\\text{ kJ/m}^3$)."
               ],
               "variations": [
-                "**Spring design rule:** Good springs want **HIGH $\\sigma_y$** and **LOW $E$** so they store maximum elastic energy without permanently bending.",
-                "**Toughness** cannot use this triangle formula because plastic deformation is curved—toughness requires the full area up to fracture."
+                "**Spring-material selection:** Ideal mechanical springs combine **HIGH yield strength ($\\sigma_y$)** with **LOW elastic modulus ($E$)** to store maximum recoverable energy without permanent bending.",
+                "**Toughness warning:** Never use $\\sigma_y^2 / (2E)$ for toughness—plastic deformation is nonlinear and spans all the way to fracture."
               ],
-              "example": "A spring steel has $\\sigma_y = 400\\text{ MPa}$ and $E = 200\\text{ GPa} = 200{,}000\\text{ MPa}$. $U_r = 400^2 / (2 \\times 200{,}000) = 160{,}000 / 400{,}000 =$ **`0.40 MJ/m³` (`400 kJ/m³`)**.",
+              "example": "Spring steel with $\\sigma_y = 400\\text{ MPa}$ and $E = 200\\text{ GPa} = 200{,}000\\text{ MPa}$ gives $U_r = 400^2 / (2 \\times 200{,}000) = 160{,}000 / 400{,}000 =$ **`0.40 MJ/m³` (`400 kJ/m³`)**.",
               "problem": "An alloy has yield strength $\\sigma_y = 300\\text{ MPa}$ and modulus $E = 150\\text{ GPa}$. Compute its **Modulus of Resilience ($U_r$)**.",
               "answer": "**$300\\text{ kJ/m}^3$** ($0.30\\text{ MJ/m}^3$).",
-              "walkthrough": "$U_r = \\sigma_y^2 / (2E) = 300^2 / (2 \\times 150{,}000) = 0.30\\text{ MJ/m}^3 = 300\\text{ kJ/m}^3$."
+              "walkthrough": "We are given yield strength $\\sigma_y = 300\\text{ MPa}$ and Young's Modulus $E = 150\\text{ GPa}$. Apply the elastic triangle energy formula $U_r = \\sigma_y^2 / (2E)$.\n1. **Match stress units in megapascals:** Convert $E = 150\\text{ GPa} \\times 1{,}000 = 150{,}000\\text{ MPa}$.\n2. **Evaluate numerator and denominator:** $\\sigma_y^2 = 300^2 = 90{,}000\\text{ MPa}^2$, and $2E = 2 \\times 150{,}000 = 300{,}000\\text{ MPa}$.\n3. **Divide and convert units:** $U_r = 90{,}000 / 300{,}000 = 0.30\\text{ MPa} = 0.30\\text{ MJ/m}^3$. Multiplying by $1{,}000$ gives **`300 kJ/m³`**."
             },
             {
               "label": "Thermal Stress in a Constrained Member",
@@ -1485,11 +1505,11 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\sigma_{\\text{th}}$",
-                  "thermal stress developed when expansion is blocked (Pa; minus = **compressive**)"
+                  "induced thermal stress when thermal expansion is blocked ($\\text{Pa}$; negative sign means **compressive**)"
                 ],
                 [
                   "$E$",
-                  "Young's modulus of elasticity (Pa)"
+                  "Young's Modulus of elasticity ($\\text{Pa}$)"
                 ],
                 [
                   "$\\alpha$",
@@ -1497,23 +1517,23 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$\\Delta T$",
-                  "temperature change $T_{\\text{final}} - T_{\\text{initial}}$ ($^\\circ\\text{C}$ or K)"
+                  "temperature change $T_{\\text{final}} - T_{\\text{initial}}$ ($^\\circ\\text{C}$ or $\\text{K}$)"
                 ]
               ],
               "steps": [
-                "Check whether the bar is **constrained** (blocked from expanding) or **free** (free expansion creates **ZERO** thermal stress!).",
-                "Compute $\\Delta T = T_{\\text{final}} - T_{\\text{initial}}$.",
-                "Multiply $-E \\alpha \\Delta T$: **heating** ($\\Delta T > 0$) produces **compressive** stress; **cooling** ($\\Delta T < 0$) produces **tensile** stress."
+                "First verify whether the bar is **rigidly constrained** (blocked from expanding) or **free** (a free bar expands easily with **ZERO** thermal stress!).",
+                "Compute the temperature change $\\Delta T = T_{\\text{final}} - T_{\\text{initial}}$.",
+                "Multiply $-E \\alpha \\Delta T$: **heating** ($\\Delta T > 0$) tries to expand the bar against rigid walls and creates **compressive** stress ($-$); **cooling** ($\\Delta T < 0$) pulls against the anchors and creates **tensile** stress ($+$)."
               ],
               "variations": [
-                "**Length does NOT appear!** Thermal stress in a rigidly clamped bar depends only on $E$, $\\alpha$, and $\\Delta T$, never on bar length $L$.",
-                "**April 2025 Board Concept:** \"When a part is constrained to move when heated, it develops:\" **compressive stress**."
+                "**Independent of bar length $L$:** Notice $L$ cancels out completely—thermal stress in a rigidly clamped rod depends solely on $E$, $\\alpha$, and $\\Delta T$.",
+                "**Recent board exam concept:** \"When a constrained part is heated and prevented from expanding, it develops:\" **compressive stress**."
               ],
-              "example": "A steel rail ($E = 200\\text{ GPa}$, $\\alpha = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) is rigidly clamped and heated by $\\Delta T = +40^\\circ\\text{C}$. $\\sigma_{\\text{th}} = -(200 \\times 10^9)(12 \\times 10^{-6})(40) = -96 \\times 10^6\\text{ Pa} =$ **`96 MPa compressive`**.",
-              "trap": "Free thermal expansion ($\\Delta L = L\\alpha\\Delta T$) creates **zero stress**—stress appears ONLY when supports restrict that expansion!",
+              "example": "A rigidly clamped steel rail ($E = 200\\text{ GPa}$, $\\alpha = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) heats by $\\Delta T = +40^\\circ\\text{C}$: $\\sigma_{\\text{th}} = -(200 \\times 10^9)(12 \\times 10^{-6})(40) = -96 \\times 10^6\\text{ Pa} =$ **`96 MPa compressive`**.",
+              "trap": "Unconstrained thermal expansion ($\\Delta L = L\\alpha\\Delta T$) develops **zero stress**—thermal stress exists ONLY when rigid supports restrain the bar from changing length!",
               "problem": "A rigidly clamped steel rail ($E = 200\\text{ GPa}$, $\\alpha = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$) heats up by $\\Delta T = +40^\\circ\\text{C}$. Find the thermal stress magnitude and type.",
               "answer": "**$96\\text{ MPa}$ compressive**.",
-              "walkthrough": "$\\sigma_{\\text{th}} = -E\\alpha\\Delta T = -(200\\times 10^9)(12\\times 10^{-6})(40) = -96\\text{ MPa}$ (negative = compression)."
+              "walkthrough": "We are given a rigidly clamped steel rail with Young's Modulus $E = 200\\text{ GPa} = 200 \\times 10^9\\text{ Pa}$, linear thermal expansion coefficient $\\alpha = 12 \\times 10^{-6}\\text{ }^\\circ\\text{C}^{-1}$, and temperature rise $\\Delta T = +40^\\circ\\text{C}$. Because rigid clamps block expansion completely, apply $\\sigma_{\\text{th}} = -E\\alpha\\Delta T$. Step 1: Compute the blocked thermal strain: $\\alpha\\Delta T = (12 \\times 10^{-6})(40) = 480 \\times 10^{-6} = 4.8 \\times 10^{-4}$ (dimensionless). Step 2: Multiply by $-E$: $\\sigma_{\\text{th}} = -(200 \\times 10^9\\text{ Pa})(4.8 \\times 10^{-4}) = -96 \\times 10^6\\text{ Pa} = -96\\text{ MPa}$. Step 3: Interpret the sign: the negative sign confirms **`96 MPa` compressive stress** (the heated rail pushes outward against its fixed anchors)."
             }
           ]
         }
@@ -1522,7 +1542,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "iron-carbon-heat",
       "heading": "7. Iron–Carbon Phase Diagram, Alloys & Steel Heat Treatments",
-      "lead": "Adding a tiny pinch of carbon (less than 2.1%) and controlling how fast hot steel cools turns soft iron into everything from bendable sheet metal to razor-hard cutting tools.",
+      "lead": "Adding less than 2.1% carbon to iron and controlling how rapidly hot steel cools transforms soft iron into everything from bendable sheet steel to ultra-hard cutting tools.",
       "blocks": [
         {
           "type": "table",
@@ -1535,43 +1555,43 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Ferrite ($\\alpha$-Fe)**",
-              "**BCC**, max $0.022\\text{ wt\\% C}$ at $727^\\circ\\text{C}$",
-              "Soft, ductile, **magnetic** below $768^\\circ\\text{C}$ (Curie temp). Stable at room temperature."
+              "**Body-Centered Cubic (BCC)**, holds at most $0.022\\text{ wt\\% C}$ at $727^\\circ\\text{C}$",
+              "Soft, ductile, and **ferromagnetic** below its $768^\\circ\\text{C}$ Curie temperature. Stable at room temperature."
             ],
             [
               "**Austenite ($\\gamma$-Fe)**",
-              "**FCC**, dissolves up to $2.11\\text{ wt\\% C}$",
-              "Stable **above** the eutectoid temperature ($727^\\circ\\text{C}$); **non-magnetic**; starting phase for heat treatment."
+              "**Face-Centered Cubic (FCC)**, dissolves up to $2.11\\text{ wt\\% C}$",
+              "Stable **above** the $727^\\circ\\text{C}$ eutectoid temperature; **non-magnetic**; the hot starting phase for steel heat treatments."
             ],
             [
               "**Cementite ($\\text{Fe}_3\\text{C}$)**",
               "Orthorhombic iron carbide (**$6.70\\text{ wt\\% C}$**)",
-              "Extremely **hard and brittle** intermetallic compound."
+              "An extremely **hard and brittle** intermetallic ceramic-like compound."
             ],
             [
               "**Pearlite**",
-              "Lamellar (striped) layers of **Ferrite + Cementite**",
-              "Forms when eutectoid austenite ($0.76\\text{–}0.8\\%\\text{ C}$) cools slowly through **$727^\\circ\\text{C}$**. Balanced strength & ductility."
+              "Alternating lamellar (striped) layers of **Ferrite + Cementite**",
+              "Forms when eutectoid austenite ($0.76\\text{–}0.80\\text{ wt\\% C}$) cools slowly through **$727^\\circ\\text{C}$**. Balances strength and ductility."
             ],
             [
               "**Martensite**",
-              "**BCT** (body-centered tetragonal), trapped C",
-              "Forms during **rapid quenching** via a **diffusionless** (martensitic) shear transformation. Super **hard & brittle**!"
+              "**Body-Centered Tetragonal (BCT)** with trapped carbon atoms",
+              "Forms during **rapid quenching** via a **diffusionless** shear transformation—super **hard and brittle**!"
             ],
             [
               "**Steel vs. Cast Iron**",
-              "**Steel:** $< 2.11\\%\\text{ C}$ (typically $0.05\\text{–}2.1\\%$); **Cast Iron:** $> 2.11\\%\\text{ C}$ ($2.1\\text{–}4.5\\%$)",
-              "Low-carbon steel ($<0.25\\%$) is soft/weldable; cast iron melts easier and is brittle under tension."
+              "**Steel:** $< 2.11\\text{ wt\\% C}$ (typically $0.05\\text{–}2.1\\%$); **Cast Iron:** $> 2.11\\text{ wt\\% C}$ ($2.1\\text{–}4.5\\%$)",
+              "Low-carbon steel ($< 0.25\\%$) is soft and easy to weld; cast iron melts at lower temperatures and is brittle in tension."
             ],
             [
               "**Non-Ferrous & Stainless Alloys**",
-              "**Brass** = Cu + **Zn**; **Bronze** = Cu + **Sn**; **Stainless Steel** = Fe + **$\\ge 11\\%$ Cr**",
-              "Chromium forms an invisible passive $\\text{Cr}_2\\text{O}_3$ skin that stops rust! (Ni & Mn stabilize austenite.)"
+              "**Brass** = Copper + **Zinc (Zn)**; **Bronze** = Copper + **Tin (Sn)**; **Stainless Steel** = Iron + **$\\ge 11\\%$ Chromium (Cr)**",
+              "Chromium forms an invisible, self-healing passive $\\text{Cr}_2\\text{O}_3$ skin that stops rust (nickel and manganese stabilize austenite)."
             ]
           ],
           "problem": "What carbon percentage divides **steel** from **cast iron**, and what are the eutectoid temperature and composition where austenite turns into **pearlite**?",
           "answer": "**$2.11\\text{ wt\\% C}$** separates steel ($<2.11\\%$) from cast iron ($>2.11\\%$); the eutectoid point is **$727^\\circ\\text{C}$** and **$0.76\\text{ wt\\% C}$**.",
-          "walkthrough": "Below $727^\\circ\\text{C}$, slow-cooled eutectoid austenite transforms into alternating layers of soft BCC ferrite ($\\alpha$) and hard cementite ($\\text{Fe}_3\\text{C}$), called pearlite."
+          "walkthrough": "Read the two key boundary numbers directly off the Iron–Iron Carbide ($\\text{Fe–Fe}_3\\text{C}$) equilibrium phase diagram:\n1. **Steel vs. Cast Iron:** The maximum solubility of carbon in Face-Centered Cubic (FCC) austenite is **$2.11\\text{ wt\\% C}$** (often rounded to $2.0\\text{–}2.1\\%$): alloys with less than $2.11\\text{ wt\\% C}$ are **steels**, while alloys above $2.11\\text{ wt\\% C}$ are **cast irons**.\n2. **Eutectoid point (Pearlite formation):** At exactly **$727^\\circ\\text{C}$** and **$0.76\\text{ wt\\% C}$** (sometimes cited as $0.77$ or $0.80\\%$), one solid phase—austenite ($\\gamma$)—slowly transforms into two solid phases arranged in alternating microscopic stripes of soft BCC ferrite ($\\alpha$) and hard cementite ($\\text{Fe}_3\\text{C}$), known as **pearlite**."
         },
         {
           "type": "table",
@@ -1584,33 +1604,33 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Annealing**",
-              "Heat to austenite, hold, then **very slow furnace cooling**.",
-              "Coarse pearlite — **softest & most ductile**, relieves internal stress, easiest to machine."
+              "Heat into the austenite zone, soak, then perform **very slow furnace cooling**.",
+              "Coarse pearlite — yields the **softest and most ductile** steel, relieves internal stress, and maximizes machinability."
             ],
             [
               "**Normalizing**",
-              "Heat to austenite, then cool in **still air** (faster than furnace).",
-              "Finer pearlite — uniform fine grains, slightly **stronger & harder** than annealed steel."
+              "Heat into the austenite zone, then cool in **still room air** (faster than furnace cooling).",
+              "Finer, more uniform pearlite grains — slightly **stronger and harder** than fully annealed steel."
             ],
             [
               "**Quenching**",
-              "Heat to austenite, then **rapid cooling** in water, brine, or oil.",
-              "**Martensite** — maximum **hardness**, very brittle with high internal stress."
+              "Heat into the austenite zone, then **rapidly cool** in water, brine, or oil.",
+              "**Martensite (BCT)** — delivers maximum **hardness**, but leaves the steel very brittle with high internal stress."
             ],
             [
               "**Tempering**",
-              "Reheat quenched martensite to **$250^\\circ\\text{C}\\text{–}650^\\circ\\text{C}$**, then cool.",
-              "**Tempered martensite** — sacrifices a little hardness to restore **toughness & ductility** (prevents shattering!)."
+              "Reheat quenched martensite to an intermediate temperature (**$250^\\circ\\text{C}\\text{–}650^\\circ\\text{C}$**, below $727^\\circ\\text{C}$), then cool.",
+              "**Tempered martensite** — trades a small amount of hardness for a major recovery in **toughness and ductility** so parts do not shatter on impact."
             ]
           ],
           "problem": "**Decision Pair (Annealing vs. Quenching + Tempering):** How does slow furnace cooling (**full annealing**) compare against rapid water **quenching** followed by moderate reheating (**tempering**)?",
           "answer": "**Annealing** softens steel into coarse pearlite; **Quenching** forms hard brittle **martensite** (diffusionless), and **Tempering** reheats below $727^\\circ\\text{C}$ to restore toughness.",
-          "walkthrough": "Cooling speed controls the phase: furnace cool (annealing) = softest; air cool (normalizing) = medium fine pearlite; water/oil quench = brittle BCT martensite, always followed by tempering."
+          "walkthrough": "Trace how cooling rate controls atomic carbon diffusion in hot austenitic steel:\n1. **Full Annealing (slow furnace cool):** Cooling slowly inside a shut-off furnace gives carbon atoms plenty of time to diffuse out and form coarse, soft **pearlite**, maximizing ductility and relieving internal stresses.\n2. **Quenching + Tempering (rapid water cool, then moderate reheat):** Plunging hot steel into water freezes carbon atoms instantly without time to diffuse, shearing the crystal into ultra-hard yet glass-brittle **Body-Centered Tetragonal (BCT) martensite**. Immediately **tempering** the steel between $250^\\circ\\text{C}$ and $650^\\circ\\text{C}$ (below the $727^\\circ\\text{C}$ eutectoid line) allows tiny carbide precipitates to form, relieving internal stress and restoring practical **toughness** while keeping high hardness."
         },
         {
           "type": "concept",
           "title": "The Lever Rule (Calculating Phase Weight Fractions)",
-          "body": "Inside any two-phase region of a phase diagram (like $\\alpha + \\text{Fe}_3\\text{C}$ in steel), you find how much of each phase exists using a seesaw balance called the **Lever Rule** (as an everyday analogy, not a literal mechanical beam: the weight fraction of the left phase equals the **opposite** right lever arm divided by the total tie-line width).",
+          "body": "Inside any two-phase region of a phase diagram (such as ferrite $\\alpha$ plus cementite $\\text{Fe}_3\\text{C}$ in steel), you compute the mass fraction of each phase using the **Inverse Lever Rule**—as an everyday analogy (not a literal mechanical beam), picture a horizontal tie-line balanced like a seesaw at the overall alloy composition $C_0$, where the weight fraction of the left phase equals the **opposite** right lever arm divided by the total tie-line length:",
           "formulas": [
             {
               "label": "Inverse Lever Rule for Two-Phase Mass Fractions",
@@ -1618,32 +1638,32 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$W_\\alpha, W_\\beta$",
-                  "mass (weight) fractions of the left phase ($\\alpha$) and right phase ($\\beta$)"
+                  "weight (mass) fractions of the left phase ($\\alpha$) and right phase ($\\beta$)"
                 ],
                 [
                   "$C_0$",
-                  "overall alloy composition (wt% solute, sitting between $C_\\alpha$ and $C_\\beta$)"
+                  "overall alloy composition (weight percent solute, lying between $C_\\alpha$ and $C_\\beta$)"
                 ],
                 [
                   "$C_\\alpha, C_\\beta$",
-                  "compositions at the left ($\\alpha$) and right ($\\beta$) ends of the horizontal tie-line"
+                  "compositions at the left ($\\alpha$) and right ($\\beta$) endpoints of the horizontal tie-line"
                 ]
               ],
               "steps": [
-                "Draw a horizontal tie-line at your temperature and read its two endpoints $C_\\alpha$ (left) and $C_\\beta$ (right).",
-                "Compute the total tie-line length: $(C_\\beta - C_\\alpha)$.",
-                "For the **left** phase ($W_\\alpha$), put the **right** segment $(C_\\beta - C_0)$ in the numerator.",
-                "Check that $W_\\alpha + W_\\beta = 1$ (or $100\\%$)."
+                "Locate the horizontal tie-line at the specified temperature and read its left endpoint $C_\\alpha$ and right endpoint $C_\\beta$.",
+                "Compute the full tie-line width: $(C_\\beta - C_\\alpha)$.",
+                "To find the **left** phase fraction ($W_\\alpha$), place the **opposite (right)** segment $(C_\\beta - C_0)$ in the numerator and divide by $(C_\\beta - C_\\alpha)$.",
+                "Verify that both weight fractions sum to $1$ ($100\\%$)."
               ],
               "variations": [
-                "**Right-phase fraction directly:** $W_\\beta = (C_0 - C_\\alpha)/(C_\\beta - C_\\alpha)$.",
-                "**Check intuition:** If $C_0$ sits very close to $C_\\alpha$, almost $100\\%$ of the alloy must be phase $\\alpha$!"
+                "**Computing the right phase directly:** Place the opposite left segment on top: $W_\\beta = (C_0 - C_\\alpha) / (C_\\beta - C_\\alpha)$.",
+                "**Intuition check:** If $C_0$ sits very close to $C_\\alpha$, nearly $100\\%$ of the alloy must be phase $\\alpha$—confirming why the long opposite right segment goes in the numerator!"
               ],
-              "example": "A $0.40\\text{ wt\\% C}$ steel sits just below $727^\\circ\\text{C}$, where ferrite has $C_\\alpha = 0.02\\%$ and cementite has $C_\\beta = 6.70\\%$. Total ferrite fraction: $W_\\alpha = (6.70 - 0.40)/(6.70 - 0.02) = 6.30 / 6.68 =$ **`94.3%`** (leaving **`5.7%`** cementite).",
-              "trap": "Always use the **OPPOSITE** lever arm in the numerator! Putting $(C_0 - C_\\alpha)$ on top for $W_\\alpha$ swaps the two phases completely.",
+              "example": "A $0.40\\text{ wt\\% C}$ steel just below $727^\\circ\\text{C}$ has $C_\\alpha = 0.02\\%$ and $C_\\beta = 6.70\\%$. Total tie-line length is $6.70 - 0.02 = 6.68\\%$, and the opposite arm is $6.70 - 0.40 = 6.30\\%$, yielding $W_\\alpha = 6.30 / 6.68 =$ **`94.3%`** ferrite (and **`5.7%`** cementite).",
+              "trap": "Always put the **OPPOSITE** lever arm in the numerator! Using $(C_0 - C_\\alpha)$ on top for $W_\\alpha$ completely swaps the two phases.",
               "problem": "A slow-cooled **$0.50\\text{ wt\\% C}$** steel sits just below $727^\\circ\\text{C}$ ($C_\\alpha = 0.02\\%$, $C_{\\text{Fe}_3\\text{C}} = 6.70\\%$). Use the Lever Rule to find the weight percentage of total **ferrite ($\\alpha$)**.",
               "answer": "**$92.8\\%$ ferrite** (and $7.2\\%$ cementite).",
-              "walkthrough": "Use the **opposite** lever arm: $W_\\alpha = (6.70 - 0.50)/(6.70 - 0.02) = 6.20/6.68 = 92.8\\%$."
+              "walkthrough": "We are given an overall steel composition of $C_0 = 0.50\\text{ wt\\% C}$ sitting in the two-phase ferrite ($\\alpha$) plus cementite ($\\text{Fe}_3\\text{C}$) field, with tie-line endpoints $C_\\alpha = 0.02\\%$ (left) and $C_\\beta = 6.70\\%$ (right). Because ferrite sits on the left end and $C_0 = 0.50\\%$ is close to $0.02\\%$, ferrite must dominate the alloy—so we put the **opposite (right)** lever arm in the numerator: $W_\\alpha = (C_\\beta - C_0) / (C_\\beta - C_\\alpha)$. Step 1: Compute the opposite lever arm: $6.70 - 0.50 = 6.20\\%$. Step 2: Compute the total tie-line span: $6.70 - 0.02 = 6.68\\%$. Step 3: Divide: $W_\\alpha = 6.20 / 6.68 = 0.92814 \\approx$ **`92.8%` ferrite**, leaving $100\\% - 92.8\\% =$ **`7.2%` cementite**."
             }
           ]
         }
@@ -1652,7 +1672,7 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "polymers-composites-electronic",
       "heading": "8. Polymers, Composites, Electronic Materials & Corrosion",
-      "lead": "Electrical engineers rely on polymers for cable insulation, composites for lightweight crossarms, doped silicon for power electronics, silicon steel for transformers, and zinc to stop tower rust.",
+      "lead": "Electrical engineers rely on polymers for cable insulation, composites for lightweight crossarms, doped silicon for power electronics, silicon steel for transformers, and zinc to stop tower corrosion.",
       "blocks": [
         {
           "type": "table",
@@ -1663,30 +1683,30 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**Thermoplastics** (PE, PP, PVC, Nylon, PEEK, PLA)",
-              "Long linear/branched chains held by weak secondary bonds. **Soften when heated and harden when cooled**—can be **remelted and recycled**."
+              "**Thermoplastics** (Polyethylene PE, Polypropylene PP, Polyvinyl Chloride PVC, Nylon, PEEK, PLA)",
+              "Long linear or branched molecular chains held together only by weak secondary bonds. **Soften when heated and re-harden when cooled**, so they can be **remelted and recycled**."
             ],
             [
               "**Thermosets** (Epoxy, Bakelite/Phenolic, Melamine)",
-              "Heavily **cross-linked 3D covalent network**. Once cured, they **cannot be remelted** (they char/burn instead). Rigid, heat-resistant—ideal for transformer resin & circuit boards."
+              "Heavily **cross-linked 3D covalent network**. Once cured irreversibly, they **cannot be remelted** (excessive heat chars or burns them instead). Rigid and heat-resistant—ideal for cast-resin transformers and printed circuit boards."
             ],
             [
               "**Elastomers & Vulcanization**",
-              "**Vulcanization** (Charles Goodyear, 1839) heats natural rubber (polyisoprene) with **sulfur** to build covalent **cross-links** between chains—boosting strength, elasticity, and wear resistance."
+              "**Vulcanization** (discovered by Charles Goodyear in 1839) heats natural rubber (polyisoprene) with **sulfur** to form light covalent **cross-links** between chains—greatly increasing strength, elasticity, and wear resistance."
             ],
             [
               "**High-Yield Named Polymers**",
-              "**Cellulose** = natural polymer; **Polyethylene (PE)** = bottles/containers & XLPE cables; **PEEK & Polyimide** = high-heat aerospace/electrical insulation; **PLA (Polylactic acid)** = biodegradable & 3D printing."
+              "**Cellulose** = natural plant polymer; **Polyethylene (PE)** = containers and cross-linked polyethylene (XLPE) power cables; **Polyether ether ketone (PEEK) and Polyimide** = high-temperature aerospace and motor insulation; **Polylactic Acid (PLA)** = biodegradable 3D-printing plastic."
             ]
           ],
           "problem": "Why can **thermoplastics** (PE, PVC, Nylon) be melted and recycled while cured **thermosets** (epoxy, Bakelite) char instead of melting?",
           "answer": "Thermoplastics have separate linear chains held by weak secondary bonds; thermosets have a rigid **3D covalent cross-linked network** that decomposes before melting.",
-          "walkthrough": "Elastomers sit in between: light sulfur cross-linking (vulcanization) lets rubber chains stretch and snap back without permanently flowing."
+          "walkthrough": "Compare the molecular bonds holding polymer chains together:\n1. **Thermoplastics** consist of individual linear or branched chains attracted only by weak secondary (van der Waals or hydrogen) bonds. Heating easily breaks those weak attractions so chains slide past one another into a melt, and cooling locks them solid again—allowing repeated remolding and recycling.\n2. **Thermosets** are permanently tied together by dense, strong **3D covalent cross-links** formed during curing. Heat cannot let the chains flow independently; instead, high temperature breaks the covalent backbones themselves, causing charring and chemical decomposition. (Elastomers sit in between: light **sulfur vulcanization** cross-links let rubber stretch and snap back without melting.)"
         },
         {
           "type": "concept",
           "title": "Composites, Metal Resistivity & Semiconductor Conductivity",
-          "body": "These three clean formulas show how fibers stiffen composites, why warm or impure copper loses conductivity, and why warming a semiconductor does the exact opposite of warming a metal:",
+          "body": "These three clean engineering equations explain how aligned fibers stiffen composites, why warm or alloyed copper loses conductivity, and why heating a semiconductor increases conductivity instead of decreasing it:",
           "formulas": [
             {
               "label": "Composite Rule of Mixtures (Fiber-Reinforced Stiffness)",
@@ -1694,34 +1714,34 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$E_{cl}$",
-                  "longitudinal elastic modulus (load **parallel** to continuous fibers — isostrain, upper bound)"
+                  "longitudinal elastic modulus when load pulls **parallel** to continuous fibers (isostrain upper bound, GPa)"
                 ],
                 [
                   "$E_{ct}$",
-                  "transverse elastic modulus (load **perpendicular** to fibers — isostress, lower bound)"
+                  "transverse elastic modulus when load pulls **perpendicular** to fibers (isostress lower bound, GPa)"
                 ],
                 [
                   "$E_f, E_m$",
-                  "elastic moduli of the reinforcing fibers and the surrounding matrix (GPa)"
+                  "elastic moduli of the reinforcing fibers and surrounding polymer/metal matrix (GPa)"
                 ],
                 [
                   "$V_f, V_m$",
-                  "volume fractions of fibers and matrix ($V_f + V_m = 1$)"
+                  "volume fractions of fibers and matrix (decimals summing to $V_f + V_m = 1$)"
                 ]
               ],
               "steps": [
-                "Check load direction: **parallel** to fibers uses the straight weighted average ($E_{cl}$); **perpendicular** uses the reciprocal sum ($E_{ct}$).",
-                "Verify $V_m = 1 - V_f$ (convert percentages to decimals like $40\\% \\to 0.40$).",
-                "Plug in $E_f, E_m, V_f, V_m$—note how $E_{cl}$ is dramatically stiffer than $E_{ct}$ (**anisotropy**)."
+                "Check the loading direction carefully: **parallel** (longitudinal) to continuous fibers uses the weighted average ($E_{cl}$); **perpendicular** (transverse) uses the reciprocal sum ($1/E_{ct}$).",
+                "Convert volume percentages into decimals and confirm $V_m = 1 - V_f$.",
+                "Substitute $E_f, E_m, V_f,$ and $V_m$—notice how dramatically stiffer $E_{cl}$ is than $E_{ct}$, demonstrating directional **anisotropy**."
               ],
               "variations": [
-                "**Composite density:** Always follows the linear mixture rule $\\rho_c = \\rho_m V_m + \\rho_f V_f$ regardless of direction.",
-                "**Common examples:** **CFRP** (carbon fibers in epoxy — high strength-to-weight) and **Fiberglass / GFRP** (glass fibers in resin)."
+                "**Composite density:** Unlike stiffness, overall composite density ALWAYS uses the simple linear mixture rule $\\rho_c = \\rho_m V_m + \\rho_f V_f$ regardless of direction.",
+                "**Common electrical and structural composites:** **Carbon Fiber Reinforced Polymer (CFRP)** (carbon fibers in epoxy—ultra-high strength-to-weight) and **Glass Fiber Reinforced Polymer (GFRP / Fiberglass)** (glass fibers in resin, widely used for utility hot-sticks and crossarms)."
               ],
-              "example": "A CFRP rod has $V_f = 0.40$ carbon fibers ($E_f = 250\\text{ GPa}$) in $V_m = 0.60$ epoxy ($E_m = 4\\text{ GPa}$). Longitudinal: $E_{cl} = 0.40(250) + 0.60(4) =$ **`102.4 GPa`**. Transverse: $E_{ct} = 1 / (0.40/250 + 0.60/4) =$ **`6.60 GPa`**.",
+              "example": "A Carbon Fiber Reinforced Polymer (CFRP) rod with $V_f = 0.40$ carbon fibers ($E_f = 250\\text{ GPa}$) in $V_m = 0.60$ epoxy ($E_m = 4\\text{ GPa}$) gives longitudinal modulus $E_{cl} = 0.40(250) + 0.60(4) = 100 + 2.4 =$ **`102.4 GPa`**, while transverse modulus is $E_{ct} = 1 / (0.40/250 + 0.60/4) = 1 / 0.1516 =$ **`6.60 GPa`**.",
               "problem": "A CFRP crossarm uses $V_f = 0.30$ carbon fibers ($E_f = 240\\text{ GPa}$) in $V_m = 0.70$ epoxy ($E_m = 4\\text{ GPa}$). Compute the **longitudinal** modulus $E_{cl}$.",
               "answer": "**$74.8\\text{ GPa}$**.",
-              "walkthrough": "$E_{cl} = E_f V_f + E_m V_m = 0.30(240) + 0.70(4) = 72.0 + 2.8 = 74.8\\text{ GPa}$."
+              "walkthrough": "We are given a Carbon Fiber Reinforced Polymer (CFRP) crossarm with fiber volume fraction $V_f = 0.30$, fiber modulus $E_f = 240\\text{ GPa}$, matrix volume fraction $V_m = 0.70$ (confirming $0.30 + 0.70 = 1.00$), and epoxy matrix modulus $E_m = 4\\text{ GPa}$. Because the problem asks for the **longitudinal** modulus (load acting parallel to the continuous fibers, where fibers and matrix stretch together), apply the linear Rule of Mixtures: $E_{cl} = E_f V_f + E_m V_m$. Step 1: Compute the fiber stiffness contribution: $0.30 \\times 240 = 72.0\\text{ GPa}$. Step 2: Compute the matrix contribution: $0.70 \\times 4 = 2.8\\text{ GPa}$. Step 3: Add both contributions: $E_{cl} = 72.0 + 2.8 =$ **`74.8 GPa`**."
             },
             {
               "label": "Matthiessen's Rule (Total Metal Electrical Resistivity)",
@@ -1733,30 +1753,30 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$\\rho_t$",
-                  "thermal contribution — increases linearly with temperature as lattice vibrations scatter electrons"
+                  "thermal resistivity component — rises linearly with temperature as vibrating lattice ions scatter conduction electrons"
                 ],
                 [
                   "$\\rho_i$",
-                  "impurity / alloying contribution — foreign solute atoms distort the lattice and scatter electrons"
+                  "impurity / alloying component — dissolved foreign atoms distort the lattice and scatter electrons"
                 ],
                 [
                   "$\\rho_d$",
-                  "deformation contribution — dislocations from cold working scatter electrons"
+                  "plastic-deformation component — dislocations introduced by cold working scatter electrons"
                 ]
               ],
               "steps": [
-                "Recognize that all three electron-scattering sources simply **add** in series.",
-                "Sum the thermal, impurity, and plastic-deformation resistivity parts in matching units.",
-                "To get conductivity, take the reciprocal: $\\sigma = 1 / \\rho_{\\text{total}}$."
+                "Verify that all three electron-scattering contributions are in the same resistivity units.",
+                "Add the thermal ($\\rho_t$), impurity ($\\rho_i$), and deformation ($\\rho_d$) terms directly—independent scattering sources sum cleanly.",
+                "If electrical conductivity is requested, take the reciprocal: $\\sigma = 1 / \\rho_{\\text{total}}$."
               ],
               "variations": [
-                "**Pure annealed copper wins:** Alloying copper with zinc (brass) or cold-drawing it adds $\\rho_i$ or $\\rho_d$, **raising** resistivity.",
-                "**Temperature trend:** Metals have a **positive** temperature coefficient of resistance (hotter = higher $\\rho$)."
+                "**Why pure annealed copper conducts best:** Alloying copper with zinc (to make brass) adds $\\rho_i$, and cold-drawing copper hard adds $\\rho_d$—both raise resistivity above pure, soft annealed copper.",
+                "**Positive temperature coefficient:** In metals, raising temperature increases lattice vibration ($\\rho_t$), so total resistivity **increases**."
               ],
-              "example": "A cold-worked copper alloy has $\\rho_t = 1.68$, $\\rho_i = 0.35$, and $\\rho_d = 0.12\\text{ }\\mu\\Omega\\cdot\\text{cm}$. Total resistivity $= 1.68 + 0.35 + 0.12 =$ **`2.15 μΩ·cm`** (nearly $28\\%$ more resistive than pure annealed Cu!).",
+              "example": "A cold-worked copper alloy with $\\rho_t = 1.68$, $\\rho_i = 0.35$, and $\\rho_d = 0.12\\text{ }\\mu\\Omega\\cdot\\text{cm}$ has total resistivity $1.68 + 0.35 + 0.12 =$ **`2.15 μΩ·cm`** (about $28\\%$ more resistive than pure annealed copper).",
               "problem": "A cold-worked copper wire has $\\rho_t = 1.68$, $\\rho_i = 0.35$, and $\\rho_d = 0.12\\text{ }\\mu\\Omega\\cdot\\text{cm}$. Find total resistivity by Matthiessen's Rule.",
               "answer": "**$2.15\\text{ }\\mu\\Omega\\cdot\\text{cm}$**.",
-              "walkthrough": "Sum thermal, impurity, and deformation terms directly: $1.68 + 0.35 + 0.12 = 2.15\\text{ }\\mu\\Omega\\cdot\\text{cm}$."
+              "walkthrough": "We are given the three independent electron-scattering resistivity contributions in matching units ($\\mu\\Omega\\cdot\\text{cm}$): thermal scattering $\\rho_t = 1.68\\text{ }\\mu\\Omega\\cdot\\text{cm}$, impurity scattering $\\rho_i = 0.35\\text{ }\\mu\\Omega\\cdot\\text{cm}$, and cold-work deformation scattering $\\rho_d = 0.12\\text{ }\\mu\\Omega\\cdot\\text{cm}$. By **Matthiessen's Rule**, total metallic resistivity equals their direct sum: $\\rho_{\\text{total}} = \\rho_t + \\rho_i + \\rho_d$. Adding step by step: $1.68 + 0.35 = 2.03$, and $2.03 + 0.12 =$ **`2.15 μΩ·cm`**."
             },
             {
               "label": "Semiconductor Electrical Conductivity",
@@ -1764,36 +1784,36 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$\\sigma$",
-                  "electrical conductivity ($\\text{S/m}$ or $(\\Omega\\cdot\\text{m})^{-1}$); resistivity $\\rho = 1/\\sigma$"
+                  "electrical conductivity ($\\text{S/m}$ or $(\\Omega\\cdot\\text{m})^{-1}$); resistivity is $\\rho = 1/\\sigma$"
                 ],
                 [
                   "$n, p$",
-                  "free electron and hole carrier concentrations ($\\text{m}^{-3}$); intrinsic has $n = p = n_i$"
+                  "free electron and hole charge-carrier concentrations ($\\text{m}^{-3}$); in pure intrinsic silicon, $n = p = n_i$"
                 ],
                 [
                   "$|e|$",
-                  "elementary electron charge ($1.602 \\times 10^{-19}\\text{ C}$)"
+                  "magnitude of elementary electron charge ($1.602 \\times 10^{-19}\\text{ C}$)"
                 ],
                 [
                   "$\\mu_e, \\mu_h$",
-                  "electron and hole mobilities ($\\text{m}^2/(\\text{V}\\cdot\\text{s})$)"
+                  "electron and hole drift mobilities ($\\text{m}^2/(\\text{V}\\cdot\\text{s})$)"
                 ]
               ],
               "steps": [
-                "For an **intrinsic** (pure) semiconductor, set $n = p = n_i$ so $\\sigma = n_i |e| (\\mu_e + \\mu_h)$.",
-                "For a heavily doped **n-type** semiconductor ($n \\gg p$), drop the hole term: $\\sigma \\approx n |e| \\mu_e$.",
-                "For **p-type** ($p \\gg n$), keep only the hole term: $\\sigma \\approx p |e| \\mu_h$."
+                "For a pure (**intrinsic**) semiconductor, set $n = p = n_i$ so the formula factors cleanly into $\\sigma = n_i |e| (\\mu_e + \\mu_h)$.",
+                "For heavily doped **n-type** silicon ($n \\gg p$), neglect the tiny hole term: $\\sigma \\approx n |e| \\mu_e$.",
+                "For heavily doped **p-type** silicon ($p \\gg n$), neglect the tiny electron term: $\\sigma \\approx p |e| \\mu_h$."
               ],
               "variations": [
-                "**n-type doping:** Add **Group V** pentavalent **donors** (P, As, Sb — 5 valence electrons) $\\to$ **electrons** are majority carriers.",
-                "**p-type doping:** Add **Group III** trivalent **acceptors** (B, Al, Ga, In — 3 valence electrons) $\\to$ **holes** are majority carriers.",
-                "**Opposite of metals:** Heating a semiconductor **INCREASES** $\\sigma$ (lowers resistivity) because thermal energy frees exponentially more carriers across the band gap!"
+                "**n-type doping:** Add **Group V** pentavalent **donor** atoms (phosphorus, arsenic, antimony—5 valence electrons) so **electrons** become majority carriers.",
+                "**p-type doping:** Add **Group III** trivalent **acceptor** atoms (boron, aluminum, gallium, indium—3 valence electrons) so **holes** become majority carriers.",
+                "**Opposite temperature behavior from metals:** Heating an intrinsic semiconductor **INCREASES** conductivity $\\sigma$ (lowers resistivity) because thermal energy excites exponentially more electron–hole pairs across the band gap!"
               ],
-              "example": "Pure Silicon at $300\\text{ K}$ has $n_i = 1.5 \\times 10^{16}\\text{ m}^{-3}$, $\\mu_e = 0.14$, and $\\mu_h = 0.048\\text{ m}^2/(\\text{V}\\cdot\\text{s})$. $\\sigma = (1.5 \\times 10^{16})(1.602 \\times 10^{-19})(0.14 + 0.048) =$ **`4.52 × 10⁻⁴ S/m`**.",
-              "trap": "Never confuse donor/acceptor groups: **n-type = Group V (5)** (extra negative electron); **p-type = Group III (3)** (missing electron = positive hole)!",
+              "example": "Pure silicon at $300\\text{ K}$ has $n_i = 1.5 \\times 10^{16}\\text{ m}^{-3}$, $\\mu_e = 0.14$, and $\\mu_h = 0.048\\text{ m}^2/(\\text{V}\\cdot\\text{s})$. Adding mobilities gives $0.188$, so $\\sigma = (1.5 \\times 10^{16})(1.602 \\times 10^{-19})(0.188) =$ **`4.52 × 10⁻⁴ S/m`**.",
+              "trap": "Never swap donor and acceptor periodic-table groups: **n-type = Group V (5)** (extra negative electron), while **p-type = Group III (3)** (missing electron = positive hole)!",
               "problem": "Pure silicon at $300\\text{ K}$ has $n_i = 1.5 \\times 10^{16}\\text{ m}^{-3}$, $\\mu_e = 0.14$, and $\\mu_h = 0.048\\text{ m}^2/(\\text{V}\\cdot\\text{s})$. Compute its intrinsic conductivity $\\sigma$.",
               "answer": "**$4.52 \\times 10^{-4}\\text{ S/m}$**.",
-              "walkthrough": "$\\sigma = n_i |e|(\\mu_e + \\mu_h) = (1.5\\times 10^{16})(1.602\\times 10^{-19})(0.188) = 4.52 \\times 10^{-4}\\text{ S/m}$."
+              "walkthrough": "We are given pure (**intrinsic**) silicon at $300\\text{ K}$ with intrinsic carrier concentration $n_i = 1.5 \\times 10^{16}\\text{ m}^{-3}$, electron mobility $\\mu_e = 0.14\\text{ m}^2/(\\text{V}\\cdot\\text{s})$, hole mobility $\\mu_h = 0.048\\text{ m}^2/(\\text{V}\\cdot\\text{s})$, and elementary charge $|e| = 1.602 \\times 10^{-19}\\text{ C}$. Because $n = p = n_i$ in an intrinsic semiconductor, use the factored form $\\sigma = n_i |e| (\\mu_e + \\mu_h)$. Step 1: Sum both mobilities: $\\mu_e + \\mu_h = 0.14 + 0.048 = 0.188\\text{ m}^2/(\\text{V}\\cdot\\text{s})$. Step 2: Multiply $n_i |e| = (1.5 \\times 10^{16})(1.602 \\times 10^{-19}) = 2.403 \\times 10^{-3}\\text{ C/m}^3$. Step 3: Multiply by the combined mobility: $\\sigma = (2.403 \\times 10^{-3})(0.188) = 4.5176 \\times 10^{-4} \\approx$ **`4.52 × 10⁻⁴ S/m`**."
             }
           ]
         },
@@ -1807,35 +1827,35 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Dielectrics & Piezoelectrics**",
-              "**Dielectric constant ($\\varepsilon_r$)** measures how strongly an insulator polarizes to store energy in a capacitor. **Piezoelectric** materials (like quartz) convert mechanical stress directly into electric voltage and vice versa."
+              "**Dielectric constant ($\\varepsilon_r$)** measures how strongly an insulator polarizes to increase capacitor energy storage. **Piezoelectric** crystals (such as quartz and lead zirconate titanate) convert mechanical stress directly into electric voltage and vice versa."
             ],
             [
-              "**Magnetic Types**",
-              "**Diamagnetic** ($\\chi_m < 0$, weakly repelled: Cu, Bi); **Paramagnetic** ($\\chi_m > 0$ tiny: Al, Pt); **Ferromagnetic** ($\\chi_m \\gg 1$, strong domain alignment: **Fe, Co, Ni**)."
+              "**Magnetic Material Types**",
+              "**Diamagnetic** ($\\chi_m < 0$, weakly repelled by magnets: copper, bismuth); **Paramagnetic** ($\\chi_m > 0$ very small, weakly attracted: aluminum, platinum); **Ferromagnetic** ($\\chi_m \\gg 1$, strong permanent domain alignment: **iron, cobalt, nickel**)."
             ],
             [
-              "**Curie Temp & Magnetostriction**",
-              "Above the **Curie temperature ($T_C$)** ($768^\\circ\\text{C}$ for Fe), a ferromagnet loses magnetism and turns **paramagnetic**. **Magnetostriction** is the tiny shape change in a magnetic field that causes **transformer hum**."
+              "**Curie Temperature & Magnetostriction**",
+              "Heating a ferromagnetic material above its **Curie temperature ($T_C$)** ($768^\\circ\\text{C}$ for iron) scrambles its magnetic domains so it becomes **paramagnetic**. **Magnetostriction** is the tiny microscopic expansion and contraction of core steel in alternating magnetic flux that causes **120 Hz transformer hum** on a 60 Hz grid."
             ],
             [
-              "**Soft vs. Hard Magnets**",
-              "**Soft** magnets (silicon steel: narrow hysteresis loop, low coercivity) $\\to$ transformers & motors. **Hard** magnets (Alnico, NdFeB: wide loop, high coercivity) $\\to$ permanent magnets."
+              "**Soft vs. Hard Magnetic Materials**",
+              "**Soft** magnetic materials (silicon electrical steel: narrow hysteresis loop, low coercivity, easy to magnetize and demagnetize) build transformers and motor cores. **Hard** magnetic materials (Alnico, neodymium-iron-boron NdFeB: wide hysteresis loop, high coercivity) build permanent magnets."
             ],
             [
               "**Galvanic Corrosion & Protection**",
-              "When two different metals touch in moisture, the **more active (anodic)** metal corrodes faster while protecting the **more noble (cathodic)** metal. **Galvanizing** coats steel with **Zinc (Zn)** as a **sacrificial anode**."
+              "When two dissimilar metals touch in moisture (an electrolyte), the **more active (anodic)** metal corrodes faster while electrochemically protecting the **more noble (cathodic)** metal. **Galvanizing** coats steel with **Zinc (Zn)** to serve as a **sacrificial anode**."
             ]
           ],
           "problem": "What happens magnetically when iron heats above its **Curie temperature**, and why does a scratched **zinc-galvanized** steel tower still resist rust while scratched **tin-plated** steel rusts faster?",
           "answer": "Above $T_C$, ferromagnetic iron turns **paramagnetic**. Zinc is **more anodic** than steel (acts as a sacrificial anode), whereas tin is **more noble** (making exposed steel the corroding anode).",
-          "walkthrough": "In galvanic coupling, the more active/anodic metal corrodes preferentially to protect the more noble metal. Stainless steel resists rust via passive $\\text{Cr}_2\\text{O}_3$ from $\\ge 11\\text{–}12\\%$ Chromium."
+          "walkthrough": "Apply both magnetic and electrochemical principles directly:\n1. **Curie Temperature ($T_C = 768^\\circ\\text{C}$ for iron):** Above $T_C$, thermal agitation overwhelms magnetic-domain alignment, so ferromagnetic iron loses spontaneous magnetism and becomes **paramagnetic** (never diamagnetic).\n2. **Galvanic series (Zinc vs. Tin on steel):** When moisture bridges a scratch in a metal coating, a tiny galvanic cell forms where the **more active (anodic)** metal corrodes preferentially. **Zinc** is more anodic than iron, so zinc sacrifices itself to keep exposed steel protected (**cathodic protection**). **Tin** is more noble than iron, so once scratched, the exposed steel becomes the anode and corrodes even **faster** than bare steel! (Stainless steel uses a different mechanism: $\\ge 11\\text{–}12\\%$ chromium forms a self-healing passive $\\text{Cr}_2\\text{O}_3$ surface oxide.)"
         }
       ]
     },
     {
       "id": "wave2-mgmt-ops-qc",
       "heading": "3B. Wave 2 Technopreneurship, Decision Theory, Operations & Quality Control",
-      "lead": "High-yield frameworks newly tested in Wave 2: TRL 1–9, Crossing the Chasm, Minimax Regret & Hurwicz, Graicunas span complexity, EOQ/ROP/Takt/Little's Law, and Six Sigma/Cpk/Poka-Yoke.",
+      "lead": "High-yield frameworks tested in modern ESAS exams: Technology Readiness Levels (TRL 1–9), Crossing the Chasm, Decision Making Under Uncertainty, Graicunas span complexity, Economic Order Quantity (EOQ), Little's Law, and Six Sigma quality control.",
       "blocks": [
         {
           "type": "table",
@@ -1846,30 +1866,30 @@ window.REE_STUDY_GUIDES.push({
           ],
           "rows": [
             [
-              "**TRL 1–9**",
-              "TRL 1–3 = basic proof-of-concept; **TRL 4** = lab validation; **TRL 7** = prototype in an **operational environment**; TRL 8–9 = commercial deployment."
+              "**Technology Readiness Levels (TRL 1–9)**",
+              "**TRL 1–3** = basic principles and proof-of-concept; **TRL 4** = component validation in a laboratory; **TRL 7** = system prototype demonstrated in a **real operational environment**; **TRL 8–9** = qualified and proven commercial deployment."
             ],
             [
               "**Crossing the Chasm**",
-              "Startups stall between **Early Adopters** (visionaries) and **Early Majority** (pragmatists needing whole-product reliability)—win a **beachhead niche** first."
+              "Disruptive technology startups frequently stall in the gap between **Early Adopters** (visionaries willing to try unfinished tech) and the **Early Majority** (pragmatists demanding proven references and turnkey reliability)—bridge it by dominating one focused **beachhead niche** first."
             ],
             [
-              "**Decision Under Uncertainty**",
-              "**Maximin** = best of the worst payoffs; **Maximax** = best of the best; **Minimax Regret** = minimize maximum opportunity loss ($\\text{Col Max} - \\text{Payoff}$); **Hurwicz** $= \\alpha(\\max) + (1-\\alpha)(\\min)$."
+              "**Decision Making Under Uncertainty**",
+              "**Maximin** (pessimist) picks the best of the worst-case payoffs; **Maximax** (optimist) picks the best of the best-case payoffs; **Minimax Regret** builds an opportunity-loss table ($\\text{Column Max} - \\text{Payoff}$) and minimizes the worst regret; **Hurwicz** weights both extremes via $\\alpha(\\max) + (1 - \\alpha)(\\min)$."
             ],
             [
-              "**Graicunas Span Complexity**",
-              "Potential relationships $R = n(2^{n-1} + n - 1)$ grow **exponentially** with direct reports $n$ (from $44$ at $n=4$ to $100$ at $n=5$)."
+              "**Graicunas Span of Control Complexity**",
+              "Potential supervisor-subordinate relationships grow **exponentially** with direct reports $n$: $R = n(2^{n-1} + n - 1)$, jumping sharply from $44$ relationships at $n = 4$ to $100$ at $n = 5$."
             ]
           ],
           "problem": "In **Crossing the Chasm**, between which two adopter groups does the chasm lie?",
           "answer": "Between **Early Adopters** and the **Early Majority**.",
-          "walkthrough": "Early Adopters buy disruptive vision; the Early Majority demands proven references and turnkey reliability."
+          "walkthrough": "In Geoffrey Moore's **Crossing the Chasm** technology-adoption model, customers adopt new engineering products across five segments: Innovators, **Early Adopters**, **Early Majority**, Late Majority, and Laggards. The most dangerous gap sits strictly between **Early Adopters**—who happily tolerate rough prototypes to gain a visionary competitive edge—and the **Early Majority**—pragmatic buyers who refuse to purchase until they see trusted peer references and a complete, reliable whole product. Winning one narrow beachhead market first lets a startup build those references and cross into mainstream sales."
         },
         {
           "type": "concept",
           "title": "Operations, Inventory (EOQ/ROP), Takt Time & Little's Law",
-          "body": "**EOQ** minimizes annual ordering + holding cost where the two costs are **equal**. **Little's Law** ($L = \\lambda W$) relates WIP ($L$), throughput ($\\lambda$), and cycle time ($W$) for **any** arrival/service distribution. **Takt Time** sets the required customer pace ($\\text{Net Shift Time}/\\text{Demand}$); actual cycle time must stay $\\le$ Takt Time.",
+          "body": "Three universal industrial-operations formulas govern warehouse spare parts and factory workflow. The **Economic Order Quantity (EOQ)** minimizes total annual ordering plus holding cost right where annual ordering cost **equals** annual holding cost. The **Reorder Point (ROP)** tells you when to place the next order so fresh stock arrives before shelves run dry. **Little's Law** ($L = \\lambda W$) links average Work-in-Process ($L$), throughput rate ($\\lambda$), and average flow time ($W$) across **any** steady-state arrival or service distribution. **Takt Time** ($\\text{Net Shift Time} / \\text{Customer Demand}$) sets the maximum allowable production pace—actual cycle time must stay at or below Takt Time.",
           "formulas": [
             {
               "label": "EOQ, Reorder Point & Little's Law",
@@ -1877,167 +1897,188 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$D, S, H$",
-                  "Annual demand, cost per order, annual holding cost per unit"
+                  "Annual demand (units/year), fixed setup or ordering cost per order (₱/order), and annual holding/storage cost per unit (₱/unit-year)"
                 ],
                 [
                   "$d, L, SS$",
-                  "Daily demand, lead time (days), safety stock"
+                  "Average daily demand (units/day), supplier delivery lead time (days), and buffer Safety Stock (units)"
                 ],
                 [
                   "$L, \\lambda, W$",
-                  "Average items in system, arrival/throughput rate, average time in system"
+                  "Average items in the system (Work-in-Process), steady-state arrival/throughput rate, and average wait/cycle time inside the system"
                 ]
               ],
-              "trap": "At EOQ, **Annual Ordering Cost equals Annual Holding Cost**—do not report just one half as the total variable inventory cost!",
+              "steps": [
+                "Plug annual demand $D$, per-order cost $S$, and annual per-unit holding cost $H$ into $Q^* = \\sqrt{2DS / H}$ to find the optimal order batch size.",
+                "Verify total minimum variable inventory cost by summing Annual Ordering Cost $(D/Q^*)S$ plus Annual Holding Cost $(Q^*/2)H$—at the true EOQ, those two halves are **identical**!",
+                "For Reorder Point, multiply daily demand $d$ by lead-time days $L$ and add Safety Stock $SS$; for Little's Law, ensure $\\lambda$ and $W$ share the exact same time unit before multiplying."
+              ],
+              "variations": [
+                "**Direct minimum-cost shortcut:** At $Q^*$, total annual ordering + holding cost equals $\\sqrt{2DSH}$ directly.",
+                "**Number of orders per year:** Simply divide annual demand by batch size: $N = D / Q^*$."
+              ],
+              "example": "A facility uses $D = 3{,}600$ fuses/year with $S = \\text{₱500}$ per order and $H = \\text{₱40}$ per fuse-year: $Q^* = \\sqrt{2(3{,}600)(500)/40} = \\sqrt{90{,}000} =$ **`300 fuses`**. Ordering cost is $(3{,}600/300)(500) = \\text{₱6,000}$ and holding cost is $(300/2)(40) = \\text{₱6,000}$, giving total variable cost **`₱12,000/year`**.",
+              "trap": "At the Economic Order Quantity ($Q^*$), **Annual Ordering Cost equals Annual Holding Cost**—never report just one of the two halves as the total annual variable inventory cost!",
               "problem": "A plant uses **3,600 fuses/yr** ($S = \\text{₱500/order}$, $H = \\text{₱40/unit-yr}$). Find **EOQ** and **minimum annual ordering + holding cost**.",
               "answer": "**$Q^* = 300$ fuses**; **Total = ₱12,000/yr**.",
-              "walkthrough": "$Q^* = \\sqrt{2(3{,}600)(500)/40} = \\sqrt{90{,}000} = 300$. Ordering $= (3{,}600/300)(500) = \\text{₱6,000}$; Holding $= (300/2)(40) = \\text{₱6,000}$; Total $= \\text{₱12,000/yr}$."
+              "walkthrough": "We are given annual fuse demand $D = 3{,}600$ units per year, fixed ordering cost $S = \\text{₱500}$ per order, and annual holding cost $H = \\text{₱40}$ per unit-year.\n1. **Economic Order Quantity ($Q^*$):** Substitute into $Q^* = \\sqrt{2DS / H}$: first compute the numerator $2 \\times 3{,}600 \\times 500 = 3{,}600{,}000$, divide by $H = 40$ to get $90{,}000$, and take the square root: $Q^* = \\sqrt{90{,}000} =$ **`300` fuses** per order.\n2. **Annual Ordering Cost:** With $3{,}600 / 300 = 12$ orders per year at ₱500 each, ordering cost $= 12 \\times 500 = \\text{₱6,000}$ per year.\n3. **Annual Holding Cost:** Average inventory on hand is $Q^*/2 = 300/2 = 150$ fuses at ₱40 each, so holding cost $= 150 \\times 40 = \\text{₱6,000}$ per year (matching ordering cost—confirming $Q^*$ is exact!).\n4. **Total Variable Cost:** Sum both halves: $\\text{₱6,000} + \\text{₱6,000} =$ **₱12,000 per year**."
             }
           ]
         },
         {
           "type": "concept",
           "title": "Six Sigma (3.4 DPMO), Process Capability ($C_{pk}$) & Poka-Yoke",
-          "body": "A **$6\\sigma$** process (with $1.5\\sigma$ shift) produces **3.4 DPMO** via **DMAIC**. **$C_p = (USL - LSL)/(6\\sigma)$** measures potential spread, whereas **$C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma},\\; \\frac{\\mu - LSL}{3\\sigma}\\right)$** penalizes off-center means. **Poka-Yoke** designs physical mistake-proofing (e.g., keyed plugs) to prevent defects at the source.",
+          "body": "Modern quality engineering distinguishes process spread from process centering. A **Six Sigma ($6\\sigma$)** process (accounting for a long-term $1.5\\sigma$ mean drift) produces at most **3.4 Defects Per Million Opportunities (DPMO)**, typically improved through the five-step **DMAIC** cycle (**Define, Measure, Analyze, Improve, Control**). The **Potential Process Capability Index** $C_p = (USL - LSL)/(6\\sigma)$ checks only whether the natural bell-curve spread fits inside the Upper and Lower Specification Limits ($USL, LSL$). The **Actual Process Capability Index** $C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma},\\; \\frac{\\mu - LSL}{3\\sigma}\\right)$ penalizes any off-center process mean $\\mu$. **Poka-Yoke** designs physical mistake-proofing (such as keyed polarized connectors that physically cannot be plugged in backward) to prevent defects at the source.",
+          "steps": [
+            "Compare $C_p$ (spread capability) directly against $C_{pk}$ (centered capability): remember $C_{pk}$ can NEVER exceed $C_p$.",
+            "If $C_p$ is high ($\\ge 1.33$) while $C_{pk}$ is low ($< 1.0$), the machine's random variation is already tight—its average setting $\\mu$ simply drifted too close to one specification limit.",
+            "Fix an off-center process first by **adjusting (re-centering) the process mean $\\mu$** back to the midpoint target—a fast, low-cost recalibration compared to buying tighter machinery."
+          ],
+          "variations": [
+            "**When $C_p = C_{pk}$:** The process mean $\\mu$ sits dead-center halfway between $LSL$ and $USL$.",
+            "**When BOTH $C_p$ and $C_{pk}$ are low ($< 1.0$):** Re-centering alone is not enough—you must reduce the inherent process standard deviation $\\sigma$."
+          ],
+          "example": "A resistor-sorting machine reports $C_p = 1.80$ (excellent tight spread) yet $C_{pk} = 0.45$ (heavy scrap on one side). Simply **re-centering the mean $\\mu$** toward the nominal target lifts $C_{pk}$ right up toward $1.80$ without buying new equipment.",
+          "trap": "Never recommend an expensive equipment overhaul to shrink $\\sigma$ when $C_p$ is already high ($1.80$)! High $C_p$ with low $C_{pk}$ always diagnoses an **off-center mean $\\mu$**.",
           "problem": "A process has **$C_p = 1.80$** and **$C_{pk} = 0.45$**. What is the fastest fix?",
           "answer": "**Re-center the process mean $\\mu$** toward the target.",
-          "walkthrough": "High $C_p$ ($1.80$) proves spread is already tight; low $C_{pk}$ ($0.45$) shows the mean shifted near a spec limit."
+          "walkthrough": "Compare the two process capability indices side by side. First, $C_p = (USL - LSL)/(6\\sigma) = 1.80$ is well above the standard $1.33$ capability benchmark, which proves the process's natural spread ($6\\sigma$) is already much narrower than the tolerance window—so random variation $\\sigma$ is NOT the problem. Second, $C_{pk} = \\min\\left(\\frac{USL - \\mu}{3\\sigma}, \\frac{\\mu - LSL}{3\\sigma}\\right) = 0.45$ is far lower than $C_p$, which can only happen when the process mean $\\mu$ has shifted dangerously close to either the Upper or Lower Specification Limit. Therefore, the fastest and cheapest fix is to **re-center the process mean $\\mu$** back to the target midpoint."
         }
       ]
     },
     {
       "id": "deep-cuts",
       "heading": "9. Glossary & High-Frequency Exam Contrasts",
-      "lead": "Fourteen razor-sharp statutory traps, safety distinctions, management twists, and specialty-material facts that separate Top-1 scorers from average passers.",
+      "lead": "Fourteen razor-sharp statutory rules, safety distinctions, management twists, and specialty-material facts that separate top board scorers from average passers.",
       "blocks": [
         {
           "type": "deepcuts",
           "title": "EE Laws, Safety, Management & Material Science Deep Cuts",
-          "intro": "Each card turns one tricky board-exam detail into plain everyday English, links it to real Philippine engineering practice, and exposes the exact trap examiners love to set.",
+          "intro": "Each card turns one frequently missed board-exam detail into clear everyday English, connects it to Philippine electrical engineering practice, and exposes the exact trap examiners set.",
           "items": [
             {
               "term": "RME 600 V / 500 kVA Cap vs. Sec. 14 Private Genset Exemption (250 V / 50 kVA)",
               "tag": "R.A. 7920",
-              "meaning": "Under **Sec. 31 & 33**, an **RME** may handle installations up to **600 V AND 500 kVA** (or 500 kW DC on watercraft). Under **Sec. 14(b)**, an unlicensed operator may run a **private generating set** only if it is **$\\le 250\\text{ V}$ AND $\\le 50\\text{ kVA}$** and inspected at least **once a year** (while **Sec. 14(a)** covers foreign specialist Special Permits).",
-              "application": "A small residential backup genset ($30\\text{ kVA}, 230\\text{ V}$) needs no licensed resident operator if inspected yearly, whereas a $400\\text{ kVA}, 4.16\\text{ kV}$ mall substation needs a **PEE or REE** because $4.16\\text{ kV} > 600\\text{ V}$.",
-              "twist": "BOTH limits must stay under the cap! If a building is $300\\text{ kVA}$ (under 500 kVA) **but** receives $13.8\\text{ kV}$ (over 600 V), an RME alone is legally **disqualified**.",
+              "meaning": "Under **R.A. 7920 Sections 31 and 33**, a **Registered Master Electrician (RME)** may install, operate, and maintain electrical equipment up to **600 V AND 500 kVA** (or 500 kW DC on watercraft). Under **Section 14(b)**, an unlicensed operator may run a **private generating set** only when it is rated **$\\le 250\\text{ V}$ AND $\\le 50\\text{ kVA}$** and inspected at least **once a year** (while **Section 14(a)** covers 6-month Special Permits for foreign specialists with a Filipino understudy).",
+              "application": "A small residential backup generator ($30\\text{ kVA}, 230\\text{ V}$) requires no licensed resident operator if inspected annually, whereas a $400\\text{ kVA}, 4.16\\text{ kV}$ commercial substation requires a **PEE or REE** because $4.16\\text{ kV}$ exceeds $600\\text{ V}$.",
+              "twist": "BOTH limits must be satisfied simultaneously! Even if a building load is only $300\\text{ kVA}$ (below $500\\text{ kVA}$), receiving service at $13.8\\text{ kV}$ (above $600\\text{ V}$) immediately disqualifies an RME from supervising alone.",
               "problem": "Compare the RME supervision ceiling against the R.A. 7920 Sec. 14(b) private generating-set exemption.",
               "answer": "**RME:** $\\le 600\\text{ V}$ AND $\\le 500\\text{ kVA}$. **Sec. 14(b) private genset exemption:** $\\le 250\\text{ V}$ AND $\\le 50\\text{ kVA}$ (inspected $\\le 1\\text{ yr}$)."
             },
             {
               "term": "R.A. 7920 Removal Exam (Sec. 21) vs. Revocation Appeal (Sec. 29)",
               "tag": "Board Rules",
-              "meaning": "An REE examinee with general average **$\\ge 70\\%$** who dips **below $50\\%$** in a subject takes a **removal exam** in that failed subject only and must score **$\\ge 70\\%$**. Verbatim **R.A. 7920 Sec. 21** permits retaking the failed subject **any number of times** (no statutory attempt cap), while PRC administers a **2-year** conditional removal filing window. Separately, a Board suspension/revocation order becomes final unless appealed to the PRC within **15 days** (then to the **Court of Appeals**).",
-              "application": "Examinees who score $49\\%$ in Math with an $80\\%$ EE score do not lose their passing subjects—Sec. 21 preserves them so they retake only Math and pass upon reaching $\\ge 70\\%$.",
-              "twist": "Keep statutory vs. administrative rules crisp: **Sec. 21** text states **any number of times** needing **$\\ge 70\\%$** (PRC applies a **2-year** conditional filing window); **Sec. 29** gives **15 days** to appeal a Board order; **Sec. 30** requires a **1-year** wait before petitioning for re-issuance.",
+              "meaning": "An REE examinee with a weighted general average **$\\ge 70\\%$** who falls **below $50\\%$** in one subject takes a **removal examination** in that failed subject only and must score **$\\ge 70\\%$**. Verbatim **R.A. 7920 Section 21** allows retaking the failed subject **any number of times** (no statutory attempt cap), while the Professional Regulation Commission (PRC) administers a **2-year** conditional filing window. Separately, under **Section 29**, a Board suspension or revocation order becomes final unless appealed to the PRC within **15 days** (and thereafter to the **Court of Appeals**).",
+              "application": "Examinees who earn $49\\%$ in Math alongside an $80\\%$ EE Professional Subjects score do not forfeit their passing subjects—Section 21 preserves them so they retake only Math and pass upon scoring $\\ge 70\\%$.",
+              "twist": "Keep all three statutory deadlines sharp: **Section 21** states **any number of times** needing **$\\ge 70\\%$** (administered under PRC's **2-year** conditional filing window); **Section 29** grants **15 days** to appeal a Board disciplinary order; **Section 30** requires waiting **1 year** before petitioning for re-issuance of a revoked certificate.",
               "problem": "What is the difference between R.A. 7920 Sec. 21 removal rules and the Sec. 29 revocation appeal window?",
               "answer": "**Sec. 21 removal:** retake failed subject ($<50\\%$) **any number of times** under verbatim Sec. 21 (PRC 2-yr filing window), needing **$\\ge 70\\%$**; **Sec. 29 appeal:** **15 days** to PRC."
             },
             {
               "term": "CPD Council Chair (R.A. 10912) & R.A. 7920 Sec. 35/37/38/39 Traps",
               "tag": "EE Statutes",
-              "meaning": "Under **R.A. 10912**, the **CPD Council Chairperson** for EE is a **PRBEE board member**. Under **R.A. 7920**: firms/corporations cannot be licensed (**Sec. 35**); PEEs vetted by IIEE may earn a **Certificate of Specialty** (**Sec. 37**); foreign engineers require **reciprocity** (**Sec. 38**); and the **Secretary of Justice** is the Board's legal adviser (**Sec. 39**).",
-              "application": "Engineering consulting corporations still exist legally because individual licensed PEEs/REEs sign and take personal responsibility for the engineering work—the corporation itself holds no PRC license.",
-              "twist": "April 2025 board exams specifically asked who chairs the EE CPD Council (**PRBEE board member**, NOT the IIEE president!) and who acts as legal adviser (**Secretary of Justice**, NOT the PRC legal chief!).",
+              "meaning": "Under **R.A. 10912**, the **Continuing Professional Development (CPD) Council Chairperson** for Electrical Engineering must be a **Board of Electrical Engineering (PRBEE) member**. Under **R.A. 7920**: firms and corporations cannot hold an electrical engineering license (**Section 35**); IIEE-screened PEEs may earn a **Certificate of Specialty** (**Section 37**); foreign practitioners require strict **reciprocity** (**Section 38**); and the **Secretary of Justice** serves as the Board's legal adviser (**Section 39**).",
+              "application": "Electrical consulting corporations operate legally because individual licensed PEEs and REEs sign, seal, and assume personal responsibility for every engineering drawing—the corporate entity itself never receives a PRC license.",
+              "twist": "Recent PRC board exams specifically tested who chairs the EE CPD Council (**a PRBEE board member**, NOT the IIEE president!) and who acts as legal adviser (**the Secretary of Justice**, NOT the PRC legal chief!).",
               "problem": "Under R.A. 10912 and R.A. 7920 Secs. 35/38/39, who chairs the EE CPD Council, can a corporation hold an EE license, and who is the Board's legal adviser?",
               "answer": "A **PRBEE member** chairs the CPD Council; **corporations cannot be licensed** (Sec. 35); **Secretary of Justice** is legal adviser (Sec. 39)."
             },
             {
               "term": "EPIRA (R.A. 9136) vs. EEC Act (R.A. 11285) vs. Anti-Pilferage (R.A. 7832)",
               "tag": "Power Laws",
-              "meaning": "**R.A. 9136 (EPIRA, 2001)** unbundled Philippine power into 4 sectors and created **ERC, PSALM, TRANSCO, WESM**. **R.A. 11285 (EEC Act, 2019)** mandates energy audits and **CECO/CEM** officers for large electricity users. **R.A. 7832 (1994)** criminalizes electricity and power-line pilferage.",
-              "application": "Industrial plants consuming over $4{,}000{,}000\\text{ kWh/yr}$ (Type 2 Designated Establishments under R.A. 11285) must employ a **Certified Energy Manager (CEM)** and submit annual energy utilization reports to DOE.",
-              "twist": "Examiners love swapping the four R.A. numbers: **7832** = Anti-Pilferage (1994), **7920** = New EE Law (1995), **9136** = EPIRA (2001), **11285** = EEC Act (2019).",
+              "meaning": "**R.A. 9136 (Electric Power Industry Reform Act, EPIRA, 2001)** unbundled Philippine power into Generation, Transmission, Distribution, and Supply and created **ERC, PSALM, TRANSCO, and WESM**. **R.A. 11285 (Energy Efficiency and Conservation Act, 2019)** mandates energy audits and certified **CECO/CEM** officers for large electricity consumers. **R.A. 7832 (1994)** criminalizes illegal jumpers, meter tampering, and theft of transmission lines or materials.",
+              "application": "Industrial plants consuming over $4{,}000{,}000\\text{ kWh/year}$ (Type 2 Designated Establishments under R.A. 11285) must employ a **Certified Energy Manager (CEM)** and submit annual energy utilization reports to the Department of Energy (DOE).",
+              "twist": "Examiners frequently shuffle these four Republic Act numbers: **7832** = Anti-Pilferage (1994), **7920** = New Electrical Engineering Law (1995), **9136** = EPIRA (2001), and **11285** = Energy Efficiency and Conservation Act (2019).",
               "problem": "Distinguish R.A. 9136 (EPIRA), R.A. 11285 (EEC Act), and R.A. 7832 (Anti-Pilferage Act).",
               "answer": "**9136** unbundled power (ERC/WESM/SPUG); **11285** sets Type 1 CECO ($0.5\\text{–}4\\text{M}$) & Type 2 CEM ($>4\\text{M kWh/yr}$); **7832** penalizes jumpers/theft."
             },
             {
               "term": "Incident (Near-Miss) vs. Accident & The 16-Section SDS (MSDS)",
               "tag": "OSH Safety",
-              "meaning": "An **Incident (near-miss)** is a close call with **no injury and no property damage** (like failed brakes that still stop safely). An **Accident** actually hurts someone or damages property. An **MSDS/SDS** is the standardized chemical safety sheet listing hazards, handling, PPE, and first aid.",
-              "application": "Safety-first substations log every near-miss (like an arc-flash hazard found before switching) because statistics show fixing near-misses stops fatal accidents before they happen.",
-              "twist": "If a board story ends with \"fortunately nobody was hurt and nothing broke\", immediately pick **Incident** (never Accident!).",
+              "meaning": "An **Incident (near-miss)** is an unplanned close call that causes **no injury and no property damage** (such as failed brakes that still stop safely). An **Accident** actually causes personal injury, illness, or property damage. A **Safety Data Sheet (SDS)**—formerly Material Safety Data Sheet (MSDS)—is the standardized **16-section** chemical hazard document listing identity, hazards, safe handling, PPE, spill response, and first aid.",
+              "application": "Safety-driven substations log every near-miss (such as spotting a mislabeled breaker before switching) because investigating near-misses removes root hazards before a fatal accident occurs.",
+              "twist": "Whenever a board-exam story ends with \"fortunately no one was hurt and nothing was damaged\", immediately select **Incident** (never Accident!).",
               "problem": "What separates a near-miss Incident from an Accident, and how many sections are in a GHS Safety Data Sheet?",
               "answer": "**Incident (near-miss):** zero injury/damage; **Accident:** injury or property damage occurred. A GHS SDS has **16 sections**."
             },
             {
               "term": "Class C Electrical Fires & Why PPE Ranks Last in Control Hierarchy",
               "tag": "Hazard Control",
-              "meaning": "**Class C** fires involve **energized electrical gear** and require non-conductive agents (**$\\text{CO}_2$** or dry chemical). In the **Hierarchy of Controls** (Elimination $\\to$ Substitution $\\to$ Engineering $\\to$ Administrative $\\to$ PPE), **PPE** sits dead last because it does not remove the hazard.",
-              "application": "Spraying water on a live $480\\text{ V}$ switchgear fire conducts current right back through the stream into the firefighter; turning off the main breaker first converts a Class C fire into an ordinary Class A/B fire.",
-              "twist": "Memorize the exact top-to-bottom ladder (**E-S-E-A-P**): Elimination is always **most effective**, and PPE is always **least effective**.",
+              "meaning": "**Class C** fires involve **energized electrical equipment** and require non-conductive extinguishing agents (**$\\text{CO}_2$**, clean agent, or dry chemical). In the 5-tier **Hierarchy of Controls** (Elimination $\\to$ Substitution $\\to$ Engineering $\\to$ Administrative $\\to$ Personal Protective Equipment), **PPE** sits dead last because it leaves the underlying hazard completely active.",
+              "application": "Spraying water onto a live $480\\text{ V}$ switchgear fire conducts current straight back through the water stream into the operator; opening the upstream disconnect safely converts a Class C electrical fire into an ordinary Class A or B fire.",
+              "twist": "Memorize the top-to-bottom ladder (**E-S-E-A-P**): **Elimination** is always **most effective**, and **PPE** is always **least effective (last resort)**.",
               "problem": "Why are Class C fires never fought with water, and where does PPE sit in the Hierarchy of Controls?",
               "answer": "Water conducts current on live **Class C** gear (use $\\text{CO}_2$ or dry chemical); **PPE** ranks **5th (last resort)**."
             },
             {
               "term": "Division Manager Sets Goals & The Hidden Cost of Multitasking",
               "tag": "Management",
-              "meaning": "In Medina's **Engineering Management**, a **Division Manager** is a middle manager doing intermediate planning—their signature job is to **set goals** for subunits. Meanwhile, repeatedly stopping one project task to jump to another and returning later is called **multitasking**.",
-              "application": "In electrical EPC firms, forcing one design engineer to juggle five half-finished substation layouts simultaneously adds mental switchover delays to all five projects, making every deadline slip.",
-              "twist": "Both **Division Manager $\\to$ Set goals** and **starting/stopping tasks $\\to$ Multitasking** appeared verbatim on recent PRC ESAS exams!",
+              "meaning": "In Roberto Medina's **Engineering Management**, a **Division Manager** occupies middle management and performs intermediate planning—their core responsibility is to **set goals** for organizational subunits. Separately, repeatedly stopping one unfinished task to jump to another task and later returning is called **multitasking**.",
+              "application": "In electrical Engineering, Procurement, and Construction (EPC) firms, forcing one engineer to juggle five half-finished substation designs simultaneously imposes heavy mental context-switching overhead, making all five projects finish late.",
+              "twist": "Both **Division Manager $\\to$ Set goals** and **starting/stopping unfinished tasks $\\to$ Multitasking** have appeared almost verbatim on recent PRC ESAS exams!",
               "problem": "What planning level does a middle-level division manager own, and why does rapid task multitasking hurt productivity?",
               "answer": "A division manager owns **intermediate planning** (subunit goals); frequent task-switching incurs cognitive **context-switching cost**."
             },
             {
               "term": "Why FCC Metals (Cu, Al) Are Ultra-Ductile While HCP Metals (Mg, Zn) Are Brittle",
               "tag": "Crystals",
-              "meaning": "Both **FCC** and **HCP** pack spheres to the exact same maximum **74.0%** density ($\\text{CN} = 12$). However, **FCC** has **12** easy slip systems oriented in all directions, whereas **HCP** has only **3** basal slip systems at room temperature.",
-              "application": "That is why copper and aluminum (FCC) can be drawn into miles of thin wire without snapping, while zinc or magnesium castings (HCP) crack easily if bent cold.",
-              "twist": "Never assume identical APF ($74\\%$) means identical ductility—**FCC** is super ductile, while **HCP** is relatively brittle!",
+              "meaning": "Both **Face-Centered Cubic (FCC)** and **Hexagonal Close-Packed (HCP)** structures pack identical spheres to the exact same maximum **74.0%** density (Coordination Number $= 12$). However, **FCC** provides **12** easy close-packed slip systems oriented across multiple directions, whereas **HCP** provides only **3** basal slip systems at room temperature.",
+              "application": "Because dislocations glide effortlessly in many directions inside FCC crystals, copper and aluminum can be drawn into kilometers of fine wire without breaking, whereas magnesium or zinc castings crack readily if bent cold.",
+              "twist": "Never assume identical Atomic Packing Factor ($74\\%$) produces identical ductility—**FCC** is exceptionally ductile, while **HCP** is comparatively brittle at room temperature!",
               "problem": "Why are FCC metals (Cu, Al) far more ductile at room temperature than HCP metals (Mg, Zn)?",
               "answer": "**FCC** has **12** independent close-packed slip systems allowing smooth plastic shear, whereas **HCP** has only **3** basal slip systems."
             },
             {
               "term": "Austenite (FCC) to Martensite (BCT): Diffusionless Quench & Tempering",
               "tag": "Steel Phases",
-              "meaning": "Slow cooling lets carbon atoms diffuse out of FCC **austenite** to form layered **pearlite** (ferrite + cementite). Rapid **quenching** freezes carbon in place with **zero atomic diffusion**, shearing the lattice into super-hard, brittle **BCT martensite**.",
-              "application": "Toolmakers quench chisels and gears to form martensite, then immediately **temper** them ($250^\\circ\\text{C}\\text{–}650^\\circ\\text{C}$) so they stay razor-hard without snapping like glass on the first impact.",
-              "twist": "Watch the exact pair of keywords: **Martensite** = **diffusionless transformation** + **rapid quenching**; **Pearlite** = alternating layers of **ferrite and cementite**.",
+              "meaning": "Slow cooling gives carbon atoms time to diffuse out of Face-Centered Cubic (FCC) **austenite** and grow alternating layers of **pearlite** (ferrite + cementite). Rapid **quenching** traps carbon in place with **zero atomic diffusion**, shearing the lattice into super-hard, glass-brittle **Body-Centered Tetragonal (BCT) martensite**.",
+              "application": "Toolmakers quench chisels, gears, and shafts to obtain martensite, then immediately **temper** them ($250^\\circ\\text{C}\\text{–}650^\\circ\\text{C}$) so they stay hard without snapping under shock loads.",
+              "twist": "Lock in the exact keyword pairs: **Martensite** = **diffusionless shear transformation** + **rapid quenching**; **Pearlite** = alternating lamellar layers of **ferrite and cementite** formed by slow cooling.",
               "problem": "Why must quenched martensitic steel be tempered before structural use?",
               "answer": "Diffusionless quenching traps carbon into super-hard but **brittle BCT martensite**; **tempering** below $727^\\circ\\text{C}$ trades tiny hardness for major **toughness**."
             },
             {
               "term": "Thermoplastic vs. Thermoset & Sulfur Vulcanization of Rubber",
               "tag": "Polymers",
-              "meaning": "**Thermoplastics** (PE, PVC, PP) have unlinked chains that melt and re-harden repeatedly. **Thermosets** (epoxy, Bakelite) have permanent 3D covalent cross-links and cannot be remelted. **Vulcanization** cooks natural rubber with **sulfur** to create cross-links between chains.",
-              "application": "Raw tree rubber turns sticky in Manila heat and brittle in the cold; sulfur vulcanization turns it into tough car tires and flexible, weatherproof cable jackets.",
-              "twist": "Cross-linking **natural rubber with sulfur** is always **Vulcanization**—do not confuse it with polymerization (joining monomers into chains) or galvanization (zinc coating steel).",
+              "meaning": "**Thermoplastics** (PE, PVC, PP) consist of unlinked polymer chains that soften and melt repeatedly on heating. **Thermosets** (epoxy, Bakelite) have permanent 3D covalent cross-links and char rather than melting. **Vulcanization** heats natural rubber with **sulfur** to introduce light covalent cross-links between rubber chains.",
+              "application": "Unvulcanized raw rubber turns sticky in tropical heat and stiff in cold weather; sulfur vulcanization transforms it into tough vehicle tires and flexible, weather-resistant cable jackets.",
+              "twist": "Cross-linking **natural rubber with sulfur** is strictly **Vulcanization**—never confuse it with polymerization (linking monomers into chains) or galvanization (coating steel with zinc).",
               "problem": "What does sulfur vulcanization do to natural rubber chains?",
               "answer": "It inserts light **covalent sulfur cross-links** between chains so rubber snaps back elastically without melting/flowing when warm."
             },
             {
               "term": "Modern Specialty Materials: Nitinol, YBCO, PEEK, PLA, GaAs & Graphite",
               "tag": "Modern Materials",
-              "meaning": "Excel Material Science drills highlight six famous specialty materials: **Nitinol** (Ni–Ti **shape-memory** alloy), **YBCO** (high-$T_c$ ceramic **superconductor**), **PEEK & Polyimide** (extreme high-heat polymers), **PLA** (biodegradable **3D-printing** plastic), **GaAs** (direct-band-gap **LED** semiconductor), and **Titanium** (biocompatible **dental/medical implants**).",
-              "application": "Power engineers encounter **YBCO** in superconducting fault-current limiters, **Polyimide (Kapton)** tape in high-temperature motor slot insulation, **GaAs/GaN** in LEDs and fast power switches, and **Platinum** as a chemical catalyst.",
-              "twist": "Watch the Excel battery question nuance: in real lithium-ion cells, **Graphite** is the standard **anode** (negative electrode during discharge) and lithium metal oxides (like $\\text{LiCoO}_2$) are the cathode—know both the physical reality and standard material pairings!",
+              "meaning": "Six high-yield specialty materials appear regularly in Material Science drills: **Nitinol** (nickel–titanium **shape-memory** alloy), **Yttrium Barium Copper Oxide (YBCO)** (high-critical-temperature ceramic **superconductor**), **Polyether Ether Ketone (PEEK) and Polyimide** (extreme high-heat polymers), **Polylactic Acid (PLA)** (biodegradable **3D-printing** polymer), **Gallium Arsenide (GaAs)** (direct-bandgap **Light-Emitting Diode, LED** and radio-frequency semiconductor), and **Titanium** (biocompatible medical and dental implants).",
+              "application": "Power engineers encounter **YBCO** in superconducting fault-current limiters, **Polyimide (Kapton)** film in high-temperature motor slot liners, **GaAs/GaN** in LEDs and high-speed power transistors, and **Platinum** as an industrial catalyst.",
+              "twist": "Battery-material accuracy check: in real lithium-ion cells, **Graphite** serves as the standard **anode** (negative electrode during discharge) while lithium metal oxides (such as $\\text{LiCoO}_2$) serve as the cathode.",
               "problem": "Match Nitinol, YBCO, PEEK, and GaAs to their engineering roles.",
               "answer": "**Nitinol** = shape-memory NiTi alloy; **YBCO** = high-$T_c$ ceramic superconductor; **PEEK** = high-temp thermoplastic; **GaAs** = direct-bandgap LED/RF semiconductor."
             },
             {
               "term": "Microscopy & NDT: SEM vs. TEM vs. X-Ray Diffraction (XRD)",
               "tag": "Testing & Lab",
-              "meaning": "**SEM** (Scanning Electron Microscopy) sweeps a focused electron beam across a sample to produce sharp 3D-like **surface** images. **TEM** (Transmission Electron Microscopy) shoots electrons **through** an ultra-thin slice to reveal internal atoms/dislocations. **XRD** bounces X-rays off crystal planes ($n\\lambda = 2d\\sin\\theta$) non-destructively.",
-              "application": "Failure analysts use **SEM** to inspect fractured busbar surfaces for fatigue striations and **XRD** (plus ultrasonic/radiographic NDT) to identify crystal phases or hidden flaws without cutting the part apart.",
-              "twist": "**SEM = Surface** (both start with **S**!); **TEM = Through** thin internal slices (both start with **T**!).",
+              "meaning": "**Scanning Electron Microscopy (SEM)** sweeps a focused electron beam across a specimen to generate sharp 3D-like **surface** topography images. **Transmission Electron Microscopy (TEM)** fires electrons **through** an ultra-thin foil to visualize internal crystal dislocations and atomic structure. **X-Ray Diffraction (XRD)** reflects X-rays off atomic planes ($n\\lambda = 2d\\sin\\theta$) non-destructively.",
+              "application": "Failure analysts use **SEM** to examine fractured busbars for fatigue striations, **TEM** to study nanoscale precipitates, and **XRD** (alongside ultrasonic and radiographic Non-Destructive Testing, NDT) to verify crystal phases without damaging the part.",
+              "twist": "Instant memory hook: **SEM = Surface** (both start with **S**), while **TEM = Through** ultra-thin internal slices (both start with **T**)!",
               "problem": "Compare SEM, TEM, and XRD for materials analysis.",
               "answer": "**SEM** images 3D surface topography; **TEM** passes electrons through ultra-thin foils to see internal dislocations; **XRD** measures crystal lattice plane spacing ($n\\lambda = 2d\\sin\\theta$)."
             },
             {
               "term": "Curie Temperature, Magnetostriction & Soft Silicon Steel Cores",
               "tag": "Magnetics",
-              "meaning": "Heating iron above its **Curie temperature** ($768^\\circ\\text{C}$) scrambles magnetic domains so it turns **paramagnetic**. **Magnetostriction** is the tiny microscopic stretching/shrinking of magnetic steel as AC flux reverses, making power transformers hum at **twice the line frequency** ($120\\text{ Hz}$ on a $60\\text{ Hz}$ grid).",
-              "application": "Adding $3\\text{–}4\\%$ **silicon** to electrical steel raises resistivity (cutting eddy currents) and shrinks the hysteresis loop (cutting hysteresis loss), making soft silicon steel the gold standard for transformer laminations.",
-              "twist": "Above the Curie temperature, a ferromagnetic material becomes **paramagnetic**—never diamagnetic!",
+              "meaning": "Heating iron above its **Curie temperature** ($768^\\circ\\text{C}$) destroys magnetic-domain alignment so it turns **paramagnetic**. **Magnetostriction** is the tiny microscopic stretching and shrinking of magnetic core steel every time alternating magnetic flux peaks (twice per AC cycle), making power transformers hum at **twice the grid frequency** ($120\\text{ Hz}$ on a $60\\text{ Hz}$ supply).",
+              "application": "Alloying electrical steel with $3\\text{–}4\\%$ **silicon** boosts electrical resistivity (cutting eddy-current loss) and narrows the hysteresis loop (cutting hysteresis loss), making thin laminated silicon steel the standard core material for power transformers.",
+              "twist": "Heating a ferromagnetic metal past its Curie temperature always turns it **paramagnetic**—never diamagnetic!",
               "problem": "Why are power-transformer cores made of laminated silicon steel, and what causes the 120 Hz hum?",
               "answer": "Silicon raises resistivity (cutting eddy currents) with narrow hysteresis; **magnetostriction** stretches/contracts the core twice per 60 Hz cycle (**120 Hz** hum)."
             },
             {
               "term": "Galvanic Corrosion: Zinc Sacrificial Anode vs. Chromium Passivation",
               "tag": "Corrosion",
-              "meaning": "**Galvanizing** coats steel with **Zinc (Zn)**; because zinc is more **anodic** (chemically active) than iron in the galvanic series, zinc corrodes **first** to protect exposed steel even if scratched (**cathodic protection**). **Stainless steel** adds **$\\ge 11\\%$ Chromium (Cr)** to grow a transparent, self-healing $\\text{Cr}_2\\text{O}_3$ shield.",
-              "application": "Transmission towers in coastal Philippine provinces use hot-dip galvanized steel and bolted sacrificial zinc/magnesium anodes on underground grounding rods to prevent rust failure.",
-              "twist": "A scratch in a **tin** or **copper** coating on steel makes the steel rust **faster** (because steel is more anodic than tin/copper), whereas a scratch in **zinc** still protects the steel!",
+              "meaning": "**Galvanizing** coats structural steel with **Zinc (Zn)**; because zinc sits higher (more **anodic** / chemically active) than iron in the galvanic series, zinc corrodes **preferentially** to keep exposed steel protected even when scratched (**cathodic protection**). **Stainless steel** alloys iron with **at least $11\\text{–}12\\%$ Chromium (Cr)** to form an ultra-thin, transparent, self-healing passive $\\text{Cr}_2\\text{O}_3$ oxide film.",
+              "application": "Transmission towers along Philippine coastlines rely on hot-dip galvanized steel and buried sacrificial zinc or magnesium anodes bonded to substation grounding grids to prevent underground rust failure.",
+              "twist": "Scratching a **tin** or **copper** plating on steel makes the underlying steel rust **faster** (because steel is more anodic than tin or copper), whereas scratching a **zinc** galvanized coating STILL protects the exposed steel!",
               "problem": "How does Chromium make stainless steel corrosion-resistant?",
               "answer": "At $\\ge 11\\text{–}12\\%$ Cr, steel spontaneously forms an ultra-thin, self-healing passive **$\\text{Cr}_2\\text{O}_3$** surface barrier."
             }

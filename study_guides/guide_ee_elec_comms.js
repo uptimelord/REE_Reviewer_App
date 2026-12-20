@@ -4,86 +4,94 @@ window.REE_STUDY_GUIDES.push({
   "subject": "EE Professional Subjects",
   "code": "EE 12",
   "title": "Electronics, Industrial Electronics & Communications",
-  "subtitle": "Semiconductors, diodes, Zener regulators, rectifiers, BJTs, MOSFETs, and op-amps; SCR/TRIAC/IGBT power switching, choppers, and inverters; plus AM/FM modulation, decibels, antennas, transmission lines, and digital/fiber communications.",
+  "subtitle": "Semiconductors, diodes, Zener regulators, rectifiers, bipolar junction transistors (BJTs), metal-oxide-semiconductor field-effect transistors (MOSFETs), and operational amplifiers; silicon controlled rectifier (SCR), triode for alternating current (TRIAC), and insulated-gate bipolar transistor (IGBT) power switching, choppers, and inverters; plus amplitude modulation (AM), frequency modulation (FM), decibels, antennas, transmission lines, and digital and optical-fiber communications.",
   "examTag": "PRC 2024-40 Topics D & E · EE Professional Core",
-  "readMinutes": 34,
+  "readMinutes": 38,
   "practiceHash": "#/EE%20Professional%20Subjects/Electronics%2C%20Industrial%20Electronics%20%26%20Communications",
-  "intro": "PRC 2024-40 Topics D and E span the electronic backbone of modern power and plant engineering: analog semiconductor circuits (Electronics 1 & 2), high-power switching drives (Industrial Electronics), and signal transmission (Electronic Communications). Every key operating region, failure limit, power converter relation, and modulation rule is presented in clear everyday language.",
+  "intro": "Professional Regulation Commission (PRC) Board Resolution 2024-40 Topics D and E cover the electronic backbone of modern electrical and plant engineering. They bring together analog semiconductor circuits from Electronics 1 and 2, high-power switching drives from Industrial Electronics, and signal transmission from Electronic Communications. Every operating region, failure boundary, power converter formula, and modulation rule below is explained step by step in plain everyday English so you can trace each calculation with confidence.",
   "sections": [
     {
       "id": "elec-semicon-diodes",
       "heading": "1. Semiconductors, Diodes, Rectifiers & Zener Regulation",
-      "lead": "Every electronic circuit begins with doping silicon to build one-way PN junctions—then using them to rectify AC, hold voltages steady, or tune RF circuits.",
+      "lead": "Every electronic circuit starts by carefully adding trace impurities to silicon to build one-way P-N junctions, which engineers then use to convert alternating current (AC) to direct current (DC), hold voltages steady, or tune radio-frequency (RF) circuits.",
       "blocks": [
         {
           "type": "concept",
-          "title": "Doping, PN Junctions, Rectifiers & Zener Voltage Regulators",
-          "body": "Pure (**intrinsic**) silicon has equal electrons and holes ($n = p = n_i$). Adding trace impurities (**doping**) creates **N-type** silicon (pentavalent **donors** like P, As, Sb $\\to$ majority electrons) or **P-type** silicon (trivalent **acceptors** like B, Ga, In $\\to$ majority holes). Joining P and N forms a one-way valve with a barrier voltage of roughly **$0.7\\text{ V}$** for Silicon (**$0.3\\text{ V}$** for Germanium).",
+          "title": "Doping, P-N Junctions, Rectifiers & Zener Voltage Regulators",
+          "body": "Pure, undoped (**intrinsic**) silicon has an equal number of free electrons and mobile empty spots called holes ($n = p = n_i$). Adding tiny, controlled amounts of impurity atoms (**doping**) creates either **N-type** silicon using five-valence-electron **donor** atoms such as phosphorus, arsenic, or antimony (where electrons become the majority carriers) or **P-type** silicon using three-valence-electron **acceptor** atoms such as boron, gallium, or indium (where holes become the majority carriers). Joining a P-type region and an N-type region builds an internal electric barrier. As an everyday analogy (not a literal mechanical mechanism), think of a diode like a spring-loaded one-way check valve in a water pipe: flow starts easily once forward pressure overcomes the spring, and shuts off in reverse—though unlike a physical valve, a diode relies on an electric-field barrier of roughly **$0.7\\text{ V}$** for silicon (**$0.3\\text{ V}$** for germanium) and will break down if reverse voltage climbs too high.",
           "formulas": [
             {
               "label": "Mass-Action Law & Silicon Diode Forward Drop",
-              "eq": "n \\cdot p = n_i^2, \\quad I_D = \\frac{V_S - V_F}{R} \\;\\;\\left(V_F \\approx 0.7\\text{ V Si},\\; 0.3\\text{ V Ge}\\right)",
+              "eq": "n \\cdot p = n_i^2, \\quad I_D = \\frac{V_S - V_F}{R} \\;\\;\\left(V_F \\approx 0.7\\text{ V for Si},\\; 0.3\\text{ V for Ge}\\right)",
               "vars": [
                 [
                   "$n, p, n_i$",
-                  "free electron, hole, and intrinsic carrier concentrations ($\\text{cm}^{-3}$); raising majority carriers suppresses minority carriers!"
+                  "free electron concentration, hole concentration, and intrinsic carrier concentration (in $\\text{cm}^{-3}$); raising the majority carrier count automatically lowers the minority carrier count so their product stays equal to $n_i^2$"
                 ],
                 [
                   "$V_F$",
-                  "forward barrier knee voltage ($\\approx 0.7\\text{ V}$ Silicon, $\\approx 0.3\\text{ V}$ Germanium, $\\approx 0.2\\text{–}0.3\\text{ V}$ Schottky)"
+                  "forward barrier knee voltage required to turn the diode on (approximately $0.7\\text{ V}$ for silicon, $0.3\\text{ V}$ for germanium, and $0.2\\text{ to }0.3\\text{ V}$ for a Schottky metal-semiconductor diode)"
                 ],
                 [
                   "$I_D$",
-                  "forward diode current once $V_S > V_F$ (zero when reverse-biased below breakdown)"
+                  "forward diode current once the source voltage $V_S$ exceeds $V_F$ (current is essentially zero when the diode is reverse-biased below its breakdown voltage)"
                 ]
               ],
               "steps": [
-                "Verify bias polarity first: anode more positive than cathode by at least $V_F$ = **forward biased (ON)**; otherwise **reverse biased (OFF)**.",
-                "Replace a conducting silicon diode with a $0.7\\text{ V}$ voltage drop and apply Ohm's Law across the series resistor.",
-                "Remember temperature behavior: semiconductors have a **negative temperature coefficient (NTC)** of resistance, and $V_F$ drops by about **$-2\\text{ mV}/^\\circ\\text{C}$** as temperature rises."
+                "Check the bias polarity before calculating any current. If the anode (P side) is more positive than the cathode (N side) by at least the knee voltage $V_F$, the diode is **forward-biased (ON)**; otherwise, it is **reverse-biased (OFF)** and acts like an open switch.",
+                "For a conducting silicon diode, replace the diode in your circuit sketch with a fixed $0.7\\text{ V}$ voltage drop opposing the source, find the remaining voltage across the series resistor ($V_R = V_S - V_F$), and apply Ohm's Law ($I_D = V_R / R$).",
+                "Keep temperature behavior in mind for conceptual questions: semiconductors have a **negative temperature coefficient (NTC)** of resistance because heat frees more charge carriers, and a silicon diode's forward voltage drop $V_F$ decreases by about **$-2\\text{ mV}/^\\circ\\text{C}$** as temperature increases."
               ],
               "variations": [
-                "**Depletion-region width:** Forward bias **narrows** the depletion layer (lower barrier); reverse bias **widens** it (acting like a voltage-variable capacitor—the principle of a **varactor diode**!).",
-                "**Reverse saturation current ($I_S$):** Tiny leakage driven by minority carriers; roughly **doubles every $10^\\circ\\text{C}$** rise in temperature.",
-                "**Ideal vs. practical diode:** Ideal diode assumes $V_F = 0\\text{ V}$ (pure short when ON, pure open when OFF); practical silicon model uses $0.7\\text{ V}$."
+                "**Depletion-region width:** Forward bias pushes majority carriers toward the junction and **narrows** the insulating depletion layer so current can cross. Reverse bias pulls carriers away and **widens** the depletion layer, making the junction act like a voltage-controlled capacitor (the working principle of a **varactor diode**).",
+                "**Reverse saturation current ($I_S$):** Even when a diode is reverse-biased, thermally generated minority carriers create a tiny leakage current that roughly **doubles for every $10^\\circ\\text{C}$** rise in junction temperature.",
+                "**Ideal versus practical diode model:** The ideal diode model treats $V_F = 0\\text{ V}$ (a perfect short circuit when ON and a perfect open circuit when OFF), whereas the practical silicon model includes the $0.7\\text{ V}$ forward barrier drop."
               ],
-              "example": "A $10\\text{ V}$ DC supply feeds a forward-biased silicon diode ($V_F = 0.7\\text{ V}$) in series with a $930\\,\\Omega$ resistor. The current is $I_D = (10 - 0.7) / 930 = \\mathbf{10\\text{ mA}}$.",
-              "trap": "N-type silicon is electrically **NEUTRAL**, NOT negatively charged! Every donor atom adds one free electron AND one fixed positive ion in the crystal lattice.",
+              "example": "Suppose a $10\\text{ V}$ direct-current (DC) supply feeds a forward-biased silicon diode ($V_F = 0.7\\text{ V}$) in series with a $930\\,\\Omega$ resistor. Subtracting the diode drop leaves $V_R = 10\\text{ V} - 0.7\\text{ V} = 9.3\\text{ V}$ across the resistor, so the current is $I_D = 9.3\\text{ V} / 930\\,\\Omega = 0.010\\text{ A} = \\mathbf{10\\text{ mA}}$.",
+              "trap": "N-type silicon is electrically **neutral**, never negatively charged! Every five-valence-electron donor atom enters the silicon crystal as a neutral atom—it contributes one free electron along with one fixed positive proton inside its nucleus, so the net electric charge of the crystal stays exactly zero.",
               "problem": "A $10\\text{ V}$ DC source is connected in series with a forward-biased silicon diode ($V_F = 0.7\\text{ V}$) and a $930\\,\\Omega$ resistor. Find the circuit current, and state whether N-type doped silicon carries a net negative electric charge.",
-              "answer": "**$I_D = 10\\text{ mA}$**; N-type silicon is electrically **neutral** (not negatively charged).",
-              "walkthrough": "1. Subtract the silicon barrier drop: $V_R = 10 - 0.7 = 9.3\\text{ V}$, so $I_D = 9.3 / 930 = \\mathbf{10\\text{ mA}}$.\n2. Pentavalent donor atoms enter the silicon crystal as neutral atoms (each extra free electron is balanced by an extra proton in the donor nucleus), so doped N-type and P-type blocks remain electrically **neutral**."
+              "answer": "**$I_D = 10\\text{ mA}$**; N-type silicon is electrically **neutral** (it does not carry a net negative charge).",
+              "walkthrough": "1. List the given quantities and check the diode state: we have a direct-current (DC) supply $V_S = 10\\text{ V}$, a forward-biased silicon diode with barrier voltage $V_F = 0.7\\text{ V}$, and a series resistance $R = 930\\,\\Omega$. Because $10\\text{ V} > 0.7\\text{ V}$ and the polarity is forward, the diode conducts and we use the practical series-loop formula $I_D = (V_S - V_F)/R$.\n2. Find the voltage left across the series resistor by subtracting the diode's $0.7\\text{ V}$ barrier drop from the source voltage: $V_R = 10\\text{ V} - 0.7\\text{ V} = 9.3\\text{ V}$.\n3. Apply Ohm's Law to find the current in amperes, then convert to milliamperes by multiplying by $1{,}000$: $I_D = \\frac{9.3\\text{ V}}{930\\,\\Omega} = 0.010\\text{ A} = \\mathbf{10\\text{ mA}}$.\n4. Check the charge neutrality of N-type silicon: doping adds electrically neutral pentavalent donor atoms into a neutral silicon crystal. Each extra free electron is matched by one extra proton fixed inside the donor atom's nucleus, so N-type silicon remains electrically **neutral** overall."
             },
             {
-              "label": "Half-Wave vs. Full-Wave Rectifiers, PIV & Capacitor Ripple",
-              "eq": "V_{\\text{dc,HW}} = \\frac{V_m}{\\pi}, \\quad V_{\\text{dc,FW}} = \\frac{2V_m}{\\pi}, \\quad V_{r,\\text{pp}} \\approx \\frac{I_{\\text{dc}}}{f_r C}",
+              "label": "Half-Wave versus Full-Wave Rectifiers, Peak Inverse Voltage & Capacitor Ripple",
+              "eq": "V_{\\text{dc,half}} = \\frac{V_m}{\\pi}, \\quad V_{\\text{dc,full}} = \\frac{2V_m}{\\pi}, \\quad V_{r,\\text{pp}} \\approx \\frac{I_{\\text{dc}}}{f_r C}",
+              "diagram": {
+                "id": "elec-diode-rectifier",
+                "caption": "Four-diode full-wave bridge rectifier with shunt filter capacitor $C$ alongside the alternating-current (AC) input sine wave, full-wave rectified pulses, and smoothed direct-current (DC) output showing peak-to-peak ripple $V_{r,\\text{pp}}$."
+              },
               "vars": [
                 [
                   "$V_m = \\sqrt{2}\\,V_{\\text{rms}}$",
-                  "peak AC secondary voltage (subtract $0.7\\text{ V}$ for CT or $1.4\\text{ V}$ for silicon bridge if non-ideal)"
+                  "peak alternating-current (AC) secondary voltage (if practical silicon diode drops are counted, subtract $0.7\\text{ V}$ for half-wave or center-tapped full-wave, and subtract $1.4\\text{ V}$ for a four-diode bridge)"
                 ],
                 [
                   "$f_r$",
-                  "fundamental ripple frequency ($f_r = f_{\\text{in}}$ for half-wave; **$f_r = 2 f_{\\text{in}}$** for full-wave!)"
+                  "fundamental ripple frequency of the rectified output ($f_r = f_{\\text{in}}$ for a half-wave rectifier, and **$f_r = 2 f_{\\text{in}}$** for any full-wave rectifier because every negative half-cycle is flipped upward)"
                 ],
                 [
                   "$\\text{PIV}$",
-                  "Peak Inverse Voltage each blocking diode must withstand ($V_m$ for HW & Bridge; **$2V_m$** for Center-Tapped FW!)"
+                  "Peak Inverse Voltage that each blocking diode must safely withstand without breaking down ($V_m$ for half-wave and bridge rectifiers, but **$2V_m$** for a center-tapped full-wave rectifier)"
+                ],
+                [
+                  "$V_{r,\\text{pp}}, I_{\\text{dc}}, C$",
+                  "approximate peak-to-peak ripple voltage (volts), direct-current (DC) load current (amperes), and smoothing filter capacitance (farads)"
                 ]
               ],
               "steps": [
-                "Convert transformer secondary RMS voltage to peak voltage: $V_m = \\sqrt{2}\\,V_{\\text{rms}}$.",
-                "Identify rectifier topology: Half-wave ($V_m/\\pi$, $f_r = f$, $\\eta_{\\max} = 40.6\\%$), Center-Tapped Full-wave ($2V_m/\\pi$, $f_r = 2f$, $\\text{PIV} = 2V_m$), or Bridge Full-wave ($2V_m/\\pi$, $f_r = 2f$, $\\text{PIV} = V_m$, $\\eta_{\\max} = 81.2\\%$).",
-                "For capacitor-filtered supplies, estimate peak-to-peak ripple via $V_{r,\\text{pp}} \\approx I_{\\text{dc}} / (f_r C)$."
+                "Convert the transformer secondary root-mean-square (RMS) voltage into peak voltage first using $V_m = \\sqrt{2}\\,V_{\\text{rms}}$, because all rectifier average-voltage and peak-inverse-voltage formulas use the peak value $V_m$.",
+                "Match the circuit topology to its exact output rules: a **half-wave** rectifier gives $V_{\\text{dc}} = V_m/\\pi$, ripple frequency $f_r = f_{\\text{in}}$, peak inverse voltage $\\text{PIV} = V_m$, and maximum ideal efficiency $4/\\pi^2 \\approx 40.5\\%$ (often rounded to $40.6\\%$ in exam tables). A **center-tapped full-wave** rectifier gives $V_{\\text{dc}} = 2V_m/\\pi$, $f_r = 2f_{\\text{in}}$, and $\\text{PIV} = 2V_m$. A **full-wave bridge** gives $V_{\\text{dc}} = 2V_m/\\pi$, $f_r = 2f_{\\text{in}}$, $\\text{PIV} = V_m$, and maximum ideal efficiency $8/\\pi^2 \\approx 81.1\\%$ (often rounded to $81.2\\%$).",
+                "When a smoothing capacitor $C$ is connected across the load, estimate the peak-to-peak ripple voltage using $V_{r,\\text{pp}} \\approx I_{\\text{dc}} / (f_r C)$, making sure $I_{\\text{dc}}$ is in amperes, $f_r$ is in hertz, and $C$ is in farads."
               ],
               "variations": [
-                "**Why bridge beats center-tapped:** Bridge needs no bulky center-tapped transformer and halves diode PIV rating ($V_m$ vs $2V_m$); its only penalty is **two** diode drops ($1.4\\text{ V}$) in series per half-cycle.",
-                "**How ripple changes:** Doubling filter capacitance $C$ or switching from half-wave ($60\\text{ Hz}$) to full-wave ($120\\text{ Hz}$) cuts peak-to-peak ripple in **half**; heavier load current $I_{\\text{dc}}$ increases ripple."
+                "**Why a bridge rectifier usually beats a center-tapped rectifier:** A bridge rectifier needs no bulky center-tapped transformer winding and cuts each diode's required peak inverse voltage rating in half ($V_m$ instead of $2V_m$). Its only tradeoff is that current flows through **two** diodes in series during each half-cycle, creating a $1.4\\text{ V}$ drop instead of $0.7\\text{ V}$ in practical silicon circuits.",
+                "**How filter ripple responds to circuit changes:** Doubling the filter capacitance $C$, or upgrading from a $60\\text{ Hz}$ half-wave rectifier to a $120\\text{ Hz}$ full-wave rectifier, cuts the peak-to-peak ripple voltage in **half**. Conversely, drawing a heavier load current $I_{\\text{dc}}$ discharges the capacitor faster between peaks and makes the ripple larger."
               ],
-              "example": "A $60\\text{ Hz}$, $20\\text{ V}_{\\text{rms}}$ secondary feeds an ideal full-wave bridge rectifier: $V_m = 20\\sqrt{2} \\approx 28.28\\text{ V}$, $V_{\\text{dc}} = 2(28.28)/\\pi \\approx \\mathbf{18.01\\text{ V}}$, ripple frequency is **$120\\text{ Hz}$**, and each diode needs $\\text{PIV} \\ge \\mathbf{28.28\\text{ V}}$.",
-              "trap": "Always convert **RMS to peak ($\\times\\sqrt{2}$)** before plugging into $V_m/\\pi$ or $2V_m/\\pi$, and remember **center-tapped** full-wave diodes face **$\\text{PIV} = 2V_m$**, not $V_m$!",
+              "example": "A $60\\text{ Hz}$, $20\\text{ V}_{\\text{rms}}$ transformer secondary feeds an ideal full-wave bridge rectifier. First convert to peak voltage: $V_m = 20\\sqrt{2} \\approx 28.28\\text{ V}$. The average direct-current output is $V_{\\text{dc}} = 2(28.284)/\\pi \\approx \\mathbf{18.01\\text{ V}}$, the ripple frequency doubles to **$120\\text{ Hz}$**, and each blocking diode must withstand $\\text{PIV} \\ge \\mathbf{28.28\\text{ V}}$.",
+              "trap": "Always convert **root-mean-square (RMS) voltage to peak voltage ($\\times\\sqrt{2}$)** before plugging into $V_m/\\pi$ or $2V_m/\\pi$. Also remember that a **center-tapped** full-wave rectifier subjects its blocking diode to **$\\text{PIV} = 2V_m$**, whereas a bridge rectifier only subjects each diode to $V_m$.",
               "problem": "A $60\\text{ Hz}$ transformer with a $20\\text{ V}_{\\text{rms}}$ secondary feeds an ideal single-phase **full-wave bridge** rectifier with a purely resistive load. Find the average DC output voltage $V_{\\text{dc}}$, ripple frequency $f_r$, and required diode PIV.",
-              "answer": "**$V_{\\text{dc}} = 18.01\\text{ V}$**, **$f_r = 120\\text{ Hz}$**, **$\\text{PIV} = 28.28\\text{ V}$**.",
-              "walkthrough": "1. Peak secondary voltage: $V_m = 20\\sqrt{2} \\approx 28.28\\text{ V}$.\n2. Average DC voltage: $V_{\\text{dc}} = \\frac{2V_m}{\\pi} = \\frac{2(28.284)}{\\pi} \\approx \\mathbf{18.01\\text{ V}}$.\n3. Full-wave rectification flips negative half-cycles, doubling ripple frequency to **$120\\text{ Hz}$**; bridge PIV equals **$V_m = 28.28\\text{ V}$**."
+              "answer": "**$V_{\\text{dc}} = 18.01\\text{ V}$**, **$f_r = 120\\text{ Hz}$**, and **$\\text{PIV} = 28.28\\text{ V}$**.",
+              "walkthrough": "1. List what is given and identify the topology: the alternating-current (AC) line frequency is $f_{\\text{in}} = 60\\text{ Hz}$, the secondary root-mean-square (RMS) voltage is $V_{\\text{rms}} = 20\\text{ V}$, and the circuit is an ideal single-phase **full-wave bridge** rectifier (meaning zero diode voltage drop and both half-cycles rectified).\n2. Convert the secondary RMS voltage into peak voltage $V_m$ so it can enter the rectifier equations: $V_m = \\sqrt{2}\\,V_{\\text{rms}} = 1.41421 \\times 20\\text{ V} \\approx 28.284\\text{ V}$.\n3. Compute the average direct-current (DC) output voltage using the full-wave formula $V_{\\text{dc}} = \\frac{2V_m}{\\pi}$: substitute $V_m = 28.284\\text{ V}$ to get $V_{\\text{dc}} = \\frac{2 \\times 28.284\\text{ V}}{3.14159} = \\frac{56.569\\text{ V}}{3.14159} \\approx \\mathbf{18.01\\text{ V}}$.\n4. Determine the ripple frequency and diode peak inverse voltage (PIV): because full-wave rectification flips every negative half-cycle into a positive pulse, there are two output pulses per input cycle, so $f_r = 2 f_{\\text{in}} = 2(60\\text{ Hz}) = \\mathbf{120\\text{ Hz}}$. In a bridge topology, each reverse-biased diode stands across the full secondary peak voltage only once, so the required rating is $\\text{PIV} = V_m \\approx \\mathbf{28.28\\text{ V}}$."
             },
             {
               "label": "Zener Shunt Voltage Regulator & Failure Boundaries",
@@ -91,31 +99,31 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$V_Z$",
-                  "regulated Zener breakdown voltage held across the parallel load $R_L$"
+                  "regulated Zener reverse-breakdown voltage held steady across the parallel load resistor $R_L$"
                 ],
                 [
                   "$I_S, I_L, I_Z$",
-                  "total series current through $R_S$, load current $V_Z / R_L$, and Zener shunt current $I_S - I_L$"
+                  "total supply current flowing through the series resistor $R_S$, load current $V_Z / R_L$, and excess current shunted through the Zener diode ($I_Z = I_S - I_L$)"
                 ],
                 [
                   "$I_{Z,\\min}, I_{Z,\\max}$",
-                  "knee current (minimum to stay in breakdown) and thermal limit $P_{Z,\\max} / V_Z$"
+                  "minimum knee current required to keep the Zener in breakdown, and maximum safe current set by its thermal power rating ($P_{Z,\\max} / V_Z$)"
                 ]
               ],
               "steps": [
-                "**First verify the Zener is ON!** Temporarily remove the Zener and compute unloaded voltage divider $V_{\\text{Th}} = V_{\\text{in}} \\frac{R_L}{R_S + R_L}$. If $V_{\\text{Th}} < V_Z$, the Zener is **OFF** and does not regulate!",
-                "If $V_{\\text{Th}} \\ge V_Z$, fix $V_{\\text{out}} = V_Z$, find $I_S = (V_{\\text{in}} - V_Z)/R_S$, $I_L = V_Z/R_L$, and $I_Z = I_S - I_L$.",
-                "Check both boundaries: $I_Z \\ge I_{Z,\\min}$ (regulation preserved) and $P_Z = V_Z I_Z \\le P_{Z,\\max}$ (safe thermal dissipation)."
+                "**Verify that the Zener diode is actually turned ON before using $V_{\\text{out}} = V_Z$.** Mentally lift the Zener out of the circuit and calculate the open-circuit Thevenin voltage divider $V_{\\text{Th}} = V_{\\text{in}} \\frac{R_L}{R_S + R_L}$. If $V_{\\text{Th}} < V_Z$, the Zener stays OFF like an open switch and does not regulate.",
+                "Once you confirm $V_{\\text{Th}} \\ge V_Z$, lock the load voltage at $V_{\\text{out}} = V_Z$. Next compute the total series current $I_S = (V_{\\text{in}} - V_Z) / R_S$, the load current $I_L = V_Z / R_L$, and the Zener shunt current $I_Z = I_S - I_L$.",
+                "Check both safe operating boundaries: the Zener must stay above its minimum knee current ($I_Z \\ge I_{Z,\\min}$) to hold regulation, and its heat dissipation $P_Z = V_Z I_Z$ must stay at or below its maximum wattage rating $P_{Z,\\max}$."
               ],
               "variations": [
-                "**When Zener burns out (worst-case power):** Occurs at **maximum $V_{\\text{in}}$ AND minimum load current** (lightest load / open-circuit $I_L = 0$), because all of $I_S$ dumps straight into the Zener!",
-                "**When Zener drops out of regulation:** Occurs at **minimum $V_{\\text{in}}$ AND maximum load current** (smallest $R_L$), which steals current until $I_Z < I_{Z,\\min}$ and $V_{\\text{out}}$ sags below $V_Z$."
+                "**Worst-case heat stress (when a Zener burns out):** Maximum Zener power occurs at **maximum input voltage $V_{\\text{in}}$ combined with minimum load current** (the lightest load, or an open-circuited load where $I_L = 0$). With nowhere else to go, every milliampere of $I_S$ dumps directly into the Zener diode.",
+                "**Worst-case dropout (when regulation fails):** Regulation collapses at **minimum input voltage $V_{\\text{in}}$ combined with maximum load current** (the smallest load resistor $R_L$). A heavy load steals too much current from the node until $I_Z$ drops below $I_{Z,\\min}$ and output voltage sags below $V_Z$."
               ],
-              "example": "With $V_{\\text{in}} = 18\\text{ V}$, $V_Z = 10\\text{ V}$, $R_S = 200\\,\\Omega$, and $R_L = 500\\,\\Omega$: unloaded divider $18(500/700) = 12.86\\text{ V} > 10\\text{ V}$ (Zener ON!). Then $I_S = (18-10)/200 = 40\\text{ mA}$, $I_L = 10/500 = 20\\text{ mA}$, $I_Z = \\mathbf{20\\text{ mA}}$, and $P_Z = 10(0.02) = \\mathbf{0.20\\text{ W}}$.",
-              "trap": "Never assume a Zener is regulating without checking $V_{\\text{Th}} \\ge V_Z$ first! If $R_L$ is too small (too heavy a load), the Zener turns OFF and the output voltage simply follows the plain $R_S\\text{–}R_L$ divider.",
+              "example": "Suppose $V_{\\text{in}} = 18\\text{ V}$, $V_Z = 10\\text{ V}$, $R_S = 200\\,\\Omega$, and $R_L = 500\\,\\Omega$. The unloaded divider gives $V_{\\text{Th}} = 18(500 / 700) \\approx 12.86\\text{ V} > 10\\text{ V}$, proving the Zener is ON. Then $I_S = (18 - 10)/200 = 40\\text{ mA}$, $I_L = 10/500 = 20\\text{ mA}$, $I_Z = 40 - 20 = \\mathbf{20\\text{ mA}}$, and $P_Z = 10\\text{ V} \\times 0.020\\text{ A} = \\mathbf{0.20\\text{ W}}$.",
+              "trap": "Never assume a Zener diode is regulating without checking $V_{\\text{Th}} \\ge V_Z$ first! If the load resistance $R_L$ is too small, the voltage divider pulls the node below $V_Z$, the Zener shuts OFF, and the output voltage simply follows the ordinary $R_S$-to-$R_L$ voltage divider.",
               "problem": "A shunt regulator uses $V_{\\text{in}} = 18\\text{ V}$, $R_S = 200\\,\\Omega$, a $10\\text{ V}$ Zener diode, and a $500\\,\\Omega$ load resistor. Find $I_S$, $I_L$, $I_Z$, and Zener power dissipation $P_Z$—and identify which load condition stresses Zener power the most.",
-              "answer": "**$I_S = 40\\text{ mA}$**, **$I_L = 20\\text{ mA}$**, **$I_Z = 20\\text{ mA}$**, **$P_Z = 0.20\\text{ W}$**; worst-case Zener heat occurs at **no-load (open $R_L$)** and maximum $V_{\\text{in}}$.",
-              "walkthrough": "1. Open-Zener check: $V_{\\text{Th}} = 18 \\times \\frac{500}{200+500} = 12.86\\text{ V} > 10\\text{ V}$ (Zener conducts).\n2. $I_S = (18 - 10)/200 = 40\\text{ mA}$; $I_L = 10/500 = 20\\text{ mA}$; $I_Z = 40 - 20 = \\mathbf{20\\text{ mA}}$.\n3. $P_Z = V_Z I_Z = 10(0.020) = \\mathbf{0.20\\text{ W}}$. Disconnecting the load sends the full $40\\text{ mA}$ into the Zener ($0.40\\text{ W}$)."
+              "answer": "**$I_S = 40\\text{ mA}$**, **$I_L = 20\\text{ mA}$**, **$I_Z = 20\\text{ mA}$**, and **$P_Z = 0.20\\text{ W}$**; worst-case Zener heating occurs at **no-load (an open-circuited $R_L$)** combined with maximum $V_{\\text{in}}$.",
+              "walkthrough": "1. List the given circuit values and test whether the Zener diode conducts: $V_{\\text{in}} = 18\\text{ V}$, $R_S = 200\\,\\Omega$, $V_Z = 10\\text{ V}$, and $R_L = 500\\,\\Omega$. Remove the Zener temporarily and compute the open-circuit Thevenin voltage divider: $V_{\\text{Th}} = 18\\text{ V} \\times \\frac{500\\,\\Omega}{200\\,\\Omega + 500\\,\\Omega} = 18\\text{ V} \\times \\frac{500}{700} \\approx 12.86\\text{ V}$. Since $12.86\\text{ V} > 10\\text{ V}$, the Zener diode is firmly in reverse breakdown and holds the output at $10\\text{ V}$.\n2. Calculate the series resistor current $I_S$ and the load current $I_L$ using Ohm's Law: $I_S = \\frac{V_{\\text{in}} - V_Z}{R_S} = \\frac{18\\text{ V} - 10\\text{ V}}{200\\,\\Omega} = \\frac{8\\text{ V}}{200\\,\\Omega} = 0.040\\text{ A} = \\mathbf{40\\text{ mA}}$, and $I_L = \\frac{V_Z}{R_L} = \\frac{10\\text{ V}}{500\\,\\Omega} = 0.020\\text{ A} = \\mathbf{20\\text{ mA}}$.\n3. Apply Kirchhoff's Current Law at the output node to find the Zener shunt current: $I_Z = I_S - I_L = 40\\text{ mA} - 20\\text{ mA} = \\mathbf{20\\text{ mA}} = 0.020\\text{ A}$.\n4. Compute the Zener heat dissipation using $P_Z = V_Z I_Z$ (with current converted from milliamperes to amperes): $P_Z = 10\\text{ V} \\times 0.020\\text{ A} = \\mathbf{0.20\\text{ W}}$. If the load resistor is disconnected (no-load condition, $I_L = 0$), all $40\\text{ mA}$ of series current must pass through the Zener, doubling its heat dissipation to $10\\text{ V} \\times 0.040\\text{ A} = 0.40\\text{ W}$—making no-load at maximum $V_{\\text{in}}$ the worst thermal stress."
             }
           ]
         },
@@ -131,147 +139,156 @@ window.REE_STUDY_GUIDES.push({
             [
               "**Zener Diode**",
               "**Reverse** breakdown",
-              "Maintains nearly constant voltage $V_Z$ across wide current swings; shunt voltage regulators & reference clamps."
+              "Holds a nearly constant voltage $V_Z$ across wide current swings, making it ideal for shunt voltage regulators and voltage reference clamps."
             ],
             [
               "**Schottky Diode**",
               "Forward",
-              "Metal-to-N-semiconductor junction; **low $V_F$ ($0.2\\text{–}0.3\\text{ V}$)** and zero minority-carrier storage $\\implies$ ultra-fast SMPS rectifiers."
+              "Uses a metal-to-N-type-semiconductor junction for a **low forward drop ($V_F \\approx 0.2\\text{ to }0.3\\text{ V}$)** and zero minority-carrier charge storage, allowing ultra-fast switching in switch-mode power supplies (SMPS)."
             ],
             [
               "**Varactor (Varicap)**",
               "**Reverse**",
-              "Depletion width widens with reverse voltage ($C_j \\propto 1/V_R^n$); voltage-controlled capacitor for FM/AM RF tuning & VCOs."
+              "Increasing reverse voltage widens its depletion layer and reduces junction capacitance ($C_j \\propto 1/V_R^n$), turning it into a voltage-controlled capacitor for radio-frequency (RF) tuning and voltage-controlled oscillators (VCOs)."
             ],
             [
               "**Tunnel (Esaki)**",
               "Small forward",
-              "Heavily doped junction exhibits **negative differential resistance** ($dI/dV < 0$) via quantum tunneling; microwave oscillators."
+              "Heavily doped junction exhibits **negative differential resistance** ($dI/dV < 0$) through quantum tunneling, allowing ultra-fast microwave oscillators."
             ],
             [
-              "**LED**",
+              "**Light-Emitting Diode (LED)**",
               "Forward",
-              "Direct-bandgap compound (GaAs, GaN) emits photons on carrier recombination; color set by bandgap energy $E_g = hf$."
+              "Made from direct-bandgap compounds such as gallium arsenide (GaAs) or gallium nitride (GaN) that release light photons when electrons and holes recombine; the bandgap energy ($E_g = hf$) sets the light color."
             ],
             [
-              "**Photodiode / Solar**",
-              "**Reverse** (sensor) / 0 bias (PV)",
-              "Incident photons generate reverse photocurrent linearly proportional to light intensity; fiber-optic receivers & solar cells."
+              "**Photodiode & Solar Cell**",
+              "**Reverse** (sensor) or zero bias (photovoltaic)",
+              "Incoming light photons create a reverse photocurrent proportional to light intensity, powering fiber-optic receivers (reverse-biased) and photovoltaic (PV) solar panels (zero external bias)."
             ]
           ],
           "problem": "Which special-purpose diode operates in **reverse bias** as an electronic tuning capacitor in radio receivers, versus which diode uses a **metal-semiconductor junction** for ultra-fast, low-drop SMPS switching?",
-          "answer": "**Varactor (varicap) diode** for electronic RF tuning; **Schottky diode** for fast, low-drop metal-semiconductor switching.",
-          "walkthrough": "Increasing reverse voltage across a **varactor** widens its depletion region and lowers junction capacitance electronically. A **Schottky** barrier diode conducts via majority carriers only (metal-to-N silicon), eliminating minority-carrier recovery delay and cutting $V_F$ to $\\approx 0.25\\text{ V}$."
+          "answer": "A **varactor (varicap) diode** provides electronic radio-frequency (RF) tuning under reverse bias, while a **Schottky diode** uses a metal-semiconductor junction for ultra-fast, low-drop switch-mode power supply (SMPS) switching.",
+          "walkthrough": "1. Match the electronic tuning requirement to junction physics: a **varactor (varicap) diode** is intentionally operated in **reverse bias** so that changing the reverse DC control voltage widens or narrows its insulating depletion region. Because wider plate spacing lowers capacitance, adjusting that reverse voltage smoothly shifts the resonant frequency of a radio-frequency (RF) tuning circuit without mechanical moving parts.\n2. Match the fast, low-drop switching requirement: a **Schottky barrier diode** joins a metal directly to N-type silicon rather than forming a P-N junction. It conducts using majority electrons alone, which eliminates slow minority-carrier storage delay during turn-off and lowers the forward voltage drop to roughly $0.2\\text{ to }0.3\\text{ V}$—ideal for high-frequency switch-mode power supplies (SMPS)."
         }
       ]
     },
     {
       "id": "elec-bjt-mosfet-opamp",
       "heading": "2. BJTs, MOSFETs, Amplifiers & Operational Amplifiers",
-      "lead": "Transistors amplify weak signals or switch power cleanly, while negative-feedback op-amps let two simple resistors set exact gain regardless of internal transistor quirks.",
+      "lead": "Transistors amplify weak signals or act as fast electronic switches, while negative-feedback operational amplifiers let two simple resistors set exact gain regardless of internal transistor variations.",
       "blocks": [
         {
           "type": "concept",
-          "title": "BJT, FET & Ideal Op-Amp Analysis Rules",
-          "body": "Compare the two great transistor families side by side: a **BJT** is a **current-controlled bipolar** device (uses both electrons and holes; base current $I_B$ controls $I_C$), whereas a **JFET / MOSFET** is a **voltage-controlled unipolar** device (gate voltage $V_{GS}$ modulates a single-carrier channel with virtually zero gate current!).",
+          "title": "Bipolar Junction Transistor (BJT), Field-Effect Transistor (FET) & Ideal Operational Amplifier (Op-Amp) Rules",
+          "body": "Comparing the two major transistor families side by side makes their behavior easy to remember. A **bipolar junction transistor (BJT)** is a **current-controlled bipolar** device (it uses both electrons and holes, and a small base current $I_B$ controls a much larger collector current $I_C$). By contrast, a **junction field-effect transistor (JFET)** or **metal-oxide-semiconductor field-effect transistor (MOSFET)** is a **voltage-controlled unipolar** device (the gate-to-source voltage $V_{GS}$ controls a single-carrier conducting channel while drawing virtually zero gate current).",
           "formulas": [
             {
-              "label": "BJT Current Gains ($\\beta, \\alpha$) & Operating Regions",
+              "label": "Bipolar Junction Transistor (BJT) Current Gains ($\\beta, \\alpha$) & Operating Regions",
               "eq": "I_E = I_B + I_C, \\quad I_C = \\beta I_B, \\quad \\alpha = \\frac{I_C}{I_E} = \\frac{\\beta}{\\beta + 1}, \\quad \\beta = \\frac{\\alpha}{1 - \\alpha}",
+              "diagram": {
+                "id": "elec-bjt-loadline",
+                "caption": "Collector characteristic curves and direct-current load line for a bipolar junction transistor showing the cutoff, linear active (Q-point), and saturation operating regions."
+              },
               "vars": [
                 [
                   "$\\beta$ ($h_{FE}$)",
-                  "common-emitter DC current gain (typically $50\\text{–}300$)"
+                  "common-emitter direct-current (DC) current gain, typically ranging from $50$ to $300$"
                 ],
                 [
                   "$\\alpha$",
-                  "common-base DC current gain (always slightly less than $1$, e.g., $0.98\\text{–}0.995$)"
+                  "common-base direct-current (DC) current gain, which is always slightly less than $1$ (typically $0.98\\text{ to }0.995$)"
                 ],
                 [
                   "$I_E, I_C, I_B$",
-                  "emitter (largest), collector, and base (smallest) terminal currents"
+                  "emitter current (always the largest, because it carries the sum of the other two), collector current, and base current (always the smallest)"
                 ]
               ],
               "steps": [
-                "Check BJT region: **Cutoff** (BE & CB both reverse $\\to$ OFF switch); **Active** (BE forward, CB reverse $\\to$ linear amplifier, $I_C = \\beta I_B$); **Saturation** (BE & CB both forward $\\to$ ON switch, $V_{CE,\\text{sat}} \\approx 0.2\\text{ V}$, and $I_C < \\beta I_B$!).",
-                "Match amplifier topology: **CE** (high $A_v$, high $A_i$, **$180^\\circ$ phase inversion**); **CC / Emitter Follower** ($A_v \\approx 1$, $0^\\circ$, high $Z_{\\text{in}}$, low $Z_{\\text{out}}$ impedance buffer); **CB** ($A_i < 1$, $0^\\circ$, low $Z_{\\text{in}}$, wide RF bandwidth)."
+                "Identify the bipolar junction transistor (BJT) operating region from its two P-N junctions: in **cutoff**, both base-emitter (BE) and collector-base (CB) junctions are reverse-biased (OFF switch, $I_C \\approx 0$); in **active** mode, BE is forward-biased and CB is reverse-biased (linear amplifier where $I_C = \\beta I_B$ holds); in **saturation**, both BE and CB are forward-biased (closed ON switch with $V_{CE,\\text{sat}} \\approx 0.2\\text{ V}$, and $I_C$ is strictly less than $\\beta I_B$).",
+                "Convert all currents to matching units (such as milliamperes or microamperes) before adding $I_E = I_B + I_C$, and use $\\alpha = \\beta / (\\beta + 1)$ or $\\beta = \\alpha / (1 - \\alpha)$ to convert between gains.",
+                "Match the three single-stage amplifier configurations to their signature traits: **common-emitter (CE)** gives high voltage gain, high current gain, and a **$180^\\circ$ phase inversion**; **common-collector (CC, also called an emitter follower)** gives unity voltage gain ($A_v \\approx 1$), $0^\\circ$ phase shift, high input impedance, and low output impedance for impedance buffering; **common-base (CB)** gives current gain slightly under $1$, $0^\\circ$ phase shift, low input impedance, and wide radio-frequency (RF) bandwidth."
               ],
               "variations": [
-                "**Thermal runaway in BJTs:** Higher temperature raises $I_C$, which heats the BJT further. Voltage-divider bias with an emitter resistor $R_E$ provides negative DC feedback to stabilize the Q-point.",
-                "**Checking saturation:** Compute $I_{C,\\text{sat}} = (V_{CC} - 0.2)/R_C$. If $\\beta I_B > I_{C,\\text{sat}}$, the transistor is **saturated**—stop using $I_C = \\beta I_B$!"
+                "**Thermal runaway in BJTs:** As a bipolar junction transistor warms up, its collector current rises, which produces even more heat and can destroy the device. Voltage-divider biasing with an emitter resistor $R_E$ stabilizes the quiescent operating point (Q-point) by introducing automatic negative DC feedback.",
+                "**How to test for saturation:** Calculate the circuit's maximum possible collector current $I_{C,\\text{sat}} = (V_{CC} - 0.2\\text{ V}) / R_C$. If $\\beta I_B$ exceeds $I_{C,\\text{sat}}$, the external resistor caps the current and the transistor is **saturated**—so stop using $I_C = \\beta I_B$!"
               ],
-              "example": "An NPN transistor in the active region has $\\beta = 99$ and $I_B = 40\\,\\mu\\text{A}$: $I_C = 99(40\\,\\mu\\text{A}) = \\mathbf{3.96\\text{ mA}}$, $I_E = 3.96 + 0.04 = \\mathbf{4.00\\text{ mA}}$, and $\\alpha = 99/100 = \\mathbf{0.99}$.",
-              "trap": "In **saturation**, $I_C = \\beta I_B$ is NO LONGER TRUE—collector current is capped by the external collector resistor and supply ($I_{C,\\text{sat}} < \\beta I_B$)!",
+              "example": "An NPN bipolar junction transistor operating in its active region has $\\beta = 99$ and base current $I_B = 40\\,\\mu\\text{A}$ ($0.040\\text{ mA}$). Its collector current is $I_C = 99 \\times 0.040\\text{ mA} = \\mathbf{3.96\\text{ mA}}$, its emitter current is $I_E = 0.040\\text{ mA} + 3.96\\text{ mA} = \\mathbf{4.00\\text{ mA}}$, and its common-base gain is $\\alpha = 99 / 100 = \\mathbf{0.99}$.",
+              "trap": "In **saturation**, the formula $I_C = \\beta I_B$ is no longer valid! Once saturated, collector current is limited solely by the supply voltage and external collector resistor ($I_{C,\\text{sat}} < \\beta I_B$), no matter how much extra base current you push in.",
               "problem": "An active-region silicon BJT has $\\beta = 99$ and base current $I_B = 40\\,\\mu\\text{A}$. Calculate $I_C$, $I_E$, and $\\alpha$—and state which single-stage BJT amplifier provides **high input impedance, low output impedance, and $0^\\circ$ phase shift**.",
-              "answer": "**$I_C = 3.96\\text{ mA}$**, **$I_E = 4.00\\text{ mA}$**, **$\\alpha = 0.99$**; **Common-Collector (Emitter Follower)**.",
-              "walkthrough": "1. $I_C = \\beta I_B = 99(40\\,\\mu\\text{A}) = 3.96\\text{ mA}$; $I_E = I_B + I_C = 4.00\\text{ mA}$; $\\alpha = \\beta / (\\beta + 1) = 99/100 = 0.99$.\n2. Only the **Common-Collector (Emitter Follower)** acts as a unity-voltage-gain ($A_v \\approx 1$), non-inverting impedance buffer."
+              "answer": "**$I_C = 3.96\\text{ mA}$**, **$I_E = 4.00\\text{ mA}$**, and **$\\alpha = 0.99$**; the **common-collector (emitter follower)** configuration.",
+              "walkthrough": "1. List the given values and convert units consistently: this silicon bipolar junction transistor (BJT) is in its **active region** with current gain $\\beta = 99$ and base current $I_B = 40\\,\\mu\\text{A}$. Convert microamperes to milliamperes by dividing by $1{,}000$: $I_B = 40 \\times 10^{-6}\\text{ A} = 0.040\\text{ mA}$. Because the transistor is active, $I_C = \\beta I_B$ applies.\n2. Calculate the collector current $I_C$: multiply $\\beta$ by $I_B$ to get $I_C = 99 \\times 0.040\\text{ mA} = \\mathbf{3.96\\text{ mA}}$ (equivalently $3{,}960\\,\\mu\\text{A}$).\n3. Find the emitter current $I_E$ by adding the base and collector currents in the same unit (milliamperes): $I_E = I_B + I_C = 0.040\\text{ mA} + 3.96\\text{ mA} = \\mathbf{4.00\\text{ mA}}$.\n4. Compute the common-base current gain $\\alpha$: $\\alpha = \\frac{\\beta}{\\beta + 1} = \\frac{99}{99 + 1} = \\frac{99}{100} = \\mathbf{0.99}$ (which also checks directly against $I_C / I_E = 3.96 / 4.00 = 0.99$).\n5. Identify the amplifier topology: only the **common-collector (emitter follower)** provides high input impedance, low output impedance, near-unity voltage gain ($A_v \\approx 1$), and $0^\\circ$ phase shift, making it the standard impedance-matching buffer."
             },
             {
-              "label": "JFET Shockley Equation & Enhancement MOSFET Saturation",
-              "eq": "I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2 \\;(\\text{JFET}), \\quad I_D = k(V_{GS} - V_{\\text{th}})^2 \\;(\\text{e-MOSFET sat.})",
+              "label": "Junction Field-Effect Transistor (JFET) Shockley Equation & Enhancement MOSFET Saturation",
+              "eq": "I_D = I_{DSS}\\left(1 - \\frac{V_{GS}}{V_P}\\right)^2 \\;(\\text{JFET}), \\quad I_D = k(V_{GS} - V_{\\text{th}})^2 \\;(\\text{enhancement MOSFET saturation})",
               "vars": [
                 [
                   "$I_{DSS}, V_P$",
-                  "JFET maximum drain current at $V_{GS} = 0$ and pinch-off voltage (negative for N-channel)"
+                  "junction field-effect transistor (JFET) maximum drain current when $V_{GS} = 0\\text{ V}$, and pinch-off voltage (negative for an N-channel JFET)"
                 ],
                 [
                   "$V_{\\text{th}}$",
-                  "enhancement MOSFET threshold voltage needed to induce a conducting channel"
+                  "enhancement metal-oxide-semiconductor field-effect transistor (MOSFET) threshold voltage needed before a conducting channel forms"
                 ],
                 [
                   "$I_G \\approx 0$",
-                  "gate draws virtually zero DC current (insulated $\\text{SiO}_2$ gate on MOSFET; reverse-biased junction on JFET)"
+                  "gate current is virtually zero in direct-current (DC) operation because a MOSFET gate is insulated by silicon dioxide ($\\text{SiO}_2$) and a JFET gate junction is kept reverse-biased"
                 ]
               ],
               "steps": [
-                "For an N-channel JFET, $V_{GS}$ is negative (between $0$ and $V_P$); substitute the ratio $V_{GS}/V_P$ (positive fraction!) into $(1 - V_{GS}/V_P)^2$.",
-                "For an N-channel enhancement MOSFET, verify $V_{GS} > V_{\\text{th}}$ (else cutoff, $I_D = 0$), and check $V_{DS} \\ge V_{GS} - V_{\\text{th}}$ for the constant-current (saturation/pinch-off) amplifier region."
+                "For an N-channel junction field-effect transistor (JFET), both $V_{GS}$ and $V_P$ are negative numbers (with $V_{GS}$ between $0$ and $V_P$). Divide $V_{GS}$ by $V_P$ first—the two minus signs cancel to yield a positive fraction between $0$ and $1$—then subtract from $1$, square the result, and multiply by $I_{DSS}$.",
+                "For an N-channel enhancement metal-oxide-semiconductor field-effect transistor (MOSFET), check first whether $V_{GS} > V_{\\text{th}}$ (if not, the device is in cutoff and $I_D = 0$). Then verify $V_{DS} \\ge V_{GS} - V_{\\text{th}}$ to confirm it sits in its constant-current saturation (pinch-off) amplifier region."
               ],
               "variations": [
-                "**Naming inversion trap (BJT vs. MOSFET):** In a **BJT**, saturation = closed ON switch (low $V_{CE}$) and active = amplifier. In a **MOSFET**, **saturation** = constant-current **amplifier** region, while **triode/ohmic** = closed ON switch!",
-                "**Why power MOSFETs parallel easily:** MOSFET $R_{DS(\\text{on})}$ has a **positive temperature coefficient (PTC)**—if one MOSFET gets hotter, its resistance rises and pushes current to cooler neighbors (preventing thermal runaway)."
+                "**Critical naming inversion between BJTs and MOSFETs:** In a bipolar junction transistor (BJT), saturation means a closed ON switch (low $V_{CE}$) and active means linear amplifier. In a MOSFET, the labels flip—**saturation** (pinch-off) is the constant-current **linear amplifier** region, while **triode (ohmic)** is the low-resistance **closed switch** region!",
+                "**Why power MOSFETs share current safely in parallel:** A MOSFET's on-state resistance $R_{DS(\\text{on})}$ has a **positive temperature coefficient (PTC)**. If one parallel MOSFET gets hotter than its neighbors, its resistance rises automatically and nudges current over to the cooler devices, preventing thermal runaway."
               ],
-              "example": "An N-channel JFET with $I_{DSS} = 12\\text{ mA}$ and $V_P = -4\\text{ V}$ biased at $V_{GS} = -2\\text{ V}$ conducts $I_D = 12\\left(1 - \\frac{-2}{-4}\\right)^2 = 12(0.5)^2 = \\mathbf{3.0\\text{ mA}}$.",
-              "trap": "A **JFET** is normally ON at $V_{GS} = 0$ (depletion-only), whereas an **enhancement MOSFET** is normally OFF at $V_{GS} = 0$ and needs $V_{GS} > V_{\\text{th}}$ to turn ON!",
+              "example": "An N-channel junction field-effect transistor (JFET) with $I_{DSS} = 12\\text{ mA}$ and pinch-off voltage $V_P = -4\\text{ V}$ is biased at $V_{GS} = -2\\text{ V}$. The voltage ratio is $(-2)/(-4) = 0.5$, so the drain current is $I_D = 12\\text{ mA} \\times (1 - 0.5)^2 = 12\\text{ mA} \\times 0.25 = \\mathbf{3.0\\text{ mA}}$.",
+              "trap": "A **junction field-effect transistor (JFET)** is normally ON at $V_{GS} = 0\\text{ V}$ (it works only in depletion mode), whereas an **enhancement MOSFET** is normally OFF at $V_{GS} = 0\\text{ V}$ and requires $V_{GS} > V_{\\text{th}}$ before any drain current flows.",
               "problem": "An N-channel JFET has $I_{DSS} = 12\\text{ mA}$ and pinch-off voltage $V_P = -4\\text{ V}$. Find drain current $I_D$ at $V_{GS} = -2\\text{ V}$, and state which MOSFET operating region corresponds to a **linear amplifier** versus a **closed switch**.",
-              "answer": "**$I_D = 3.0\\text{ mA}$**; MOSFET **saturation** = amplifier, MOSFET **triode (ohmic)** = closed switch.",
-              "walkthrough": "1. Shockley's equation: $I_D = 12\\text{ mA}\\left(1 - \\frac{-2}{-4}\\right)^2 = 12(0.25) = \\mathbf{3.0\\text{ mA}}$.\n2. Unlike BJTs, a MOSFET amplifies in its **saturation** (pinch-off) region and acts as a low-$R_{DS(\\text{on})}$ switch in its **triode (ohmic)** region."
+              "answer": "**$I_D = 3.0\\text{ mA}$**; a MOSFET acts as a **linear amplifier** in its **saturation** region and as a **closed switch** in its **triode (ohmic)** region.",
+              "walkthrough": "1. List the given junction field-effect transistor (JFET) parameters: maximum saturation current $I_{DSS} = 12\\text{ mA}$, pinch-off voltage $V_P = -4\\text{ V}$, and applied gate-to-source voltage $V_{GS} = -2\\text{ V}$. Because $V_{GS}$ lies between $0\\text{ V}$ and $V_P = -4\\text{ V}$, the channel is partially pinched and Shockley's quadratic equation $I_D = I_{DSS}(1 - V_{GS}/V_P)^2$ applies.\n2. Evaluate the ratio $V_{GS}/V_P$ carefully so the minus signs cancel cleanly: $\\frac{V_{GS}}{V_P} = \\frac{-2\\text{ V}}{-4\\text{ V}} = +0.5$.\n3. Subtract from $1$ and square the difference: $(1 - 0.5)^2 = (0.5)^2 = 0.25$.\n4. Multiply by $I_{DSS}$ to obtain the drain current: $I_D = 12\\text{ mA} \\times 0.25 = \\mathbf{3.0\\text{ mA}}$.\n5. Recall the metal-oxide-semiconductor field-effect transistor (MOSFET) operating-region naming rule: unlike a bipolar junction transistor, a MOSFET operates as a constant-current **linear amplifier** in its **saturation** (pinch-off) region and as a low-resistance **closed switch** in its **triode (ohmic)** region."
             },
             {
-              "label": "Ideal Op-Amp Closed-Loop Gains, GBW, Slew Rate & CMRR",
+              "label": "Ideal Operational Amplifier (Op-Amp) Closed-Loop Gains, Gain-Bandwidth Product, Slew Rate & CMRR",
               "eq": "A_{v,\\text{inv}} = -\\frac{R_f}{R_{\\text{in}}}, \\quad A_{v,\\text{non}} = 1 + \\frac{R_f}{R_1}, \\quad \\text{GBW} = |A_v|\\,f_c, \\quad \\text{SR} = 2\\pi f_{\\max} V_p",
+              "diagram": {
+                "id": "elec-opamp-configs",
+                "caption": "Side-by-side wiring of the inverting amplifier ($A_v = -R_f / R_1$) and non-inverting amplifier ($A_v = 1 + R_f / R_1$) showing how negative feedback to the inverting input enforces a virtual short so external resistors set exact voltage gain."
+              },
               "vars": [
                 [
                   "$R_f, R_{\\text{in}}, R_1$",
-                  "feedback resistor and input/ground resistors setting exact closed-loop gain"
+                  "feedback resistor and input or ground resistors that precisely set the closed-loop voltage gain of an operational amplifier (op-amp)"
                 ],
                 [
                   "$\\text{GBW}$",
-                  "Gain-Bandwidth Product (constant for internally compensated op-amps: raising gain lowers bandwidth proportionally!)"
+                  "Gain-Bandwidth Product (constant for internally compensated operational amplifiers: doubling the closed-loop gain cuts the $-3\\text{ dB}$ bandwidth in half)"
                 ],
                 [
                   "$\\text{SR}$",
-                  "Slew Rate ($\\text{V}/\\mu\\text{s}$): max output rate of change before sine waves distort into triangles"
+                  "Slew Rate (in $\\text{V}/\\mu\\text{s}$), which is the fastest rate of change ($dV_o/dt$) the output voltage can achieve before large sine waves distort into triangles"
                 ],
                 [
                   "$\\text{CMRR}_{\\text{dB}}$",
-                  "Common-Mode Rejection Ratio $= 20\\log_{10}(|A_d|/|A_{cm}|)$ (measures ability to reject shared noise)"
+                  "Common-Mode Rejection Ratio, defined as $20\\log_{10}(|A_d|/|A_{cm}|)$, measuring how strongly the op-amp rejects unwanted noise shared equally by both inputs"
                 ]
               ],
               "steps": [
-                "Confirm **negative feedback** (output wired back to the inverting `−` terminal). Only then apply the two ideal golden rules: **$I_+ = I_- = 0$** and **virtual short ($v_+ = v_-$)**.",
-                "If feedback goes to the `+` terminal (positive feedback) or no feedback exists, the op-amp is a **comparator / Schmitt trigger** whose output slams to $\\pm V_{\\text{sat}}$—NEVER assume $v_+ = v_-$!",
-                "Check output saturation: an ideal linear answer like $18\\text{ V}$ clips near $\\pm 14\\text{ V}$ if the op-amp runs on $\\pm 15\\text{ V}$ rails."
+                "Verify that **negative feedback** is present (meaning the output feeds back to the inverting `−` input terminal). Only when negative feedback is active and the output is not clipped can you apply the two ideal golden rules: **zero input currents ($I_+ = I_- = 0$)** and **virtual short ($v_+ = v_-$)**.",
+                "If the feedback returns to the non-inverting `+` terminal (positive feedback) or if no feedback path exists at all, the op-amp acts as a **comparator or Schmitt trigger** whose output slams hard against the positive or negative saturation rail ($\\pm V_{\\text{sat}}$)—never assume $v_+ = v_-$ in those circuits.",
+                "Always check the power-supply rails at the end of a linear calculation: if your formula predicts an $18\\text{ V}$ output from an op-amp powered by $\\pm 15\\text{ V}$ rails, the real output clips near $\\pm 13.5\\text{ to }14\\text{ V}$."
               ],
               "variations": [
-                "**Voltage follower (buffer):** Wire output directly to `−` ($R_f = 0$, $R_1 = \\infty$): $A_v = +1$, ultra-high $Z_{\\text{in}}$, near-zero $Z_{\\text{out}}$.",
-                "**Inverting input impedance trap:** Non-inverting amp has huge $Z_{\\text{in}}$ (M$\\Omega$–T$\\Omega$), whereas an inverting amp's input impedance is simply **$R_{\\text{in}}$** because the `−` node sits at **virtual ground** ($0\\text{ V}$)!"
+                "**Voltage follower (unity-gain buffer):** Wiring the output directly to the inverting `−` terminal ($R_f = 0$, $R_1 = \\infty$) produces $A_v = +1$, ultra-high input impedance, and near-zero output impedance—ideal for isolating delicate sensors from heavy loads.",
+                "**Input impedance difference between inverting and non-inverting amplifiers:** A non-inverting amplifier presents a massive input impedance (megohms to teraohms), whereas an inverting amplifier's input impedance equals simply **$R_{\\text{in}}$** because the `−` terminal is held at **virtual ground** ($0\\text{ V}$)."
               ],
-              "example": "A non-inverting op-amp with $R_1 = 2\\text{ k}\\Omega$, $R_f = 18\\text{ k}\\Omega$, and $\\text{GBW} = 1\\text{ MHz}$ has closed-loop gain $A_v = 1 + 18/2 = \\mathbf{10}$ and $-3\\text{ dB}$ bandwidth $f_c = 1\\text{ MHz} / 10 = \\mathbf{100\\text{ kHz}}$.",
-              "trap": "Never use virtual short ($v_+ = v_-$) when the op-amp is in **open loop**, **positive feedback**, or **saturated at the supply rails**!",
+              "example": "A non-inverting operational amplifier uses $R_1 = 2\\text{ k}\\Omega$, $R_f = 18\\text{ k}\\Omega$, and has a gain-bandwidth product of $\\text{GBW} = 1\\text{ MHz}$. Its closed-loop voltage gain is $A_v = 1 + 18/2 = \\mathbf{+10}$, and its $-3\\text{ dB}$ cutoff bandwidth is $f_c = 1{,}000\\text{ kHz} / 10 = \\mathbf{100\\text{ kHz}}$.",
+              "trap": "Never apply the virtual-short rule ($v_+ = v_-$) when an operational amplifier is operating in **open loop**, under **positive feedback**, or **saturated against its supply rails**!",
               "problem": "A non-inverting op-amp uses $R_1 = 2\\text{ k}\\Omega$ and $R_f = 18\\text{ k}\\Omega$, with unity-gain bandwidth $\\text{GBW} = 1\\text{ MHz}$. Find its closed-loop voltage gain $A_v$ and $-3\\text{ dB}$ bandwidth $f_c$.",
               "answer": "**$A_v = +10$** and **$f_c = 100\\text{ kHz}$**.",
-              "walkthrough": "1. Non-inverting gain: $A_v = 1 + R_f / R_1 = 1 + 18/2 = \\mathbf{+10}$.\n2. Constant GBW trades gain for bandwidth directly: $f_c = \\text{GBW} / A_v = 1\\text{ MHz} / 10 = \\mathbf{100\\text{ kHz}}$."
+              "walkthrough": "1. List the given operational amplifier (op-amp) values: it is wired in the **non-inverting** configuration with ground resistor $R_1 = 2\\text{ k}\\Omega$, feedback resistor $R_f = 18\\text{ k}\\Omega$, and unity-gain gain-bandwidth product $\\text{GBW} = 1\\text{ MHz} = 1{,}000\\text{ kHz}$. Because both resistors are in kilohms, the kilohm units cancel cleanly in their ratio.\n2. Substitute $R_f$ and $R_1$ into the non-inverting closed-loop gain formula $A_v = 1 + R_f / R_1$: first divide $\\frac{18\\text{ k}\\Omega}{2\\text{ k}\\Omega} = 9$, then add $1$ to get $A_v = 1 + 9 = \\mathbf{+10}$ (positive because a non-inverting amplifier keeps the input phase unchanged).\n3. Use the constant gain-bandwidth product relation $\\text{GBW} = |A_v| \\cdot f_c$ to solve for the $-3\\text{ dB}$ cutoff frequency $f_c$: divide $1{,}000\\text{ kHz}$ by the closed-loop gain of $10$ to get $f_c = \\frac{1{,}000\\text{ kHz}}{10} = \\mathbf{100\\text{ kHz}}$."
             }
           ]
         },
@@ -281,119 +298,119 @@ window.REE_STUDY_GUIDES.push({
           "headers": [
             "Class / Circuit",
             "Conduction / Feedback",
-            "Max Efficiency & Key Tradeoff"
+            "Maximum Efficiency & Key Tradeoff"
           ],
           "rows": [
             [
               "**Class A**",
-              "$360^\\circ$ (full cycle)",
-              "$25\\%$ (RC-coupled) / **$50\\%$** (transformer-coupled); lowest distortion, high standby heat."
+              "$360^\\circ$ (conducts over the entire cycle)",
+              "Maximum $25\\%$ (resistor-capacitor coupled) or **$50\\%$** (transformer coupled); offers the lowest distortion but wastes heavy standby heat even with no input signal."
             ],
             [
               "**Class B** (Push-Pull)",
               "$180^\\circ$ per transistor",
-              "**$78.5\\%$** ($\\pi/4$); zero idle power, suffers **crossover distortion** near $0\\text{ V}$."
+              "Maximum **$78.5\\%$** ($\\pi/4$); draws zero idle power, but suffers **crossover distortion** across the $\\pm 0.7\\text{ V}$ dead zone near zero volts."
             ],
             [
               "**Class AB**",
-              "Slightly $> 180^\\circ$",
-              "Between $50\\%$ and $78.5\\%$; tiny trickle bias eliminates Class B crossover distortion (standard audio amp)."
+              "Slightly greater than $180^\\circ$ per transistor",
+              "Efficiency sits between $50\\%$ and $78.5\\%$; a tiny trickle bias eliminates Class B crossover distortion, making it the standard design for audio power amplifiers."
             ],
             [
               "**Class C**",
-              "$< 180^\\circ$ (narrow pulse)",
-              "**$> 85\\text{–}90\\%$**; requires an LC tuned tank circuit to restore sine wave $\\implies$ RF transmitters only!"
+              "Less than $180^\\circ$ (narrow current pulses)",
+              "Exceeds **$85\\text{ to }90\\%$**; produces severe harmonic distortion, so it must drive a resonant inductor-capacitor (LC) tank circuit to restore a pure sine wave—used in radio-frequency (RF) transmitters only."
             ],
             [
               "**Barkhausen Criterion**",
-              "Oscillator condition",
-              "Sustained oscillation requires loop gain **$|A\\beta| = 1$** AND total loop phase shift **$0^\\circ$ (or $360^\\circ$)**."
+              "Positive-feedback oscillator rule",
+              "Sustained sinusoidal oscillation requires a closed-loop gain magnitude of **$|A\\beta| = 1$** combined with a total loop phase shift of **$0^\\circ$ (or $360^\\circ$)**."
             ],
             [
-              "**Hartley / Colpitts / Crystal**",
-              "LC & Piezo oscillators",
-              "**Hartley** = tapped inductor ($L_1, L_2$); **Colpitts** = tapped capacitor ($C_1, C_2$); **Wien Bridge** = audio RC; **Crystal** = highest frequency stability (high $Q$)."
+              "**Hartley, Colpitts, Wien & Crystal**",
+              "Inductor-capacitor, resistor-capacitor & piezo oscillators",
+              "**Hartley** uses a tapped inductor ($L_1, L_2$); **Colpitts** uses a tapped capacitor ($C_1, C_2$); **Wien Bridge** uses a resistor-capacitor (RC) network for audio frequencies; **Crystal** uses piezoelectric quartz with an ultra-high quality factor ($Q$) for top frequency stability."
             ]
           ],
           "problem": "Compare **Class B** and **Class AB** push-pull amplifiers on crossover distortion and efficiency, and state the **Barkhausen criterion** plus how **Hartley** differs from **Colpitts** oscillators.",
-          "answer": "**Class B** hits $78.5\\%$ efficiency but has **crossover distortion**; **Class AB** adds small bias to remove crossover distortion. **Barkhausen**: $|A\\beta| = 1$ and $0^\\circ$ phase shift; **Hartley** uses a **tapped inductor**, **Colpitts** uses a **tapped capacitor**.",
-          "walkthrough": "Class B transistors stay OFF across the $\\pm 0.7\\text{ V}$ deadband, creating crossover distortion; biasing slightly into conduction creates Class AB. In RF oscillators, **H**artley uses a split/tapped inductor (coil), while **C**olpitts uses a split **C**apacitor divider."
+          "answer": "**Class B** reaches $78.5\\%$ maximum efficiency but creates **crossover distortion**; **Class AB** adds a small idle bias to remove crossover distortion at a slight efficiency cost. The **Barkhausen criterion** requires $|A\\beta| = 1$ and $0^\\circ$ (or $360^\\circ$) total phase shift; **Hartley** uses a **tapped inductor**, whereas **Colpitts** uses a **tapped capacitor**.",
+          "walkthrough": "1. Contrast Class B and Class AB push-pull amplifiers: in pure **Class B**, neither silicon transistor turns on until the input signal exceeds $\\pm 0.7\\text{ V}$, which leaves a flat step right through every zero crossing (**crossover distortion**), even though zero idle current allows $78.5\\%$ peak efficiency. **Class AB** applies a small quiescent bias so both transistors stay barely conducting at zero input, wiping out crossover distortion while keeping efficiency far above Class A.\n2. Recall the oscillator rules: the **Barkhausen criterion** states that a feedback loop sustains a steady sine wave only when loop gain magnitude equals unity ($|A\\beta| = 1$) and net loop phase shift equals $0^\\circ$ (or $360^\\circ$). To tell the two classic inductor-capacitor (LC) radio-frequency oscillators apart, link **C**olpitts to a split **C**apacitor divider ($C_1, C_2$), leaving **Hartley** with the split or tapped inductor ($L_1, L_2$)."
         }
       ]
     },
     {
       "id": "ind-elec-power",
       "heading": "3. Industrial & Power Electronics: Thyristors, Converters & Drives",
-      "lead": "Power electronics replaces wasteful rheostats with rapid semiconductor switches—controlling kilowatts of motor speed, lighting, and DC power with minimal heat loss.",
+      "lead": "Power electronics replaces wasteful heat-dissipating resistors with rapid semiconductor switches, controlling kilowatts of motor speed, lighting, and direct-current (DC) power with very little wasted energy.",
       "blocks": [
         {
           "type": "concept",
-          "title": "Controlled Rectifiers (SCRs), DC Choppers & PWM Inverters",
-          "body": "An **SCR (Silicon Controlled Rectifier)** is a 4-layer (`PNPN`) latched switch: once forward-biased and fired by a brief gate pulse, it locks ON (**latches**) and ignores the gate until anode current drops below its **holding current ($I_H$)**.",
+          "title": "Silicon Controlled Rectifiers (SCRs), DC Choppers & Pulse-Width Modulation (PWM) Inverters",
+          "body": "A **silicon controlled rectifier (SCR)** is a four-layer (`PNPN`) latching power switch. Once its anode is positive relative to its cathode and a short current pulse hits the gate, the SCR snaps ON and **latches** closed. Even after you remove the gate signal, it stays locked ON until the main anode current drops below its **holding current ($I_H$)**.",
           "formulas": [
             {
-              "label": "Single-Phase Full-Wave SCR Phase Control ($\\alpha$)",
-              "eq": "V_{\\text{dc}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha) \\;(\\text{R load}), \\quad V_{\\text{dc}} = \\frac{2V_m}{\\pi}\\cos\\alpha \\;(\\text{continuous L load})",
+              "label": "Single-Phase Full-Wave Silicon Controlled Rectifier (SCR) Phase Control ($\\alpha$)",
+              "eq": "V_{\\text{dc}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha) \\;(\\text{resistive load}), \\quad V_{\\text{dc}} = \\frac{2V_m}{\\pi}\\cos\\alpha \\;(\\text{continuous inductive load})",
               "vars": [
                 [
                   "$\\alpha$",
-                  "**firing (delay) angle** measured from AC zero crossing ($0^\\circ$ = full ON like diode bridge; $180^\\circ$ = OFF)"
+                  "**firing (delay) angle** measured from the alternating-current (AC) zero crossing ($\\alpha = 0^\\circ$ acts like a full-ON diode bridge; $\\alpha = 180^\\circ$ blocks the entire wave)"
                 ],
                 [
                   "$V_m = \\sqrt{2}\\,V_{\\text{rms}}$",
-                  "peak AC supply voltage"
+                  "peak alternating-current (AC) supply voltage"
                 ],
                 [
                   "$I_L > I_H$",
-                  "**Latching current ($I_L$)** needed during turn-on always exceeds **Holding current ($I_H$)** needed to stay ON"
+                  "**latching current ($I_L$)** needed during turn-ON is always larger than **holding current ($I_H$)** needed to keep the silicon controlled rectifier (SCR) conducting"
                 ]
               ],
               "steps": [
-                "Check the load type carefully: a **purely resistive** load (or an inductive load with a **freewheeling diode**) turns off at $180^\\circ$, using $\\frac{V_m}{\\pi}(1 + \\cos\\alpha)$.",
-                "A **highly inductive** load with **no freewheeling diode** forces continuous conduction past $180^\\circ$ into the negative voltage half-cycle, using $\\frac{2V_m}{\\pi}\\cos\\alpha$ (note: for $\\alpha > 90^\\circ$, $V_{\\text{dc}}$ becomes **negative** = regenerative **inverter** mode returning energy to the AC grid!).",
-                "Remember **half-wave** controlled rectifier with R load is half of full-wave: $V_{\\text{dc,HW}} = \\frac{V_m}{2\\pi}(1 + \\cos\\alpha)$."
+                "Inspect the load type carefully before picking a formula. A **purely resistive load** (or an inductive load protected by a **freewheeling diode**) shuts off cleanly at $180^\\circ$ and uses $V_{\\text{dc}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha)$.",
+                "A **highly inductive load without a freewheeling diode** forces continuous current past $180^\\circ$ into the negative portion of the AC wave and uses $V_{\\text{dc}} = \\frac{2V_m}{\\pi}\\cos\\alpha$. Notice that when $\\alpha > 90^\\circ$, $\\cos\\alpha$ turns negative, meaning $V_{\\text{dc}} < 0$ and the bridge operates as a regenerative **inverter** returning power to the AC grid.",
+                "If the problem specifies a **half-wave** controlled rectifier feeding a resistive load, simply take half of the full-wave expression: $V_{\\text{dc,half}} = \\frac{V_m}{2\\pi}(1 + \\cos\\alpha)$."
               ],
               "variations": [
-                "**Role of the freewheeling diode:** Connected anti-parallel across an inductive load, it gives stored magnetic energy ($\\frac{1}{2}LI^2$) a safe circulating loop when the SCR blocks—preventing destructive $L\\,di/dt$ spikes and keeping output voltage non-negative.",
-                "**Natural vs. Forced commutation:** AC lines reverse every half-cycle, turning SCRs off automatically (**natural/line commutation**); DC choppers need auxiliary turn-off circuits (**forced commutation**) or self-commutated switches (IGBT/MOSFET/GTO)."
+                "**Why a freewheeling diode protects inductive loads:** Connected backward across an inductive coil, a freewheeling diode gives the coil's stored magnetic energy ($\\frac{1}{2}LI^2$) a safe circulating path when the SCR blocks. This prevents destructive $L\\,di/dt$ voltage spikes and stops the load voltage from swinging negative.",
+                "**Natural versus forced commutation:** On an AC supply, the voltage naturally reverses every half-cycle and drops current below $I_H$ automatically (**natural or line commutation**). On a DC supply, current never reverses by itself, so an SCR requires extra turn-off circuitry (**forced commutation**) or replacement with a self-commutated switch such as an insulated-gate bipolar transistor (IGBT) or power metal-oxide-semiconductor field-effect transistor (MOSFET)."
               ],
-              "example": "A single-phase full-wave SCR bridge feeds a purely resistive heater from $V_m = 311\\text{ V}$ at firing angle $\\alpha = 60^\\circ$: $V_{\\text{dc}} = \\frac{311}{\\pi}(1 + \\cos 60^\\circ) = \\frac{311}{\\pi}(1.5) \\approx \\mathbf{148.5\\text{ V}}$.",
-              "trap": "Once an SCR is latched ON, making the gate voltage zero or negative does **NOT** turn it OFF! Only dropping anode current below $I_H$ (commutation) turns a standard SCR off.",
+              "example": "A single-phase full-wave silicon controlled rectifier (SCR) bridge drives a purely resistive heater from an AC peak voltage of $V_m = 311\\text{ V}$ at a firing angle of $\\alpha = 60^\\circ$. Using $\\cos 60^\\circ = 0.5$, the average direct-current output is $V_{\\text{dc}} = \\frac{311}{\\pi}(1 + 0.5) = \\frac{466.5}{3.14159} \\approx \\mathbf{148.5\\text{ V}}$.",
+              "trap": "Once a standard silicon controlled rectifier (SCR) is latched ON, removing the gate voltage or even driving the gate negative will **not** turn it OFF! Only dropping the main anode current below the holding current $I_H$ (commutation) turns an ordinary SCR off.",
               "problem": "A single-phase full-wave SCR bridge drives a resistive load from an AC source with peak voltage $V_m = 311\\text{ V}$ at firing angle $\\alpha = 60^\\circ$. Compute the average DC output voltage $V_{\\text{dc}}$, and state what happens if the gate trigger signal is removed immediately after turn-on.",
-              "answer": "**$V_{\\text{dc}} = 148.5\\text{ V}$**; the SCR **stays latched ON** until AC zero crossing drops anode current below $I_H$.",
-              "walkthrough": "1. Resistive full-wave formula: $V_{\\text{dc}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha) = \\frac{311}{\\pi}(1 + 0.5) \\approx \\mathbf{148.5\\text{ V}}$.\n2. Because the SCR has internal regenerative PNPN feedback, removing the gate pulse does not turn it off once $I_A > I_L$."
+              "answer": "**$V_{\\text{dc}} = 148.5\\text{ V}$**; the SCR **stays latched ON** until the AC zero crossing drops anode current below its holding current $I_H$.",
+              "walkthrough": "1. Identify the given values and choose the matching phase-control formula: we have a single-phase full-wave silicon controlled rectifier (SCR) bridge feeding a **purely resistive** load, with peak alternating-current (AC) voltage $V_m = 311\\text{ V}$ (already a peak value, so do not multiply by $\\sqrt{2}$) and firing angle $\\alpha = 60^\\circ$. Because the load is purely resistive, current stops at each $180^\\circ$ zero crossing, so $V_{\\text{dc}} = \\frac{V_m}{\\pi}(1 + \\cos\\alpha)$ applies.\n2. Evaluate the cosine factor: $\\cos(60^\\circ) = 0.5$, so $1 + \\cos(60^\\circ) = 1 + 0.5 = 1.5$.\n3. Substitute $V_m = 311\\text{ V}$ and compute every arithmetic step: $V_{\\text{dc}} = \\frac{311\\text{ V} \\times 1.5}{\\pi} = \\frac{466.5\\text{ V}}{3.14159} \\approx \\mathbf{148.5\\text{ V}}$.\n4. Explain gate removal: once anode current rises above the SCR's latching current $I_L$, internal regenerative feedback inside the four-layer `PNPN` structure holds the switch closed. Removing the gate pulse has no effect—the SCR stays ON until the AC supply reaches zero and drops anode current below the holding current $I_H$."
             },
             {
-              "label": "DC-DC Converters (Buck, Boost, Buck-Boost) & VFD $V/f$ Control",
+              "label": "Direct-Current (DC-DC) Converters (Buck, Boost, Buck-Boost) & Variable-Frequency Drive (VFD) $V/f$ Control",
               "eq": "V_{o,\\text{buck}} = D\\,V_{\\text{in}}, \\quad V_{o,\\text{boost}} = \\frac{V_{\\text{in}}}{1 - D}, \\quad |V_{o,\\text{buck-boost}}| = \\frac{D}{1 - D}\\,V_{\\text{in}}",
               "vars": [
                 [
                   "$D = t_{\\text{on}} / T$",
-                  "**duty cycle** ($0 < D < 1$), adjusted via Pulse-Width Modulation (PWM)"
+                  "**duty cycle** ($0 < D < 1$), representing the fraction of each switching period the transistor stays ON under pulse-width modulation (PWM)"
                 ],
                 [
                   "$V_{\\text{in}}, V_o$",
-                  "input DC bus voltage and average filtered output DC voltage (continuous conduction mode)"
+                  "input direct-current (DC) bus voltage and average filtered output DC voltage in continuous conduction mode"
                 ],
                 [
-                  "$V / f = \\text{const}$",
-                  "Variable-Frequency Drive (VFD) inverter rule keeping induction motor air-gap flux and rated torque constant"
+                  "$V / f = \\text{constant}$",
+                  "variable-frequency drive (VFD) inverter control rule that keeps an induction motor's air-gap magnetic flux and rated torque steady across speeds"
                 ]
               ],
               "steps": [
-                "Match converter type to voltage direction: **Buck** (step-down, $V_o < V_{\\text{in}}$), **Boost** (step-up, $V_o > V_{\\text{in}}$), **Buck-Boost** (step up or down with **inverted polarity**).",
-                "Solve for $V_o$ or rearrange for duty cycle $D$ (e.g., for Boost, $D = 1 - V_{\\text{in}}/V_o$).",
-                "For an ideal lossless converter, power balances: $V_{\\text{in}} I_{\\text{in}} = V_o I_o$ (stepping voltage UP steps average current DOWN!)."
+                "Match the converter name to its voltage conversion behavior: a **Buck** converter steps voltage **down** ($V_o < V_{\\text{in}}$), a **Boost** converter steps voltage **up** ($V_o > V_{\\text{in}}$), and a **Buck-Boost** converter can step voltage either up or down while **inverting the output polarity**.",
+                "Plug the decimal duty cycle $D$ (for example, $25\\% = 0.25$) into the matching formula to find $V_o$, or rearrange to solve for the needed duty cycle (such as $D = 1 - V_{\\text{in}} / V_o$ for a Boost converter).",
+                "For an ideal lossless converter, input power equals output power ($V_{\\text{in}} I_{\\text{in}} = V_o I_o$). Stepping voltage UP automatically steps average output current DOWN, just like an ideal alternating-current (AC) transformer."
               ],
               "variations": [
-                "**Four converter families:** **Rectifier** (AC $\\to$ DC), **Inverter** (DC $\\to$ AC), **Chopper / DC-DC** (DC $\\to$ DC), **Cycloconverter / AC Voltage Controller** (AC $\\to$ AC).",
-                "**Boost limit:** Never run a real boost converter near $D \\to 1$—winding resistance drops output voltage dramatically and peak switch current explodes!"
+                "**The four power-converter families:** A **rectifier** converts AC to DC, an **inverter** converts DC to AC, a **chopper (DC-DC converter)** converts fixed DC to variable DC, and a **cycloconverter or AC voltage controller** converts AC to AC.",
+                "**Real-world Boost converter ceiling:** In theory $V_{\\text{in}} / (1 - D)$ grows toward infinity as $D$ approaches $1$, but in a real circuit inductor winding resistance causes heavy $I^2 R$ drops and excessive peak switch currents if you push $D$ close to $1$."
               ],
-              "example": "A lossless **Buck** converter stepping down $48\\text{ V}$ at $D = 0.25$ outputs $48(0.25) = \\mathbf{12\\text{ V}}$. A **Boost** converter stepping up $12\\text{ V}$ at $D = 0.60$ outputs $12 / (1 - 0.60) = \\mathbf{30\\text{ V}}$.",
-              "trap": "Do not swap **Rectifier** (AC to DC) with **Inverter** (DC to AC), or forget that **Buck-Boost** outputs an **inverted (negative)** voltage relative to common ground!",
+              "example": "An ideal **Buck** converter stepping down $48\\text{ V}$ at duty cycle $D = 0.25$ produces $V_o = 0.25 \\times 48\\text{ V} = \\mathbf{12\\text{ V}}$. An ideal **Boost** converter stepping up $12\\text{ V}$ at duty cycle $D = 0.60$ produces $V_o = 12\\text{ V} / (1 - 0.60) = 12\\text{ V} / 0.40 = \\mathbf{30\\text{ V}}$.",
+              "trap": "Never mix up a **rectifier** (AC to DC) with an **inverter** (DC to AC), and do not forget that a basic **Buck-Boost** converter produces a **negative (inverted)** output voltage relative to common ground!",
               "problem": "An ideal **Buck** chopper runs from $48\\text{ V}$ at duty cycle $D = 0.25$, while an ideal **Boost** chopper runs from $12\\text{ V}$ at $D = 0.60$. Find both output voltages, and state why a VFD inverter holds **$V/f$ constant** below base speed.",
-              "answer": "Buck **$V_o = 12\\text{ V}$**; Boost **$V_o = 30\\text{ V}$**; holding **$V/f$ constant** keeps motor magnetic flux constant (avoiding core saturation or torque loss).",
-              "walkthrough": "1. Buck: $V_o = D V_{\\text{in}} = 0.25(48) = \\mathbf{12\\text{ V}}$.\n2. Boost: $V_o = V_{\\text{in}}/(1 - D) = 12 / 0.40 = \\mathbf{30\\text{ V}}$.\n3. Since stator flux $\\Phi \\propto E/f \\approx V/f$, lowering frequency without proportionally lowering voltage saturates the motor core and overheats windings."
+              "answer": "Buck output **$V_o = 12\\text{ V}$**; Boost output **$V_o = 30\\text{ V}$**; holding **$V/f$ constant** maintains steady motor air-gap magnetic flux, preventing both iron-core saturation and torque loss.",
+              "walkthrough": "1. Solve the **Buck** (step-down) direct-current (DC-DC) chopper: we are given $V_{\\text{in}} = 48\\text{ V}$ and duty cycle $D = 0.25$. In continuous conduction mode, $V_{o,\\text{buck}} = D\\,V_{\\text{in}} = 0.25 \\times 48\\text{ V} = \\mathbf{12\\text{ V}}$ (confirming it stepped down below $48\\text{ V}$).\n2. Solve the **Boost** (step-up) chopper: we are given $V_{\\text{in}} = 12\\text{ V}$ and duty cycle $D = 0.60$. First compute the denominator $1 - D = 1 - 0.60 = 0.40$. Then divide: $V_{o,\\text{boost}} = \\frac{12\\text{ V}}{0.40} = \\mathbf{30\\text{ V}}$ (confirming it stepped up above $12\\text{ V}$).\n3. Explain the variable-frequency drive (VFD) constant-$V/f$ rule: from Faraday's Law for an induction motor stator ($E \\approx 4.44 f N \\Phi$), magnetic air-gap flux is proportional to $E/f \\approx V/f$. If the drive lowers frequency $f$ to slow the motor without lowering voltage $V$ in the same ratio, magnetic flux spikes, saturating the steel core and overheating the windings; lowering voltage too much starves flux and collapses motor torque."
             }
           ]
         },
@@ -403,55 +420,55 @@ window.REE_STUDY_GUIDES.push({
           "headers": [
             "Device",
             "Control & Conduction",
-            "Turn-Off & Typical Role"
+            "Turn-Off Behavior & Typical Role"
           ],
           "rows": [
             [
-              "**SCR (Thyristor)**",
-              "Current-pulse gate; **unidirectional** DC/AC",
-              "Latches ON; turns OFF only via **commutation** ($I_A < I_H$). High-MW HVDC, heavy controlled rectifiers."
+              "**Silicon Controlled Rectifier (SCR)**",
+              "Current-pulse gate; **unidirectional** current flow",
+              "Latches ON and turns OFF only through **commutation** ($I_A < I_H$). Used in multi-megawatt high-voltage direct-current (HVDC) links and heavy controlled rectifiers."
             ],
             [
-              "**TRIAC**",
-              "Gate pulse; **bidirectional** (both AC halves)",
-              "Equivalent to two anti-parallel SCRs; light dimmers, AC fan speed controls, small heaters (low/medium power)."
+              "**Triode for Alternating Current (TRIAC)**",
+              "Gate pulse; **bidirectional** (conducts on both AC half-cycles)",
+              "Acts like two silicon controlled rectifiers wired back-to-back in anti-parallel; used in light dimmers, AC fan speed controls, and low-to-medium-power heaters."
             ],
             [
-              "**DIAC**",
+              "**Diode for Alternating Current (DIAC)**",
               "**No gate**; bidirectional breakover diode",
-              "Symmetric breakover ($\\approx 30\\text{ V}$); fires TRIACs cleanly on both AC half-cycles."
+              "Breaks over symmetrically around $\\pm 30\\text{ V}$ to deliver sharp, matched trigger pulses to a TRIAC on both positive and negative AC half-cycles."
             ],
             [
-              "**GTO**",
-              "Current pulse turn-ON **and** negative pulse turn-OFF",
-              "Gate Turn-Off thyristor; high-power traction/inverters without forced-commutation capacitors."
+              "**Gate Turn-Off Thyristor (GTO)**",
+              "Positive current pulse turns ON; **negative** gate pulse turns OFF",
+              "Eliminates bulky forced-commutation capacitor banks in high-power rail traction drives and large industrial inverters."
             ],
             [
-              "**Power MOSFET**",
-              "**Voltage-driven** insulated gate; unipolar",
-              "Fully gate-controlled ON/OFF; **fastest** ($100\\text{ kHz}\\text{–MHz}$); low/medium voltage SMPS & DC-DC choppers."
+              "**Power Metal-Oxide-Semiconductor Field-Effect Transistor (Power MOSFET)**",
+              "**Voltage-driven** insulated gate; unipolar device",
+              "Fully gate-controlled ON and OFF at the **highest switching speeds** ($100\\text{ kHz}$ to several megahertz); ideal for low-to-medium-voltage switch-mode power supplies (SMPS) and DC-DC choppers."
             ],
             [
-              "**IGBT**",
-              "**Voltage-driven** MOS gate + BJT power path",
-              "Fully gate-controlled ON/OFF; combines **MOSFET easy drive** + **BJT low drop at high V/I**; #1 choice for **VFDs, EVs & solar inverters** ($1\\text{–}50\\text{ kHz}$)."
+              "**Insulated-Gate Bipolar Transistor (IGBT)**",
+              "**Voltage-driven** insulated gate plus a bipolar power path",
+              "Fully gate-controlled ON and OFF; merges a **MOSFET's easy voltage drive** with a **bipolar transistor's low voltage drop at high voltage and current**—the number-one switch for **variable-frequency drives (VFDs), electric vehicles (EVs), and solar inverters** ($1\\text{ to }50\\text{ kHz}$)."
             ]
           ],
           "problem": "Why is the **IGBT** preferred over both **Power MOSFETs** and **SCRs** in medium-to-high-power Variable Frequency Drives (VFDs), and what pairs with a **TRIAC** to trigger AC dimmers symmetrically?",
-          "answer": "**IGBT** combines easy voltage-controlled switching (MOSFET gate, full gate turn-off unlike SCR) with low conduction loss at high voltage/current (BJT output). A **DIAC** triggers a **TRIAC** symmetrically.",
-          "walkthrough": "At $480\\text{ V}$–$1{,}200\\text{ V}$ and tens/hundreds of amps, silicon MOSFET $R_{DS(\\text{on})}$ losses grow huge while SCRs cannot turn off via the gate for PWM; the **IGBT** hits the sweet spot. A **DIAC** has no gate and breaks over symmetrically in both polarities to deliver sharp trigger pulses to a **TRIAC**."
+          "answer": "An **insulated-gate bipolar transistor (IGBT)** combines easy voltage-controlled switching (full gate turn-on and turn-off, unlike an SCR) with low conduction voltage drop at high voltage and current (unlike high-voltage silicon MOSFETs). A **diode for alternating current (DIAC)** triggers a **triode for alternating current (TRIAC)** symmetrically.",
+          "walkthrough": "1. Compare the three power switches for a medium-to-high-power variable-frequency drive (VFD) operating around $480\\text{ V}$ to $1{,}200\\text{ V}$ and tens or hundreds of amperes: standard silicon **power MOSFETs** suffer steeply rising on-state resistance $R_{DS(\\text{on})}$ at high blocking voltages, wasting excessive $I^2 R$ heat. Standard **silicon controlled rectifiers (SCRs)** cannot be turned off by their gate, making pulse-width modulation (PWM) impractical. The **insulated-gate bipolar transistor (IGBT)** solves both problems by pairing a simple voltage-driven MOS gate with a low-drop bipolar output stage.\n2. Match the alternating-current (AC) dimmer trigger device: a **diode for alternating current (DIAC)** has no gate terminal and breaks over at the same threshold voltage in both polarities, sending symmetrical firing pulses into the gate of a **triode for alternating current (TRIAC)** on every positive and negative half-cycle."
         }
       ]
     },
     {
       "id": "comms-analog-mod",
       "heading": "4. Electronic Communications: Decibels, Noise, AM & FM",
-      "lead": "Sending voice or data across miles of air or cable requires boosting weak signals above thermal noise and shifting baseband audio onto high-frequency RF carriers.",
+      "lead": "Sending voice or data reliably across miles of air or cable requires boosting weak signals above thermal noise and shifting low-frequency baseband messages onto high-frequency radio-frequency (RF) carriers.",
       "blocks": [
         {
           "type": "concept",
-          "title": "Decibels, Thermal Noise, AM Modulation & FM Carson Bandwidth",
-          "body": "Modulation impresses a low-frequency message ($f_m$) onto a high-frequency carrier ($f_c$) so antennas stay practical in size (recall $L = \\lambda/2$!) and multiple stations share the spectrum without colliding.",
+          "title": "Decibels, Thermal Noise, Amplitude Modulation (AM) & Frequency Modulation (FM)",
+          "body": "Modulation places a low-frequency message signal ($f_m$, such as voice or audio) onto a high-frequency radio-frequency (RF) carrier wave ($f_c$). This keeps antennas down to practical physical sizes (since a half-wave antenna needs length $L = \\lambda / 2$) and lets dozens of stations share the airwaves on separate frequency channels without interfering with one another.",
           "formulas": [
             {
               "label": "Decibels (dB, dBm, dBW), Thermal Noise & Friis Noise Figure",
@@ -459,95 +476,101 @@ window.REE_STUDY_GUIDES.push({
               "vars": [
                 [
                   "$P_{\\text{dBm}}, P_{\\text{dBW}}$",
-                  "absolute power referenced to **$1\\text{ mW}$** (`dBm`) or **$1\\text{ W}$** (`dBW`); note **$P_{\\text{dBm}} = P_{\\text{dBW}} + 30$**"
+                  "absolute power referenced to **$1\\text{ mW}$** (`dBm`) or **$1\\text{ W}$** (`dBW`); because $1\\text{ W} = 1{,}000\\text{ mW}$ ($+30\\text{ dB}$), **$P_{\\text{dBm}} = P_{\\text{dBW}} + 30$**"
                 ],
                 [
                   "$k, T, B$",
-                  "Boltzmann's constant $1.38 \\times 10^{-23}\\text{ J/K}$, absolute temperature (K), and noise bandwidth (Hz)"
+                  "Boltzmann's constant ($1.38 \\times 10^{-23}\\text{ J/K}$), absolute temperature in kelvin ($\\text{K}$), and receiver noise bandwidth in hertz ($\\text{Hz}$)"
                 ],
                 [
-                  "$F_{\\text{tot}}$ (Friis)",
-                  "$F_1 + \\frac{F_2 - 1}{G_1} + \\frac{F_3 - 1}{G_1 G_2} + \\cdots$ — the **first stage (LNA)** dominates total receiver noise!"
+                  "$F_{\\text{tot}}$ (Friis formula)",
+                  "$F_1 + \\frac{F_2 - 1}{G_1} + \\frac{F_3 - 1}{G_1 G_2} + \\cdots$, proving that the **first receiver stage (the low-noise amplifier, LNA)** dominates overall system noise"
                 ]
               ],
               "steps": [
-                "Use **$10\\log_{10}$** for **power** ratios and **$20\\log_{10}$** for **voltage or current** ratios (across equal impedances!).",
-                "Chain gains and cable losses by simple **addition/subtraction** in dB (`+3 dB` $\\approx 2\\times$ power, `+10 dB` $= 10\\times$ power, `-3 dB` $\\approx 0.5\\times$ power).",
-                "For Friis cascade noise factor $F$, always convert every stage's dB gain and noise figure back to **linear ratios** before plugging in!"
+                "Choose the correct logarithm multiplier: use **$10\\log_{10}$** for **power** ratios and **$20\\log_{10}$** for **voltage or current** ratios (provided both measurements are taken across equal impedances).",
+                "Cascade amplifier gains and cable losses along a link by simple **addition and subtraction in decibels** (`+3 dB` roughly doubles power, `+10 dB` multiplies power by $10$, and `-3 dB` cuts power in half).",
+                "Before plugging numbers into Friis's cascaded noise factor equation $F_{\\text{tot}}$, always convert every stage's decibel gain and noise figure back into **linear ratios** using $10^{\\text{dB}/10}$."
               ],
               "variations": [
-                "**Quick power anchors:** `0 dBm = 1 mW`, `10 dBm = 10 mW`, `20 dBm = 100 mW`, `30 dBm = 1 W = 0 dBW`.",
-                "**Why LNA sits right at the antenna:** Because $F_2 - 1$ is divided by first-stage gain $G_1$, putting a high-gain, low-noise amplifier (**LNA**) ahead of a lossy cable keeps total system Noise Figure low!"
+                "**Handy absolute power anchors:** `0 dBm = 1 mW`, `10 dBm = 10 mW`, `20 dBm = 100 mW`, and `30 dBm = 1 W = 0 dBW`.",
+                "**Why engineers mount a low-noise amplifier (LNA) right next to the antenna:** In Friis's formula, noise from stage 2 ($F_2 - 1$) is divided by the first-stage power gain $G_1$. Putting a high-gain, low-noise amplifier ahead of a lossy coaxial feedline prevents the cable loss from ruining the receiver's total noise figure."
               ],
-              "example": "A $50\\text{ mW}$ transmitter outputs $10\\log_{10}(50) \\approx \\mathbf{17.0\\text{ dBm}}$. Passing through a $7\\text{ dB}$ lossy coax drops it to $17.0 - 7.0 = \\mathbf{10.0\\text{ dBm}} = \\mathbf{10\\text{ mW}}$.",
-              "trap": "NEVER add two absolute power levels like `10 dBm + 10 dBm = 20 dBm`! Adding two equal $10\\text{ mW}$ signals gives $20\\text{ mW} = \\mathbf{13\\text{ dBm}}$ (`+3 dB`), NOT $100\\text{ mW}$ (`20 dBm`)!",
+              "example": "A $50\\text{ mW}$ transmitter outputs $10\\log_{10}(50 / 1) \\approx 16.99\\text{ dBm}$. Passing through a coaxial cable with $7.0\\text{ dB}$ of loss reduces the signal to $16.99 - 7.0 = 9.99\\text{ dBm} \\approx \\mathbf{10.0\\text{ dBm}}$, which converts back to $10^{9.99/10} \\approx 9.98\\text{ mW} \\approx \\mathbf{10\\text{ mW}}$.",
+              "trap": "Never add two absolute power levels directly in dBm as if they were gains (for example, `10 dBm + 10 dBm` is **not** `20 dBm`)! Convert to milliwatts first: $10\\text{ mW} + 10\\text{ mW} = 20\\text{ mW}$, which equals $10\\log_{10}(20) \\approx \\mathbf{13.0\\text{ dBm}}$ (a $+3\\text{ dB}$ doubling), not $100\\text{ mW}$ (`20 dBm`).",
               "problem": "A wireless transceiver outputs $50\\text{ mW}$ into a coaxial cable with $7\\text{ dB}$ attenuation. Find the output power in **dBm** and **mW**, and explain why the **first stage** of a receiver dominates cascaded Noise Figure.",
-              "answer": "**$10.0\\text{ dBm}$ ($10\\text{ mW}$)**; by **Friis's formula**, later-stage noise is divided by the cumulative gain of earlier stages ($G_1$), so stage 1 ($F_1$) dominates.",
-              "walkthrough": "1. Input power: $10\\log_{10}(50\\text{ mW}/1\\text{ mW}) = 16.99\\text{ dBm}$.\n2. Subtract $7\\text{ dB}$ cable loss: $16.99 - 7.0 = 9.99\\text{ dBm} \\implies 10^{9.99/10} \\approx \\mathbf{10\\text{ mW}}$.\n3. In $F_{\\text{tot}} = F_1 + (F_2 - 1)/G_1 + \\cdots$, a high-gain, low-noise LNA at stage 1 suppresses downstream noise."
+              "answer": "**$10.0\\text{ dBm}$ ($10\\text{ mW}$)**; by **Friis's formula**, noise added by later stages is divided by the gain of the first stage ($G_1$), so the first stage's noise factor ($F_1$) dominates total noise.",
+              "walkthrough": "1. List the given quantities: transceiver output power is $P_{\\text{in}} = 50\\text{ mW}$ and coaxial cable attenuation (loss) is $L_{\\text{dB}} = 7.0\\text{ dB}$. Converting $P_{\\text{in}}$ into decibels referenced to one milliwatt (`dBm`) lets us subtract the cable loss directly.\n2. Convert $50\\text{ mW}$ into `dBm`: $P_{\\text{in,dBm}} = 10\\log_{10}\\left(\\frac{50\\text{ mW}}{1\\text{ mW}}\\right) = 10(1.69897) = 16.99\\text{ dBm}$.\n3. Subtract the $7.0\\text{ dB}$ cable attenuation: $P_{\\text{out,dBm}} = 16.99\\text{ dBm} - 7.0\\text{ dB} = 9.99\\text{ dBm} \\approx \\mathbf{10.0\\text{ dBm}}$.\n4. Convert back from `dBm` to milliwatts using the inverse base-10 logarithm: $P_{\\text{out}} = 10^{9.9897/10}\\text{ mW} = 10^{0.99897}\\text{ mW} \\approx 9.98\\text{ mW} \\approx \\mathbf{10\\text{ mW}}$ (an exact $7\\text{ dB}$ loss divides linear power by $10^{0.7} \\approx 5.012$, and $50 / 5.012 = 9.98\\text{ mW}$).\n5. Explain cascaded noise using Friis's formula $F_{\\text{tot}} = F_1 + \\frac{F_2 - 1}{G_1} + \\frac{F_3 - 1}{G_1 G_2} + \\cdots$: because stage 1's noise factor $F_1$ enters directly without division while every downstream stage is suppressed by the first-stage power gain $G_1$, the front-end low-noise amplifier (LNA) dominates total receiver noise."
             },
             {
-              "label": "Amplitude Modulation (AM): Index, Sideband Power & SSB",
+              "label": "Amplitude Modulation (AM): Index, Sideband Power & Single-Sideband (SSB)",
               "eq": "m = \\frac{V_{\\max} - V_{\\min}}{V_{\\max} + V_{\\min}}, \\quad P_t = P_c\\left(1 + \\frac{m^2}{2}\\right), \\quad \\text{BW}_{\\text{AM}} = 2 f_{m,\\max}",
               "vars": [
                 [
                   "$m$",
-                  "AM modulation index ($0 \\le m \\le 1$; **$m > 1$** = overmodulation causing envelope distortion & adjacent splatter!)"
+                  "amplitude modulation (AM) modulation index ($0 \\le m \\le 1$); pushing **$m > 1$** causes **overmodulation**, clipping the envelope and splattering interference into neighboring channels"
                 ],
                 [
                   "$P_c, P_t$",
-                  "unmodulated carrier power and total transmitted AM power (total sidebands $= P_c m^2 / 2$, each sideband $= P_c m^2 / 4$)"
+                  "unmodulated carrier power and total transmitted AM power (combined sideband power equals $P_c m^2 / 2$, split evenly so each individual sideband carries $P_c m^2 / 4$)"
                 ],
                 [
                   "$f_c \\pm f_m$",
-                  "Upper Sideband ($\\text{USB} = f_c + f_m$) and Lower Sideband ($\\text{LSB} = f_c - f_m$)"
+                  "upper sideband ($\\text{USB} = f_c + f_m$) and lower sideband ($\\text{LSB} = f_c - f_m$) flanking the carrier frequency $f_c$"
                 ]
               ],
               "steps": [
-                "Find $m$ from envelope peaks $(V_{\\max} - V_{\\min})/(V_{\\max} + V_{\\min})$ or voltage ratio $V_m / V_c$.",
-                "Compute total power $P_t = P_c(1 + m^2/2)$ (or current $I_t = I_c\\sqrt{1 + m^2/2}$).",
-                "For bandwidth, multiply the **highest** modulating audio frequency by $2$ (for standard DSB-FC AM) or $1$ (for SSB)."
+                "Find the modulation index $m$ either from the oscilloscope envelope peaks via $(V_{\\max} - V_{\\min}) / (V_{\\max} + V_{\\min})$, from the voltage ratio $V_m / V_c$, or by converting a stated modulation percentage into a decimal (such as $80\\% \\to m = 0.80$).",
+                "Calculate total transmitted power with $P_t = P_c(1 + m^2 / 2)$ (or total antenna current with $I_t = I_c\\sqrt{1 + m^2 / 2}$). Subtract $P_c$ from $P_t$ to find total sideband power, then divide by $2$ to get the power in one single sideband.",
+                "Calculate required bandwidth by multiplying the **highest** modulating audio frequency $f_{m,\\max}$ by $2$ for standard double-sideband full-carrier (DSB-FC) AM, or by $1$ for single-sideband (SSB)."
               ],
               "variations": [
-                "**100% AM power efficiency ($m = 1$):** $P_t = 1.5 P_c$, meaning **$2/3$ ($66.7\\%$)** of total power sits uselessly in the carrier and only **$1/3$ ($33.3\\%$)** carries information in the two sidebands!",
-                "**SSB-SC advantage:** Suppressing the carrier AND one redundant sideband cuts required bandwidth in **half** ($\\text{BW} = f_{m,\\max}$) and saves **$83.3\\%$** of transmitted power at $m = 1$ (since 1 sideband is $1/6$ of $1.5 P_c$)."
+                "**Power efficiency at $100\\%$ modulation ($m = 1$):** Total power reaches $P_t = 1.5 P_c$. That means **$2/3$ ($66.7\\%$)** of the transmitter's power sits in the constant carrier carrying zero message information, while only **$1/3$ ($33.3\\%$)** carries intelligence inside the two sidebands.",
+                "**Single-sideband suppressed-carrier (SSB-SC) savings:** Because the upper and lower sidebands are mirror copies and the carrier holds no audio, suppressing the carrier and one sideband cuts required bandwidth in **half** ($\\text{BW} = f_{m,\\max}$) and saves **$83.3\\%$** of transmitted power at $m = 1$ (since one sideband is $0.25 P_c$, which is only $1/6$ of $1.5 P_c$)."
               ],
-              "example": "An AM transmitter with $P_c = 10\\text{ kW}$ modulated at $m = 0.8$ radiates $P_t = 10(1 + 0.8^2/2) = 10(1.32) = \\mathbf{13.2\\text{ kW}}$, split into $10\\text{ kW}$ carrier + $1.6\\text{ kW}$ USB + $1.6\\text{ kW}$ LSB.",
-              "trap": "AM bandwidth depends **ONLY on modulating frequency $f_m$**—NEVER on carrier frequency $f_c$ and NEVER on modulation index $m$ (as long as $m \\le 1$)!",
+              "example": "An amplitude modulation (AM) transmitter with carrier power $P_c = 10\\text{ kW}$ modulated at $m = 0.8$ radiates $P_t = 10(1 + 0.8^2 / 2) = 10(1.32) = \\mathbf{13.2\\text{ kW}}$, split into $10\\text{ kW}$ of carrier power, $1.6\\text{ kW}$ in the upper sideband (USB), and $1.6\\text{ kW}$ in the lower sideband (LSB).",
+              "trap": "Standard amplitude modulation (AM) bandwidth depends **only on the highest modulating audio frequency $f_{m,\\max}$**—it never depends on the carrier frequency $f_c$ and never changes with modulation index $m$ (so long as $m \\le 1$).",
               "problem": "An AM broadcast station transmits an unmodulated carrier of $P_c = 10\\text{ kW}$ and modulates it with a $5\\text{ kHz}$ tone to $80\\%$ modulation ($m = 0.8$). Find total transmitted power $P_t$, power in **one** sideband, and required AM bandwidth.",
-              "answer": "**$P_t = 13.2\\text{ kW}$**, single sideband **$1.6\\text{ kW}$**, bandwidth **$10\\text{ kHz}$**.",
-              "walkthrough": "1. Total power: $P_t = P_c(1 + m^2/2) = 10(1 + 0.64/2) = \\mathbf{13.2\\text{ kW}}$.\n2. Total sideband power $= 13.2 - 10 = 3.2\\text{ kW}$, split equally between USB and LSB ($\\mathbf{1.6\\text{ kW}}$ each).\n3. Standard AM bandwidth $= 2 f_m = 2(5\\text{ kHz}) = \\mathbf{10\\text{ kHz}}$."
+              "answer": "**$P_t = 13.2\\text{ kW}$**, power in one sideband is **$1.6\\text{ kW}$**, and required bandwidth is **$10\\text{ kHz}$**.",
+              "walkthrough": "1. List the given amplitude modulation (AM) parameters and convert the percentage to a decimal: unmodulated carrier power $P_c = 10\\text{ kW}$, modulating tone frequency $f_m = 5\\text{ kHz}$, and modulation index $m = 80\\% = 0.80$. Since $m \\le 1$, there is no overmodulation and standard double-sideband full-carrier AM equations apply.\n2. Compute total transmitted power using $P_t = P_c(1 + m^2 / 2)$: first square the modulation index ($0.80^2 = 0.64$), divide by $2$ ($0.64 / 2 = 0.32$), add $1$ ($1 + 0.32 = 1.32$), and multiply by the carrier power: $P_t = 10\\text{ kW} \\times 1.32 = \\mathbf{13.2\\text{ kW}}$.\n3. Find the power in a single sideband: subtract the unchanged carrier power from total power to get combined sideband power ($P_{\\text{SB}} = 13.2\\text{ kW} - 10\\text{ kW} = 3.2\\text{ kW}$), then divide evenly between the upper sideband (USB) and lower sideband (LSB): $P_{\\text{one sideband}} = \\frac{3.2\\text{ kW}}{2} = \\mathbf{1.6\\text{ kW}}$.\n4. Calculate the required AM channel bandwidth: $\\text{BW}_{\\text{AM}} = 2 f_m = 2(5\\text{ kHz}) = \\mathbf{10\\text{ kHz}}$."
             },
             {
               "label": "Frequency Modulation (FM): Modulation Index & Carson's Rule",
               "eq": "m_f = \\frac{\\Delta f}{f_m}, \\quad \\text{BW}_{\\text{Carson}} = 2(\\Delta f + f_m) = 2 f_m (m_f + 1)",
+              "diagram": {
+                "id": "comms-am-fm-spectrum",
+                "caption": "Frequency-spectrum comparison showing an amplitude-modulated signal with a single carrier plus one upper and one lower sideband alongside a frequency-modulated signal that spreads constant total power across multiple sideband pairs inside Carson's bandwidth."
+              },
               "vars": [
                 [
                   "$\\Delta f$",
-                  "peak frequency deviation (Hz), proportional to **modulating signal amplitude**"
+                  "peak frequency deviation in hertz or kilohertz, proportional to the **amplitude** (loudness) of the modulating audio signal"
                 ],
                 [
                   "$f_m$",
-                  "highest modulating audio frequency (Hz)"
+                  "highest modulating audio frequency in hertz or kilohertz"
                 ],
                 [
-                  "$m_f$ ($\\beta$)",
-                  "FM modulation index (**can exceed 1** with zero distortion! Narrowband FM: $m_f \\ll 1$; Wideband FM: $m_f > 1$)"
+                  "$m_f$ (also written $\\beta$)",
+                  "frequency modulation (FM) modulation index, which **can freely exceed $1$** without causing distortion (narrowband FM uses $m_f \\ll 1$; wideband broadcast FM uses $m_f > 1$)"
                 ]
               ],
               "steps": [
-                "Compute FM modulation index $m_f = \\Delta f / f_m$ (watch units: match kHz with kHz).",
-                "Apply **Carson's Rule** $\\text{BW} = 2(\\Delta f + f_m)$ to capture $\\approx 98\\%$ of FM sideband power.",
-                "Remember FM transmitted power stays **CONSTANT** regardless of modulation index (unlike AM, modulating FM just redistributes fixed carrier power into sidebands!)."
+                "Ensure peak frequency deviation $\\Delta f$ and modulating frequency $f_m$ share the same frequency unit (both in kilohertz or both in hertz), then compute the FM modulation index $m_f = \\Delta f / f_m$.",
+                "Apply **Carson's Rule**, $\\text{BW}_{\\text{Carson}} = 2(\\Delta f + f_m)$, which estimates the practical channel width holding roughly $98\\%$ of the FM signal's sideband power.",
+                "Remember the fundamental power contrast with AM: total transmitted **FM power stays strictly constant** whether modulation is off or on, because FM keeps the carrier envelope amplitude constant and simply redistributes fixed carrier power into multiple Bessel sideband pairs."
               ],
               "variations": [
-                "**AM vs. FM behavior when message amplitude or $f_m$ changes:**\n  - Doubling **modulating amplitude** leaves AM bandwidth unchanged, but **doubles $\\Delta f$** and widens FM bandwidth!\n  - Doubling **modulating frequency $f_m$** (same amplitude) doubles AM bandwidth, while in FM it **halves $m_f = \\Delta f/f_m$** (though Carson's $2(\\Delta f + f_m)$ still increases modestly).\n  - In **Phase Modulation (PM)**, $\\Delta f$ rises with BOTH modulating amplitude AND frequency $f_m$.",
-                "**Commercial FM broadcast numbers:** Peak deviation $\\Delta f = 75\\text{ kHz}$, audio $f_m = 15\\text{ kHz}$, $m_f = 5$, Carson's $\\text{BW} = 180\\text{ kHz}$ inside a $200\\text{ kHz}$ allocated channel."
+                "**Doubling the modulating message amplitude:** In amplitude modulation (AM), bandwidth stays unchanged (as long as $m \\le 1$), whereas in frequency modulation (FM), louder audio **doubles the peak frequency deviation $\\Delta f$**, doubling $m_f$ and noticeably widening Carson's bandwidth.",
+                "**Doubling the modulating frequency $f_m$ (at fixed amplitude):** In AM, bandwidth doubles directly ($2 f_m$). In FM, peak deviation $\\Delta f$ stays fixed so $m_f = \\Delta f / f_m$ is **cut in half**, although Carson's bandwidth $2(\\Delta f + f_m)$ still rises modestly because $f_m$ increased.",
+                "**Phase modulation (PM) contrast:** Unlike pure FM (where $\\Delta f$ tracks audio amplitude alone), in **phase modulation (PM)** the frequency deviation increases with **both** the amplitude and the frequency $f_m$ of the modulating signal.",
+                "**Standard commercial FM broadcast benchmark:** Commercial stations use maximum deviation $\\Delta f = 75\\text{ kHz}$ and maximum audio frequency $f_m = 15\\text{ kHz}$, yielding $m_f = 5$ and Carson's bandwidth of $180\\text{ kHz}$ tucked comfortably inside each $200\\text{ kHz}$ broadcast channel (leaving $10\\text{ kHz}$ guard bands on each side)."
               ],
-              "example": "Commercial FM with $\\Delta f = 75\\text{ kHz}$ and $f_m = 15\\text{ kHz}$ has $m_f = 75 / 15 = \\mathbf{5}$ and Carson's bandwidth $\\text{BW} = 2(75 + 15) = \\mathbf{180\\text{ kHz}}$.",
-              "trap": "FM modulation index $m_f > 1$ is completely **normal** (wideband FM!)—NEVER call $m_f = 5$ overmodulation! Overmodulation ($m > 1$) is an **AM** rule.",
+              "example": "A commercial frequency modulation (FM) station with peak deviation $\\Delta f = 75\\text{ kHz}$ and maximum audio frequency $f_m = 15\\text{ kHz}$ has modulation index $m_f = 75 / 15 = \\mathbf{5}$ and Carson's bandwidth $\\text{BW} = 2(75 + 15) = 2(90) = \\mathbf{180\\text{ kHz}}$.",
+              "trap": "An FM modulation index greater than $1$ (such as $m_f = 5$) is completely **normal** for wideband FM—never call $m_f > 1$ overmodulation! The overmodulation ceiling ($m > 1$) belongs strictly to **amplitude modulation (AM)**.",
               "problem": "A commercial FM transmitter has maximum frequency deviation $\\Delta f = 75\\text{ kHz}$ and maximum audio frequency $f_m = 15\\text{ kHz}$. Find $m_f$ and Carson's bandwidth—and explain what happens to total transmitted power when modulation turns ON.",
-              "answer": "**$m_f = 5$**, **$\\text{BW} = 180\\text{ kHz}$**; total FM transmitted power stays **constant** (envelope amplitude never changes).",
-              "walkthrough": "1. $m_f = \\Delta f / f_m = 75 / 15 = \\mathbf{5}$.\n2. Carson's rule: $\\text{BW} = 2(\\Delta f + f_m) = 2(75 + 15) = \\mathbf{180\\text{ kHz}}$.\n3. Because FM keeps carrier amplitude constant, total radiated power stays unchanged; power simply shifts from the carrier into Bessel sidebands."
+              "answer": "**$m_f = 5$** and **$\\text{BW} = 180\\text{ kHz}$**; total transmitted FM power stays **constant** because the carrier amplitude never changes.",
+              "walkthrough": "1. List the given frequency modulation (FM) parameters and verify matching units: peak frequency deviation is $\\Delta f = 75\\text{ kHz}$ and maximum modulating audio frequency is $f_m = 15\\text{ kHz}$. Because both are in kilohertz, we can substitute directly into the FM modulation index and Carson's bandwidth equations.\n2. Calculate the FM modulation index $m_f$: divide peak deviation by modulating frequency to get $m_f = \\frac{\\Delta f}{f_m} = \\frac{75\\text{ kHz}}{15\\text{ kHz}} = \\mathbf{5}$ (wideband FM, completely normal without distortion).\n3. Calculate Carson's Rule bandwidth: add $\\Delta f + f_m = 75\\text{ kHz} + 15\\text{ kHz} = 90\\text{ kHz}$, then multiply by $2$ to capture both sides of the carrier: $\\text{BW}_{\\text{Carson}} = 2(90\\text{ kHz}) = \\mathbf{180\\text{ kHz}}$ (which checks against $2 f_m (m_f + 1) = 2(15)(6) = 180\\text{ kHz}$).\n4. State the effect on total transmitted power: because FM encodes audio purely in instantaneous frequency swings while keeping the carrier wave's peak amplitude constant, total radiated power stays **unchanged** when modulation turns ON—fixed power simply shifts out of the carrier line and into the surrounding Bessel sidebands."
             }
           ]
         },
@@ -556,169 +579,169 @@ window.REE_STUDY_GUIDES.push({
           "caption": "Superheterodyne Receiver & Analog Modulation Comparison",
           "headers": [
             "Feature",
-            "AM Broadcast",
-            "SSB-SC",
-            "FM Broadcast"
+            "Amplitude Modulation (AM) Broadcast",
+            "Single-Sideband Suppressed-Carrier (SSB-SC)",
+            "Frequency Modulation (FM) Broadcast"
           ],
           "rows": [
             [
-              "**Standard IF**",
+              "**Standard Intermediate Frequency (IF)**",
               "**$455\\text{ kHz}$**",
-              "Custom / crystal filter",
+              "Custom crystal or mechanical filter intermediate frequency",
               "**$10.7\\text{ MHz}$**"
             ],
             [
-              "**Image Frequency** (high-side LO)",
+              "**Image Frequency** (high-side local oscillator)",
               "$f_{\\text{img}} = f_s + 2 f_{\\text{IF}}$",
               "$f_{\\text{img}} = f_s + 2 f_{\\text{IF}}$",
               "$f_{\\text{img}} = f_s + 2 f_{\\text{IF}}$"
             ],
             [
-              "**Bandwidth**",
+              "**Channel Bandwidth**",
               "$2 f_m$ (narrow)",
-              "$f_m$ (narrowest!)",
+              "$f_m$ (narrowest of all three)",
               "$2(\\Delta f + f_m)$ (wide)"
             ],
             [
               "**Noise Immunity**",
-              "Poor (noise adds to amplitude)",
-              "Moderate",
-              "**Excellent** (amplitude limiter + capture effect + pre/de-emphasis)"
+              "Poor, because electrical noise adds directly to signal amplitude",
+              "Moderate (narrower bandwidth admits half as much noise as standard AM)",
+              "**Excellent**, aided by an amplitude limiter, capture effect, and pre-emphasis with de-emphasis"
             ],
             [
-              "**Total Power vs. $m$**",
-              "Rises up to $1.5 P_c$",
-              "Proportional to voice only",
-              "**Constant** regardless of $m_f$"
+              "**Total Power as Modulation Rises**",
+              "Increases up to $1.5 P_c$ at $m = 1$",
+              "Proportional to voice energy only (zero during silence)",
+              "**Constant** regardless of modulation index $m_f$"
             ]
           ],
-          "note": "In a superheterodyne receiver with high-side local oscillator ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), the **RF preselector amplifier** BEFORE the mixer is what rejects the unwanted **image frequency** $f_s + 2f_{\\text{IF}}$!",
+          "note": "In a superheterodyne receiver using a high-side local oscillator ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), only the tuned **radio-frequency (RF) preselector amplifier** placed **before** the mixer can block the unwanted **image frequency** $f_s + 2f_{\\text{IF}}$.",
           "problem": "An AM superheterodyne receiver ($f_{\\text{IF}} = 455\\text{ kHz}$, high-side LO) is tuned to a station at $f_s = 1{,}000\\text{ kHz}$. Find the local oscillator frequency $f_{\\text{LO}}$ and the **image frequency** $f_{\\text{img}}$, and name the receiver stage that rejects it.",
-          "answer": "**$f_{\\text{LO}} = 1{,}455\\text{ kHz}$**, **$f_{\\text{img}} = 1{,}910\\text{ kHz}$**; rejected by the **RF amplifier / preselector** (before the mixer).",
-          "walkthrough": "1. High-side LO: $f_{\\text{LO}} = f_s + f_{\\text{IF}} = 1{,}000 + 455 = \\mathbf{1{,}455\\text{ kHz}}$.\n2. Image frequency: $f_{\\text{img}} = f_s + 2f_{\\text{IF}} = 1{,}000 + 910 = \\mathbf{1{,}910\\text{ kHz}}$ (since $1{,}910 - 1{,}455 = 455\\text{ kHz}$ too!).\n3. Once the image passes the mixer, it sits right inside the $455\\text{ kHz}$ IF passband, so only the **RF tuned stage** ahead of the mixer can block it."
+          "answer": "**$f_{\\text{LO}} = 1{,}455\\text{ kHz}$** and **$f_{\\text{img}} = 1{,}910\\text{ kHz}$**; it is rejected by the **radio-frequency (RF) preselector amplifier** placed before the mixer.",
+          "walkthrough": "1. List the given receiver values: desired amplitude modulation (AM) station frequency is $f_s = 1{,}000\\text{ kHz}$, standard intermediate frequency (IF) is $f_{\\text{IF}} = 455\\text{ kHz}$, and the receiver uses **high-side local oscillator (LO) injection**, meaning the local oscillator tracks above the incoming station by $f_{\\text{IF}}$.\n2. Compute the local oscillator frequency: $f_{\\text{LO}} = f_s + f_{\\text{IF}} = 1{,}000\\text{ kHz} + 455\\text{ kHz} = \\mathbf{1{,}455\\text{ kHz}}$.\n3. Compute the unwanted image frequency using $f_{\\text{img}} = f_s + 2 f_{\\text{IF}}$: first double the intermediate frequency ($2 \\times 455\\text{ kHz} = 910\\text{ kHz}$), then add the desired station frequency ($1{,}000\\text{ kHz} + 910\\text{ kHz} = \\mathbf{1{,}910\\text{ kHz}}$). Notice why this frequency causes trouble: when $1{,}910\\text{ kHz}$ mixes with $1{,}455\\text{ kHz}$, their difference is $1{,}910 - 1{,}455 = 455\\text{ kHz}$, landing squarely inside the IF filter.\n4. Identify the rejecting stage: once the image reaches the mixer, it becomes indistinguishable from the real station inside the $455\\text{ kHz}$ intermediate-frequency strip, so only the tuned **radio-frequency (RF) preselector amplifier** ahead of the mixer can attenuate it."
         }
       ]
     },
     {
       "id": "comms-lines-digital",
-      "heading": "5. Transmission Lines, Antennas, Digital Comms & Optical Fiber",
-      "lead": "High-frequency signals travel as waves along cables, free space, or glass fibers—where impedance mismatches bounce power back and sampling/capacity theorems govern digital bit rates.",
+      "heading": "5. Transmission Lines, Antennas, Digital Communications & Optical Fiber",
+      "lead": "High-frequency signals travel as electromagnetic waves along cables, open space, or glass fibers, where impedance mismatches bounce power backward and sampling and capacity theorems set strict digital speed limits.",
       "blocks": [
         {
           "type": "concept",
-          "title": "VSWR, Nyquist-Shannon Limits, Antennas & Fiber Optics",
-          "body": "At radio frequencies, even a short cable acts as a distributed network with **characteristic impedance $Z_0 = \\sqrt{L/C}$** (commonly $50\\,\\Omega$ for RF coax, $75\\,\\Omega$ for video/TV). Matching $Z_L = Z_0$ sends $100\\%$ of wave power cleanly into the load.",
+          "title": "Voltage Standing Wave Ratio (VSWR), Nyquist-Shannon Limits, Antennas & Fiber Optics",
+          "body": "At radio frequencies, even a short coaxial cable behaves like a distributed network of tiny inductors and capacitors with a **characteristic impedance $Z_0 = \\sqrt{L/C}$** (commonly $50\\,\\Omega$ for radio-frequency coaxial cable and $75\\,\\Omega$ for television and video). As an everyday analogy (not an identical physical equation), matching the load impedance to the cable ($Z_L = Z_0$) is like water waves entering a wide open harbor with no seawall—$100\\%$ of the wave energy passes smoothly into the load, whereas a mismatch acts like a wall that bounces part of the wave backward toward the transmitter.",
           "formulas": [
             {
-              "label": "Transmission Line Reflection Coefficient ($\\Gamma$), VSWR & Quarter-Wave Match",
+              "label": "Transmission Line Reflection Coefficient ($\\Gamma$), Voltage Standing Wave Ratio (VSWR) & Quarter-Wave Match",
               "eq": "\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}, \\quad \\text{VSWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}, \\quad \\frac{P_{\\text{ref}}}{P_{\\text{inc}}} = |\\Gamma|^2, \\quad Z_q = \\sqrt{Z_0 Z_L}",
               "vars": [
                 [
                   "$Z_0, Z_L$",
-                  "transmission-line characteristic impedance and terminating load impedance ($\\Omega$)"
+                  "transmission-line characteristic impedance and terminating load impedance (in ohms, $\\Omega$)"
                 ],
                 [
                   "$\\Gamma$",
-                  "voltage reflection coefficient ($0$ = perfect match; $+1$ = open circuit; $-1$ = short circuit)"
+                  "voltage reflection coefficient ($0$ for a perfect match, $+1$ for a pure open circuit, and $-1$ for a pure short circuit)"
                 ],
                 [
                   "$\\text{VSWR}$",
-                  "Voltage Standing Wave Ratio ($\\ge 1$; ideally **$1:1$**; $\\infty$ for pure open/short)"
+                  "Voltage Standing Wave Ratio (always $\\ge 1$, ideally **$1:1$** for a perfect match, and approaching $\\infty$ for a pure open or short circuit)"
                 ],
                 [
                   "$Z_q$",
-                  "characteristic impedance of a $\\lambda/4$ impedance-matching transformer section"
+                  "required characteristic impedance of a quarter-wavelength ($\\lambda/4$) impedance-matching line section placed between two pure resistances"
                 ]
               ],
               "steps": [
-                "Compute $\\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$ (for purely resistive $Z_L$ and $Z_0$, a fast shortcut is $\\text{VSWR} = \\max(Z_L/Z_0,\\; Z_0/Z_L)$!).",
-                "Find fraction of reflected power via $|\\Gamma|^2$ and delivered power fraction via $1 - |\\Gamma|^2$.",
-                "To match two pure resistances $Z_0$ and $Z_L$ at one frequency, insert a $\\lambda/4$ line of impedance $Z_q = \\sqrt{Z_0 Z_L}$."
+                "Calculate the voltage reflection coefficient $\\Gamma = (Z_L - Z_0) / (Z_L + Z_0)$ and take its magnitude $|\\Gamma|$. For purely resistive $Z_L$ and $Z_0$, a handy cross-check is that $\\text{VSWR}$ equals the larger resistance divided by the smaller resistance: $\\text{VSWR} = \\max(Z_L/Z_0,\\; Z_0/Z_L)$.",
+                "Square the magnitude $|\\Gamma|$ to find the **reflected power fraction** ($|\\Gamma|^2$), and subtract that fraction from $1$ to find the fraction of incident power actually delivered to the load ($1 - |\\Gamma|^2$).",
+                "To match two unequal pure resistances $Z_0$ and $Z_L$ at a single operating frequency, insert a quarter-wavelength ($\\lambda/4$) line section whose characteristic impedance is the geometric mean $Z_q = \\sqrt{Z_0 Z_L}$."
               ],
               "variations": [
-                "**Reverse VSWR to $|\\Gamma|$:** $|\\Gamma| = \\frac{\\text{VSWR} - 1}{\\text{VSWR} + 1}$ (e.g., $\\text{VSWR} = 3 \\implies |\\Gamma| = 2/4 = 0.5 \\implies 25\\%$ reflected power!).",
-                "**Open vs. short stub input impedance:** A $\\lambda/4$ shorted stub looks like an **open circuit** ($\\infty\\,\\Omega$), while a $\\lambda/4$ open stub looks like a **short circuit** ($0\\,\\Omega$)."
+                "**Working backward from VSWR to $|\\Gamma|$:** Rearranging the standing-wave formula gives $|\\Gamma| = \\frac{\\text{VSWR} - 1}{\\text{VSWR} + 1}$. For instance, $\\text{VSWR} = 3$ immediately implies $|\\Gamma| = 2/4 = 0.5$, meaning $0.5^2 = 25\\%$ of the transmitted power bounces back.",
+                "**Quarter-wave stub inversion behavior:** A quarter-wavelength ($\\lambda/4$) line terminated in a **short circuit** looks like an **open circuit** ($\\infty\\,\\Omega$) at its input terminals, while a quarter-wavelength line terminated in an **open circuit** looks like a **short circuit** ($0\\,\\Omega$)."
               ],
-              "example": "A $50\\,\\Omega$ coax feeding a $150\\,\\Omega$ load has $\\Gamma = (150 - 50)/(150 + 50) = \\mathbf{0.5}$, $\\text{VSWR} = (1 + 0.5)/(1 - 0.5) = \\mathbf{3.0}$, and reflected power fraction $0.5^2 = \\mathbf{25\\%}$ ($75\\%$ delivered).",
-              "trap": "Reflected **power** fraction is $|\\Gamma|^2$ (squared!), NOT $|\\Gamma|$! At $|\\Gamma| = 0.5$, half the **voltage** bounces back, which is only **$25\\%$ of the power**.",
+              "example": "A $50\\,\\Omega$ coaxial cable feeding a $150\\,\\Omega$ resistive load has reflection coefficient $\\Gamma = (150 - 50) / (150 + 50) = 100 / 200 = \\mathbf{+0.5}$, voltage standing wave ratio $\\text{VSWR} = (1 + 0.5) / (1 - 0.5) = \\mathbf{3.0}$, and reflected power fraction $0.5^2 = 0.25 = \\mathbf{25\\%}$ (leaving $75\\%$ delivered to the load).",
+              "trap": "The fraction of reflected **power** is $|\\Gamma|^2$ (squared!), **not** $|\\Gamma|$! When $|\\Gamma| = 0.5$, half of the incident **voltage** reflects back, which carries only $0.5^2 = \\mathbf{25\\%}$ of the incident power.",
               "problem": "A lossless $50\\,\\Omega$ coaxial cable feeds a $150\\,\\Omega$ resistive antenna load. Find the reflection coefficient $\\Gamma$, the **VSWR**, and the percentage of incident power reflected back to the transmitter.",
-              "answer": "**$\\Gamma = +0.5$**, **$\\text{VSWR} = 3.0$**, and **$25\\%$** reflected power ($75\\%$ delivered).",
-              "walkthrough": "1. $\\Gamma = \\frac{150 - 50}{150 + 50} = \\frac{100}{200} = \\mathbf{+0.5}$.\n2. $\\text{VSWR} = \\frac{1 + 0.5}{1 - 0.5} = \\mathbf{3.0}$ (quick check for resistive loads: $150/50 = 3.0$).\n3. Reflected power $= |\\Gamma|^2 = 0.5^2 = 0.25 = \\mathbf{25\\%}$."
+              "answer": "**$\\Gamma = +0.5$**, **$\\text{VSWR} = 3.0$**, and **$25\\%$** reflected power ($75\\%$ delivered to the antenna).",
+              "walkthrough": "1. List the given transmission-line values: characteristic impedance is $Z_0 = 50\\,\\Omega$ and the purely resistive antenna load is $Z_L = 150\\,\\Omega$. Because $Z_L \\neq Z_0$, part of the wave reflects back toward the source.\n2. Calculate the voltage reflection coefficient using $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$: compute the numerator $150\\,\\Omega - 50\\,\\Omega = 100\\,\\Omega$ and the denominator $150\\,\\Omega + 50\\,\\Omega = 200\\,\\Omega$, then divide to get $\\Gamma = \\frac{100\\,\\Omega}{200\\,\\Omega} = \\mathbf{+0.5}$.\n3. Calculate the voltage standing wave ratio (VSWR) using $\\text{VSWR} = \\frac{1 + |\\Gamma|}{1 - |\\Gamma|}$: substitute $|\\Gamma| = 0.5$ to get $\\text{VSWR} = \\frac{1 + 0.5}{1 - 0.5} = \\frac{1.5}{0.5} = \\mathbf{3.0}$ (matching the purely resistive shortcut $150\\,\\Omega / 50\\,\\Omega = 3.0$).\n4. Find the reflected power percentage by squaring $|\\Gamma|$ and multiplying by $100\\%$: $\\frac{P_{\\text{ref}}}{P_{\\text{inc}}} = |\\Gamma|^2 = (0.5)^2 = 0.25 = \\mathbf{25\\%}$, which means the remaining $100\\% - 25\\% = 75\\%$ is delivered into the antenna."
             },
             {
-              "label": "Nyquist Sampling, PCM Bit Rate & Shannon-Hartley Channel Capacity",
+              "label": "Nyquist Sampling, Pulse-Code Modulation (PCM) Bit Rate & Shannon-Hartley Channel Capacity",
               "eq": "f_s \\ge 2 f_{\\max}, \\quad R_b = n \\cdot f_s, \\quad C = B \\log_2(1 + \\text{SNR})",
               "vars": [
                 [
                   "$f_s, f_{\\max}$",
-                  "sampling frequency and highest analog signal frequency (Nyquist rate $= 2 f_{\\max}$!)"
+                  "sampling frequency and highest frequency present in the analog signal (the minimum **Nyquist rate** equals $2 f_{\\max}$)"
                 ],
                 [
                   "$n, R_b$",
-                  "bits per PCM sample ($2^n$ quantization levels) and serial bit rate (bps)"
+                  "number of bits per pulse-code modulation (PCM) sample (providing $2^n$ quantization levels) and total serial bit rate in bits per second (bps)"
                 ],
                 [
                   "$C, B, \\text{SNR}$",
-                  "maximum error-free channel capacity (bps), bandwidth (Hz), and **LINEAR** signal-to-noise power ratio!"
+                  "maximum theoretical error-free channel capacity (bps), channel bandwidth (Hz), and **linear** signal-to-noise power ratio (never in decibels!)"
                 ]
               ],
               "steps": [
-                "Check Nyquist first: sample at $f_s \\ge 2 f_{\\max}$ (and place an analog **anti-aliasing low-pass filter** before the sampler!).",
-                "Multiply $n \\times f_s$ to get PCM bit rate $R_b$ (and multiply by number of TDM channels if multiplexed).",
-                "For Shannon capacity, if SNR is given in **dB**, ALWAYS convert first via $\\text{SNR} = 10^{\\text{SNR}_{\\text{dB}}/10}$, then compute $B \\log_2(1 + \\text{SNR})$ (using $\\log_2 x = \\ln x / \\ln 2$)."
+                "Apply the Nyquist sampling theorem first: the sampling frequency $f_s$ must be at least twice the highest analog signal frequency ($f_s \\ge 2 f_{\\max}$), and an analog **anti-aliasing low-pass filter** must sit ahead of the sampler to block frequencies above $f_s / 2$.",
+                "Compute the pulse-code modulation (PCM) serial bit rate by multiplying bits per sample $n$ by the sampling frequency $f_s$ ($R_b = n \\cdot f_s$). If multiple voice channels share one link using time-division multiplexing (TDM), multiply by the number of channels.",
+                "For Shannon-Hartley channel capacity, check the unit of the signal-to-noise ratio (SNR) carefully: if SNR is given in **decibels (dB)**, convert it to a linear power ratio first using $\\text{SNR} = 10^{\\text{SNR}_{\\text{dB}} / 10}$, then evaluate $C = B \\log_2(1 + \\text{SNR})$ (using $\\log_2 x = \\ln x / \\ln 2$ on a standard calculator)."
               ],
               "variations": [
-                "**Bit rate vs. Baud rate:** **Bit rate** ($R_b$, bps) = bits per second; **Baud rate** (symbols/s) = signal changes per second. For $M$-ary schemes ($M = 2^k$ levels, e.g., QPSK has $M=4, k=2$), $R_b = k \\times \\text{Baud}$!",
-                "**Quantization SNR in PCM:** Each extra bit ($+1$ bit/sample) improves PCM signal-to-quantization-noise ratio by approximately **$+6.02\\text{ dB}$** ($\\text{SQNR}_{\\text{dB}} \\approx 6.02 n + 1.76$)."
+                "**Bit rate versus baud rate:** **Bit rate** ($R_b$, in bits per second) counts raw binary bits sent each second, whereas **baud rate** (symbols per second) counts how many times the signal state changes each second. When a modulation scheme encodes $k$ bits per symbol ($M = 2^k$ distinct states, such as quadrature phase-shift keying where $M = 4$ and $k = 2$), bit rate equals $R_b = k \\times \\text{Baud}$.",
+                "**Quantization signal-to-noise gain in PCM:** Adding each extra bit ($+1$ bit per sample) cuts quantization step size in half and improves the pulse-code modulation signal-to-quantization-noise ratio (SQNR) by roughly **$+6.02\\text{ dB}$**, following $\\text{SQNR}_{\\text{dB}} \\approx 6.02 n + 1.76$."
               ],
-              "example": "Standard telephony limits voice to $4\\text{ kHz}$, samples at $f_s = 8\\text{ kHz}$ with $n = 8$-bit PCM $\\implies R_b = 8 \\times 8\\text{ kHz} = \\mathbf{64\\text{ kbps}}$. A $10\\text{ kHz}$ channel with linear $\\text{SNR} = 15$ has Shannon capacity $C = 10{,}000\\log_2(16) = 10{,}000(4) = \\mathbf{40\\text{ kbps}}$.",
-              "trap": "NEVER plug SNR in **dB** directly into $C = B\\log_2(1 + \\text{SNR})$! Always convert $\\text{SNR}_{\\text{dB}}$ to a linear power ratio ($10^{\\text{dB}/10}$) first!",
+              "example": "Standard digital telephony limits voice audio to $4\\text{ kHz}$, samples at the Nyquist rate $f_s = 8\\text{ kHz}$, and encodes each sample with $n = 8$-bit pulse-code modulation (PCM), giving $R_b = 8 \\times 8\\text{ kHz} = \\mathbf{64\\text{ kbps}}$. Separately, a $10\\text{ kHz}$ channel with linear signal-to-noise ratio $\\text{SNR} = 15$ has a Shannon-Hartley capacity of $C = 10{,}000 \\log_2(1 + 15) = 10{,}000(4) = \\mathbf{40\\text{ kbps}}$.",
+              "trap": "Never plug a signal-to-noise ratio stated in **decibels (dB)** straight into $C = B\\log_2(1 + \\text{SNR})$! Always convert $\\text{SNR}_{\\text{dB}}$ to a linear ratio ($10^{\\text{dB}/10}$) before adding $1$ and taking $\\log_2$.",
               "problem": "A $4\\text{ kHz}$ voice signal is sampled at the Nyquist rate and encoded with $8$-bit PCM. Find its PCM bit rate $R_b$. Separately, find the Shannon capacity $C$ of a $10\\text{ kHz}$ channel with linear $\\text{SNR} = 15$.",
               "answer": "**$R_b = 64\\text{ kbps}$**; Shannon capacity **$C = 40\\text{ kbps}$**.",
-              "walkthrough": "1. Nyquist sampling rate: $f_s = 2(4\\text{ kHz}) = 8\\text{ kHz}$, so $R_b = n f_s = 8 \\times 8\\text{ kHz} = \\mathbf{64\\text{ kbps}}$.\n2. Shannon-Hartley limit: $C = 10{,}000 \\log_2(1 + 15) = 10{,}000 \\log_2(16) = 10{,}000(4) = \\mathbf{40\\text{ kbps}}$."
+              "walkthrough": "1. Solve the pulse-code modulation (PCM) bit rate: the highest voice frequency is $f_{\\max} = 4\\text{ kHz}$ and each sample uses $n = 8\\text{ bits}$. At the minimum Nyquist rate, the sampling frequency must be twice $f_{\\max}$: $f_s = 2 \\times 4\\text{ kHz} = 8\\text{ kHz} = 8{,}000\\text{ samples/s}$.\n2. Multiply the sampling rate by $8\\text{ bits/sample}$: $R_b = n \\cdot f_s = 8\\text{ bits/sample} \\times 8{,}000\\text{ samples/s} = 64{,}000\\text{ bps} = \\mathbf{64\\text{ kbps}}$.\n3. Solve the Shannon-Hartley channel capacity: we are given bandwidth $B = 10\\text{ kHz} = 10{,}000\\text{ Hz}$ and a signal-to-noise ratio (SNR) that is already stated as a **linear** power ratio ($\\text{SNR} = 15$, so no decibel conversion is needed).\n4. Substitute into $C = B \\log_2(1 + \\text{SNR})$: first add $1 + 15 = 16$. Since $2^4 = 16$, we have $\\log_2(16) = 4\\text{ bits/s per Hz}$. Multiply by bandwidth: $C = 10{,}000\\text{ Hz} \\times 4 = 40{,}000\\text{ bps} = \\mathbf{40\\text{ kbps}}$."
             },
             {
-              "label": "Wavelength, Half-Wave Dipole, Propagation & Optical Fiber NA",
+              "label": "Wavelength, Half-Wave Dipole, Radio Propagation & Optical Fiber Numerical Aperture (NA)",
               "eq": "\\lambda = \\frac{c}{f}, \\quad L_{\\lambda/2} = \\frac{\\lambda}{2}, \\quad \\text{NA} = \\sqrt{n_1^2 - n_2^2} = n_0\\sin\\theta_a \\;(= \\sin\\theta_a \\text{ in air})",
               "vars": [
                 [
                   "$c, f, \\lambda$",
-                  "speed of light ($3 \\times 10^8\\text{ m/s}$), RF frequency (Hz), and free-space wavelength (m)"
+                  "speed of light in free space ($3 \\times 10^8\\text{ m/s}$), radio frequency in hertz (Hz), and free-space wavelength in meters (m)"
                 ],
                 [
                   "$L_{\\lambda/2}$",
-                  "ideal half-wave dipole length (feed impedance $\\approx 73\\,\\Omega$, gain $= 1.64 = 2.15\\text{ dBi}$); Marconi $\\lambda/4$ vertical monopole $= \\lambda/4$"
+                  "ideal half-wave dipole antenna length (feed impedance $\\approx 73\\,\\Omega$, gain $= 1.64$ or $2.15\\text{ dBi}$); a vertical Marconi monopole over ground uses one-quarter wavelength ($\\lambda / 4$)"
                 ],
                 [
                   "$n_1, n_2, \\text{NA}$",
-                  "optical fiber core index ($n_1 > n_2$), cladding index, and **Numerical Aperture** (light-gathering ability)"
+                  "optical fiber core refractive index ($n_1$), cladding refractive index ($n_2$, with $n_1 > n_2$), and **numerical aperture (NA)** measuring the fiber's light-gathering cone"
                 ]
               ],
               "steps": [
-                "Find wavelength $\\lambda = (3 \\times 10^8)/f$ (handy shortcut: $\\lambda_{\\text{m}} = 300 / f_{\\text{MHz}}$!), then divide by $2$ for a half-wave dipole or $4$ for a quarter-wave monopole.",
-                "Match propagation mode to band: **Ground/Surface wave** (LF/MF AM daytime, $< 3\\text{ MHz}$); **Sky wave** (HF $3\\text{–}30\\text{ MHz}$ shortwave reflecting off ionosphere); **Space / Line-of-Sight (LOS)** (VHF/UHF/microwave $> 30\\text{ MHz}$).",
-                "For optical fiber, total internal reflection requires **$n_1 > n_2$** (core denser than cladding); compute $\\text{NA} = \\sqrt{n_1^2 - n_2^2}$ and, in air ($n_0 = 1$), acceptance half-angle $\\theta_a = \\arcsin(\\text{NA})$."
+                "Convert the carrier frequency into hertz and divide into the speed of light ($\\lambda = 3 \\times 10^8 / f$), or use the quick megahertz shortcut $\\lambda_{\\text{meters}} = 300 / f_{\\text{MHz}}$. Then divide $\\lambda$ by $2$ for an ideal half-wave dipole, or by $4$ for a quarter-wave vertical monopole.",
+                "Match the operating frequency band to its dominant radio propagation mode: **ground (surface) wave** for low-frequency (LF) and medium-frequency (MF) daytime amplitude modulation (AM) broadcasts below $3\\text{ MHz}$; **sky wave** for high-frequency (HF, $3\\text{ to }30\\text{ MHz}$) shortwave radio bouncing off the ionosphere; and **space wave (line-of-sight, LOS)** for very high frequency (VHF), ultra-high frequency (UHF), and microwave links above $30\\text{ MHz}$.",
+                "For step-index optical fiber, verify that the core refractive index exceeds the cladding index ($n_1 > n_2$) so total internal reflection traps light inside the core. Compute $\\text{NA} = \\sqrt{n_1^2 - n_2^2}$; when light enters from air ($n_0 = 1$), the acceptance half-angle is $\\theta_a = \\arcsin(\\text{NA})$."
               ],
               "variations": [
-                "**Antenna reciprocity:** Any passive antenna has the exact same radiation pattern, directivity, and impedance whether transmitting or receiving!",
-                "**Fiber optic immunity:** Glass optical fiber is completely immune to electromagnetic interference (EMI), carries terabits/s via WDM, and loses as little as $0.2\\text{ dB/km}$ at $1550\\text{ nm}$."
+                "**Antenna reciprocity:** Any passive antenna displays the exact same directional radiation pattern, gain, and feed-point impedance whether it is transmitting or receiving.",
+                "**Advantages of glass optical fiber:** Optical fibers are completely immune to electromagnetic interference (EMI), carry terabits per second over one strand using wavelength-division multiplexing (WDM), and lose as little as $0.2\\text{ dB/km}$ at the $1{,}550\\text{ nm}$ infrared window."
               ],
-              "example": "At $f = 150\\text{ MHz}$, free-space wavelength is $\\lambda = 300 / 150 = \\mathbf{2.0\\text{ m}}$, so an ideal half-wave dipole measures $L = \\lambda/2 = \\mathbf{1.0\\text{ m}}$.",
-              "trap": "In optical fibers, the **core ($n_1$)** MUST have a **HIGHER** refractive index than the **cladding ($n_2$)** so light reflects back inward by Total Internal Reflection!",
+              "example": "At a radio frequency of $f = 150\\text{ MHz}$, the free-space wavelength is $\\lambda = 300 / 150 = \\mathbf{2.0\\text{ m}}$, so an ideal half-wave dipole antenna has a physical length of $L_{\\lambda/2} = 2.0\\text{ m} / 2 = \\mathbf{1.0\\text{ m}}$.",
+              "trap": "In every optical fiber, the inner **core ($n_1$)** must have a **higher** refractive index than the surrounding **cladding ($n_2$)**! Without $n_1 > n_2$, total internal reflection cannot happen and light leaks straight out of the fiber walls.",
               "problem": "Calculate the free-space wavelength $\\lambda$ and ideal physical length of a **half-wave dipole** operating at $150\\text{ MHz}$, and identify which radio wave propagation mode dominates at this VHF frequency.",
-              "answer": "**$\\lambda = 2.0\\text{ m}$**, dipole length **$1.0\\text{ m}$**; **Space wave (Line-of-Sight)** propagation.",
-              "walkthrough": "1. $\\lambda = c / f = (3 \\times 10^8)/(150 \\times 10^6) = \\mathbf{2.0\\text{ m}}$, so $L_{\\lambda/2} = \\mathbf{1.0\\text{ m}}$.\n2. Because $150\\text{ MHz}$ lies in the VHF band ($30\\text{–}300\\text{ MHz}$), signals punch straight through the ionosphere and travel by **line-of-sight (space wave)**."
+              "answer": "**$\\lambda = 2.0\\text{ m}$**, ideal half-wave dipole length is **$1.0\\text{ m}$**, and **space wave (line-of-sight)** propagation dominates.",
+              "walkthrough": "1. List the given values and convert megahertz into hertz: carrier frequency is $f = 150\\text{ MHz} = 150 \\times 10^6\\text{ Hz} = 1.5 \\times 10^8\\text{ Hz}$, and the free-space speed of light is $c = 3.0 \\times 10^8\\text{ m/s}$.\n2. Compute the free-space wavelength using $\\lambda = c / f$: substitute both values to get $\\lambda = \\frac{3.0 \\times 10^8\\text{ m/s}}{1.5 \\times 10^8\\text{ Hz}} = \\mathbf{2.0\\text{ m}}$ (matching the megahertz shortcut $300 / 150 = 2.0\\text{ m}$).\n3. Find the ideal half-wave dipole length by dividing the wavelength by $2$: $L_{\\lambda/2} = \\frac{\\lambda}{2} = \\frac{2.0\\text{ m}}{2} = \\mathbf{1.0\\text{ m}}$.\n4. Identify the dominant propagation mode: $150\\text{ MHz}$ falls inside the very high frequency (VHF) band ($30\\text{ to }300\\text{ MHz}$). Waves above $30\\text{ MHz}$ pass straight through the ionosphere instead of bouncing back to Earth, so communication relies on **space-wave (line-of-sight, LOS)** propagation."
             }
           ]
         },
         {
           "type": "alert",
           "title": "Digital Modulation & Multiplexing Cheat Sheet",
-          "body": "Board exam objective questions frequently pair modulation schemes and channel-sharing methods:",
+          "body": "Board exam objective questions routinely pair digital modulation methods, channel-sharing techniques, and transmission directions:",
           "bullets": [
-            "**Digital Modulation:** **ASK** (varies amplitude), **FSK** (varies frequency), **PSK / BPSK / QPSK** (varies phase—QPSK packs **2 bits/symbol**), **QAM** (varies **both** amplitude and phase for high-speed Wi-Fi/5G/cable).",
-            "**Multiplexing:** **FDM** (separate frequency bands), **TDM** (separate time slots), **CDMA** (unique orthogonal spreading codes sharing the same band and time), **WDM** (multiple laser wavelengths/colors on one optical fiber).",
-            "**Duplex Modes:** **Simplex** (one-way only, e.g., FM radio broadcast), **Half-Duplex** (two-way, one at a time, e.g., walkie-talkie), **Full-Duplex** (simultaneous two-way, e.g., telephone/Ethernet)."
+            "**Digital Modulation:** **Amplitude-shift keying (ASK)** varies carrier amplitude; **frequency-shift keying (FSK)** varies carrier frequency; **phase-shift keying (PSK)**—including binary phase-shift keying (BPSK) and quadrature phase-shift keying (QPSK, which packs **2 bits per symbol**)—varies carrier phase; and **quadrature amplitude modulation (QAM)** varies **both** amplitude and phase simultaneously to achieve high data rates in Wi-Fi, 5G, and cable modems.",
+            "**Multiplexing (Sharing One Link):** **Frequency-division multiplexing (FDM)** assigns each user a separate frequency band; **time-division multiplexing (TDM)** assigns each user repeating time slots; **code-division multiple access (CDMA)** assigns unique orthogonal spreading codes so users share the same band and time; and **wavelength-division multiplexing (WDM)** sends multiple distinct laser wavelengths (colors) down a single optical fiber.",
+            "**Duplex Modes (Direction of Flow):** **Simplex** travels strictly one way (such as commercial frequency modulation (FM) radio broadcast); **half-duplex** travels both ways, one side at a time (such as two-way push-to-talk radios); and **full-duplex** sends and receives in both directions at the same instant (such as telephones and Ethernet)."
           ]
         }
       ]
@@ -726,129 +749,129 @@ window.REE_STUDY_GUIDES.push({
     {
       "id": "deep-cuts-ee12",
       "heading": "6. Deep-Cut Tiebreakers & Equipment Traps (EE 12)",
-      "lead": "Ten high-yield electronics, industrial power, and communication distinctions that separate top scorers from guesswork.",
+      "lead": "Thirteen high-yield electronics, industrial power, and communications distinctions that separate confident problem solving from guesswork on board exams.",
       "blocks": [
         {
           "type": "deepcuts",
           "title": "EE 12 Rapid-Fire Tiebreakers",
-          "intro": "Each card resolves a classic look-alike pair or hidden failure mode across analog, power, and RF engineering.",
+          "intro": "Each card untangles a classic look-alike pair or hidden failure mode across analog electronics, industrial power switching, and radio-frequency (RF) communications.",
           "items": [
             {
-              "term": "Zener Breakdown vs. Avalanche Breakdown",
+              "term": "Zener Breakdown versus Avalanche Breakdown",
               "tag": "Diodes",
-              "meaning": "**Zener breakdown** ($V_Z < 5\\text{ V}$, heavily doped narrow junction) rips electrons from bonds by strong electric field and has a **negative temperature coefficient**. **Avalanche breakdown** ($V_Z > 6\\text{ V}$, lightly doped wider junction) multiplies carriers by high-speed impact ionization and has a **positive temperature coefficient**.",
-              "application": "Precision voltage references often sit near $5.6\\text{ V}$ because the negative Zener tempco and positive Avalanche tempco cancel out near zero drift!",
-              "twist": "Commercial \"Zener diodes\" rated above $6\\text{ V}$ (e.g., $12\\text{ V}$ Zener) actually operate primarily by **avalanche breakdown**—even though everyone still calls them Zener diodes!",
+              "meaning": "**Zener breakdown** dominates below about $5\\text{ V}$ in heavily doped, very narrow junctions, where an intense electric field pulls electrons straight out of their crystal bonds; it has a **negative temperature coefficient** (breakdown voltage drops slightly as temperature rises). **Avalanche breakdown** dominates above about $6\\text{ V}$ in lightly doped, wider junctions, where fast electrons knock loose extra carriers by impact ionization; it has a **positive temperature coefficient**.",
+              "application": "Precision voltage references are often built right around $5.6\\text{ V}$ because the negative Zener temperature coefficient and positive avalanche temperature coefficient nearly cancel each other out, yielding almost zero temperature drift.",
+              "twist": "Commercial \"Zener diodes\" rated above $6\\text{ V}$ (such as a $12\\text{ V}$ Zener regulator) actually operate mainly through **avalanche breakdown**, even though datasheets and engineers still refer to the entire product family as Zener diodes.",
               "problem": "Below roughly $5\\text{ V}$ versus above $6\\text{ V}$, which physical breakdown mechanism dominates a reverse-biased regulator diode, and how do their **temperature coefficients** differ?",
-              "answer": "$<5\\text{ V}$ = **Zener breakdown** (negative tempco); $>6\\text{ V}$ = **Avalanche breakdown** (positive tempco)."
+              "answer": "Below $5\\text{ V}$, **Zener breakdown** dominates (with a **negative** temperature coefficient); above $6\\text{ V}$, **avalanche breakdown** dominates (with a **positive** temperature coefficient)."
             },
             {
-              "term": "BJT Saturation vs. MOSFET Saturation (Naming Inversion)",
+              "term": "BJT Saturation versus MOSFET Saturation (Naming Inversion)",
               "tag": "Transistors",
-              "meaning": "In a **BJT**, **saturation** means both junctions are forward-biased and the transistor acts as a **closed ON switch** ($V_{CE} \\approx 0.2\\text{ V}$). In a **MOSFET**, **saturation** means the channel is pinched off so drain current stays nearly constant with $V_{DS}$—making it the **linear amplifier** region!",
-              "application": "MOSFET motor switches operate in the **triode (ohmic)** region (lowest $R_{DS(\\text{on})}$), whereas analog MOSFET audio/RF amps bias in the **saturation** region.",
-              "twist": "Always check **which device** the question names before matching \"saturation\" to switch vs. amplifier!",
+              "meaning": "In a **bipolar junction transistor (BJT)**, **saturation** means both junctions are forward-biased and the device behaves like a **closed ON switch** ($V_{CE} \\approx 0.2\\text{ V}$). In a **metal-oxide-semiconductor field-effect transistor (MOSFET)**, **saturation** means the conducting channel is pinched off so drain current stays nearly constant despite changes in $V_{DS}$, making it the **linear amplifier** region.",
+              "application": "MOSFET motor switches and power converters run in the **triode (ohmic)** region to achieve the lowest on-state resistance $R_{DS(\\text{on})}$, whereas analog MOSFET audio and radio-frequency amplifiers are biased in the **saturation** region.",
+              "twist": "Always check **which transistor family** the question names before linking the word \"saturation\" to a switch or an amplifier—the two device families use opposite conventions!",
               "problem": "If a board question asks which region a **MOSFET** must operate in to act as a **linear small-signal amplifier**, is the answer Triode or Saturation?",
-              "answer": "**Saturation** (pinch-off) region—the opposite naming convention of a BJT!"
+              "answer": "The **saturation** (pinch-off) region—the exact opposite naming convention from a bipolar junction transistor (BJT)."
             },
             {
-              "term": "Op-Amp Slew Rate vs. Gain-Bandwidth Product (GBW)",
-              "tag": "Op-Amps",
-              "meaning": "**GBW** limits **small-signal** sinusoidal bandwidth ($f_c = \\text{GBW}/|A_v|$). **Slew Rate ($\\text{SR}$, $\\text{V}/\\mu\\text{s}$)** limits the **maximum slope** ($dV_o/dt$) of **large-signal** output swings ($f_{\\max} = \\text{SR}/(2\\pi V_p)$).",
-              "application": "An audio op-amp may pass a tiny $10\\text{ mV}$ sine wave cleanly at $100\\text{ kHz}$ (within GBW) yet twist a $10\\text{ V}$ peak sine wave at $30\\text{ kHz}$ into a triangle wave (slew-rate limiting)!",
-              "twist": "GBW depends on closed-loop gain $|A_v|$ (independent of signal amplitude); Slew-Rate limit depends on **output amplitude $V_p$**!",
+              "term": "Op-Amp Slew Rate versus Gain-Bandwidth Product (GBW)",
+              "tag": "Operational Amplifiers",
+              "meaning": "For an operational amplifier (op-amp), the **gain-bandwidth product (GBW)** limits **small-signal** sinusoidal bandwidth according to $f_c = \\text{GBW} / |A_v|$. The **slew rate (SR, in $\\text{V}/\\mu\\text{s}$)** limits the **steepest output slope** ($dV_o / dt$) during **large-signal** swings, capping undistorted sine frequency at $f_{\\max} = \\text{SR} / (2\\pi V_p)$.",
+              "application": "An audio op-amp may reproduce a tiny $10\\text{ mV}$ sine wave cleanly at $100\\text{ kHz}$ (well inside its GBW limit) yet warp a big $10\\text{ V}$ peak sine wave at $30\\text{ kHz}$ into a jagged triangle wave because the output cannot swing fast enough.",
+              "twist": "Small-signal bandwidth depends on closed-loop gain $|A_v|$ (regardless of signal amplitude), whereas slew-rate distortion depends directly on **output peak amplitude $V_p$**!",
               "problem": "Why can an op-amp distort a **large-amplitude** high-frequency sine wave into a **triangular wave** even when the frequency is well below its small-signal GBW limit?",
-              "answer": "**Slew-rate limiting** ($2\\pi f V_p > \\text{SR}$)—internal charging current caps the maximum output slope $dV_o/dt$."
+              "answer": "Because of **slew-rate limiting** ($2\\pi f V_p > \\text{SR}$): the internal current available to charge the op-amp's compensation capacitor sets a hard ceiling on output slope $dV_o / dt$."
             },
             {
-              "term": "SCR Latching Current ($I_L$) vs. Holding Current ($I_H$)",
+              "term": "SCR Latching Current ($I_L$) versus Holding Current ($I_H$)",
               "tag": "Thyristors",
-              "meaning": "**Latching current ($I_L$)** is the minimum anode current required during **turn-ON** so the SCR stays conducting after the gate pulse ends. **Holding current ($I_H$)** is the lower threshold below which anode current must fall during **turn-OFF** to unlatch the SCR.",
-              "application": "Inductive DC motor fields rise slowly when fired, so PLC gate drivers send a wide pulse (or pulse train) until current crosses $I_L$.",
-              "twist": "**$I_L$ is ALWAYS greater than $I_H$** (typically $I_L \\approx 2\\text{ to }3 \\times I_H$)—never reverse them!",
+              "meaning": "For a silicon controlled rectifier (SCR), **latching current ($I_L$)** is the minimum anode current required during **turn-ON** so the device stays locked ON after the gate trigger pulse ends. **Holding current ($I_H$)** is the lower threshold below which anode current must fall during **turn-OFF** for the SCR to unlatch and block again.",
+              "application": "Because current rises slowly in an inductive direct-current (DC) motor field winding, programmable logic controller (PLC) gate drivers emit a wide trigger pulse or rapid pulse train until anode current safely climbs past $I_L$.",
+              "twist": "**Latching current $I_L$ is always greater than holding current $I_H$** (typically $2\\text{ to }3$ times larger)—never reverse their order!",
               "problem": "Between an SCR's **latching current ($I_L$)** and **holding current ($I_H$)**, which is larger and which governs turn-ON versus turn-OFF?",
-              "answer": "**$I_L > I_H$** always: **$I_L$** governs **turn-ON** latching, while **$I_H$** governs **turn-OFF** commutation."
+              "answer": "**$I_L > I_H$** always: **latching current ($I_L$)** governs **turn-ON**, while **holding current ($I_H$)** governs **turn-OFF** commutation."
             },
             {
-              "term": "Freewheeling Diode & RC Snubber Protection",
+              "term": "Freewheeling Diode & Resistor-Capacitor (RC) Snubber Protection",
               "tag": "Power Safety",
-              "meaning": "A **freewheeling (flyback) diode** placed across an inductive load provides a safe path for stored coil current when the main switch opens, preventing deadly $L\\,di/dt$ voltage spikes. An **RC snubber** across an SCR limits excessive **$dv/dt$** (rate of voltage rise) that could falsely trigger the SCR without a gate pulse!",
-              "application": "Relay coils, DC motor choppers, and inductive SCR rectifiers use freewheeling diodes; industrial thyristor stacks add RC snubbers across anode-cathode and series inductors for $di/dt$ protection.",
-              "twist": "Remember the exact pair: **RC snubber** protects against false **$dv/dt$** turn-on; series **inductor** protects against destructive **$di/dt$** hot spots during turn-on!",
+              "meaning": "A **freewheeling (flyback) diode** wired anti-parallel across an inductive load gives stored coil current a safe circulating path the instant the main power switch opens, stopping destructive $L\\,di/dt$ voltage spikes. A **resistor-capacitor (RC) snubber** wired across a silicon controlled rectifier (SCR) slows down sudden voltage rises (**$dv/dt$**) that could falsely fire the SCR without any gate command.",
+              "application": "Relay coils, direct-current (DC) motor choppers, and inductive controlled rectifiers rely on freewheeling diodes, while industrial thyristor stacks combine RC snubbers across anode-to-cathode with small series inductors for $di/dt$ protection.",
+              "twist": "Keep the exact protection pair straight: an **RC snubber** guards against false **$dv/dt$** turn-on, while a **series inductor** guards against destructive **$di/dt$** current hot spots during turn-on.",
               "problem": "What is the primary function of an **RC snubber circuit** connected across an SCR's anode and cathode terminals?",
-              "answer": "To limit **$dv/dt$** across the SCR and prevent false turn-on from rapid voltage transients."
+              "answer": "To limit the rate of voltage rise (**$dv/dt$**) across the silicon controlled rectifier (SCR) and prevent false turn-on from sudden voltage transients."
             },
             {
-              "term": "Pre-Emphasis & De-Emphasis in FM Broadcasting",
-              "tag": "FM Comms",
-              "meaning": "FM demodulator noise rises linearly with audio frequency (triangular noise spectrum), hurting high-pitched treble audio. **Pre-emphasis** (a high-pass boost at the **transmitter**) lifts high audio frequencies before modulation; matching **De-emphasis** (a low-pass cut at the **receiver**) restores flat audio while slashing high-frequency noise!",
-              "application": "Standard FM broadcast uses a $75\\,\\mu\\text{s}$ time constant (North America/Philippines) or $50\\,\\mu\\text{s}$ (Europe).",
-              "twist": "Pre-emphasis lives at the **transmitter** (high-pass boost); De-emphasis lives at the **receiver** (low-pass cut)—never flip their locations!",
+              "term": "Pre-Emphasis & De-Emphasis in Frequency Modulation (FM) Broadcasting",
+              "tag": "FM Communications",
+              "meaning": "Because frequency modulation (FM) demodulator noise grows linearly with audio frequency (forming a triangular noise spectrum), high-pitched treble audio suffers the worst hiss. **Pre-emphasis**—a high-pass boost placed at the **transmitter**—lifts high audio frequencies before modulation, and a matching **de-emphasis** low-pass filter at the **receiver** restores flat audio while cutting down high-frequency noise at the same time.",
+              "application": "Commercial FM broadcasting uses a $75\\,\\mu\\text{s}$ resistor-capacitor (RC) time constant in North America and the Philippines, and a $50\\,\\mu\\text{s}$ time constant in Europe.",
+              "twist": "Pre-emphasis always sits at the **transmitter** (boosting treble), and de-emphasis always sits at the **receiver** (cutting treble and noise together)—never swap their locations!",
               "problem": "Where are **pre-emphasis** and **de-emphasis** circuits placed in an FM system, and why do they improve FM signal-to-noise ratio?",
-              "answer": "**Pre-emphasis** boosts high audio frequencies at the **transmitter**; **de-emphasis** cuts them back at the **receiver**, simultaneously attenuating high-frequency FM demodulator noise."
+              "answer": "**Pre-emphasis** boosts high audio frequencies at the **transmitter**, and **de-emphasis** brings them back to normal at the **receiver** while simultaneously attenuating high-frequency FM demodulator noise."
             },
             {
-              "term": "Capture Effect & Amplitude Limiter in FM Receivers",
-              "tag": "FM Comms",
-              "meaning": "Because FM encodes intelligence purely in **frequency**, an **amplitude limiter** ahead of the FM discriminator clips off amplitude noise spikes cleanly. The **capture effect** causes an FM receiver to lock onto the **stronger** of two co-channel signals and suppress the weaker one completely.",
-              "application": "Two overlapping AM stations produce audible garbled chatter together, whereas two overlapping FM stations let the stronger transmitter take over cleanly.",
-              "twist": "AM receivers CANNOT use an amplitude limiter—clipping the amplitude would wipe out the AM audio message itself!",
+              "term": "Capture Effect & Amplitude Limiter in Frequency Modulation (FM) Receivers",
+              "tag": "FM Communications",
+              "meaning": "Because frequency modulation (FM) carries its message purely inside **frequency variations**, an **amplitude limiter** ahead of the FM detector slices off amplitude noise spikes cleanly without harming the audio. The **capture effect** makes an FM receiver lock onto the **stronger** of two stations sharing the same frequency and suppress the weaker one almost completely.",
+              "application": "When two amplitude modulation (AM) stations overlap on the same frequency, you hear garbled chatter from both simultaneously; when two FM stations overlap, the stronger station takes over cleanly.",
+              "twist": "An AM receiver can **never** place an amplitude limiter before its detector—clipping the amplitude envelope would erase the AM audio message itself!",
               "problem": "Why can an **FM receiver** use an **amplitude limiter** before demodulation to strip away impulse noise, whereas an **AM receiver** cannot?",
-              "answer": "In **FM**, the message sits in frequency variations (not amplitude), so clipping amplitude removes noise without harming audio; in **AM**, clipping amplitude destroys the message."
+              "answer": "In **frequency modulation (FM)**, the message resides in frequency changes rather than amplitude, so clipping amplitude removes noise without hurting the audio; in **amplitude modulation (AM)**, clipping amplitude destroys the message."
             },
             {
-              "term": "Nyquist Aliasing vs. Quantization Noise in PCM",
-              "tag": "Digital Comms",
-              "meaning": "**Aliasing** is irreversible spectral overlap caused by sampling **too slowly** ($f_s < 2 f_{\\max}$)—high frequencies masquerade as false lower frequencies. **Quantization noise** is rounding error caused by using **too few bits ($n$)** per sample to represent continuous amplitudes.",
-              "application": "Digital protective relays and SCADA recorders place an analog low-pass **anti-aliasing filter** BEFORE the ADC and use $12\\text{–}16$ bits (or companding like $\\mu$-law/A-law in telephony) to keep quantization noise low.",
-              "twist": "Increasing bit depth ($n$) reduces **quantization noise** ($+6\\text{ dB/bit}$) but CANNOT fix **aliasing**—only raising $f_s$ or filtering input frequencies before sampling prevents aliasing!",
+              "term": "Nyquist Aliasing versus Quantization Noise in Pulse-Code Modulation (PCM)",
+              "tag": "Digital Communications",
+              "meaning": "**Aliasing** is irreversible frequency overlap caused by sampling an analog signal **too slowly** ($f_s < 2 f_{\\max}$), making high frequencies masquerade as false low frequencies. **Quantization noise** is amplitude rounding error caused by encoding each sample with **too few bits ($n$)** inside the analog-to-digital converter (ADC).",
+              "application": "Digital protective relays and supervisory control and data acquisition (SCADA) recorders always place an analog low-pass **anti-aliasing filter** ahead of the ADC and use $12\\text{ to }16$ bits (or nonlinear companding such as $\\mu$-law or A-law in voice telephony) to keep quantization error tiny.",
+              "twist": "Adding more ADC bits ($n$) reduces **quantization noise** by about $6\\text{ dB}$ per bit, but it can **never** cure **aliasing**—only raising the sampling rate $f_s$ or low-pass filtering the input before sampling prevents aliasing.",
               "problem": "A digital audio recorder suffers from **aliasing** because a $12\\text{ kHz}$ tone was sampled at $16\\text{ kHz}$. Will upgrading the ADC from $8$-bit to $16$-bit eliminate the aliasing?",
-              "answer": "**No**—upgrading bits only cuts quantization noise. Preventing aliasing requires **sampling at $f_s \\ge 24\\text{ kHz}$** or placing an analog **anti-aliasing low-pass filter** before the sampler."
+              "answer": "**No.** Adding more bits only lowers quantization noise. Preventing aliasing requires **sampling at $f_s \\ge 24\\text{ kHz}$** or placing an analog **anti-aliasing low-pass filter** before the sampler."
             },
             {
-              "term": "Single-Mode vs. Multimode Optical Fiber & Modal Dispersion",
+              "term": "Single-Mode versus Multimode Optical Fiber & Modal Dispersion",
               "tag": "Fiber Optics",
-              "meaning": "**Multimode fiber** has a wide core ($50\\text{–}62.5\\,\\mu\\text{m}$) that lets light bounce along many zig-zag paths; rays taking longer paths arrive later, smearing pulses (**modal dispersion**) and capping distance. **Single-mode fiber** has a tiny core ($\\approx 8\\text{–}10\\,\\mu\\text{m}$) supporting **only one axial path**, completely eliminating modal dispersion!",
-              "application": "Short campus/substation LAN runs use cheaper LED-driven multimode fiber; long-haul telecom and submarine cables use laser-driven single-mode fiber.",
-              "twist": "Graded-index multimode fiber reduces modal dispersion by curving outer rays faster through lower-index glass, but only **single-mode fiber** eliminates modal dispersion completely.",
+              "meaning": "**Multimode fiber** uses a wide glass core ($50\\text{ to }62.5\\,\\mu\\text{m}$) that allows light rays to bounce along many zigzag paths; rays following steeper paths travel farther and arrive later, smearing sharp digital pulses (**modal dispersion**) and limiting cable length. **Single-mode fiber** uses a tiny core (about $8\\text{ to }10\\,\\mu\\text{m}$) that allows **only one straight axial light path**, eliminating modal dispersion completely.",
+              "application": "Short campus or substation local area network (LAN) links use lower-cost light-emitting-diode (LED) multimode fiber, while long-distance telecommunications and undersea cables use laser-driven single-mode fiber.",
+              "twist": "Graded-index multimode fiber reduces modal dispersion by speeding outer rays through lower-index outer glass, but only **single-mode fiber** removes modal dispersion altogether.",
               "problem": "Why does **single-mode optical fiber** support far longer transmission distances and higher bit rates than step-index **multimode fiber**?",
-              "answer": "Its narrow core ($\\sim 9\\,\\mu\\text{m}$) propagates only a **single light path**, eliminating **modal dispersion** (pulse spreading from rays arriving at different times)."
+              "answer": "Its narrow core (around $8\\text{ to }10\\,\\mu\\text{m}$) carries only a **single light propagation path**, completely eliminating **modal dispersion** (pulse smearing caused by different light paths arriving at different times)."
             },
             {
-              "term": "Thermal (Johnson) Noise vs. Shot Noise",
+              "term": "Thermal (Johnson) Noise versus Shot Noise",
               "tag": "Noise",
-              "meaning": "**Thermal (Johnson-Nyquist) noise** ($N = kTB$) comes from random heat agitation of electrons inside any conductor or resistor—present even with **zero current**! **Shot noise** arises from discrete electrons crossing a potential barrier (PN junctions, diodes, transistors) and requires **DC current flow** ($I_n = \\sqrt{2q I_{\\text{dc}} B}$).",
-              "application": "Satellite ground-station LNAs are cryogenically cooled to slash thermal noise $kTB$, and both thermal and shot noise are **white noise** (flat power spectral density across frequency).",
-              "twist": "Resistors have **thermal noise** even unplugged on a bench; **shot noise** vanishes when DC current drops to zero!",
+              "meaning": "**Thermal (Johnson-Nyquist) noise** ($N = kTB$) comes from random heat-driven motion of electrons inside any conductor or resistor and exists even when **zero current** flows. **Shot noise** arises because electric current consists of individual discrete electrons crossing a potential barrier (such as a P-N junction in a diode or transistor), so it requires **direct-current (DC) flow** ($I_n = \\sqrt{2q I_{\\text{dc}} B}$).",
+              "application": "Satellite ground-station low-noise amplifiers (LNAs) are cooled to cryogenic temperatures to slash thermal noise $kTB$. Both thermal noise and shot noise are **white noise**, meaning their power density stays flat across frequency.",
+              "twist": "An ordinary resistor sitting disconnected on a laboratory bench still generates **thermal noise**, whereas **shot noise** disappears completely whenever DC current drops to zero.",
               "problem": "Which internal electronic noise exists in a resistor even at **zero current** ($N = kTB$), versus which noise arises from discrete charge carriers crossing a biased PN junction?",
-              "answer": "**Thermal (Johnson) noise** exists at zero current; **Shot noise** requires DC current crossing a junction barrier."
+              "answer": "**Thermal (Johnson-Nyquist) noise** exists even at zero current, whereas **shot noise** requires direct-current (DC) carriers crossing a junction barrier."
             },
             {
               "term": "Varactor Diode Tuning, Barkhausen Criterion & Class AB Biasing",
               "tag": "Electronics 1 & 2",
-              "meaning": "A **varactor (varicap) diode** is operated in **reverse bias** so its voltage-controlled depletion capacitance $C_j$ tunes resonant LC tanks (such as AM radio receivers). Sinusoidal oscillators satisfy the **Barkhausen criterion**: loop gain $|A\\beta| = 1$ and net loop phase shift $= 0^\\circ$ (or $360^\\circ$). Power amplifiers use **Class AB** (small idle bias $> 180^\\circ$ conduction) to eliminate **crossover distortion** found in pure Class B.",
-              "application": "Increasing reverse voltage on a varactor widens the depletion layer, **decreasing** $C_j$ and **raising** the tank's resonant frequency $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$.",
-              "twist": "In op-amp circuits, remember $\\text{GBW} = A_{\\text{CL}} \\cdot f_{-3\\text{dB}}$ (using noise gain $1 + R_f/R_1$) and slew-rate limit $f_{\\max} = \\frac{\\text{SR}}{2\\pi V_{\\text{peak}}}$.",
+              "meaning": "A **varactor (varicap) diode** works in **reverse bias** so its voltage-dependent depletion capacitance $C_j$ electronically tunes resonant inductor-capacitor (LC) tank circuits inside amplitude modulation (AM) radio receivers. Sinusoidal oscillators must satisfy the **Barkhausen criterion**: closed-loop gain magnitude $|A\\beta| = 1$ and total loop phase shift of $0^\\circ$ (or $360^\\circ$). Audio power amplifiers use **Class AB** biasing (conduction slightly wider than $180^\\circ$) to eliminate the **crossover distortion** of pure Class B.",
+              "application": "Raising the reverse bias voltage across a varactor widens its depletion zone, which **decreases** junction capacitance $C_j$ and **raises** the tank's resonant frequency $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$.",
+              "twist": "In operational amplifier (op-amp) circuits, pair small-signal gain-bandwidth product $\\text{GBW} = A_{\\text{noise}} \\cdot f_{-3\\text{dB}}$ (where noise gain is $1 + R_f / R_1$) with the large-signal slew-rate ceiling $f_{\\max} = \\frac{\\text{SR}}{2\\pi V_{\\text{peak}}}$.",
               "problem": "Which diode tunes an AM receiver tank circuit under reverse bias, and what two conditions define the Barkhausen criterion?",
-              "answer": "A **varactor diode** tunes under reverse bias. The **Barkhausen criterion** requires $|A\\beta| = 1$ and net loop phase shift $= 0^\\circ$ (or $360^\\circ$)."
+              "answer": "A **varactor (varicap) diode** tunes the tank under reverse bias. The **Barkhausen criterion** requires loop gain magnitude $|A\\beta| = 1$ and total loop phase shift of $0^\\circ$ (or $360^\\circ$)."
             },
             {
               "term": "Superheterodyne Image Frequency ($f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$)",
               "tag": "RF Receivers",
-              "meaning": "In a superheterodyne receiver with **high-side local oscillator injection** ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), an undesired station at **$f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$** also mixes with $f_{\\text{LO}}$ to produce $|f_{\\text{im}} - f_{\\text{LO}}| = f_{\\text{IF}}$, passing into the IF strip unless attenuated by the front-end RF preselector filter.",
-              "application": "A standard AM broadcast receiver ($f_{\\text{IF}} = 455\\text{ kHz}$) tuned to $f_s = 1{,}000\\text{ kHz}$ has $f_{\\text{LO}} = 1{,}455\\text{ kHz}$ and image frequency $f_{\\text{im}} = 1{,}000 + 2(455) = 1{,}910\\text{ kHz}$.",
-              "twist": "Image frequency is always **$2 f_{\\text{IF}}$** away from the desired station ($+2 f_{\\text{IF}}$ for high-side LO, $-2 f_{\\text{IF}}$ for low-side LO).",
+              "meaning": "In a superheterodyne radio receiver using **high-side local oscillator (LO) injection** ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), an unwanted station sitting at **$f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$** also mixes with the local oscillator to produce $|f_{\\text{im}} - f_{\\text{LO}}| = f_{\\text{IF}}$. Once mixed down, it sails right through the intermediate-frequency (IF) strip unless the front-end radio-frequency (RF) preselector filter blocks it beforehand.",
+              "application": "A standard amplitude modulation (AM) broadcast receiver ($f_{\\text{IF}} = 455\\text{ kHz}$) tuned to $f_s = 1{,}000\\text{ kHz}$ runs its local oscillator at $f_{\\text{LO}} = 1{,}455\\text{ kHz}$, placing its image frequency at $f_{\\text{im}} = 1{,}000 + 2(455) = 1{,}910\\text{ kHz}$.",
+              "twist": "The image frequency always lies exactly **$2 f_{\\text{IF}}$** away from the tuned station—at $+2 f_{\\text{IF}}$ for high-side local oscillator injection and at $-2 f_{\\text{IF}}$ for low-side injection.",
               "problem": "With high-side LO injection ($f_{\\text{LO}} = f_s + f_{\\text{IF}}$), where does the image frequency lie?",
               "answer": "At **$f_{\\text{im}} = f_s + 2 f_{\\text{IF}}$**."
             },
             {
-              "term": "SCR Latching vs. Holding Current ($I_L > I_H$) & IGBT vs. MOSFET",
+              "term": "Power-Switch Tradeoffs: SCR Latching ($I_L > I_H$) & IGBT versus MOSFET",
               "tag": "Industrial Electronics",
-              "meaning": "For an SCR, **latching current ($I_L$)** is the minimum anode current required during **turn-ON** to stay conducting after gate removal, while **holding current ($I_H$)** is the lower threshold below which the SCR turns **OFF** ($I_L > I_H$, typically $2\\text{–}3\\times$). For high-voltage ($600\\text{–}1{,}700\\text{ V}$), medium-frequency ($2\\text{–}20\\text{ kHz}$) motor drives, **IGBTs** beat MOSFETs because they combine an insulated MOS gate with low BJT-like $V_{\\text{CE(sat)}}$ conduction loss.",
-              "application": "Use **MOSFETs** for low/medium-voltage, very high-frequency ($> 100\\text{ kHz}$) switching supplies; use **IGBTs** for high-voltage VFDs and solar inverters.",
-              "twist": "Never confuse SCR **latching** (turn-ON, larger $I_L$) with **holding** (turn-OFF, smaller $I_H$); also an SCR gate cannot turn the SCR OFF.",
+              "meaning": "In a silicon controlled rectifier (SCR), **latching current ($I_L$)** is the higher minimum anode current required during **turn-ON** to remain latched after the gate pulse stops, while **holding current ($I_H$)** is the lower threshold below which the SCR turns **OFF** ($I_L > I_H$, typically $2\\text{ to }3$ times larger). For high-voltage ($600\\text{ to }1{,}700\\text{ V}$), medium-frequency ($2\\text{ to }20\\text{ kHz}$) motor drives, **insulated-gate bipolar transistors (IGBTs)** outperform power metal-oxide-semiconductor field-effect transistors (MOSFETs) by pairing an easy insulated MOS gate with a low bipolar conduction drop ($V_{\\text{CE(sat)}}$).",
+              "application": "Choose **power MOSFETs** for low-to-medium-voltage, very high-frequency ($> 100\\text{ kHz}$) switch-mode power supplies; choose **IGBTs** for high-voltage variable-frequency drives (VFDs) and utility solar inverters.",
+              "twist": "Keep both rules clear: SCR **latching** ($I_L$, turn-ON) always exceeds **holding** ($I_H$, turn-OFF), and an ordinary SCR gate can only turn the switch ON—never OFF.",
               "problem": "Which SCR threshold is larger—latching current $I_L$ or holding current $I_H$—and why is an IGBT preferred over a MOSFET in $1{,}200\\text{ V}$ VFDs?",
-              "answer": "**$I_L > I_H$** (latching at turn-ON is larger than holding at turn-OFF). An **IGBT** offers an insulated MOS gate plus low bipolar $V_{\\text{CE(sat)}}$ conduction loss at high voltage."
+              "answer": "**$I_L > I_H$** (latching current at turn-ON is larger than holding current at turn-OFF). An **insulated-gate bipolar transistor (IGBT)** pairs an easy voltage-controlled MOS gate with low bipolar conduction loss at high voltage."
             }
           ]
         }
