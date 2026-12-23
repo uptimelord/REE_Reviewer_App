@@ -605,15 +605,59 @@ window.REE_STUDY_GUIDES.push({
               "Outputs `1` when two inputs are **equal** (acts as a 1-bit equality comparator)."
             ]
           ],
-          "note": "**Universal Gates:** Both **NAND** and **NOR** are universal—either gate alone can construct EVERY other logic gate! Minimum 2-input NAND gates needed: NOT $= 1$, AND $= 2$, **OR $= 3$**, XOR $= 4$. For 2-input NOR gates, AND and OR swap counts: NOT $= 1$, OR $= 2$, **AND $= 3$**.",
+          "note": "**Universal Gates:** Both **NAND** and **NOR** are universal—either gate alone can construct EVERY other logic gate! Minimum 2-input NAND gates needed: NOT $= 1$, AND $= 2$, **OR $= 3$**, XOR $= 4$. For 2-input NOR gates, AND and OR swap counts: NOT $= 1$, OR $= 2$, **AND $= 3$**. **Naming reminder:** Boolean **OR (`+`)** corresponds to **logical addition** (outputs `1` whenever at least one input is `1`), and Boolean **AND ($\\cdot$)** corresponds to **logical multiplication** (outputs `1` only when all inputs are `1`).",
           "problem": "NAND and NOR are both universal gates. What is the **minimum number** of 2-input **NAND** gates needed to build a single **2-input OR gate**, versus the minimum 2-input **NOR** gates needed to build a **2-input AND gate**?",
           "answer": "**3** 2-input NAND gates for an OR gate; **3** 2-input NOR gates for an AND gate.",
           "walkthrough": "Use **De Morgan's Theorem** to rewrite each target gate strictly in terms of NAND or NOR operations:\n1. **Building OR from 2-input NAND gates:** By double inversion and De Morgan's Law, $A + B = \\overline{\\overline{A + B}} = \\overline{\\bar{A} \\cdot \\bar{B}}$. Tying both inputs of one NAND gate together turns it into an inverter ($\\overline{A \\cdot A} = \\bar{A}$). So use **1 NAND gate** to invert $A$ into $\\bar{A}$, **1 NAND gate** to invert $B$ into $\\bar{B}$, and **1 final NAND gate** to combine them into $\\overline{\\bar{A} \\cdot \\bar{B}} = A + B$—a minimum of **3 NAND gates**.\n2. **Building AND from 2-input NOR gates:** By exact duality, $A \\cdot B = \\overline{\\bar{A} + \\bar{B}}$. Use **2 NOR gates** wired as inverters for $\\bar{A}$ and $\\bar{B}$, plus **1 final NOR gate** to combine them—a minimum of **3 NOR gates**."
         },
         {
           "type": "concept",
+          "title": "Truth Table Construction & Bit-Alternation Rule",
+          "body": "A **truth table** lists every possible `0`/`1` input combination of a logic circuit alongside its resulting output. To guarantee you never skip or duplicate a combination, list the input variables from **Most Significant Bit (MSB)** on the left to **Least Significant Bit (LSB)** on the right and count upward in standard ascending binary (for example, `000_2` to `111_2` for three inputs `(A, B, C)`). Filling each column vertically using the **bit-alternation rule** builds the entire table in seconds without converting decimal row numbers one by one.",
+          "formulas": [
+            {
+              "label": "Truth Table Row Count & Bit-Alternation Period",
+              "eq": "\\text{Rows} = 2^n, \\qquad \\text{Toggle Period of Bit } k = 2^k",
+              "vars": [
+                [
+                  "$n$",
+                  "number of distinct binary input variables (for example, $n = 3$ for $(A, B, C)$ or $n = 4$ for $(W, X, Y, Z)$)"
+                ],
+                [
+                  "$2^n$",
+                  "exact total number of input combinations (rows) in the complete truth table"
+                ],
+                [
+                  "$k$",
+                  "zero-based bit index counted right to left: $k = 0$ for the rightmost **Least Significant Bit (LSB)**, up to $k = n - 1$ for the leftmost **Most Significant Bit (MSB)**"
+                ],
+                [
+                  "$2^k$",
+                  "number of consecutive rows a column holds `0` (or `1`) before flipping: $2^0 = 1$, $2^1 = 2$, $2^2 = 4$, ..., $2^{n-1}$"
+                ]
+              ],
+              "steps": [
+                "Count the distinct input variables $n$ and compute the exact row count $\\text{Rows} = 2^n$ (for example, $2^3 = 8$ rows for 3 inputs and $2^4 = 16$ rows for 4 inputs).",
+                "Write the column headers from **Most Significant Bit (MSB)** on the left to **Least Significant Bit (LSB)** on the right, starting Row 0 with all `0`s (`000_2` for 3 inputs, `0000_2` for 4 inputs) and ending at all `1`s.",
+                "Fill the input columns from right to left by doubling the flip interval each step: the rightmost LSB alternates between `0` and `1` on **every single row** ($2^0 = 1$), the next bit left alternates every **$2$ rows** ($2^1 = 2$), the next every **$4$ rows** ($2^2 = 4$), and the leftmost MSB flips once halfway down every **$2^{n-1}$ rows**."
+              ],
+              "variations": [
+                "**Standard 3-input order `(A, B, C)`:** Requires $2^3 = 8$ rows ordered from $000_2$ to $111_2$ with `A` as MSB and `C` as LSB—`C` alternates `0,1,0,1,0,1,0,1` (every `1` row), `B` runs `0,0,1,1,0,0,1,1` (every `2` rows), and `A` runs `0,0,0,0,1,1,1,1` (every `4` rows).",
+                "**Doubling rule per added variable:** Every additional input variable **doubles** the truth table size (`2` inputs $\\to 4$ rows, `3` $\\to 8$, `4` $\\to 16$, `5` $\\to 32$).",
+                "**Automatic binary counting:** Filling the columns with alternating runs of $1, 2, 4, \\dots, 2^{n-1}$ automatically lists consecutive binary numbers from $0$ up to $2^n - 1$."
+              ],
+              "example": "For a 3-input function $G(A, B, C)$ with $A$ as **MSB** and $C$ as **LSB**, the table needs $2^3 = 8$ rows from $000_2$ to $111_2$: $C$ flips every $2^0 = 1$ row (`0,1,0,1,0,1,0,1`), $B$ flips every $2^1 = 2$ rows (`0,0,1,1,0,0,1,1`), and $A$ flips once halfway down every $2^2 = 4$ rows (`0,0,0,0,1,1,1,1`).",
+              "trap": "Never compute row count as $2n$! A 3-input truth table has $2^3 = 8$ rows (not $6$), and a 4-input table has $2^4 = 16$ rows (not $8$). Also keep track of which variable is labeled **MSB** versus **LSB**—swapping them changes which column flips every row!",
+              "problem": "A 4-input Boolean function $F(W, X, Y, Z)$ is arranged in standard ascending binary order from $0000_2$ to $1111_2$, with $W$ as the **Most Significant Bit (MSB)** and $Z$ as the **Least Significant Bit (LSB)**. How many total rows are required, and after how many consecutive rows does each variable ($W, X, Y, Z$) alternate between `0` and `1`?",
+              "answer": "**$16$ rows** ($2^4 = 16$); $Z$ alternates every **$1$ row**, $Y$ every **$2$ rows**, $X$ every **$4$ rows**, and $W$ flips once halfway down every **$8$ rows**.",
+              "walkthrough": "We are given a 4-input Boolean function $F(W, X, Y, Z)$ with $n = 4$ distinct binary variables, ordered from $0000_2$ to $1111_2$, where $W$ is the **Most Significant Bit (MSB)** and $Z$ is the **Least Significant Bit (LSB)**.\n1. **Total number of rows:** Each binary input can be either `0` or `1`, so the complete truth table needs $\\text{Rows} = 2^n = 2^4 =$ **$16$ rows** (covering decimal rows `0` through `15`).\n2. **Bit-alternation period from right (LSB) to left (MSB):** Apply $2^k$ for $k = 0, 1, 2, 3$:\n   - $Z$ ($k = 0$, **LSB**): alternates every $2^0 =$ **$1$ row** (`0, 1, 0, 1, ...`).\n   - $Y$ ($k = 1$): alternates every $2^1 =$ **$2$ rows** (`0, 0, 1, 1, 0, 0, 1, 1, ...`).\n   - $X$ ($k = 2$): alternates every $2^2 =$ **$4$ rows** (`0000, 1111, 0000, 1111`).\n   - $W$ ($k = 3 = n - 1$, **MSB**): flips once halfway down every $2^3 =$ **$8$ rows** (`0` for rows `0`–`7`, then `1` for rows `8`–`15`).\n3. **Boundary sanity check:** Row `0` reads `0000_2`, Row `7` reads `0111_2`, Row `8` flips $W$ to `1` and resets $X, Y, Z$ to `0` (`1000_2`), and Row `15` finishes at `1111_2`—confirming all 16 unique combinations with no gaps or repeats."
+            }
+          ]
+        },
+        {
+          "type": "concept",
           "title": "Boolean Simplification Laws & De Morgan's Theorems",
-          "body": "In Boolean algebra, every signal takes only two states: `0` (OFF/False) or `1` (ON/True). The `+` symbol denotes **OR**, multiplication denotes **AND**, and an overhead bar denotes **NOT**. Because every Boolean operation maps directly onto a physical logic gate, simplifying an expression directly cuts gate count and wiring cost:",
+          "body": "In Boolean algebra, every signal takes only two states: `0` (OFF/False) or `1` (ON/True). The `+` symbol denotes **OR**, multiplication denotes **AND**, and an overhead bar denotes **NOT**. Explicitly, Boolean **OR (`+`)** corresponds to **logical addition** (outputs `1` whenever at least one input is `1`, so $1 + 1 = 1$), and Boolean **AND ($\\cdot$)** corresponds to **logical multiplication** (outputs `1` only when all inputs are `1`). Because every Boolean operation maps directly onto a physical logic gate, simplifying an expression directly cuts gate count and wiring cost:",
           "diagram": {
             "id": "comp-logic-gates",
             "caption": "Standard IEEE logic gate symbols and Boolean equations for the six core gates: AND, OR, NOT, universal gates (NAND and NOR, with output inversion bubbles), and Exclusive OR (XOR)."

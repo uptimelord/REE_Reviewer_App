@@ -84,7 +84,8 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Converting Fahrenheit back to Celsius:** Subtract the $32^\\circ$ freezing offset first, then scale by $\\tfrac{5}{9}$, giving $T(^\\circ\\text{C}) = \\tfrac{5}{9}\\big(T(^\\circ\\text{F}) - 32\\big)$.",
                 "**Direct Kelvin-to-Rankine shortcut:** Because both Kelvin and Rankine start at absolute zero, there is no additive offset between them; simply multiply Kelvin by $1.8$ to get $T(^\\circ\\text{R}) = 1.8\\,T(\\text{K})$.",
-                "**Classic board-exam crossover points:** Celsius and Fahrenheit read the exact same number at **$-40^\\circ$** ($-40^\\circ\\text{C} = -40^\\circ\\text{F}$), while Fahrenheit and Kelvin agree at **$574.59$** using exact $+273.15$ (or **$574.25$** when an exam uses the rounded $+273$ shift)."
+                "**Classic board-exam crossover points:** Celsius and Fahrenheit read the exact same number at **$-40^\\circ$** ($-40^\\circ\\text{C} = -40^\\circ\\text{F}$), while Fahrenheit and Kelvin agree at **$574.59$** using exact $+273.15$ (or **$574.25$** when an exam uses the rounded $+273$ shift).",
+                "**Water's core phase benchmarks:** Keep four standard-reference water points straight on exams: (1) the **triple point of water** is **$0.01^\\circ\\text{C}$ ($273.16\\text{ K}$) at $0.6117\\text{ kPa}$** (kilopascals), the unique temperature and pressure where solid ice, liquid water, and water vapor coexist in thermodynamic equilibrium—explicitly different from $0^\\circ\\text{C}$, which is the normal freezing point at $1\\text{ atm}$ (standard atmosphere, $101.325\\text{ kPa}$); (2) **maximum density of liquid water** occurs at **$4^\\circ\\text{C}$** ($1{,}000\\text{ kg/m}^3$, kilograms per cubic meter); (3) **normal boiling point** at $1\\text{ atm}$ ($101.325\\text{ kPa}$) is **$100^\\circ\\text{C}$**; and (4) the **critical point of water** is approximately **$374^\\circ\\text{C}$ ($647.1\\text{ K}$) and $22.06\\text{ MPa}$** (megapascals), above which liquid and vapor can no longer be distinguished."
               ],
               "example": "A comfortable room temperature of $68^\\circ\\text{F}$ converts first to Celsius as $(68 - 32) \\times \\tfrac{5}{9} = 36 \\times \\tfrac{5}{9} = 20^\\circ\\text{C}$, and adding $273.15$ gives **`293.15 K`**. By contrast, a temperature **rise** of $\\Delta T = 10^\\circ\\text{C}$ drops all offsets and simply scales by $1.8$, giving $10 \\times 1.8 =$ **`18 °R`** (not $477.67^\\circ\\text{R}$).",
               "trap": "Never add $+459.67$ or $+273.15$ to a temperature **change** $\\Delta T$. A $10^\\circ\\text{C}$ temperature rise is exactly $10\\text{ K}$ and $18^\\circ\\text{R}$, because adding the same offset to both $T_1$ and $T_2$ cancels when you take $T_2 - T_1$.",
@@ -205,6 +206,43 @@ window.REE_STUDY_GUIDES.push({
               "problem": "How much total heat turns **$0.10\\text{ kg}$** of liquid water at **$20^\\circ\\text{C}$** completely into dry steam at **$100^\\circ\\text{C}$** ($c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$, $h_{fg} = 2{,}260\\text{ kJ/kg}$)?",
               "answer": "**$259.5\\text{ kJ}$**.",
               "walkthrough": "We are given mass $m = 0.10\\text{ kg}$ of liquid water starting at $20^\\circ\\text{C}$, specific heat $c = 4.186\\text{ kJ/(kg}\\cdot\\text{K)}$, and latent heat of vaporization $h_{fg} = 2{,}260\\text{ kJ/kg}$. Because the water must both warm up to its boiling point and completely vaporize, we split the process into two stages. Stage 1 (sensible heating from $20^\\circ\\text{C}$ to $100^\\circ\\text{C}$): the temperature rise is $\\Delta T = 100 - 20 = 80\\text{ K}$, so $Q_s = m c \\Delta T = (0.10\\text{ kg})(4.186\\text{ kJ/(kg}\\cdot\\text{K)})(80\\text{ K})$. Computing $0.10 \\times 80 = 8.0$ first, then $8.0 \\times 4.186 = 33.488\\text{ kJ}$ (about $33.49\\text{ kJ}$). Stage 2 (latent boiling at $100^\\circ\\text{C}$): $Q_L = m h_{fg} = (0.10\\text{ kg})(2{,}260\\text{ kJ/kg}) = 226.0\\text{ kJ}$. Summing both parts gives $Q_{\\text{total}} = 33.488 + 226.0 = 259.488\\text{ kJ}$, which rounds to $259.5\\text{ kJ}$. Notice that boiling alone consumes nearly seven times as much energy as heating the water up by $80^\\circ\\text{C}$."
+            },
+            {
+              "label": "Two-Phase Wet Steam & Steam Quality (x)",
+              "eq": "x = \\frac{m_{\\text{vapor}}}{m_{\\text{liquid}} + m_{\\text{vapor}}}, \\qquad h = h_f + x\\,h_{fg} = (1 - x)h_f + x\\,h_g",
+              "vars": [
+                [
+                  "$x$",
+                  "**steam quality** (also called dryness fraction), a dimensionless ratio from $0$ to $1$: **$x = 0$** is pure saturated liquid, **$x = 1$** is pure dry saturated vapor, and **$1 - x$** is the **moisture content** (liquid fraction)"
+                ],
+                [
+                  "$m_{\\text{vapor}}, m_{\\text{liquid}}$",
+                  "masses of vapor and liquid water inside the two-phase boiling mixture, in kilograms ($\\text{kg}$)"
+                ],
+                [
+                  "$h_f, h_g$",
+                  "specific enthalpy of **saturated liquid** ($h_f$, subscript $f$ for fluid) and **saturated vapor** ($h_g$, subscript $g$ for gas), in kilojoules per kilogram ($\\text{kJ/kg}$)"
+                ],
+                [
+                  "$h_{fg}$",
+                  "**latent heat of vaporization** at the given saturation pressure or temperature, defined as $h_{fg} = h_g - h_f$ (in $\\text{kJ/kg}$)"
+                ]
+              ],
+              "steps": [
+                "Verify whether the problem gives **steam quality ($x$)** or **moisture content ($1 - x$)**. If it gives moisture content (for example, $25\\%$ wet or $25\\%$ moisture), subtract from $1$ first to get quality ($x = 1 - 0.25 = 0.75$).",
+                "Convert the quality percentage into a decimal between $0$ and $1$ before substituting into the mixture equation.",
+                "Compute specific enthalpy with $h = h_f + x\\,h_{fg}$ when $h_f$ and $h_{fg}$ are given (or $h = (1 - x)h_f + x\\,h_g$ when $h_f$ and $h_g$ are given). Check that your result lands strictly between $h_f$ and $h_g$."
+              ],
+              "variations": [
+                "**Same linear-blend rule for other steam-table properties:** Because a wet steam mixture is just a mass-weighted blend of saturated liquid and saturated vapor, the exact same formula computes specific volume ($v = v_f + x\\,v_{fg}$), specific internal energy ($u = u_f + x\\,u_{fg}$), and specific entropy ($s = s_f + x\\,s_{fg}$).",
+                "**Finding quality $x$ from a known enthalpy:** Rearranging $h = h_f + x\\,h_{fg}$ gives $x = \\dfrac{h - h_f}{h_{fg}}$, which immediately tells you what fraction of the mixture has boiled into vapor—and if $h > h_g$, the steam is already **superheated** rather than wet.",
+                "**Percentage sanity check:** At $x = 0.50$, the mixture sits halfway between $h_f$ and $h_g$; at $x = 0.75$, it sits three-quarters of the way from $h_f$ up toward $h_g$."
+              ],
+              "example": "A boiler produces wet steam with quality $x = 75\\%$ ($0.75$), where saturated liquid enthalpy is $h_f = 640\\text{ kJ/kg}$ and latent heat of vaporization is $h_{fg} = 2{,}108\\text{ kJ/kg}$. Adding the vapor portion $0.75 \\times 2{,}108 = 1{,}581\\text{ kJ/kg}$ to $h_f = 640\\text{ kJ/kg}$ gives $h = 640 + 1{,}581 =$ **`2,221 kJ/kg`**.",
+              "trap": "Two common mistakes destroy wet-steam answers: (1) plugging **moisture content** ($1 - x$) directly into the slot meant for **quality** ($x$), and (2) calculating only $x\\,h_{fg}$ while **forgetting to add $h_f$** (the liquid enthalpy already stored before boiling begins)!",
+              "problem": "Wet steam leaving a separator has a quality of **$x = 75\\%$** ($0.75$). At its operating pressure, steam tables list **$h_f = 640\\text{ kJ/kg}$** and **$h_{fg} = 2{,}108\\text{ kJ/kg}$**. Compute the specific enthalpy $h$ of the wet steam mixture.",
+              "answer": "**$2{,}221\\text{ kJ/kg}$**.",
+              "walkthrough": "We are given a two-phase wet steam mixture with quality $x = 75\\% = 0.75$ (meaning $75\\%$ of the mass is vapor and $1 - x = 25\\%$ is liquid droplets), saturated liquid enthalpy $h_f = 640\\text{ kJ/kg}$, and latent heat of vaporization $h_{fg} = 2{,}108\\text{ kJ/kg}$. Because $h_f$ and $h_{fg}$ are listed directly, apply $h = h_f + x\\,h_{fg}$. Step 1: Multiply the quality decimal by the latent heat to find the extra enthalpy carried by the vapor fraction: $x\\,h_{fg} = 0.75 \\times 2{,}108 = 1{,}581\\text{ kJ/kg}$. Step 2: Add the saturated liquid enthalpy $h_f$ so you include the energy of the entire kilogram of fluid: $h = 640 + 1{,}581 = 2{,}221\\text{ kJ/kg}$. Quick cross-check using the weighted-average form: $h_g = h_f + h_{fg} = 640 + 2{,}108 = 2{,}748\\text{ kJ/kg}$, so $(1 - 0.75)(640) + 0.75(2{,}748) = 160 + 2{,}061 = 2{,}221\\text{ kJ/kg}$, which matches exactly and sits logically three-quarters of the way between $h_f$ and $h_g$."
             },
             {
               "label": "Linear & Volume Thermal Expansion",

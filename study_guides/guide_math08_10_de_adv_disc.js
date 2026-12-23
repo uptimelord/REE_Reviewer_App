@@ -600,6 +600,7 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Powers of $j$ (4-step cycle):** $j^1 = j$, $j^2 = -1$, $j^3 = -j$, $j^4 = 1$—divide any huge exponent by $4$ and keep ONLY the remainder.",
                 "**Complex natural logarithm:** $\\ln z = \\ln r + j(\\theta + 2\\pi k)$, where the principal value takes $k = 0$ with $-\\pi < \\theta \\le \\pi$ in **radians**.",
+                "**Complex exponents ($z^w = e^{w\\ln z}$):** Rewrite $z$ in Euler form and take the principal complex logarithm ($-\\pi < \\theta \\le \\pi$ in radians). For $j^j$, writing $j = e^{j\\pi/2}$ gives the classic principal value $j^j = \\left(e^{j\\pi/2}\\right)^j = e^{j^2 \\pi/2} = e^{-\\pi/2} \\approx 0.2079$—because $j^2 = -1$, $j^j$ is a purely real positive number!",
                 "**Polar multiplication and division:** Multiply moduli and add angles; divide moduli and subtract angles."
               ],
               "example": "For $z = 3 + 4j$ (in Quadrant I), the modulus is $r = \\sqrt{3^2 + 4^2} = 5$ and the angle is $\\theta = \\tan^{-1}(4/3) \\approx 53.13^\\circ$ ($0.9273\\text{ rad}$), so $z = 5\\angle 53.13^\\circ = 5e^{j0.9273}$. Its multiplicative inverse is $z^{-1} = \\frac{3 - 4j}{3^2 + 4^2} = \\frac{3 - 4j}{25} = 0.12 - 0.16j$.",
@@ -1141,7 +1142,8 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**$2 \\times 2$ trace–determinant shortcut:** Jump straight to the characteristic equation $\\lambda^2 - \\text{tr}(A)\\,\\lambda + \\det(A) = 0$ without expanding $\\det(A - \\lambda I)$ by hand.",
                 "**Triangular and diagonal matrices:** The eigenvalues are simply the numbers sitting along the **main diagonal**.",
-                "**Finding the second eigenvalue of a $2 \\times 2$ matrix:** Once you know $\\lambda_1$, immediately compute $\\lambda_2 = \\text{tr}(A) - \\lambda_1$."
+                "**Finding the second eigenvalue of a $2 \\times 2$ matrix:** Once you know $\\lambda_1$, immediately compute $\\lambda_2 = \\text{tr}(A) - \\lambda_1$.",
+                "**Finding or checking an eigenvector:** For a known eigenvalue $\\lambda$, solve $(A - \\lambda I)\\mathbf{v} = \\mathbf{0}$ for a nonzero vector $\\mathbf{v}$. On multiple-choice questions, simply multiply $A\\mathbf{v}$ and verify it equals $\\lambda\\mathbf{v}$—remembering that any nonzero scalar multiple of $\\mathbf{v}$ is also an eigenvector for the same $\\lambda$."
               ],
               "example": "For $A = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$, the trace is $\\text{tr}(A) = 5 + 2 = 7$ and the determinant is $\\det(A) = (5)(2) - (2)(2) = 6$. The characteristic equation $\\lambda^2 - 7\\lambda + 6 = 0$ factors into $(\\lambda - 6)(\\lambda - 1) = 0$, giving eigenvalues $\\lambda = 6$ and $\\lambda = 1$.",
               "trap": "In the $2 \\times 2$ characteristic equation $\\lambda^2 - \\text{tr}(A)\\,\\lambda + \\det(A) = 0$, do NOT drop the **MINUS** sign in front of the trace!",
@@ -1150,6 +1152,45 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "For any $2 \\times 2$ matrix $A$, the characteristic equation $\\det(A - \\lambda I) = 0$ always simplifies to $\\lambda^2 - \\text{tr}(A)\\,\\lambda + \\det(A) = 0$.\nStep 1: Compute the trace by summing the main diagonal entries: $\\text{tr}(A) = 5 + 2 = 7$.\nStep 2: Compute the determinant: $\\det(A) = (5)(2) - (2)(2) = 10 - 4 = 6$.\nStep 3: Substitute both values into the shortcut (remembering the minus sign in front of the trace): $\\lambda^2 - 7\\lambda + 6 = 0$. Factoring gives $(\\lambda - 6)(\\lambda - 1) = 0$, so the two eigenvalues are $\\lambda_1 = 6$ and $\\lambda_2 = 1$. (Quick verification: $6 + 1 = 7 = \\text{tr}(A)$ and $6 \\times 1 = 6 = \\det(A)$.)"
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Special Square Matrices: Symmetric, Skew-Symmetric, Orthogonal, Hermitian & Unitary",
+          "headers": [
+            "Matrix Type",
+            "Defining Equation",
+            "Key Exam Property"
+          ],
+          "rows": [
+            [
+              "**Symmetric** (real)",
+              "$A^T = A$",
+              "Real matrix equal to its **matrix transpose** (swapping rows and columns); mirrors across the main diagonal and always has real eigenvalues."
+            ],
+            [
+              "**Skew-Symmetric** (real)",
+              "$A^T = -A$",
+              "Real matrix equal to the negative of its matrix transpose; every main-diagonal entry MUST equal **$0$**."
+            ],
+            [
+              "**Orthogonal** (real)",
+              "$Q^T = Q^{-1}$ (equivalently $Q^T Q = I$)",
+              "Real square matrix with orthonormal columns and rows; inverse equals the transpose (no division needed), and $\\det Q = \\pm 1$."
+            ],
+            [
+              "**Hermitian** (complex)",
+              "$A^H = A$, where $A^H = (\\bar{A})^T$",
+              "Complex analogue of symmetric using the **conjugate transpose** (complex conjugate, then transpose); every main-diagonal entry is purely real and all eigenvalues are real."
+            ],
+            [
+              "**Unitary** (complex)",
+              "$U^H = U^{-1}$ (equivalently $U^H U = I$)",
+              "Complex analogue of orthogonal using the conjugate transpose; preserves complex vector length and satisfies $|\\det U| = 1$."
+            ]
+          ],
+          "problem": "Match each $2 \\times 2$ matrix to its primary classification (**Symmetric**, **Skew-Symmetric**, **Orthogonal**, or **Hermitian**): $M_1 = \\begin{bmatrix} 3 & -2 \\\\ -2 & 7 \\end{bmatrix}$, $M_2 = \\begin{bmatrix} 0 & 4 \\\\ -4 & 0 \\end{bmatrix}$, $M_3 = \\begin{bmatrix} 0.6 & -0.8 \\\\ 0.8 & 0.6 \\end{bmatrix}$, and $M_4 = \\begin{bmatrix} 5 & 1 - 3j \\\\ 1 + 3j & 2 \\end{bmatrix}$.",
+          "answer": "$M_1$ = **Symmetric**, $M_2$ = **Skew-Symmetric**, $M_3$ = **Orthogonal**, $M_4$ = **Hermitian** (not symmetric).",
+          "walkthrough": "Test each matrix directly against its defining equation:\nFor $M_1 = \\begin{bmatrix} 3 & -2 \\\\ -2 & 7 \\end{bmatrix}$, swapping rows and columns gives $M_1^T = \\begin{bmatrix} 3 & -2 \\\\ -2 & 7 \\end{bmatrix} = M_1$, so $M_1$ is **Symmetric** (real; note every real symmetric matrix is also trivially Hermitian over complex numbers).\nFor $M_2 = \\begin{bmatrix} 0 & 4 \\\\ -4 & 0 \\end{bmatrix}$, taking the transpose flips the signs off the diagonal: $M_2^T = \\begin{bmatrix} 0 & -4 \\\\ 4 & 0 \\end{bmatrix} = -M_2$, and every main-diagonal entry is $0$, confirming $M_2$ is **Skew-Symmetric**.\nFor $M_3 = \\begin{bmatrix} 0.6 & -0.8 \\\\ 0.8 & 0.6 \\end{bmatrix}$, it is neither symmetric ($-0.8 \\ne 0.8$) nor skew-symmetric (nonzero diagonal). Instead compute $M_3^T M_3 = \\begin{bmatrix} 0.6 & 0.8 \\\\ -0.8 & 0.6 \\end{bmatrix}\\begin{bmatrix} 0.6 & -0.8 \\\\ 0.8 & 0.6 \\end{bmatrix} = \\begin{bmatrix} 0.36 + 0.64 & -0.48 + 0.48 \\\\ -0.48 + 0.48 & 0.64 + 0.36 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I$ (and $\\det M_3 = 0.36 + 0.64 = +1$), so $M_3$ is **Orthogonal** (so $M_3^{-1} = M_3^T$ with zero division!).\nFor $M_4 = \\begin{bmatrix} 5 & 1 - 3j \\\\ 1 + 3j & 2 \\end{bmatrix}$, the plain transpose $M_4^T$ swaps $1 - 3j$ and $1 + 3j$, so $M_4$ is NOT symmetric. However, taking the conjugate transpose swaps them back AND flips the sign of $j$: $M_4^H = (\\bar{M_4})^T = \\begin{bmatrix} 5 & 1 - 3j \\\\ 1 + 3j & 2 \\end{bmatrix} = M_4$, with purely real diagonal entries $5$ and $2$, confirming $M_4$ is **Hermitian**."
         }
       ]
     },

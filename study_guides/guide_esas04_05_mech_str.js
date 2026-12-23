@@ -677,7 +677,7 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$\\text{FS}$",
-                  "factor of safety (FS), defined as ultimate tensile strength (UTS) or ultimate strength divided by allowable working stress ($\\sigma_{\\text{ult}} / \\sigma_{\\text{allow}}$), always greater than $1$"
+                  "factor of safety (FS), always greater than $1$—for **ductile materials** (such as structural steel, which deform noticeably before breaking), $\\text{FS} = \\dfrac{\\sigma_y}{\\sigma_{\\text{allow}}}$ (yield strength divided by allowable working stress); for **brittle materials** (such as cast iron or concrete, which snap suddenly without yielding), $\\text{FS} = \\dfrac{\\sigma_{\\text{ult}}}{\\sigma_{\\text{allow}}}$ (ultimate strength divided by allowable working stress)"
                 ]
               ],
               "steps": [
@@ -688,7 +688,8 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Punching a round hole through a metal plate:** Set the punch stem's safe compressive load equal to the force needed to shear the plate slug: $\\sigma_c\\left(\\frac{\\pi}{4} d^2\\right) = \\tau_u(\\pi d t)$, which cancels $\\pi d$ and leaves $d_{\\min} = \\dfrac{4 t \\tau_u}{\\sigma_c}$.",
                 "**Sizing a hollow compression column:** Set the ring cross-section area $A = \\frac{\\pi}{4}(D^2 - d^2) \\ge P / \\sigma_{\\text{allow}}$ and solve for the largest safe inner diameter $d$.",
-                "**Multiple-limit design rule:** Whenever a design problem imposes two separate limits—such as maximum allowable stress and maximum allowable elongation—solve for the required diameter from both limits and always choose the **larger** diameter so both requirements stay safe."
+                "**Multiple-limit design rule:** Whenever a design problem imposes two separate limits—such as maximum allowable stress and maximum allowable elongation—solve for the required diameter from both limits and always choose the **larger** diameter so both requirements stay safe.",
+                "**Factor of safety (FS) — ductile versus brittle reference strength:** Always match the numerator to how the material fails: use **yield strength ($\\sigma_y$)** for ductile metals because permanent bending already makes a machine part unusable, and use **ultimate strength ($\\sigma_{\\text{ult}}$)** for brittle materials that fracture abruptly without yielding."
               ],
               "example": "A steel punch rated to $\\sigma_c = 800\\text{ MPa}$ in compression punches holes through a $t = 10\\text{ mm}$ plate with ultimate shear strength $\\tau_u = 350\\text{ MPa}$. Balancing punch crushing against plate shearing gives $d_{\\min} = 4(10)(350) / 800 = 14{,}000 / 800 =$ **$17.5\\text{ mm}$**.",
               "problem": "A steel punch rated to **$\\sigma_c = 800\\text{ MPa}$** punches a hole through a **$t = 10\\text{ mm}$** plate ($\\tau_u = 350\\text{ MPa}$). Find the minimum safe hole diameter $d_{\\min}$.",
@@ -846,6 +847,43 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Given $d = 200\\text{ mm}$, $t = 10\\text{ mm}$, and internal pressure $p = 5.0\\text{ MPa}$, check thin-wall validity first: $d / t = 200 / 10 = 20 \\ge 20$, so thin-wall formulas apply and millimeters cancel directly.\nStep 1 (Hoop stress): $\\sigma_h = p d / (2 t) = (5.0)(200) / [2(10)] = 1{,}000 / 20 = 50\\text{ MPa}$.\nStep 2 (Longitudinal stress): $\\sigma_L = p d / (4 t) = (5.0)(200) / [4(10)] = 1{,}000 / 40 = 25\\text{ MPa}$ (matching a thin sphere). Because hoop stress pulls across the lengthwise seam with twice the stress ($50$ compared with $25\\text{ MPa}$), the **longitudinal seam** splits first."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Mechanical Load Classifications & Elastic-Limit Terms",
+          "headers": [
+            "Term / Load Type",
+            "Plain-English Definition & Exam Cue"
+          ],
+          "rows": [
+            [
+              "**Static Load**",
+              "Applied slowly and gradually from zero up to its maximum value and then remains constant over time (for example, the steady dead weight of a transformer resting on its concrete pad)."
+            ],
+            [
+              "**Impact Load**",
+              "Applied suddenly with an initial velocity, creating dynamic stresses and deformations significantly larger than an equivalent static load (for example, a falling weight hitting a beam)."
+            ],
+            [
+              "**Repeated Load**",
+              "Cycles repeatedly between zero and a peak value of the same sign—such as zero to peak tension and back to zero—creating a risk of fatigue over many cycles."
+            ],
+            [
+              "**Fluctuating / Alternating Load**",
+              "Varies continuously in magnitude or reverses back and forth between tension and compression over time (primary fatigue driver, such as a spinning shaft under bending)."
+            ],
+            [
+              "**Elastic Limit**",
+              "Greatest stress a material can withstand without experiencing permanent deformation after unloading (cross-reference the **ESAS 09–10** guide for the full stress–strain diagram)."
+            ],
+            [
+              "**Modulus of Resilience (vs. Toughness)**",
+              "Maximum elastic strain energy per unit volume a material can absorb without permanent deformation—the triangular area under the linear elastic region up to yield ($u_r = \\frac{1}{2}\\sigma_y \\varepsilon_y = \\frac{\\sigma_y^2}{2E}$)—compared with **Modulus of Toughness**, which is the entire area under the stress–strain curve up to fracture."
+            ]
+          ],
+          "problem": "**Decision Pair (Static vs. Impact Load & Elastic Limit vs. Modulus of Resilience):** How does a **static load** differ from an **impact load**, and how does the **elastic limit** differ from the **modulus of resilience**?",
+          "answer": "A **static load** builds slowly from zero and stays constant, whereas an **impact load** strikes suddenly with initial velocity and generates much higher peak stress and deformation. The **elastic limit** is the peak **stress** allowed without permanent deformation after unloading, whereas the **modulus of resilience** is the maximum elastic **strain energy per unit volume** absorbed without permanent deformation.",
+          "walkthrough": "Compare each pair by what physically happens to the material and what units the quantity measures. For load rate: a **static load** ramps gradually from zero to its final value so the structure absorbs it calmly with no extra kinetic energy, whereas an **impact load** arrives suddenly with initial velocity, forcing the member to absorb both weight and moving energy at once—which drives peak dynamic stress and deflection far above the static case. For elastic behavior: the **elastic limit** is a **stress threshold** (measured in megapascals, MPa) marking the highest pull or push before permanent set remains after unloading (see **ESAS 09–10** for the complete stress–strain curve). By contrast, the **modulus of resilience** is an **energy-per-volume area** (the triangle $\\frac{1}{2}\\sigma_y \\varepsilon_y = \\sigma_y^2 / (2E)$ under the elastic line up to yield), whereas **modulus of toughness** measures the entire area all the way out to fracture."
         }
       ]
     },
@@ -1076,7 +1114,8 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Orientation of principal planes:** The rotation angle to the principal planes satisfies $\\tan(2\\theta_p) = \\dfrac{2\\tau_{xy}}{\\sigma_x - \\sigma_y}$. Always remember that angles plotted on Mohr's circle are **$2\\theta$**—double the physical angle $\\theta$ on the actual metal part!",
                 "**Pure shear ($\\sigma_x = \\sigma_y = 0$ and $\\tau_{xy} = \\tau_0$):** The circle centers at zero with $\\sigma_1 = +\\tau_0$ and $\\sigma_2 = -\\tau_0$ tilted at $45^\\circ$ physically—the exact reason twisting a brittle piece of chalk snaps it cleanly along a $45^\\circ$ spiral!",
-                "**Absolute three-dimensional (3D) maximum shear:** Whenever $\\sigma_1$ and $\\sigma_2$ share the same sign (both positive or both negative), include the zero out-of-plane stress $\\sigma_3 = 0$ so $\\tau_{\\text{abs}} = \\max(|\\sigma_1| / 2,\\, |\\sigma_2| / 2,\\, R)$."
+                "**Absolute three-dimensional (3D) maximum shear:** Whenever $\\sigma_1$ and $\\sigma_2$ share the same sign (both positive or both negative), include the zero out-of-plane stress $\\sigma_3 = 0$ so $\\tau_{\\text{abs}} = \\max(|\\sigma_1| / 2,\\, |\\sigma_2| / 2,\\, R)$.",
+                "**Formal definition of plane stress ($xy$-plane):** A **state of plane stress in the $xy$-plane** is defined by all three stress components on the out-of-plane $z$-face equaling zero: **$\\sigma_z = \\tau_{xz} = \\tau_{yz} = 0$**. That leaves only the three in-plane stresses—$\\sigma_x$, $\\sigma_y$, and $\\tau_{xy}$—none of which are required to be zero."
               ],
               "example": "A stressed steel bracket with $\\sigma_x = 80\\text{ MPa}$, $\\sigma_y = 20\\text{ MPa}$, and $\\tau_{xy} = 40\\text{ MPa}$ has circle center $C = 50\\text{ MPa}$ and a clean 3-4-5 radius $R = \\sqrt{30^2 + 40^2} =$ **$50\\text{ MPa}$** ($\\tau_{\\max}$), yielding principal stresses $\\sigma_1 =$ **$100\\text{ MPa}$** and $\\sigma_2 =$ **$0\\text{ MPa}$**.",
               "problem": "A stressed bracket has **$\\sigma_x = 80\\text{ MPa}$**, **$\\sigma_y = 20\\text{ MPa}$**, and **$\\tau_{xy} = 40\\text{ MPa}$**. Find principal stresses $\\sigma_1, \\sigma_2$ and maximum in-plane shear $\\tau_{\\max}$.",

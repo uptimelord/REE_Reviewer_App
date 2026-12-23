@@ -101,7 +101,8 @@ window.REE_STUDY_GUIDES.push({
           ],
           "bullets": [
             "**Truncation Error:** Error introduced by cutting short an exact infinite mathematical process (such as stopping a Taylor series after a few terms or replacing an infinitesimal derivative with a finite step size $h$).",
-            "**Round-Off Error:** Error introduced because digital computers store only a finite number of decimal digits. **Crucial tradeoff:** shrinking step size $h$ cuts truncation error, **but** making $h$ too tiny causes subtractive cancellation and makes round-off error climb sharply."
+            "**Round-Off Error:** Error introduced because digital computers store only a finite number of decimal digits. **Crucial tradeoff:** shrinking step size $h$ cuts truncation error, **but** making $h$ too tiny causes subtractive cancellation and makes round-off error climb sharply.",
+            "**Accuracy vs. Precision:** **Accuracy** measures how close readings are to the true calibrated benchmark, whereas **precision** (repeatability) measures how tightly repeated readings cluster together. For example, five voltmeter readings tightly grouped between `214.8 V` and `215.0 V` against a calibrated `220.0 V` standard show **high precision with low accuracy** (caused by a systematic offset or calibration bias of about `-5.1 V`). By contrast, readings scattered widely between `216 V` and `224 V` show **low precision**—even though their average sits near `220.0 V`, individual readings vary too much to trust."
           ]
         }
       ]
@@ -232,7 +233,7 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Fixed-Point Iteration feeds each output directly back into $g(x) = e^{-x}$ as the next input. Step 1 (iteration 1): substitute starting guess $x_0 = 0$ to get $x_1 = e^{-0} = 1.0$. Step 2 (iteration 2): plug $x_1 = 1.0$ into $g(x)$ to get $x_2 = e^{-1.0} \\approx 0.36788$, which rounds to **$0.3679$** (notice the guesses stepped from $0$ to $1.0$ and back to $0.3679$, straddling the true root $0.5671$). Step 3 (convergence test): differentiate $g(x) = e^{-x}$ to obtain $g'(x) = -e^{-x}$. Evaluating near the root $r \\approx 0.5671$ gives $g'(0.5671) = -e^{-0.5671} \\approx -0.5671$. Because $|-0.5671| = 0.5671 < 1$, the method is guaranteed to converge locally—and the negative sign explains why the iterates zigzag cleanly into the root."
             },
             {
-              "label": "2. Newton-Raphson Method (Quadratic Convergence)",
+              "label": "2. Newton-Raphson Method (Quadratic Convergence, Order 2)",
               "eq": "x_{i+1} = x_i - \\frac{f(x_i)}{f'(x_i)}",
               "diagram": {
                 "id": "num-bisection-vs-newton",
@@ -262,15 +263,15 @@ window.REE_STUDY_GUIDES.push({
                 "Compute $x_{i+1} = x_i - f(x_i) / f'(x_i)$ and repeat until $\\varepsilon_a < \\varepsilon_s$."
               ],
               "variations": [
-                "**Quadratic convergence speed:** Near a simple root, each Newton-Raphson iteration roughly **doubles** the number of accurate decimal places.",
-                "**Multiple roots ($f(r) = 0$ and $f'(r) = 0$):** Standard Newton drops to slow linear convergence at a root of multiplicity $m$ unless you apply modified Newton: $x_{i+1} = x_i - m\\,f(x_i) / f'(x_i)$.",
+                "**Quadratic convergence speed (order 2):** Near a simple root ($f'(r) \\ne 0$), each Newton-Raphson iteration roughly **doubles** the number of accurate decimal places. Compare the standard convergence orders side by side: Bisection is **linear (order 1)**, Secant is **superlinear (order $\\approx 1.618$, the golden ratio)**, Newton-Raphson is **quadratic (order 2)**, and higher-order variants such as Halley's method (using $f''$) achieve **cubic convergence (order 3)**.",
+                "**Multiple roots ($f(r) = 0$ and $f'(r) = 0$):** Standard Newton drops from quadratic (order 2) to slow **linear convergence (order 1)** at a root of multiplicity $m$ unless you apply modified Newton: $x_{i+1} = x_i - m\\,f(x_i) / f'(x_i)$.",
                 "**Fast scientific-calculator trick:** Enter $x_0$ and press `=` to store it in `Ans`, then type `Ans - f(Ans)/f'(Ans)` and tap `=` repeatedly to watch digits lock in."
               ],
               "example": "To compute $\\sqrt{2}$ by solving $f(x) = x^2 - 2 = 0$ ($f'(x) = 2x$) from $x_0 = 1.5$, one step gives $x_1 = 1.5 - (1.5^2 - 2) / (2 \\times 1.5) = 1.5 - 0.25 / 3 = 1.4167$—already within $0.0025$ of exact $1.4142$.",
-              "trap": "Newton-Raphson fails immediately if $f'(x_i) = 0$ (a horizontal tangent causes division by zero), can overshoot or loop near inflection points, and loses quadratic speed at multiple roots.",
+              "trap": "Newton-Raphson fails immediately if $f'(x_i) = 0$ (a horizontal tangent causes division by zero), can overshoot or loop near inflection points, and loses quadratic speed (dropping to linear, order 1) at multiple roots.",
               "problem": "Run one Newton-Raphson step on $f(x) = x^2 - 2 = 0$ starting from $x_0 = 1.5$, and list three cases where Newton-Raphson fails or loses quadratic speed.",
-              "answer": "**$x_1 = 1.4167$**; fails/degrades at **$f'(x) = 0$** (divide by zero), **inflection points / cycles** (overshoot/oscillation), and **multiple roots** (drops to linear).",
-              "walkthrough": "Because $f(x) = x^2 - 2$ is smooth and easy to differentiate, Newton-Raphson rides its tangent slope straight toward $\\sqrt{2}$ with quadratic speed. Step 1 (differentiate): $f'(x) = 2x$. Step 2 (evaluate at $x_0 = 1.5$): height $f(1.5) = 1.5^2 - 2 = 2.25 - 2 = 0.25$, and tangent slope $f'(1.5) = 2(1.5) = 3.0$. Step 3 (update): divide $0.25 / 3.0 = 0.08333$, then subtract from $1.5$ to obtain $x_1 = 1.5 - 0.08333 = 1.4167$ (just $0.0025$ away from true $\\sqrt{2} \\approx 1.4142$ in one single turn!). Three classic failure or slowdown modes to watch for: (1) **$f'(x_i) = 0$** causes division by zero at a flat peak or valley, (2) **inflection points or poor starting guesses** fling the tangent line far away or trap it in a loop, and (3) **multiple roots** (where $f'(r) = 0$ as well) slow convergence from quadratic down to linear."
+              "answer": "**$x_1 = 1.4167$**; fails/degrades at **$f'(x) = 0$** (divide by zero), **inflection points / cycles** (overshoot/oscillation), and **multiple roots** (drops from order 2 to **linear, order 1**).",
+              "walkthrough": "Because $f(x) = x^2 - 2$ is smooth and easy to differentiate, Newton-Raphson rides its tangent slope straight toward $\\sqrt{2}$ with **quadratic convergence (order 2)** at this simple root ($f'(r) \\ne 0$). Step 1 (differentiate): $f'(x) = 2x$. Step 2 (evaluate at $x_0 = 1.5$): height $f(1.5) = 1.5^2 - 2 = 2.25 - 2 = 0.25$, and tangent slope $f'(1.5) = 2(1.5) = 3.0$. Step 3 (update): divide $0.25 / 3.0 = 0.08333$, then subtract from $1.5$ to obtain $x_1 = 1.5 - 0.08333 = 1.4167$ (just $0.0025$ away from true $\\sqrt{2} \\approx 1.4142$ in one single turn!). Three classic failure or slowdown modes to watch for: (1) **$f'(x_i) = 0$** causes division by zero at a flat peak or valley, (2) **inflection points or poor starting guesses** fling the tangent line far away or trap it in a loop, and (3) **multiple roots** (where $f'(r) = 0$ as well) slow convergence from quadratic (order 2) down to linear (order 1)."
             },
             {
               "label": "3. Secant Method (No Derivative Needed)",
@@ -323,33 +324,39 @@ window.REE_STUDY_GUIDES.push({
           "rows": [
             [
               "**Bisection**",
-              "Sign-changing bracket $[x_l, x_u]$; Linear ($p = 1$, halves bracket width every step).",
+              "Sign-changing bracket $[x_l, x_u]$; **Linear convergence (order 1)** ($p = 1$, halves bracket width every step).",
               "Yes (continuous, $f(x_l)f(x_u)<0$)",
               "Slow; cannot bracket even-multiplicity tangent roots like $(x - 2)^2 = 0$ where $f(x)$ touches zero without changing sign."
             ],
             [
               "**False Position**",
-              "Sign-changing bracket; Linear (often faster than Bisection on gentle curves).",
+              "Sign-changing bracket; **Linear convergence (order 1)** (often faster than Bisection on gentle curves).",
               "Yes (bracketed)",
               "**Endpoint stalling** on strongly convex or concave curves—one bracket endpoint stays pinned while the other creeps slowly."
             ],
             [
               "**Newton-Raphson**",
-              "1 guess $x_0$ plus analytical derivative $f'(x)$; **Quadratic ($p = 2$)** near a simple root.",
+              "1 guess $x_0$ plus analytical derivative $f'(x)$; **Quadratic convergence (order 2)** for a simple root ($f'(r) \\ne 0$).",
               "No (open)",
-              "Fails if $f'(x) = 0$ (divide by zero), overshoots near inflection points, loops in cycles, or slows to linear at multiple roots."
+              "Fails if $f'(x) = 0$ (divide by zero), overshoots near inflection points, loops in cycles, or slows to **linear (order 1)** at multiple roots."
             ],
             [
               "**Secant**",
-              "2 guesses $x_0, x_1$, **no $f'(x)$ needed**; Superlinear ($p \\approx 1.618$).",
+              "2 guesses $x_0, x_1$, **no $f'(x)$ needed**; **Superlinear convergence (order $\\approx 1.618$, the golden ratio)**.",
               "No (open)",
               "Best choice when $f'(x)$ is messy or unavailable; can diverge or suffer cancellation when $f(x_i) \\approx f(x_{i-1})$."
             ],
             [
               "**Fixed-Point**",
-              "1 guess $x_0$ and rearranged $x = g(x)$; Linear with error factor $|g'(r)|$.",
+              "1 guess $x_0$ and rearranged $x = g(x)$; **Linear convergence (order 1)** with error factor $|g'(r)|$.",
               "Only if $|g'(x)| < 1$",
               "Spirals outward whenever $|g'(r)| \\ge 1$—rewrite $f(x) = 0$ into a gentler $g(x)$."
+            ],
+            [
+              "**Halley's / Higher-Order**",
+              "1 guess $x_0$ plus $f'(x)$ and $f''(x)$; **Cubic convergence (order 3)** for a simple root ($f'(r) \\ne 0$).",
+              "No (open)",
+              "Extra cost of computing second derivative $f''(x)$ each step; useful when contrasting order 1 vs. 1.618 vs. 2 vs. 3."
             ]
           ],
           "problem": "Why might an engineer choose **Secant** over **Newton-Raphson**, and why might they fall back to **Bisection** instead of either?",

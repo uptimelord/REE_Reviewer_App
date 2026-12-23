@@ -114,7 +114,8 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Square-root shortcut:** Applying the Power and Chain Rules to $u^{1/2}$ gives $\\frac{d}{dx}(\\sqrt{u}) = \\frac{u'}{2\\sqrt{u}}$.",
                 "**Constant-over-function shortcut:** For a constant numerator $c$, $\\frac{d}{dx}\\left(\\frac{c}{u}\\right) = -\\frac{c\\,u'}{u^2}$ is faster and less error-prone than the full Quotient Rule.",
-                "**Parametric curves $x(t), y(t)$:** First derivative is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$, and second derivative is $\\frac{d^2 y}{dx^2} = \\frac{d(y')/dt}{dx/dt}$."
+                "**Parametric curves $x(t), y(t)$:** First derivative is $\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$, and second derivative is $\\frac{d^2 y}{dx^2} = \\frac{d(y')/dt}{dx/dt}$.",
+                "**Electrical charge–current derivative chain:** Electric current is the first derivative of charge, $i(t) = \\frac{dq}{dt}$ (amperes, or coulombs per second), so the second derivative of charge is the rate of change of current, $q''(t) = \\frac{d^2 q}{dt^2} = \\frac{di}{dt}$—which directly sets inductor voltage via $v_L = L\\,\\frac{di}{dt}$."
               ],
               "example": "To differentiate $f(x) = x^2 e^{3x}$, identify a product of $u = x^2$ ($u' = 2x$) and $v = e^{3x}$ ($v' = 3e^{3x}$ by the Chain Rule). The Product Rule gives $f'(x) = x^2(3e^{3x}) + e^{3x}(2x) = (2x + 3x^2)e^{3x}$. Evaluating at $x = 1$ gives $f'(1) = (2 + 3)e^3 = 5e^3 \\approx 100.43$.",
               "trap": "In the Quotient Rule, reversing the subtraction to $u v' - v u'$ flips the sign of the entire derivative. Keep the order locked in with the phrase: 'low d-high minus high d-low, over low squared'.",
@@ -1190,6 +1191,44 @@ window.REE_STUDY_GUIDES.push({
               "problem": "For $f(x, y) = x^2 y + 3y^2$ at $(2, 1)$, find the mixed partial $f_{xy}$, the gradient magnitude $\\|\\nabla f\\|$, and the directional derivative along $\\mathbf{v} = \\langle 3, 4 \\rangle$.",
               "answer": "**$f_{xy} = 4$**, **$\\|\\nabla f\\| = \\sqrt{116} \\approx 10.77$**, **$D_{\\mathbf{u}} f = 10.4$**",
               "walkthrough": "First compute the two first partial derivatives of $f(x, y) = x^2 y + 3y^2$ by treating the other variable as a constant:\nHolding $y$ constant, $f_x = 2xy + 0 = 2xy$; at $(2, 1)$, $f_x(2, 1) = 2(2)(1) = 4$. Holding $x$ constant, $f_y = x^2(1) + 6y = x^2 + 6y$; at $(2, 1)$, $f_y(2, 1) = 2^2 + 6(1) = 10$.\nNext find the mixed partial $f_{xy}$ by differentiating $f_x = 2xy$ with respect to $y$: $f_{xy} = 2x$, which at $(2, 1)$ gives $f_{xy}(2, 1) = 2(2) = 4$ (quick check: differentiating $f_y = x^2 + 6y$ with respect to $x$ also gives $f_{yx} = 2x = 4$).\nForm the gradient vector $\\nabla f(2, 1) = \\langle 4, 10 \\rangle$. Its magnitude (maximum rate of increase) is $\\|\\nabla f\\| = \\sqrt{4^2 + 10^2} = \\sqrt{16 + 100} = \\sqrt{116} \\approx 10.77$.\nFinally, normalize the direction vector $\\mathbf{v} = \\langle 3, 4 \\rangle$ BEFORE dotting: its length is $\\|\\mathbf{v}\\| = \\sqrt{3^2 + 4^2} = 5$, so the unit vector is $\\mathbf{u} = \\langle 3/5, 4/5 \\rangle = \\langle 0.6, 0.8 \\rangle$. Taking the dot product gives $D_{\\mathbf{u}} f = \\langle 4, 10 \\rangle \\cdot \\langle 0.6, 0.8 \\rangle = 4(0.6) + 10(0.8) = 2.4 + 8.0 = 10.4$."
+            },
+            {
+              "label": "Iterated Double Integrals (Area & Volume)",
+              "eq": "\\begin{aligned} \\iint_R f(x, y)\\,dA &= \\int_a^b \\int_{g_1(x)}^{g_2(x)} f(x, y)\\,dy\\,dx \\\\ \\iint_R f(r, \\theta)\\,dA &= \\int_{\\alpha}^{\\beta} \\int_{r_1(\\theta)}^{r_2(\\theta)} f(r, \\theta)\\,r\\,dr\\,d\\theta \\end{aligned}",
+              "vars": [
+                [
+                  "$f(x, y)$",
+                  "surface height above the flat 2D base region $R$ (set $f(x, y) = 1$ to compute the flat area of $R$ itself)"
+                ],
+                [
+                  "$g_1(x), g_2(x)$",
+                  "lower and upper inner boundary curves for $y$ (inner limits may depend on the outer variable $x$)"
+                ],
+                [
+                  "$a, b$",
+                  "outer integration limits on $x$ (outer limits must always be pure constants)"
+                ],
+                [
+                  "$r\\,dr\\,d\\theta$",
+                  "polar area element replacing $dA$ over circles, rings, or angular sectors (with $x = r\\cos\\theta$, $y = r\\sin\\theta$)"
+                ]
+              ],
+              "steps": [
+                "Sketch the flat region $R$ and read the integration order from the **inside out** ($dy$ first, then $dx$).",
+                "Evaluate the **inner integral** while holding the **outer variable completely constant**, then substitute the inner limits into the inner variable.",
+                "Integrate the resulting single-variable expression across the **pure constant outer limits** to obtain the final scalar area or volume."
+              ],
+              "variations": [
+                "**Finding region area ($f(x, y) = 1$):** Setting $f(x, y) = 1$ makes $\\iint_R 1\\,dA$ equal the exact flat area of region $R$.",
+                "**Polar coordinates ($dA = r\\,dr\\,d\\theta$):** Switch to polar when $R$ is circular or when $x^2 + y^2$ appears, replacing $x^2 + y^2 = r^2$ and $dA = r\\,dr\\,d\\theta$.",
+                "**Swapping order ($dy\\,dx \\leftrightarrow dx\\,dy$):** If the inner integral is awkward or lacks an elementary antiderivative, re-describe the same region $R$ with horizontal strips ($dx$ inside, $dy$ outside) and update both pairs of limits.",
+                "**Inner-variable and outer-limit rule:** The inner integral treats the outer variable as a constant, while the **outer limits must always be pure constants** so no leftover variable remains."
+              ],
+              "example": "To evaluate $\\int_0^2 \\int_0^{2x} y\\,dy\\,dx$, integrate the inner $y$-integral first while holding $x$ constant: $\\left[\\frac{y^2}{2}\\right]_0^{2x} = \\frac{(2x)^2}{2} - 0 = 2x^2$. Then evaluate the outer integral across the constant bounds $0$ to $2$: $\\int_0^2 2x^2\\,dx = \\left[\\frac{2x^3}{3}\\right]_0^2 = \\frac{2(8)}{3} = \\frac{16}{3} \\approx 5.333$.",
+              "trap": "Never leave the inner variable inside the outer integration limits (outer limits MUST be pure constants!), and never forget the extra radial factor **$r$** when converting $dA$ to polar coordinates (**$r\\,dr\\,d\\theta$**, not plain $dr\\,d\\theta$).",
+              "problem": "Evaluate $\\int_0^2 \\int_0^{2x} y\\,dy\\,dx$, and explain which limits must be pure constants.",
+              "answer": "**$\\dfrac{16}{3} \\approx 5.333$**; the **outer** integration limits ($0$ and $2$) must always be pure constants.",
+              "walkthrough": "Evaluate the iterated double integral strictly from the **inside out**, keeping the constant bounds $0$ to $2$ on the outside while integrating with respect to $y$ first.\nStep 1 (inner integral in $y$): treat $x$ and the upper limit $2x$ as fixed constants while integrating $y\\,dy$. The antiderivative is $\\frac{y^2}{2}$. Evaluating from $y = 0$ to $y = 2x$ yields $\\left[\\frac{y^2}{2}\\right]_0^{2x} = \\frac{(2x)^2}{2} - \\frac{0^2}{2} = \\frac{4x^2}{2} = 2x^2$. Notice that $y$ has completely disappeared, leaving a function of $x$ alone.\nStep 2 (outer integral in $x$): integrate $2x^2$ over the constant outer limits $x = 0$ to $x = 2$: $\\int_0^2 2x^2\\,dx = \\left[\\frac{2x^3}{3}\\right]_0^2 = \\frac{2(2^3)}{3} - 0 = \\frac{2(8)}{3} = \\frac{16}{3} \\approx 5.333$.\nThe **outer** limits must always be pure constants so the final result is a concrete number; only the inner limits may reference the outer variable."
             }
           ]
         }

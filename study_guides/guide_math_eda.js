@@ -234,6 +234,63 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Here we observe the end result—a defective transformer ($A$)—and want to work backward to find the probability it came from Supplier Y, written $P(Y \\mid A)$. That reversed direction calls for Bayes' Theorem. In the numerator, put Supplier Y's defective branch: $P(A \\mid Y)P(Y) = 0.05 \\times 0.35 = 0.0175$. In the denominator, put the total probability of getting a defective unit from either supplier: $P(A) = 0.0130 + 0.0175 = 0.0305$. Divide the two numbers: $P(Y \\mid A) = \\frac{0.0175}{0.0305} \\approx 0.57377$, which rounds to $0.5738$ ($57.38\\%$). Notice how Supplier Y supplies only $35\\%$ of all transformers, yet its higher $5\\%$ defect rate makes it the culprit behind more than half of all failures."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Counting Rules: Permutations, Circular Permutations & Combinations",
+          "body": "When every outcome is equally likely, probability is simply `(favorable ways) / (total ways)`—so fast, mistake-free counting is essential. Every counting problem boils down to two plain questions: first, **does order matter?** (if yes, use a **Permutation**; if no, use a **Combination**). Second, **are the items lined up in a straight row or arranged around a closed ring?** Rotating a closed ring leaves every item's relative neighbors unchanged, so one item must be fixed as an anchor.",
+          "formulas": [
+            {
+              "label": "Counting Toolkit: FCP, Linear & Circular Permutations, Repeating Items & Combinations",
+              "eq": "\\begin{aligned} \\text{FCP:} &\\quad n_1 \\times n_2 \\times \\dots \\times n_k \\\\ \\text{Linear Permutations:} &\\quad {}_n P_r = \\frac{n!}{(n - r)!} \\\\ \\text{Repeating Items:} &\\quad \\frac{n!}{n_1!\\,n_2!\\cdots n_k!} \\\\ \\text{Circular Permutations:} &\\quad P_{\\text{circ}} = (n - 1)! \\quad \\left(\\text{flip-symmetric ring: } \\frac{(n - 1)!}{2}\\right) \\\\ \\text{Combinations:} &\\quad {}_n C_r = \\binom{n}{r} = \\frac{n!}{r!(n - r)!} \\end{aligned}",
+              "vars": [
+                [
+                  "$n_1, n_2, \\dots, n_k$",
+                  "in the Fundamental Counting Principle (FCP), the number of choices at each independent stage; for repeating items, the counts of identical copies summing to $n$"
+                ],
+                [
+                  "$n, r$",
+                  "total number of available items ($n$) and number of items selected or arranged ($r$, with $0 \\le r \\le n$)"
+                ],
+                [
+                  "$n!$",
+                  "factorial of $n$: $n \\times (n - 1) \\times \\dots \\times 2 \\times 1$, with $0! = 1$"
+                ],
+                [
+                  "${}_n P_r$",
+                  "number of ordered arrangements (**permutations**) of $r$ distinct items chosen from $n$ in a straight line (the `nPr` key on your calculator)"
+                ],
+                [
+                  "$P_{\\text{circ}}$",
+                  "number of distinct arrangements of $n$ distinct items around a closed ring or round table (only relative neighbor order matters, not rotation)"
+                ],
+                [
+                  "${}_n C_r$ or $\\binom{n}{r}$",
+                  "number of unordered selections (**combinations**) of $r$ distinct items chosen from $n$ (the `nCr` key on your calculator)"
+                ]
+              ],
+              "steps": [
+                "If the task picks one option from each of several independent stages (such as enclosure, breaker rating, and voltage class), multiply the counts using the **Fundamental Counting Principle (FCP)**: $n_1 \\times n_2 \\times \\dots \\times n_k$.",
+                "If you are arranging or selecting from one pool of $n$ items, ask whether **order matters**: if order creates a different result (rankings, passwords, labeled slots), use a **permutation** (${}_n P_r$); if order does not matter (spare kits, committees, unordered draws), use a **combination** (${}_n C_r$).",
+                "Check the geometry and duplicates: for $n$ distinct items around a **closed ring or round table**, fix $1$ item as an anchor to eliminate duplicate rotations, giving **$(n - 1)!$** (and divide by $2$ if the ring can be flipped over like a key ring or bracelet); if some items are identical repeats, divide $n!$ by each group's factorial ($n_1!\\,n_2!\\cdots n_k!$)."
+              ],
+              "variations": [
+                "**Why circular permutations equal $(n - 1)!$:** In a straight line, shifting every item one seat left creates a brand-new lineup ($n!$ total). Around a closed ring, rotating every item together keeps every neighbor relationship identical—all $n$ rotations count as the exact same layout, so dividing $n!$ by $n$ leaves $n! / n = (n - 1)!$ (equivalently, lock $1$ item in place as a reference anchor and arrange the remaining $n - 1$ items).",
+                "**Flip-symmetric rings (key ring, bracelet, or necklace):** If lifting the ring off the table and flipping it upside down counts as the same arrangement (mirror images match), divide the circular count by $2$ to get $\\dfrac{(n - 1)!}{2}$ (valid for $n \\ge 3$).",
+                "**Permutations with identical repeating items:** When arranging $n$ items that contain identical groups of sizes $n_1, n_2, \\dots, n_k$, swapping identical copies changes nothing, so divide by their factorials: $\\dfrac{n!}{n_1!\\,n_2!\\cdots n_k!}$. For example, $5$ indicator lamps ($3$ identical red, $2$ identical green) form $\\frac{5!}{3!\\,2!} = \\frac{120}{6 \\times 2} = 10$ distinct color rows.",
+                "**Fundamental Counting Principle (FCP) multi-stage choices:** With $3$ enclosure styles, $4$ breaker ratings, and $2$ voltage classes, there are $3 \\times 4 \\times 2 = 24$ distinct panel configurations."
+              ],
+              "example": "Consider $6$ distinct protective relays: mounted around a closed circular test panel, there are $P_{\\text{circ}} = (6 - 1)! = 5! = 120$ distinct ring layouts (or $120 / 2 = 60$ if the ring can be flipped over). Lining $3$ of the $6$ up in a specific left-to-right row gives ${}_6 P_3 = \\frac{6!}{(6 - 3)!} = \\frac{720}{6} = 120$ ordered lineups, whereas picking $3$ of the $6$ for an unordered spare kit gives ${}_6 C_3 = \\binom{6}{3} = \\frac{6!}{3!\\,3!} = \\frac{720}{36} = 20$ kits.",
+              "trap": "Two classic exam traps cost easy points: (1) using $n!$ instead of **$(n - 1)!$** for a closed ring or round table (counting identical rotations multiple times), and (2) forgetting to divide by **$r!$** when order does NOT matter (giving a permutation ${}_n P_r$ instead of a combination ${}_n C_r$).",
+              "problem": "A substation technician has $6$ distinct protective relays. Find the number of ways to: (a) arrange all $6$ around a closed circular panel (where rotating the ring gives the same layout), (b) line $3$ of the $6$ up in a specific left-to-right row on a straight test rack, and (c) select $3$ of the $6$ for an unordered spare kit.",
+              "answer": "**(a) $120$ ways**, **(b) $120$ ways**, **(c) $20$ ways** (bonus: if the circular mounting were flip-symmetric like a key ring, $120 / 2 = 60$ ways).",
+              "walkthrough": "Each part uses a different counting rule because the geometry and order requirement change. **(a) Closed circular panel:** Because rotating the whole panel keeps every relay next to the same neighbors, fix $1$ relay at the top as an anchor and arrange the remaining $6 - 1 = 5$ relays around the ring: $P_{\\text{circ}} = (6 - 1)! = 5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$ distinct arrangements (do NOT use $6! = 720$, which counts each rotation $6$ times; if the ring could also be flipped over like a bracelet or key ring, divide by $2$ to get $60$). **(b) Straight ordered row of $3$:** Here order **matters** (Relay A on the left differs from Relay A on the right), so apply linear permutations: ${}_6 P_3 = \\frac{6!}{(6 - 3)!} = \\frac{6!}{3!} = \\frac{720}{6} = 120$ ways (check: $6$ choices for slot 1 $\\times 5$ for slot 2 $\\times 4$ for slot 3 $= 120$). **(c) Unordered spare kit of $3$:** Here order does **NOT** matter (picking A, B, C yields the same kit as C, B, A), so divide the permutation count by $3! = 6$ to remove duplicate orderings: ${}_6 C_3 = \\binom{6}{3} = \\frac{6!}{3!(6 - 3)!} = \\frac{720}{6 \\times 6} = \\frac{720}{36} = 20$ kits."
+            }
+          ],
+          "bullets": [
+            "**Quick selector — Order matters?** Yes $\\to$ **Permutation** (${}_n P_r$, larger count). No $\\to$ **Combination** (${}_n C_r = {}_n P_r / r!$, smaller count).",
+            "**Quick selector — Line vs. closed ring?** Straight row of $n$ distinct items $\\to n!$. Closed ring or round table (rotations identical) $\\to (n - 1)!$. Flip-symmetric key ring, bracelet, or necklace (rotations and flips identical, $n \\ge 3$) $\\to (n - 1)! / 2$."
+          ]
         }
       ]
     },

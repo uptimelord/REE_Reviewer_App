@@ -359,7 +359,7 @@ window.REE_STUDY_GUIDES.push({
               "total number of compounding periods or equal payments"
             ]
           ],
-          "note": "Board-exam identity worth memorizing: **$(A/P, i, n) - (A/F, i, n) = i$**. In plain words, paying off a loan requires paying yearly interest ($i$) on the borrowed money plus a sinking-fund deposit to pay back the principal itself.",
+          "note": "Board-exam identity worth memorizing: **$(A/P, i, n) - (A/F, i, n) = i$**. In plain words, paying off a loan requires paying yearly interest ($i$) on the borrowed money plus a sinking-fund deposit to pay back the principal itself. **Economic Equivalence:** Two distinct series of cash flows occurring at different points in time are **economically equivalent** if and only if they have **equal present worth** (or equal worth at any single common comparison date) at a specified interest rate $i$—never by comparing raw undiscounted peso sums, identical period counts, or zero net outflow.",
           "problem": "When setting up a factor notation `(X / Y, i, n)`, which symbol goes on the left (numerator) and which goes on the right—and which factor converts a loan amount today into equal annual payments?",
           "answer": "`(Find / Given, i, n)`: the **unknown to find** goes on the left, and the **known value** goes on the right. Loan amortization uses the **Capital Recovery factor `(A / P, i, n)`**.",
           "walkthrough": "Standard engineering-economy factor notation is always read as `(Find / Given, i, n)`. Treat the slash just like canceling units in algebra: when you multiply a known quantity $Y$ by `(X / Y, i, n)`, the `Given` symbol $Y$ cancels out and leaves the `Find` symbol $X$. For loan amortization, you already know the borrowed lump sum today ($P$) and want to find the equal periodic payment ($A$). Putting `Find` ($A$) over `Given` ($P$) gives $A = P(A/P, i, n)$, which is the **Capital Recovery factor**."
@@ -367,7 +367,7 @@ window.REE_STUDY_GUIDES.push({
         {
           "type": "concept",
           "title": "Single-Payment & Uniform Series (Ordinary Annuity) Formulas",
-          "body": "Always sketch a quick timeline before touching your calculator. Mark **today** as period $t = 0$, draw upward arrows for cash coming in and downward arrows for cash going out, confirm that the effective rate $i$ matches the exact spacing between periods, and choose the factor that converts your **Given** pattern into your **Find** pattern.",
+          "body": "Always sketch a quick timeline before touching your calculator. Mark **today** as period $t = 0$, draw upward arrows for cash coming in and downward arrows for cash going out, confirm that the effective rate $i$ matches the exact spacing between periods, and choose the factor that converts your **Given** pattern into your **Find** pattern. All fair comparisons rely on **economic equivalence** at a specified interest rate $i$: bring both cash-flow series to one common comparison date (usually $t = 0$) before treating them as equal.",
           "diagram": {
             "id": "econ-cash-flow",
             "caption": "A cash-flow diagram places today at time 0, draws cash inflows upward and outflows downward, and aligns Present Worth (P), Uniform Series (A), and Future Worth (F) along one timeline."
@@ -1574,6 +1574,47 @@ window.REE_STUDY_GUIDES.push({
               "problem": "For the same firm ($CA = \\text{₱}1{,}300{,}000$, $CL = \\text{₱}500{,}000$), compute **Working Capital**.",
               "answer": "**₱800,000**.",
               "walkthrough": "We are given Current Assets of $CA = \\text{₱1,300,000}$ and Current Liabilities of $CL = \\text{₱500,000}$. While the Current Ratio divides $CA$ by $CL$ to form a unitless ratio, **Working Capital** measures the actual peso cushion left over after paying all short-term bills: $\\text{Working Capital} = CA - CL$. Substituting the two peso totals gives $1{,}300{,}000 - 500{,}000 =$ **₱800,000**."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Macroeconomics: Nominal GDP, Real GDP & GDP Deflator",
+          "body": "**Gross Domestic Product (GDP)** is the total market value of all final goods and services produced inside a country during a given year. **Nominal GDP** adds up that output using **current-year market prices**, so it rises whenever *either* physical production grows *or* prices inflate. **Real GDP** values the exact same output using **constant base-year prices**, removing price inflation to isolate true physical output growth. The **GDP Deflator** compares the two on an index scale where the **base year always equals `100`**, giving a broad economy-wide measure of price changes. Contrast it with the **Consumer Price Index (CPI)**: the **GDP Deflator** covers **all domestically produced final goods and services** (including machinery, factories, and government purchases, while excluding imports), whereas the **CPI** tracks a **fixed basket of consumer goods and services** bought by households (including imported items).",
+          "formulas": [
+            {
+              "label": "GDP Deflator (Broad Inflation Index)",
+              "eq": "\\text{GDP Deflator} = \\frac{\\text{Nominal GDP}}{\\text{Real GDP}} \\times 100",
+              "vars": [
+                [
+                  "$\\text{GDP Deflator}$",
+                  "broad price-level index comparing current-year prices against base-year prices (unitless index; base year $= 100$)"
+                ],
+                [
+                  "$\\text{Nominal GDP}$",
+                  "Gross Domestic Product valued at **current-year market prices**—mixes physical output changes with inflation (₱)"
+                ],
+                [
+                  "$\\text{Real GDP}$",
+                  "Gross Domestic Product valued at **constant base-year prices**—isolates physical output growth (₱)"
+                ]
+              ],
+              "steps": [
+                "Confirm that Nominal GDP and Real GDP are in the same currency unit (for example, both in trillions of pesos).",
+                "Divide **Nominal GDP** by **Real GDP**, then multiply the ratio by `100` to put the index on the base-year `100` scale.",
+                "Subtract `100` from the GDP Deflator to read the cumulative percentage price-level change since the base year (values above `100` mean inflation; values below `100` mean deflation)."
+              ],
+              "variations": [
+                "**Solving for Real GDP:** Rearrange the formula to remove inflation from a current-peso figure: $\\text{Real GDP} = \\dfrac{\\text{Nominal GDP}}{\\text{GDP Deflator} / 100}$.",
+                "**Solving for Nominal GDP:** Multiply Real GDP by the deflator index fraction: $\\text{Nominal GDP} = \\text{Real GDP} \\times (\\text{GDP Deflator} / 100)$.",
+                "**Year-to-year inflation rate between two years:** Compute $\\dfrac{\\text{Deflator}_2 - \\text{Deflator}_1}{\\text{Deflator}_1} \\times 100\\%$ (do not simply subtract the two indices unless Year 1 is the base year `100`).",
+                "**GDP Deflator vs. Consumer Price Index (CPI):** The GDP Deflator reflects all **domestically produced** final goods and services using current-year quantities (excludes imports), whereas the CPI tracks a **fixed basket** of household consumer purchases (includes imports)."
+              ],
+              "example": "Suppose an economy reports a Nominal GDP of ₱30 trillion and a Real GDP of ₱24 trillion in constant base-year prices. Dividing gives $30 / 24 = 1.25$, and multiplying by `100` yields a GDP Deflator of **$125$**. Because the base year equals `100`, a deflator of `125` indicates a **$25\\%$** cumulative overall price-level increase since the base year.",
+              "trap": "Do NOT invert Real and Nominal—**Nominal GDP** goes on top and **Real GDP** goes on the bottom! Also remember the base year has index `100`, so a deflator of `125` means a **`+25%`** cumulative price rise, **NOT `+125%`**!",
+              "problem": "An economy records a **Nominal Gross Domestic Product (GDP) of ₱30 trillion** and a **Real GDP of ₱24 trillion** (in constant base-year prices). Compute the **GDP Deflator** and state the cumulative overall price-level increase since the base year.",
+              "answer": "**$125$** (a **$25\\%$** cumulative overall price-level increase since the base year, not $125\\%$).",
+              "walkthrough": "We are given a Nominal Gross Domestic Product (GDP) of **₱30 trillion** (measured at current-year market prices) and a Real GDP of **₱24 trillion** (measured at constant base-year prices). Both figures are already in the same unit (trillions of pesos). Apply the GDP Deflator formula: $\\text{GDP Deflator} = (\\text{Nominal GDP} / \\text{Real GDP}) \\times 100$. Step 1: Divide Nominal GDP by Real GDP: $30 / 24 = 5 / 4 = 1.25$. Step 2: Multiply by `100` to place the result on the base-year index scale: $1.25 \\times 100 =$ **$125$**. Step 3: Because the base year always carries a deflator of `100`, subtract `100` to find the cumulative price rise since the base year: $125 - 100 =$ **$25\\%$** (meaning general domestic prices are $25\\%$ higher than in the base year, not $125\\%$ higher). As a reverse check, rearranging $\\text{Real GDP} = \\text{Nominal GDP} / (\\text{Deflator}/100) = 30 / (125/100) = 30 / 1.25 =$ **₱24 trillion**, recovering the original Real GDP exactly."
             }
           ]
         },
