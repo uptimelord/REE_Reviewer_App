@@ -229,6 +229,7 @@ window.REE_STUDY_GUIDES.push({
               "variations": [
                 "**Full stationary holding range:** A rope wrapped around a fixed post holds weight $W$ completely stationary for any pulling force $P$ inside the range $\\dfrac{W}{e^{\\mu \\theta}} \\le P \\le W e^{\\mu \\theta}$.",
                 "**Power transmitted by a flat belt drive:** The net turning torque on a pulley of radius $R$ is $(T_1 - T_2) R$, and the transmitted mechanical power at belt speed $v_{\\text{belt}}$ is $P = (T_1 - T_2) v_{\\text{belt}}$.",
+                "**Alternative board-book notation ($T_2 / T_1 = e^{\\mu\\beta}$):** Many reviewers swap the labels so **$T_2$** is the tight side, **$T_1$** is the slack side, and **$\\beta$** is the wrap angle in **radians**—writing **$T_2 / T_1 = e^{\\mu\\beta}$**. Always check which tension is larger and keep the contact angle strictly in radians!",
                 "**Why extra wraps multiply grip dramatically:** Because the ratio grows exponentially with $\\theta$, even a modest friction coefficient of $\\mu = 0.20$ wrapped just $1.5$ full turns ($3\\pi\\text{ rad}$) multiplies your holding power by $6.59$ times—the exact reason dockworkers can hold a massive ship with a few turns of rope around a bollard."
               ],
               "example": "Wrapping a rope $1.5$ full turns ($\\theta = 1.5 \\times 2\\pi = 3\\pi \\approx 9.4248\\text{ rad}$) around a post with $\\mu_s = 0.20$ gives an exponential multiplier of $e^{0.20 \\times 9.4248} = e^{1.885} =$ **$6.59$**, so a hanging weight $W$ stays motionless for any pull between **$0.152\\,W$** and **$6.59\\,W$**.",
@@ -236,6 +237,41 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A rope wraps **$1.5$ full turns** ($\\theta = 3\\pi\\text{ rad}$) around a fixed post ($\\mu_s = 0.20$). Find the holding ratio $e^{\\mu\\theta}$ and the safe pull range $P$ to keep weight $W$ stationary.",
               "answer": "Ratio **$6.59$**; safe range **$0.152\\,W \\le P \\le 6.59\\,W$**.",
               "walkthrough": "Given $1.5$ full rope turns around a post with $\\mu_s = 0.20$ holding weight $W$, capstan friction ($T_1 / T_2 = e^{\\mu \\theta}$) applies and requires $\\theta$ in radians.\nStep 1: Convert turns to radians: $\\theta = 1.5 \\times 2\\pi = 3\\pi \\approx 9.4248\\text{ rad}$. Step 2: Multiply $\\mu_s \\theta = 0.20 \\times 9.4248 = 1.8850$, then evaluate $e^{1.8850} = 6.586 \\approx 6.59$.\nStep 3: To keep $W$ from falling, $W$ is the tight side $T_1$, giving $P_{\\min} = W / 6.586 = 0.152\\,W$. To keep from lifting $W$, your pull is $T_1$, giving $P_{\\max} = 6.59\\,W$. Sanity check: the safe range spans symmetrically below and above $1.0\\,W$ by the exact factor $6.59$."
+            },
+            {
+              "label": "Belt Friction & Power Transmission ($T_2 / T_1 = e^{\\mu\\beta}$)",
+              "eq": "\\frac{T_2}{T_1} = e^{\\mu \\beta}, \\quad P = (T_2 - T_1) v",
+              "vars": [
+                [
+                  "$T_2, T_1$",
+                  "tight-side (larger) belt tension $T_2$ and slack-side (smaller) belt tension $T_1$, in newtons (N)"
+                ],
+                [
+                  "$\\mu$",
+                  "dimensionless static friction coefficient between the belt and pulley rim"
+                ],
+                [
+                  "$\\beta$",
+                  "angle of contact wrap on the **smaller** pulley (the one that slips first!), strictly in **radians (rad)**"
+                ],
+                [
+                  "$P, v$",
+                  "transmitted mechanical belt power in watts (W) and linear belt speed $v = r\\omega$ in meters per second (m/s)"
+                ]
+              ],
+              "steps": [
+                "Convert contact wrap angle $\\beta$ into **radians** ($180^\\circ = \\pi\\text{ rad}$), always using the **smaller pulley's** wrap angle when two pulleys have different sizes.",
+                "Multiply the slack-side tension $T_1$ by $e^{\\mu\\beta}$ to find the maximum tight-side tension $T_2$ just before slipping starts.",
+                "Subtract $(T_2 - T_1)$ and multiply by belt speed $v$ (in $\\text{m/s}$) to obtain power transmitted in watts (divide by $1{,}000$ for kilowatts)."
+              ],
+              "variations": [
+                "**Same equation as capstan friction:** Whether a reviewer labels the tight side $T_1$ or $T_2$, the rule never changes: $\\dfrac{\\text{tight tension}}{\\text{slack tension}} = e^{\\mu \\times \\text{wrap angle (rad)}}$."
+              ],
+              "example": "A flat belt wraps $\\beta = \\pi\\text{ rad}$ ($180^\\circ$) around a pulley ($\\mu = 0.30$) at $v = 10\\text{ m/s}$ with slack tension $T_1 = 400\\text{ N}$. The grip factor is $e^{0.30\\pi} = 2.5663$, giving tight tension $T_2 = 1{,}026.5\\text{ N}$ and power $P = (1{,}026.5 - 400)(10) =$ **`6.27 kW`**.",
+              "trap": "Always evaluate $e^{\\mu\\beta}$ with $\\beta$ in **radians**, and never plug $(T_2 + T_1)$ into the power formula—only the **net difference** $(T_2 - T_1)$ turns the pulley!",
+              "problem": "A flat belt running at **$v = 10\\text{ m/s}$** wraps **$\\beta = 180^\\circ$ ($\\pi\\text{ rad}$)** around a pulley with **$\\mu = 0.30$**. If slack-side tension is **$T_1 = 400\\text{ N}$**, find the maximum tight-side tension $T_2$ and transmitted power $P$.",
+              "answer": "**$T_2 = 1{,}026.5\\text{ N}$** and **$P = 6.27\\text{ kW}$**.",
+              "walkthrough": "We are given belt speed $v = 10\\text{ m/s}$, wrap angle $\\beta = 180^\\circ = \\pi\\text{ rad} \\approx 3.1416\\text{ rad}$, friction coefficient $\\mu = 0.30$, and slack-side tension $T_1 = 400\\text{ N}$. Step 1: Compute the exponent $\\mu\\beta = 0.30 \\times 3.1416 = 0.9425$, then evaluate the exponential multiplier $e^{0.9425} = 2.5663$. Step 2: Multiply by the slack tension to find the tight-side tension at impending slip: $T_2 = 400 \\times 2.5663 = 1{,}026.53\\text{ N}$ (rounds to $1{,}026.5\\text{ N}$). Step 3: Find the net pulling force driving the pulley: $T_2 - T_1 = 1{,}026.53 - 400 = 626.53\\text{ N}$. Step 4: Multiply net force by linear belt speed to get power: $P = (626.53\\text{ N})(10\\text{ m/s}) = 6{,}265.3\\text{ W} = 6.27\\text{ kW}$."
             }
           ]
         },
@@ -314,7 +350,7 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Both shapes are $10\\text{ cm}$ tall and centered on the horizontal $x$-axis, so centroidal formulas apply directly in centimeters.\nFor the vertical rectangle ($b = 6\\text{ cm}$ parallel to the axis, $h = 10\\text{ cm}$ perpendicular), cube $h$ first: $10^3 = 1{,}000\\text{ cm}^3$. Then $I_x = b h^3 / 12 = 6(1{,}000) / 12 = 6{,}000 / 12 = 500\\text{ cm}^4$.\nFor the solid circle ($D = 10\\text{ cm}$), compute $D^4 = 10^4 = 10{,}000\\text{ cm}^4$, multiply by $\\pi$ to get $31{,}415.9\\text{ cm}^4$, and divide by $64$: $I = 490.87\\text{ cm}^4 \\approx 490.9\\text{ cm}^4$. Sanity check: despite smaller area ($60$ compared with $78.54\\text{ cm}^2$), the rectangle wins slightly because its full width reaches the top and bottom edges."
             },
             {
-              "label": "Parallel-Axis Theorem (Transfer Formula)",
+              "label": "Parallel-Axis Theorem (Steiner's Theorem / Transfer Formula)",
               "eq": "I = I_c + A d^2",
               "vars": [
                 [
@@ -349,6 +385,49 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Shift the **$6\\text{ cm} \\times 10\\text{ cm}$** rectangle ($I_c = 500\\text{ cm}^4$, $A = 60\\text{ cm}^2$) by **$d = 5\\text{ cm}$** down to its base edge. Find $I_{\\text{base}}$.",
               "answer": "**$2{,}000\\text{ cm}^4$**.",
               "walkthrough": "Given $I_c = 500\\text{ cm}^4$ about the rectangle's centroid, area $A = 60\\text{ cm}^2$, and a parallel shift of $d = 5\\text{ cm}$ to its bottom edge, the Parallel-Axis Theorem ($I = I_c + A d^2$) applies directly because we start at the centroid.\nStep 1: Square the shift distance: $d^2 = (5\\text{ cm})^2 = 25\\text{ cm}^2$. Step 2: Multiply by area: $A d^2 = (60\\text{ cm}^2)(25\\text{ cm}^2) = 1{,}500\\text{ cm}^4$.\nStep 3: Add to centroidal inertia: $I_{\\text{base}} = 500 + 1{,}500 = 2{,}000\\text{ cm}^4$. Sanity check: shifting away from the centroid increased $I$, and the base-edge formula $b h^3 / 3 = 6(1{,}000) / 3 = 2{,}000\\text{ cm}^4$ matches exactly."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Hanging Cables: Parabolic (Bridge Load) versus Catenary (Self-Weight Wire)",
+          "body": "Flexible cables—from suspension bridges to overhead electric transmission lines—cannot resist bending, so they carry loads purely in **tension**. When weight spreads uniformly per **horizontal** meter (like a flat bridge deck), the cable hangs in a **parabola**. When weight spreads uniformly along the **curved wire itself** (like a bare power conductor hanging under its own weight), it hangs in a **catenary** ($\\cosh$ curve).",
+          "formulas": [
+            {
+              "label": "Parabolic Cable vs. Catenary Cable Sag & Tension",
+              "eq": "\\begin{aligned} H &= \\frac{w L^2}{8 d}, \\quad T_{\\max} = \\sqrt{H^2 + \\left(\\frac{w L}{2}\\right)^2} \\quad (\\text{parabolic}) \\\\ y &= c\\cosh\\!\\left(\\frac{x}{c}\\right), \\quad c = \\frac{H}{w_0}, \\quad T_{\\max} = H + w_0 d \\quad (\\text{catenary}) \\end{aligned}",
+              "vars": [
+                [
+                  "$H, T_{\\max}$",
+                  "horizontal tension component (constant everywhere, equals tension at the lowest sag point!) and maximum cable tension occurring at the highest support tower, in newtons (N)"
+                ],
+                [
+                  "$L, d$",
+                  "horizontal span distance between equal-height supports and maximum vertical sag at midspan, both in meters (m)"
+                ],
+                [
+                  "$w, w_0$",
+                  "uniform load per horizontal meter ($w$, parabolic) or wire self-weight per meter of actual curved arc length ($w_0$, catenary), in $\\text{N/m}$"
+                ],
+                [
+                  "$c$",
+                  "catenary parameter $H / w_0$ in meters (m), giving the vertical height of the lowest point above the catenary directrix"
+                ]
+              ],
+              "steps": [
+                "Choose the cable model from how the load is distributed: uniform load per **horizontal** foot/meter (bridge deck or very shallow power span with sag $< 10\\%$ of span) uses the **parabolic** shortcut; heavy self-weight with deep sag uses the exact **catenary**.",
+                "For a symmetric parabolic cable, compute lowest-point horizontal tension $H = w L^2 / (8 d)$, vertical support reaction $V = w L / 2$, and tower tension $T_{\\max} = \\sqrt{H^2 + V^2}$.",
+                "For a symmetric catenary, measure $x$ horizontally from the lowest point ($x = L/2$ at a support): sag is $d = y - c = c[\\cosh(x/c) - 1]$, and maximum tower tension simplifies remarkably to $T_{\\max} = w_0 y = H + w_0 d$."
+              ],
+              "variations": [
+                "**Parabolic cable arc length shortcut:** For shallow symmetric spans ($d/L < 0.1$), total wire length is approximately $s \\approx L + \\dfrac{8 d^2}{3 L}$.",
+                "**Why sag-to-tension trades off on transmission lines:** Cutting sag $d$ in half **doubles** horizontal tension $H$ ($H \\propto 1/d$), which is why utility engineers leave controlled sag so conductors do not snap towers during cold weather or wind."
+              ],
+              "example": "A level $L = 100\\text{ m}$ span with sag $d = 5.0\\text{ m}$ and uniform load $w = 20\\text{ N/m}$ gives parabolic tension $H = 20(100^2)/(8\\cdot 5) =$ **`5,000 N`**, $V = 1{,}000\\text{ N}$, $T_{\\max} =$ **`5,099.0 N`**, and length $s \\approx$ **`100.67 m`**. By comparison, a catenary with $H = 5{,}000\\text{ N}$ and $w_0 = 20\\text{ N/m}$ ($c = 250\\text{ m}$) gives $d = 5.017\\text{ m}$ and $T_{\\max} = 5{,}100.3\\text{ N}$—agreeing within $0.4\\%$!",
+              "trap": "Never use $H = w L^2 / (8 d)$ on a **deeply sagging** bare wire (where $d/L$ exceeds about $10\\%$), because extra wire hanging steeply near the towers adds more weight than a horizontal load counts—always switch to the exact catenary $\\cosh$ curve when sag is large.",
+              "problem": "A **$100\\text{ m}$** level span carries **$w = 20\\text{ N/m}$** with midspan sag **$d = 5.0\\text{ m}$**. Using the **parabolic** model, find $H$, $T_{\\max}$, and approximate wire length $s$. Then check the **catenary** sag and $T_{\\max}$ for the same $H = 5{,}000\\text{ N}$ and $w_0 = 20\\text{ N/m}$.",
+              "answer": "Parabolic: **$H = 5{,}000\\text{ N}$**, **$T_{\\max} = 5{,}099\\text{ N}$**, **$s \\approx 100.67\\text{ m}$**. Catenary check: **$d = 5.02\\text{ m}$**, **$T_{\\max} = 5{,}100\\text{ N}$**.",
+              "walkthrough": "We are given level span $L = 100\\text{ m}$, uniform load $w = 20\\text{ N/m}$, and midspan sag $d = 5.0\\text{ m}$ (a shallow $5\\%$ sag-to-span ratio). Step 1 (Parabolic horizontal tension): $H = w L^2 / (8 d) = 20(100^2) / (8 \\times 5.0) = 200{,}000 / 40 = 5{,}000\\text{ N}$. Step 2 (Parabolic support tension): vertical reaction is $V = w L / 2 = 20(100)/2 = 1{,}000\\text{ N}$, so $T_{\\max} = \\sqrt{5{,}000^2 + 1{,}000^2} = \\sqrt{26{,}000{,}000} = 5{,}099.02\\text{ N}$ (about $5{,}099\\text{ N}$). Step 3 (Approximate length): $s \\approx 100 + 8(5.0^2)/(3 \\times 100) = 100 + 200/300 = 100.667\\text{ m}$. Step 4 (Catenary check at $x = 50\\text{ m}$): $c = H / w_0 = 5{,}000 / 20 = 250\\text{ m}$, so $d_{\\text{cat}} = 250[\\cosh(50/250) - 1] = 250(1.02007 - 1) = 5.017\\text{ m}$ and $T_{\\max,\\text{cat}} = 5{,}000 + 20(5.017) = 5{,}100.33\\text{ N}$—confirming that shallow transmission lines match the parabolic formula closely."
             }
           ]
         }
@@ -464,6 +543,42 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A car rounds a **$r = 60\\text{ m}$** curve at **$v = 20\\text{ m/s}$**. Compute inward normal acceleration $a_n$ and the ideal frictionless banking angle $\\theta$.",
               "answer": "**$a_n = 6.67\\text{ m/s}^2$** and **$\\theta = 34.2^\\circ$**.",
               "walkthrough": "Given $r = 60\\text{ m}$, steady speed $v = 20\\text{ m/s}$, and $g = 9.81\\text{ m/s}^2$ (consistent meters and seconds), curving bends velocity inward even at constant speed.\nStep 1: Compute $v^2 = 20^2 = 400\\text{ m}^2/\\text{s}^2$, then divide by $r$: $a_n = 400 / 60 = 6.667\\text{ m/s}^2 \\approx 6.67\\text{ m/s}^2$ inward.\nStep 2: For a friction-free bank, $\\tan\\theta = v^2 / (g r)$. Compute $g r = 9.81 \\times 60 = 588.6\\text{ m}^2/\\text{s}^2$, divide $400 / 588.6 = 0.6796$, and take $\\arctan(0.6796) = 34.20^\\circ$ ($34.2^\\circ$). Sanity check: since $a_n$ is about two-thirds of $g$, an angle below $45^\\circ$ makes physical sense."
+            },
+            {
+              "label": "Banked Highway Curves With Friction (Maximum & Minimum Safe Speed)",
+              "eq": "\\begin{aligned} \\tan(\\theta + \\phi_s) &= \\frac{v_{\\max}^2}{g R} \\quad (\\text{impending outer skid}) \\\\ \\tan(\\theta - \\phi_s) &= \\frac{v_{\\min}^2}{g R} \\quad (\\text{impending inward slide}) \\end{aligned}",
+              "vars": [
+                [
+                  "$\\theta$",
+                  "highway banking angle measured upward from the horizontal"
+                ],
+                [
+                  "$\\phi_s$",
+                  "angle of static tire friction, defined by $\\phi_s = \\arctan(\\mu_s)$"
+                ],
+                [
+                  "$v_{\\max}, v_{\\min}$",
+                  "highest safe speed before skidding outward up the bank, and slowest speed before sliding inward down a steep bank, in meters per second (m/s)"
+                ],
+                [
+                  "$g, R$",
+                  "gravitational acceleration ($9.81\\text{ m/s}^2$) and horizontal curve radius in meters (m)"
+                ]
+              ],
+              "steps": [
+                "First convert static tire friction coefficient $\\mu_s$ into the friction angle $\\phi_s = \\arctan(\\mu_s)$.",
+                "Add the angles **$\\theta + \\phi_s$** when finding **maximum** safe speed (friction pulls inward down the slope to help hold the car on the turn).",
+                "Subtract **$\\theta - \\phi_s$** only if a steep bank exceeds $\\phi_s$ and the problem asks for **minimum** speed to keep from sliding down; then solve $v = \\sqrt{g R \\tan(\\dots)}$."
+              ],
+              "variations": [
+                "**Equivalent algebraic form without $\\phi_s$:** Expanding $\\tan(\\theta + \\phi_s)$ gives $v_{\\max} = \\sqrt{g R\\,\\dfrac{\\tan\\theta + \\mu_s}{1 - \\mu_s \\tan\\theta}}$.",
+                "**Frictionless recovery check:** Setting $\\mu_s = 0$ ($\\phi_s = 0$) reduces both equations straight back to ideal banking $\\tan\\theta = v^2 / (g R)$."
+              ],
+              "example": "On an $R = 60\\text{ m}$ curve banked at $\\theta = 20^\\circ$ with tire friction $\\mu_s = 0.30$ ($\\phi_s = 16.70^\\circ$), ideal speed is $14.64\\text{ m/s}$, maximum speed jumps to $\\sqrt{9.81(60)\\tan 36.70^\\circ} =$ **`20.95 m/s`**, and minimum speed drops to **`5.83 m/s`**.",
+              "trap": "Never add $\\mu_s$ directly onto $\\tan\\theta$ (`tan(theta) + mu_s`) while forgetting the denominator $(1 - \\mu_s\\tan\\theta)$! Either use the full tangent-sum fraction OR simply add the angles first via $\\tan(\\theta + \\phi_s)$.",
+              "problem": "A **$R = 60\\text{ m}$** highway curve is banked at **$\\theta = 20^\\circ$** with static tire friction **$\\mu_s = 0.30$** ($g = 9.81\\text{ m/s}^2$). Find the ideal frictionless speed, the **maximum** safe speed $v_{\\max}$, and the **minimum** speed $v_{\\min}$.",
+              "answer": "Ideal: **$14.64\\text{ m/s}$**; **$v_{\\max} = 20.95\\text{ m/s}$**; **$v_{\\min} = 5.83\\text{ m/s}$**.",
+              "walkthrough": "We are given curve radius $R = 60\\text{ m}$, bank angle $\\theta = 20^\\circ$, static friction $\\mu_s = 0.30$, and $g = 9.81\\text{ m/s}^2$. First compute $g R = 9.81 \\times 60 = 588.6\\text{ m}^2/\\text{s}^2$ and the friction angle $\\phi_s = \\arctan(0.30) = 16.70^\\circ$. For ideal frictionless banking: $v_{\\text{ideal}} = \\sqrt{588.6 \\times \\tan 20^\\circ} = \\sqrt{588.6 \\times 0.36397} = \\sqrt{214.23} = 14.64\\text{ m/s}$. For **maximum** speed (about to skid up the bank), add the angles: $\\theta + \\phi_s = 20^\\circ + 16.70^\\circ = 36.70^\\circ$, so $\\tan 36.70^\\circ = 0.74538$, giving $v_{\\max} = \\sqrt{588.6 \\times 0.74538} = \\sqrt{438.73} = 20.95\\text{ m/s}$. For **minimum** speed (about to slide down the steep bank), subtract the angles: $\\theta - \\phi_s = 20^\\circ - 16.70^\\circ = 3.30^\\circ$, so $\\tan 3.30^\\circ = 0.05766$, giving $v_{\\min} = \\sqrt{588.6 \\times 0.05766} = \\sqrt{33.94} = 5.83\\text{ m/s}$."
             }
           ]
         },
@@ -1203,6 +1318,120 @@ window.REE_STUDY_GUIDES.push({
           "problem": "**Decision Pair (Euler Column End Conditions):** Compared to a pinned–pinned column ($K = 1.0$), by what exact factor does the critical buckling load change if both ends are **fixed–fixed** ($K = 0.5$) versus **fixed–free cantilever** ($K = 2.0$)?",
           "answer": "**Fixed–fixed** is **$4\\times$ stronger** ($1 / 0.5^2 = 4$); **fixed–free** drops to **$1/4$ as strong** ($1 / 2^2 = 0.25$).",
           "walkthrough": "In Euler's buckling formula, $P_{cr} = \\frac{\\pi^2 E I_{\\min}}{(K L)^2} = \\frac{1}{K^2} \\cdot \\frac{\\pi^2 E I_{\\min}}{L^2}$, so keeping $E$, $I_{\\min}$, and $L$ fixed means buckling load scales strictly with $1 / K^2$.\nRelative to pinned–pinned ($K = 1.0$, factor $1$), fixed–fixed clamping gives $K = 0.5$, so $K^2 = 0.25$ and $1 / 0.25 = 4$ (**four times stronger**). A sway-free flagpole cantilever gives $K = 2.0$, so $K^2 = 4.0$ and $1 / 4.0 = 0.25$ (**one-fourth as strong**)—a full $16$-fold spread between the strongest and weakest support setups."
+        },
+        {
+          "type": "table",
+          "caption": "Standard Elastic Beam Deflections, Slopes & Peak Moments (Quick-Reference Table)",
+          "headers": [
+            "Beam Support & Load Type",
+            "Peak Moment $M_{\\max}$",
+            "Max Slope $\\theta_{\\max}$ (rad)",
+            "Max Deflection $\\delta_{\\max}$"
+          ],
+          "rows": [
+            [
+              "**Cantilever**, end point load $P$",
+              "$P L$ (at wall)",
+              "$\\dfrac{P L^2}{2 E I}$ (at tip)",
+              "**$\\dfrac{P L^3}{3 E I}$** (at tip)"
+            ],
+            [
+              "**Cantilever**, full-span uniformly distributed load (UDL) $w$",
+              "$\\dfrac{w L^2}{2}$ (at wall)",
+              "$\\dfrac{w L^3}{6 E I}$ (at tip)",
+              "**$\\dfrac{w L^4}{8 E I}$** (at tip)"
+            ],
+            [
+              "**Simply supported**, midspan point load $P$",
+              "$\\dfrac{P L}{4}$ (at center)",
+              "$\\dfrac{P L^2}{16 E I}$ (at ends)",
+              "**$\\dfrac{P L^3}{48 E I}$** (at center)"
+            ],
+            [
+              "**Simply supported**, full-span UDL $w$",
+              "$\\dfrac{w L^2}{8}$ (at center)",
+              "$\\dfrac{w L^3}{24 E I}$ (at ends)",
+              "**$\\dfrac{5 w L^4}{384 E I}$** (at center)"
+            ]
+          ],
+          "problem": "A **$4.0\\text{ m}$** steel beam ($E = 200\\text{ GPa}$, $I = 8.0 \\times 10^{-6}\\text{ m}^4$) carries a **$P = 12\\text{ kN}$** point load plus a **$w = 3.0\\text{ kN/m}$** UDL. Compute max deflection for (1) a **cantilever** (tip point load + full UDL) and (2) a **simply supported** beam (midspan point load + full UDL).",
+          "answer": "Cantilever: **$220\\text{ mm}$** ($160 + 60\\text{ mm}$). Simply supported: **$16.25\\text{ mm}$** ($10.0 + 6.25\\text{ mm}$).",
+          "walkthrough": "First compute flexural rigidity $E I = (200 \\times 10^9\\text{ Pa})(8.0 \\times 10^{-6}\\text{ m}^4) = 1.60 \\times 10^6\\text{ N}\\cdot\\text{m}^2$, and list $L = 4.0\\text{ m}$ ($L^3 = 64\\text{ m}^3$, $L^4 = 256\\text{ m}^4$), $P = 12{,}000\\text{ N}$, and $w = 3{,}000\\text{ N/m}$. By linear **superposition**, add the point-load and UDL deflections separately. For the **cantilever**: tip point load gives $\\delta_P = P L^3 / (3 E I) = (12{,}000 \\times 64) / (3 \\times 1.60 \\times 10^6) = 768{,}000 / 4{,}800{,}000 = 0.160\\text{ m} = 160\\text{ mm}$; full UDL gives $\\delta_w = w L^4 / (8 E I) = (3{,}000 \\times 256) / (8 \\times 1.60 \\times 10^6) = 768{,}000 / 12{,}800{,}000 = 0.060\\text{ m} = 60\\text{ mm}$, totaling **$220\\text{ mm}$**. For the **simply supported beam**: midspan point load gives $P L^3 / (48 E I) = 160 / 16 = 10.0\\text{ mm}$, and full UDL gives $5 w L^4 / (384 E I) = (5 \\times 3{,}000 \\times 256) / (384 \\times 1.60 \\times 10^6) = 3{,}840{,}000 / 614{,}400{,}000 = 0.00625\\text{ m} = 6.25\\text{ mm}$, totaling **$16.25\\text{ mm}$**—showing a cantilever is $16\\times$ more flexible under a point load!"
+        },
+        {
+          "type": "concept",
+          "title": "Combined Loading: Eccentric Axial + Bending (Middle-Third Kern) & Shafts",
+          "body": "Real machine parts and concrete footings rarely feel just one pure load at a time. When a vertical load $P$ lands off-center on a column or footing by eccentricity $e$, it produces **both** uniform compression ($P / A$) **and** bending ($M y / I$ with $M = P e$). Likewise, real motor shafts transmit **twisting torque ($T$)** while gears or pulleys also **bend** them ($M$), so designers combine both into a single **equivalent torque ($T_e$)** or **equivalent bending moment ($M_e$)**.",
+          "formulas": [
+            {
+              "label": "Combined Axial + Bending Stress & Middle-Third Kern ($e \\le b/6$)",
+              "eq": "\\begin{aligned} \\sigma &= \\frac{P}{A} \\pm \\frac{M y}{I}, \\quad M = P e \\\\ \\text{No tension (rect.):} &\\quad e \\le \\frac{b}{6} \\quad (\\text{middle third}) \\end{aligned}",
+              "vars": [
+                [
+                  "$P, A$",
+                  "axial force in newtons (N) and cross-sectional area in $\\text{m}^2$ (compression taken positive here for soil/masonry bearing checks)"
+                ],
+                [
+                  "$e, M$",
+                  "load eccentricity (offset distance from the centroidal axis) in meters (m), creating bending moment $M = P e$"
+                ],
+                [
+                  "$I, y$",
+                  "centroidal moment of inertia ($\\text{m}^4$) and distance from the neutral axis ($y = b/2$ at the extreme face of width $b$ along the bending direction)"
+                ]
+              ],
+              "steps": [
+                "Compute the uniform axial stress $P / A$ and the bending moment $M = P e$ caused by the off-center load.",
+                "Compute the extreme-edge bending stress $M / S$ (for a rectangle of width $b$ along the eccentricity direction and perpendicular depth $t$, $S = t b^2 / 6$).",
+                "Add $P/A + M/S$ for the maximum stress side and subtract $P/A - M/S$ for the minimum stress side. To keep **zero tension** across the whole rectangular base (vital for concrete and stone masonry!), keep $e \\le b / 6$ on either side—spanning a central width of $b / 3$, the **middle-third kern**."
+              ],
+              "variations": [
+                "**Circular footing or column kern:** For a solid circular cross-section of diameter $d$, zero tension holds as long as eccentricity stays inside the middle quarter: $e \\le d / 8$.",
+                "**Exact threshold at $e = b/6$:** At the edge of the middle third, bending stress $M/S = P(b/6) / (t b^2/6) = P/(t b) = P/A$, so one edge hits **zero stress** and the opposite edge **doubles** to $2 P / A$."
+              ],
+              "example": "A rectangular footing ($0.40\\text{ m} \\times 0.60\\text{ m}$, $A = 0.24\\text{ m}^2$, bending across the $0.60\\text{ m}$ side so $S = 0.024\\text{ m}^3$) carries $P = 120\\text{ kN}$ offset by $e = 0.08\\text{ m}$ (inside the kern limit $0.60/6 = 0.10\\text{ m}$). Uniform bearing is $500\\text{ kPa}$ and bending adds $\\pm 400\\text{ kPa}$, giving **$900\\text{ kPa}$** max and **$100\\text{ kPa}$** min (no uplift/tension!).",
+              "trap": "Always divide by $6$ using the side dimension **$b$ running parallel to the eccentricity offset $e$**, NOT the perpendicular side! And remember the kern spans $\\pm b/6$ from the center, which is why its total width is $b/3$ (the middle third).",
+              "problem": "A **$0.40\\text{ m} \\times 0.60\\text{ m}$** rectangular footing carries **$P = 120\\text{ kN}$** compression offset by **$e = 0.08\\text{ m}$** along the **$0.60\\text{ m}$** dimension. Check the middle-third kern limit and find maximum and minimum soil bearing stresses.",
+              "answer": "Kern limit **$0.10\\text{ m}$** (safe, $0.08 \\le 0.10\\text{ m}$); **$\\sigma_{\\max} = 900\\text{ kPa}$** and **$\\sigma_{\\min} = 100\\text{ kPa}$** (all compression).",
+              "walkthrough": "We have footing dimensions $t = 0.40\\text{ m}$ perpendicular to bending and $b = 0.60\\text{ m}$ along the eccentricity offset $e = 0.08\\text{ m}$, with compressive load $P = 120\\text{ kN}$. Step 1 (Kern check): For zero tension on a rectangle, the middle-third limit is $e_{\\max} = b / 6 = 0.60 / 6 = 0.10\\text{ m}$. Because $0.08\\text{ m} \\le 0.10\\text{ m}$, the entire footing stays in compression with no uplift. Step 2 (Section properties): Area is $A = 0.40 \\times 0.60 = 0.24\\text{ m}^2$, and section modulus is $S = t b^2 / 6 = 0.40(0.60^2) / 6 = 0.144 / 6 = 0.024\\text{ m}^3$. Step 3 (Stresses): Uniform axial bearing is $P / A = 120 / 0.24 = 500\\text{ kPa}$. Bending moment is $M = P e = 120 \\times 0.08 = 9.6\\text{ kN}\\cdot\\text{m}$, giving bending stress $M / S = 9.6 / 0.024 = 400\\text{ kPa}$. Combining gives $\\sigma_{\\max} = 500 + 400 = 900\\text{ kPa}$ and $\\sigma_{\\min} = 500 - 400 = 100\\text{ kPa}$ (both positive compression)."
+            },
+            {
+              "label": "Combined Shaft Bending & Torsion (Equivalent Torque $T_e$ & Moment $M_e$)",
+              "eq": "\\begin{aligned} T_e &= \\sqrt{M^2 + T^2}, \\quad \\tau_{\\max} = \\frac{16 T_e}{\\pi d^3} \\\\ M_e &= \\frac{1}{2}\\!\\left(M + \\sqrt{M^2 + T^2}\\right), \\quad \\sigma_{\\max} = \\frac{32 M_e}{\\pi d^3} \\end{aligned}",
+              "vars": [
+                [
+                  "$M, T$",
+                  "applied bending moment and twisting torque at the critical shaft cross-section, in matching units ($\\text{N}\\cdot\\text{m}$ or $\\text{kN}\\cdot\\text{m}$)"
+                ],
+                [
+                  "$T_e, \\tau_{\\max}$",
+                  "**equivalent torque** (from Mohr's circle maximum shear stress) and peak in-plane shear stress in pascals (Pa) or megapascals (MPa)"
+                ],
+                [
+                  "$M_e, \\sigma_{\\max}$",
+                  "**equivalent bending moment** (from Mohr's circle maximum principal normal stress) and peak normal stress in Pa or MPa"
+                ],
+                [
+                  "$d$",
+                  "solid circular shaft diameter in meters (m) or millimeters (mm)"
+                ]
+              ],
+              "steps": [
+                "Verify that both bending moment $M$ and twisting torque $T$ are in the exact same units ($\\text{N}\\cdot\\text{m}$ or $\\text{kN}\\cdot\\text{m}$).",
+                "Compute $\\sqrt{M^2 + T^2}$ once—it immediately equals **equivalent torque $T_e$**, and inserting $T_e$ into the solid-shaft torsion formula $16 T_e / (\\pi d^3)$ gives $\\tau_{\\max}$.",
+                "Compute **equivalent bending moment** $M_e = \\frac{1}{2}(M + T_e)$ and insert it into the solid-shaft flexure formula $32 M_e / (\\pi d^3)$ to get maximum principal normal stress $\\sigma_{\\max}$."
+              ],
+              "variations": [
+                "**Which theory to design by:** For **ductile** steel shafts (which fail by yielding in shear), check $\\tau_{\\max}$ using $T_e$ (Maximum Shear Stress / Tresca theory); for **brittle** cast-iron shafts (which snap in tension), check $\\sigma_{\\max}$ using $M_e$ (Maximum Principal Stress / Rankine theory).",
+                "**Direct Mohr's circle connection:** On a shaft outer fiber, $\\sigma_x = 32M/(\\pi d^3)$, $\\sigma_y = 0$, and $\\tau_{xy} = 16T/(\\pi d^3)$—plugging those straight into Mohr's circle produces $T_e$ and $M_e$ automatically!"
+              ],
+              "example": "A $d = 60\\text{ mm}$ solid steel shaft carries $M = 3.0\\text{ kN}\\cdot\\text{m}$ and $T = 4.0\\text{ kN}\\cdot\\text{m}$. Using the 3-4-5 triangle, $T_e = \\sqrt{3^2 + 4^2} =$ **`5.0 kN·m`** ($\\tau_{\\max} =$ **`117.9 MPa`**) and $M_e = \\frac{1}{2}(3 + 5) =$ **`4.0 kN·m`** ($\\sigma_{\\max} =$ **`188.6 MPa`**).",
+              "trap": "Do NOT forget the factor of **$\\frac{1}{2}$** in $M_e = \\frac{1}{2}(M + \\sqrt{M^2 + T^2})$, and remember the different denominators: **$16 T_e / (\\pi d^3)$** for shear stress versus **$32 M_e / (\\pi d^3)$** for bending normal stress!",
+              "problem": "A **$d = 60\\text{ mm}$** solid shaft carries a bending moment **$M = 3.0\\text{ kN}\\cdot\\text{m}$** and a torque **$T = 4.0\\text{ kN}\\cdot\\text{m}$**. Find the equivalent torque $T_e$, equivalent bending moment $M_e$, maximum shear stress $\\tau_{\\max}$, and maximum principal normal stress $\\sigma_{\\max}$.",
+              "answer": "**$T_e = 5.0\\text{ kN}\\cdot\\text{m}$**, **$M_e = 4.0\\text{ kN}\\cdot\\text{m}$**, **$\\tau_{\\max} = 117.9\\text{ MPa}$**, and **$\\sigma_{\\max} = 188.6\\text{ MPa}$**.",
+              "walkthrough": "Convert inputs to base meters and newtons: $M = 3{,}000\\text{ N}\\cdot\\text{m}$, $T = 4{,}000\\text{ N}\\cdot\\text{m}$, and $d = 0.060\\text{ m}$ ($d^3 = 2.16 \\times 10^{-4}\\text{ m}^3$, so $\\pi d^3 = 6.7858 \\times 10^{-4}\\text{ m}^3$). Step 1 (Equivalent torque): $T_e = \\sqrt{M^2 + T^2} = \\sqrt{3{,}000^2 + 4{,}000^2} = \\sqrt{25{,}000{,}000} = 5{,}000\\text{ N}\\cdot\\text{m} = 5.0\\text{ kN}\\cdot\\text{m}$. Step 2 (Max shear stress): $\\tau_{\\max} = 16 T_e / (\\pi d^3) = 16(5{,}000) / (6.7858 \\times 10^{-4}) = 80{,}000 / (6.7858 \\times 10^{-4}) = 1.1789 \\times 10^8\\text{ Pa} = 117.9\\text{ MPa}$. Step 3 (Equivalent moment): $M_e = \\frac{1}{2}(M + T_e) = \\frac{1}{2}(3{,}000 + 5{,}000) = 4{,}000\\text{ N}\\cdot\\text{m} = 4.0\\text{ kN}\\cdot\\text{m}$. Step 4 (Max normal stress): $\\sigma_{\\max} = 32 M_e / (\\pi d^3) = 32(4{,}000) / (6.7858 \\times 10^{-4}) = 128{,}000 / (6.7858 \\times 10^{-4}) = 1.8863 \\times 10^8\\text{ Pa} = 188.6\\text{ MPa}$."
+            }
+          ]
         }
       ]
     },

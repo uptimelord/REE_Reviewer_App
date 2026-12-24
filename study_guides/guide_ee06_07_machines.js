@@ -804,6 +804,94 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Because both transformers share the same $500\\text{ kVA}$ rating, turns ratio, and $X/R$ ratio, their per-unit impedances ($Z_1 = 4\\%$, $Z_2 = 6\\%$) are already on the same base. Load splits inversely to impedance just like a two-branch current divider ($Z_1 + Z_2 = 4 + 6 = 10\\%$).\nCompute each unit's share of the $S_L = 800\\text{ kVA}$ load: Unit 1 carries $S_1 = 800 \\times \\frac{6}{4 + 6} = 800(0.60) = 480\\text{ kVA}$, and Unit 2 carries $S_2 = 800 \\times \\frac{4}{4 + 6} = 800(0.40) = 320\\text{ kVA}$.\nBecause Unit 1 takes the larger share ($60\\%$), **Unit 1 overloads first**. When Unit 1 reaches its $500\\text{ kVA}$ ceiling, Unit 2 carries $S_2 = 500 \\times (4/6) = 333.3\\text{ kVA}$, capping safe bank loading at $500 + 333.3 = 833.3\\text{ kVA}$ (well below $1{,}000\\text{ kVA}$).\nFinally, tap changers are mounted on the **high-voltage (HV) winding** because HV current is much smaller than low-voltage current (easing switch contact size and arcing) and the greater number of HV turns allows finer voltage-step resolution."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Core-Type vs. Shell-Type Construction & Distribution vs. Power Transformer Design",
+          "headers": [
+            "Design Choice",
+            "First Type",
+            "Second Type",
+            "Why Engineers Pick Each"
+          ],
+          "rows": [
+            [
+              "**Core Geometry**",
+              "**Core-Type**: concentric windings wrap **around** the iron limbs (single magnetic path)",
+              "**Shell-Type**: iron **surrounds** the windings on a central limb (**double magnetic path**)",
+              "Core-type simplifies repair and high-voltage (HV) insulation; shell-type cuts leakage flux and braces windings mechanically."
+            ],
+            [
+              "**Winding Placement (Core-Type)**",
+              "**Low-voltage (LV) winding placed nearest the core**",
+              "HV winding wrapped outside over the LV coil",
+              "Placing LV next to the grounded iron core cuts insulation thickness and cost nearly in half."
+            ],
+            [
+              "**24-Hour Duty & Peak Efficiency**",
+              "**Distribution Transformer**: energized 24 h/day with long light-load hours; low core loss; peaks at **$50\\%$–$75\\%$ load**",
+              "**Power Transformer**: switched in near steady heavy load; peaks **near full load ($80\\%$–$100\\%$)**",
+              "Because core loss runs all $24\\text{ h}$, distribution units shrink $P_c$ relative to $P_{\\text{cu,fl}}$ to maximize **all-day efficiency**."
+            ]
+          ],
+          "vars": [
+            [
+              "$\\text{LV next to core}$",
+              "standard core-type concentric layout requiring only **one** thick HV-to-LV insulation barrier instead of two"
+            ],
+            [
+              "$P_c / P_{\\text{cu,fl}} = x_{\\max\\eta}^2$",
+              "ratio of constant iron core loss to full-load copper loss that sets peak-efficiency load fraction $x_{\\max\\eta}$"
+            ]
+          ],
+          "note": "To peak at $50\\%$ load, set $P_c = (0.50)^2 P_{\\text{cu,fl}} = 0.25 P_{\\text{cu,fl}}$; to peak at $60\\%$ load, set $P_c = 0.36 P_{\\text{cu,fl}}$; to peak at $75\\%$ load, set $P_c = 0.5625 P_{\\text{cu,fl}}$; to peak at $100\\%$ full load, set $P_c = P_{\\text{cu,fl}}$.",
+          "problem": "A $100\\text{ kVA}$ distribution transformer has full-load copper loss $P_{\\text{cu,fl}} = 1{,}600\\text{ W}$. What iron core loss $P_c$ makes its efficiency peak at **$60\\%$ load** (versus $100\\%$ load for a power transformer)? Also state which winding sits nearest the iron core in a core-type transformer, and how many magnetic paths a shell-type core provides.",
+          "answer": "For peak efficiency at $60\\%$ load: **$P_c = 576\\text{ W}$** (versus $1{,}600\\text{ W}$ at $100\\%$ load). In a core-type unit, the **LV winding** sits nearest the core to save insulation; a shell-type core provides a **double magnetic path**.",
+          "walkthrough": "Maximum efficiency always occurs when variable copper loss equals constant core loss: $x^2 P_{\\text{cu,fl}} = P_c$.\nFor a distribution transformer designed to peak at **$x = 0.60$** ($60\\%$ load) with $P_{\\text{cu,fl}} = 1{,}600\\text{ W}$: square the load fraction ($0.60^2 = 0.36$) and multiply by full-load copper loss: $P_c = (0.36)(1{,}600\\text{ W}) = \\mathbf{576\\text{ W}}$. By contrast, a power transformer designed to peak at $100\\%$ full load ($x = 1.0$) sets $P_c = 1.0^2(1{,}600) = 1{,}600\\text{ W}$. (Check: $\\sqrt{576/1{,}600} = 24/40 = 0.60$.)\nIn **core-type** construction, placing the **low-voltage (LV) winding** right beside the grounded steel core avoids building a heavy HV-to-core barrier, saving substantial insulation cost. In **shell-type** construction, the coils sit on the center limb surrounded by two outer return limbs, creating a **double magnetic path**."
+        },
+        {
+          "type": "table",
+          "caption": "Transformer Routine & Loss Tests: Open-Circuit, Short-Circuit & Sumpner's Back-to-Back",
+          "headers": [
+            "Test Name",
+            "How It Is Connected",
+            "What It Directly Measures",
+            "Key Advantage / Limit"
+          ],
+          "rows": [
+            [
+              "**Open-Circuit (OC)**",
+              "Rated voltage on **LV side**; HV side left open",
+              "Core loss **$P_c$** ($W_{\\text{oc}}$) and shunt branch ($R_c, X_m$)",
+              "Safe shop voltage; tests iron loss without copper heating."
+            ],
+            [
+              "**Short-Circuit (SC)**",
+              "Reduced voltage ($3$–$8\\%$) on **HV side** to push rated $I$; LV shorted",
+              "Full-load copper loss **$P_{\\text{cu,fl}}$** ($W_{\\text{sc}}$) and series ($R_{\\text{eq}}, X_{\\text{eq}}$)",
+              "Small convenient current; does **not** heat the iron core for temperature-rise testing."
+            ],
+            [
+              "**Sumpner's (Back-to-Back)**",
+              "**Two identical units**: primaries in parallel at rated $V$; secondaries in series opposition with a tiny regulating voltage injected to circulate rated $I$",
+              "Primary wattmeter $W_1 = 2P_c$ (both cores); secondary series wattmeter $W_2 = 2P_{\\text{cu,fl}}$ (both windings)",
+              "Full-load **heat-run (temperature-rise)** test while drawing **only total losses** ($2P_c + 2P_{\\text{cu,fl}}$) from the supply."
+            ]
+          ],
+          "vars": [
+            [
+              "$W_1, W_2$",
+              "in Sumpner's test, primary wattmeter reads total iron core loss of **both** units ($2P_c$) and secondary wattmeter reads full-load copper loss of **both** units ($2P_{\\text{cu,fl}}$)"
+            ],
+            [
+              "$\\text{Heat-run}$",
+              "operating a transformer at full rated voltage AND full rated current simultaneously until winding and oil temperatures stabilize"
+            ]
+          ],
+          "note": "Sumpner's Back-to-Back test is the AC transformer twin of Hopkinson's test for DC machines: both are **regenerative** tests requiring **two identical machines** while drawing only the combined losses from the utility line.",
+          "problem": "Two identical $50\\text{ kVA}$ transformers undergo Sumpner's Back-to-Back test at full load. Wattmeter $W_1$ (primary side) reads $800\\text{ W}$ and wattmeter $W_2$ (secondary series loop) reads $1{,}800\\text{ W}$. Find $P_c$ and $P_{\\text{cu,fl}}$ per transformer, the total power drawn from the supply (versus $100\\text{ kVA}$ rated throughput), and each unit's full-load efficiency at $0.80$ PF.",
+          "answer": "Per unit: **$P_c = 400\\text{ W}$**, **$P_{\\text{cu,fl}} = 900\\text{ W}$**. Total drawn from supply: **$2{,}600\\text{ W}$** (just $2.6\\text{ kW}$ to full-load test two $50\\text{ kVA}$ units!). Full-load efficiency at $0.80$ PF: **$96.85\\%$**.",
+          "walkthrough": "Because Sumpner's Back-to-Back test excites **two identical** transformers in parallel at full rated voltage while circulating full-load current around their opposing secondary loop, each wattmeter measures the **sum** of both units' losses.\nFirst, divide each wattmeter reading by $2$ to get per-transformer losses: core loss per unit is $P_c = \\frac{W_1}{2} = \\frac{800\\text{ W}}{2} = 400\\text{ W}$, and full-load copper loss per unit is $P_{\\text{cu,fl}} = \\frac{W_2}{2} = \\frac{1{,}800\\text{ W}}{2} = 900\\text{ W}$.\nSecond, sum the supply inputs: total power drawn from the line is $W_1 + W_2 = 800 + 1{,}800 = 2{,}600\\text{ W}$ ($2.6\\text{ kW}$)—dramatically less than loading $2 \\times 50 = 100\\text{ kVA}$ into dummy resistors.\nThird, compute full-load efficiency of one $50\\text{ kVA}$ unit at $0.80$ power factor: output power is $P_{\\text{out}} = (50{,}000\\text{ VA})(0.80) = 40{,}000\\text{ W}$. Total loss per unit is $400 + 900 = 1{,}300\\text{ W}$, giving $\\eta = \\frac{40{,}000}{40{,}000 + 1{,}300} \\times 100\\% = \\frac{40{,}000}{41{,}300} \\times 100\\% \\approx 96.85\\%$."
         }
       ]
     },
@@ -1050,6 +1138,106 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a Delta-rated induction motor with full-voltage direct-on-line (DOL) starting current $I_{\\text{DOL}} = 180\\text{ A}$, and asked for the **utility supply line current** under two reduced-voltage starters.\nFor part (a), an autotransformer on its $70\\%$ tap ($k = 0.70$) supplies $0.70 V_L$ to the motor, reducing motor current to $0.70(180) = 126.0\\text{ A}$. By transformer action, supply line current scales by another factor of $k$, giving $I_{\\text{line}} = k^2 I_{\\text{DOL}} = (0.70)^2(180\\text{ A}) = (0.49)(180\\text{ A}) = 88.2\\text{ A}$.\nFor part (b), a Wye–Delta starter temporarily reconnects the Delta windings in Wye, reducing both supply line current and starting torque to exactly $1/3$: $I_{\\text{st},Y} = \\frac{1}{3}(180\\text{ A}) = 60.0\\text{ A}$."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Induction Motor Routine Tests: No-Load vs. Blocked-Rotor (Locked-Rotor, $s = 1$)",
+          "headers": [
+            "Test & Slip ($s$)",
+            "Operating Setup",
+            "What It Measures",
+            "Equivalent-Circuit Branch"
+          ],
+          "rows": [
+            [
+              "**No-Load Test** ($s \\approx 0$)",
+              "Rated voltage $V$, rated frequency $f$, rotor spins freely unloaded near $N_s$",
+              "Core loss + friction & windage ($P_{\\text{rot}}$) + tiny stator $I_0^2 R_1$ (high magnetizing current, low PF)",
+              "Shunt branch (**$R_c, X_m$**), analogous to a transformer OC test"
+            ],
+            [
+              "**Blocked-Rotor Test** ($s = 1$)",
+              "Rotor mechanically **locked** ($N_r = 0$); apply reduced voltage to push rated current $I_{\\text{rated}}$",
+              "Total stator + rotor copper loss **$I^2(R_1 + R_2')$** and locked-rotor impedance $Z_{\\text{br}}$ (low voltage $\\implies$ negligible core loss)",
+              "Series branch (**$R_{\\text{eq}} = R_1 + R_2'$, $X_{\\text{eq}} = X_1 + X_2'$**), analogous to a transformer SC test"
+            ]
+          ],
+          "vars": [
+            [
+              "$s = 1$",
+              "standstill slip when the rotor is locked ($N_r = 0$), so rotor currents oscillate at full supply frequency $f$ unless the test uses reduced frequency"
+            ],
+            [
+              "$R_{\\text{eq}}, X_{\\text{eq}}$",
+              "combined stator plus referred-rotor resistance and leakage reactance **per phase** ($\\Omega$)"
+            ]
+          ],
+          "note": "Because an induction motor runs with an **air gap**, its no-load magnetizing current is much larger ($25\\%$–$45\\%$ of rated current) than a transformer's ($1\\%$–$5\\%$). For large motors, Institute of Electrical and Electronics Engineers (IEEE) standards run the blocked-rotor test at reduced frequency (such as $15\\text{ Hz}$) so deep-bar skin effect does not artificially inflate $R_2'$.",
+          "problem": "A 3-phase **Wye-connected** induction motor undergoes a blocked-rotor ($s = 1$) test drawing line voltage $V_{L,\\text{br}} = 60\\text{ V}$, line current $I_{\\text{br}} = 20\\text{ A}$, and total 3-phase power $P_{\\text{br}} = 1{,}800\\text{ W}$. Find the per-phase equivalent resistance $R_{\\text{eq}}$, impedance $Z_{\\text{eq}}$, and reactance $X_{\\text{eq}}$.",
+          "answer": "$R_{\\text{eq}} = \\mathbf{1.50\\,\\Omega/\\text{phase}}$; $Z_{\\text{eq}} \\approx \\mathbf{1.732\\,\\Omega/\\text{phase}}$; $X_{\\text{eq}} \\approx \\mathbf{0.866\\,\\Omega/\\text{phase}}$.",
+          "walkthrough": "Convert all three-phase measurements to **per-phase Wye** quantities first, because the per-phase equivalent circuit expects phase voltage, phase current, and single-phase watts.\nFirst, find phase voltage and phase power (for Wye, phase current equals line current, $I_\\phi = 20\\text{ A}$): $V_{\\phi,\\text{br}} = \\frac{60\\text{ V}}{\\sqrt{3}} \\approx 34.641\\text{ V}$, and $P_{\\phi,\\text{br}} = \\frac{1{,}800\\text{ W}}{3} = 600\\text{ W}$.\nSecond, calculate per-phase equivalent resistance: $R_{\\text{eq}} = \\frac{P_{\\phi,\\text{br}}}{I_\\phi^2} = \\frac{600\\text{ W}}{(20\\text{ A})^2} = \\frac{600}{400} = 1.50\\,\\Omega$.\nThird, calculate per-phase impedance magnitude: $Z_{\\text{eq}} = \\frac{V_{\\phi,\\text{br}}}{I_\\phi} = \\frac{34.641\\text{ V}}{20\\text{ A}} \\approx 1.7321\\,\\Omega$ ($\\sqrt{3}\\,\\Omega$).\nFinally, extract leakage reactance via Pythagoras: $X_{\\text{eq}} = \\sqrt{Z_{\\text{eq}}^2 - R_{\\text{eq}}^2} = \\sqrt{3.000 - 2.250} = \\sqrt{0.750} \\approx 0.866\\,\\Omega$."
+        },
+        {
+          "type": "table",
+          "caption": "Three-Phase Induction Motor Starting Methods Compared (Line Current & Starting Torque)",
+          "headers": [
+            "Starting Method",
+            "Supply Line Current ($I_L$)",
+            "Starting Torque ($T_{\\text{st}}$)",
+            "Key Practical Feature / Trade-Off"
+          ],
+          "rows": [
+            [
+              "**Across-the-Line / Direct-on-Line (DOL)**",
+              "$1.00\\,I_{\\text{DOL}}$ (typically $5$–$8\\times I_{\\text{fl}}$)",
+              "$1.00\\,T_{\\text{DOL}}$",
+              "Simplest and lowest cost; causes heavy feeder voltage dip on large motors."
+            ],
+            [
+              "**Wye–Delta ($Y$–$\\Delta$)**",
+              "**$\\frac{1}{3}\\,I_{\\text{DOL}}$** ($0.333\\,I_{\\text{DOL}}$)",
+              "**$\\frac{1}{3}\\,T_{\\text{DOL}}$** ($0.333\\,T_{\\text{DOL}}$)",
+              "Requires 6 stator leads and a Delta-rated motor; fixed $1/3$ reduction with brief open-transition spike."
+            ],
+            [
+              "**Autotransformer** (tap fraction $x$)",
+              "**$x^2\\,I_{\\text{DOL}}$** (motor sees $x\\,I_{\\text{DOL}}$)",
+              "**$x^2\\,T_{\\text{DOL}}$**",
+              "Best electro-mechanical current-per-torque ratio because transformer turns cut feeder current by an extra factor of $x$."
+            ],
+            [
+              "**Primary Resistor / Reactor** (voltage fraction $x$)",
+              "**$x\\,I_{\\text{DOL}}$**",
+              "**$x^2\\,T_{\\text{DOL}}$**",
+              "Simpler than autotransformer, **poorer** line-current relief (resistor also wastes heat as $I^2 R$)."
+            ],
+            [
+              "**Soft Starter** (thyristor ramp)",
+              "Smooth ramp ($\\propto x$)",
+              "Smooth ramp ($\\propto x^2$)",
+              "Stepless solid-state voltage ramp eliminates contactor bumps and water hammer; fixed running speed."
+            ],
+            [
+              "**Variable-Frequency Drive (VFD, $V/f$)**",
+              "**Low** ($\\approx 1.0$–$1.5\\times I_{\\text{fl}}$)",
+              "**High** ($100\\%$–$150\\%$ $T_{\\text{fl}}$)",
+              "Keeps **$V/f$ constant** (full magnetic flux) from near $0\\text{ Hz}$ upward, giving full torque at low current plus speed control."
+            ]
+          ],
+          "vars": [
+            [
+              "$x$",
+              "fraction of rated voltage applied to motor terminals ($0 < x < 1$, such as $0.60$, $0.65$, or $0.80$)"
+            ],
+            [
+              "$V/f$",
+              "volts-per-hertz ratio held constant by a **Variable-Frequency Drive (VFD)** so core magnetic flux stays near rated level during smooth low-frequency starting"
+            ]
+          ],
+          "note": "Notice the crisp ratio comparison at reduced voltage $x$: an **autotransformer** cuts line current by **$x^2$** to match $x^2$ torque, whereas a **primary resistor/reactor** cuts line current only by **$x$** while still losing torque as **$x^2$**.",
+          "problem": "A Delta-rated motor has full-voltage direct-on-line (DOL) starting current $I_{\\text{DOL}} = 300\\text{ A}$ and starting torque $T_{\\text{DOL}} = 180\\text{ N}\\cdot\\text{m}$. Compare supply line current and starting torque under: (a) Wye–Delta, (b) $60\\%$ autotransformer tap ($x = 0.60$), (c) $60\\%$ primary resistor ($x = 0.60$), and explain why a VFD beats all three on torque per ampere.",
+          "answer": "(a) Y–$\\Delta$: **$100\\text{ A}$, $60\\text{ N}\\cdot\\text{m}$**. (b) Autotransformer ($x=0.60$): **$108\\text{ A}$ line** ($180\\text{ A}$ motor), **$64.8\\text{ N}\\cdot\\text{m}$**. (c) Primary resistor ($x=0.60$): **$180\\text{ A}$ line**, **$64.8\\text{ N}\\cdot\\text{m}$**. A **VFD** scales $V$ and $f$ together ($V/f$ constant) to hold full flux and deliver high torque at low current.",
+          "walkthrough": "Start from baseline full-voltage values $I_{\\text{DOL}} = 300\\text{ A}$ and $T_{\\text{DOL}} = 180\\text{ N}\\cdot\\text{m}$.\nFor (a) **Wye–Delta**: both supply line current and starting torque drop to exactly $1/3$: $I_L = 300 / 3 = 100.0\\text{ A}$ and $T_{\\text{st}} = 180 / 3 = 60.0\\text{ N}\\cdot\\text{m}$.\nFor (b) **$60\\%$ autotransformer** ($x = 0.60$, $x^2 = 0.36$): motor voltage is $0.60 V_L$, so motor current is $0.60(300) = 180\\text{ A}$. Transformer action cuts supply **line current** by another factor of $0.60$: $I_L = x^2 I_{\\text{DOL}} = 0.36(300) = 108.0\\text{ A}$, and torque drops to $T_{\\text{st}} = 0.36(180) = 64.8\\text{ N}\\cdot\\text{m}$.\nFor (c) **$60\\%$ primary resistor** ($x = 0.60$): torque still drops with voltage squared ($0.36 \\times 180 = 64.8\\text{ N}\\cdot\\text{m}$), yet there is no transformer turns ratio, so supply line current equals motor current: $I_L = x I_{\\text{DOL}} = 0.60(300) = 180.0\\text{ A}$—drawing $72\\text{ A}$ more from the feeder than the autotransformer for the exact same starting torque.\nFinally, a **Variable-Frequency Drive (VFD)** lowers frequency alongside voltage (**constant $V/f$**), keeping air-gap flux at rated strength and avoiding the severe $x^2$ torque collapse of fixed-$60\\text{ Hz}$ starters."
         }
       ]
     },
@@ -1265,6 +1453,142 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A plant draws $80\\text{ kW}$ at $0.60$ lagging PF. A synchronous motor taking $40\\text{ kW}$ electrical input is added to raise overall plant PF to $0.90$ lagging. Find the leading kVAR, kVA rating, and operating PF required of the synchronous motor.",
               "answer": "$Q_{\\text{sync}} = 48.55\\text{ kVAR}$ leading, $S_{\\text{sync}} = 62.90\\text{ kVA}$, $\\text{PF}_{\\text{sync}} = 0.636$ leading.",
               "walkthrough": "We are given existing plant load $P_{\\text{old}} = 80\\text{ kW}$ at $\\text{PF}_1 = 0.60$ lagging, an added synchronous motor taking electrical input $P_{\\text{sync}} = 40\\text{ kW}$, and a desired overall plant power factor of $\\text{PF}_2 = 0.90$ lagging.\nFirst, compute original lagging reactive power: $\\theta_1 = \\cos^{-1}(0.60) = 53.13^\\circ$ ($\\tan\\theta_1 = 4/3 \\approx 1.3333$), giving $Q_{\\text{old}} = 80(1.3333) = 106.67\\text{ kVAR}$.\nSecond, add the synchronous motor's real power to find total new plant real power: $P_{\\text{new}} = 80 + 40 = 120\\text{ kW}$. With target angle $\\theta_2 = \\cos^{-1}(0.90) = 25.84^\\circ$ ($\\tan\\theta_2 \\approx 0.48432$), allowed plant reactive power is $Q_{\\text{new}} = 120(0.48432) = 58.12\\text{ kVAR}$.\nThird, subtract to find the leading reactive power the synchronous motor must supply: $Q_{\\text{sync}} = 106.667 - 58.119 = 48.548\\text{ kVAR} \\approx 48.55\\text{ kVAR}$ leading.\nFinally, combine $P_{\\text{sync}}$ and $Q_{\\text{sync}}$ via Pythagoras: $S_{\\text{sync}} = \\sqrt{40^2 + 48.548^2} = \\sqrt{1{,}600 + 2{,}356.9} = \\sqrt{3{,}956.9} \\approx 62.90\\text{ kVA}$, giving operating power factor $\\text{PF}_{\\text{sync}} = \\frac{40}{62.904} \\approx 0.636$ leading."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Alternator Rotor Construction & Stationary-Armature Advantages",
+          "headers": [
+            "Feature",
+            "Cylindrical (Non-Salient) Rotor",
+            "Salient-Pole Rotor"
+          ],
+          "rows": [
+            [
+              "**Physical Shape & Air Gap**",
+              "Long, slim steel cylinder with field windings tucked in slots; **uniform** air gap",
+              "Large diameter, short axial length, projecting poles; **non-uniform** air gap (adds $\\sin 2\\delta$ reluctance torque)"
+            ],
+            [
+              "**Pole Count & Prime Mover**",
+              "**$2$ or $4$ poles**; high-speed **steam or gas turbo-alternators** ($1{,}800$–$3{,}600\\text{ rpm}$ at $60\\text{ Hz}$)",
+              "**Many poles** ($6$–$60+$); low-speed **hydraulic (hydro) turbines** and diesel engines"
+            ],
+            [
+              "**Mechanical Noise & Balance**",
+              "Quiet, low windage loss, high centrifugal strength for high rpm",
+              "Higher windage noise; unsuitable for $3{,}600\\text{ rpm}$ steam turbines"
+            ],
+            [
+              "**Why Both Spin the DC Field (Stationary HV Armature)**",
+              "High-voltage ($13.8$–$24\\text{ kV}$) stator windings sit stationary for solid insulation, bolted busbars, and direct liquid/hydrogen cooling",
+              "Rotating DC field carries only $1\\%$–$2\\%$ of rated power through **two small slip rings** or a brushless exciter (no HV brushes)"
+            ]
+          ],
+          "vars": [
+            [
+              "$N_s = 120f/P$",
+              "exact locked relationship between pole count $P$, grid frequency $f$ ($\\text{Hz}$), and synchronous shaft speed $N_s$ ($\\text{rpm}$)"
+            ],
+            [
+              "$\\text{Brushless exciter}$",
+              "shaft-mounted AC exciter plus rotating diode rectifier eliminating slip rings and carbon brushes altogether"
+            ]
+          ],
+          "note": "Always match high speed to slim **cylindrical** rotors (few poles) and low speed to wide **salient-pole** rotors (many poles).",
+          "problem": "On a $60\\text{ Hz}$ grid, a steam-turbine turbo-alternator spins at $3{,}600\\text{ rpm}$ while a hydro-turbine alternator spins at $180\\text{ rpm}$. Calculate each machine's pole count $P$, choose its rotor type, and give two engineering advantages of placing the HV armature stationary on the stator.",
+          "answer": "Steam turbine: **$2$ poles**, **cylindrical (non-salient)** rotor. Hydro turbine: **$40$ poles**, **salient-pole** rotor. Stationary HV armature allows **solid high-voltage insulation & direct cooling** while feeding the spinning DC field with only **low-power slip rings / brushless exciter**.",
+          "walkthrough": "Rearrange the synchronous-speed formula $N_s = 120 f / P$ to solve for pole count: $P = 120 f / N_s$ with $f = 60\\text{ Hz}$ ($120 \\times 60 = 7{,}200$).\nFirst, for the **$3{,}600\\text{ rpm}$ steam turbo-alternator**: $P = \\frac{7{,}200}{3{,}600} = \\mathbf{2\\text{ poles}}$. Because $3{,}600\\text{ rpm}$ creates massive centrifugal forces and windage drag, engineers use a long, slim **cylindrical (non-salient) rotor** with a uniform air gap.\nSecond, for the **$180\\text{ rpm}$ hydro-turbine alternator**: $P = \\frac{7{,}200}{180} = \\mathbf{40\\text{ poles}}$. Fitting $40$ distinct magnetic poles requires a wide-diameter, short-length **salient-pole rotor**.\nIn both layouts, placing the high-voltage (HV) three-phase armature stationary on the stator avoids sliding high-voltage brushes, enables sturdy bolted busbars and direct water/hydrogen cooling, and lets the rotor carry only low-voltage direct current (DC) excitation ($1\\%$–$2\\%$ of rated power) via two tiny slip rings or a brushless exciter."
+        },
+        {
+          "type": "table",
+          "caption": "Indirect Alternator Voltage-Regulation Methods: EMF vs. MMF vs. Potier (ZPF)",
+          "headers": [
+            "Method Name",
+            "Board Nickname",
+            "Tests Required",
+            "How Leakage ($X_l$) & Armature Reaction Are Treated"
+          ],
+          "rows": [
+            [
+              "**EMF (Synchronous Impedance)**",
+              "**Pessimistic** (overestimates $\\%\\text{VR}$)",
+              "OCC + SCC + $R_a$",
+              "Lumps armature reaction into a large constant linear reactance $X_s$, ignoring magnetic saturation—gives a **high** $\\%\\text{VR}$."
+            ],
+            [
+              "**MMF (Ampere-Turn)**",
+              "**Optimistic** (underestimates $\\%\\text{VR}$)",
+              "OCC + SCC + $R_a$",
+              "Converts leakage reactance drop into a fictitious ampere-turn shift on the saturation curve—gives a **low** $\\%\\text{VR}$."
+            ],
+            [
+              "**Potier Triangle (Zero-Power-Factor, ZPF)**",
+              "**Most Accurate**",
+              "OCC + **ZPF curve** ($\\cos\\theta \\approx 0$ lag) + $R_a$",
+              "**Separates** true leakage reactance $X_l$ from demagnetizing armature-reaction ampere-turns $AT_{ar}$—closest to actual load test."
+            ]
+          ],
+          "vars": [
+            [
+              "$\\text{OCC, SCC}$",
+              "Open-Circuit Characteristic (no-load $V_{\\text{oc}}$ vs. field current $I_f$) and Short-Circuit Characteristic ($I_{\\text{sc}}$ vs. $I_f$)"
+            ],
+            [
+              "$\\text{ZPF}$",
+              "**Zero-Power-Factor** curve plotting terminal voltage versus $I_f$ at full rated current and nearly zero lagging power factor (pure inductive load)"
+            ],
+            [
+              "$\\text{EMF / MMF}$",
+              "electromotive force (EMF) method versus magnetomotive force (MMF) method"
+            ]
+          ],
+          "note": "Order the three indirect estimates from **lowest to highest** percent voltage regulation at lagging power factor: **MMF (optimistic) $<$ Potier/ZPF (actual / most accurate) $<$ EMF (pessimistic)**.",
+          "problem": "For a large lagging-PF alternator that cannot be full-load tested on a factory floor, three indirect tests predict voltage regulations of **$11.2\\%$**, **$14.5\\%$**, and **$18.8\\%$**. Match each value to the EMF, MMF, and Potier (ZPF) methods, and explain why the Potier method ranks most accurate.",
+          "answer": "MMF (optimistic): **$11.2\\%$**; Potier Triangle / ZPF (most accurate): **$14.5\\%$**; EMF / Synchronous Impedance (pessimistic): **$18.8\\%$**.",
+          "walkthrough": "Rank the three indirect voltage-regulation methods from lowest (optimistic) to highest (pessimistic) estimate for a lagging power-factor load.\nFirst, the **MMF (Ampere-Turn)** method is known as the **optimistic** method because replacing leakage reactance drop with an extra magnetomotive force on the saturated Open-Circuit Characteristic (OCC) curve understates the true voltage rise—matching the lowest value, **$11.2\\%$**.\nSecond, the **EMF (Synchronous Impedance)** method is known as the **pessimistic** method because it lumps armature reaction and leakage into one unsaturated reactance $X_s$ larger than actual full-load reactance, overstating voltage rise—matching the highest value, **$18.8\\%$**.\nThird, the **Potier Triangle (Zero-Power-Factor, ZPF)** method combines the OCC and ZPF curves to **separate true leakage reactance $X_l$ from armature-reaction demagnetizing ampere-turns $AT_{ar}$**. That separation makes it the **most accurate** indirect method, matching the true middle value of **$14.5\\%$**."
+        },
+        {
+          "type": "concept",
+          "title": "Synchronous Motor Tiebreakers: Non-Self-Starting, Damper Windings & Synchronous Condenser",
+          "body": "Three short exam facts link synchronous-motor physics to real substation equipment: why a pure synchronous rotor cannot start by itself, how **damper (amortisseur) windings** both start it and steady it against oscillations, and how running it unloaded while over-excited turns it into an adjustable **synchronous condenser**.",
+          "formulas": [
+            {
+              "label": "Synchronous Condenser Sizing (Unloaded Over-Excited Motor, $P_{\\text{sync}} \\approx 0$)",
+              "eq": "Q_{\\text{cond}} = P_{\\text{plant}}(\\tan\\theta_1 - \\tan\\theta_2), \\quad S_{\\text{cond}} \\approx Q_{\\text{cond}}",
+              "vars": [
+                [
+                  "$Q_{\\text{cond}}$",
+                  "leading reactive power supplied by the over-excited synchronous condenser to cancel lagging plant demand ($\\text{kVAR}$)"
+                ],
+                [
+                  "$P_{\\text{plant}}$",
+                  "existing factory or substation real power load ($\\text{kW}$)"
+                ],
+                [
+                  "$\\theta_1, \\theta_2$",
+                  "original lagging angle $\\cos^{-1}(\\text{PF}_1)$ and target lagging angle $\\cos^{-1}(\\text{PF}_2)$"
+                ],
+                [
+                  "$S_{\\text{cond}}$",
+                  "apparent-power rating of the synchronous condenser ($\\text{kVA}$); neglects small no-load mechanical/electrical losses"
+                ]
+              ],
+              "steps": [
+                "First recall the two non-calculation tiebreakers: (1) a pure synchronous motor is **not self-starting** because at standstill ($N = 0$), the $60\\text{ Hz}$ rotating stator field sweeps North and South past each fixed rotor pole 60 times a second, giving **zero average torque**; (2) copper bars called **damper (amortisseur) windings** embedded in the pole faces **start the motor like a squirrel-cage induction motor** and **suppress hunting** (oscillations around synchronous speed after sudden load changes).",
+                "For an ideal unloaded synchronous condenser ($P_{\\text{sync}} \\approx 0$), compute $\\tan\\theta_1$ and $\\tan\\theta_2$ from the original and target power factors.",
+                "Evaluate $Q_{\\text{cond}} = P_{\\text{plant}}(\\tan\\theta_1 - \\tan\\theta_2)$ to find the required leading $\\text{kVAR}$ (and approximate $\\text{kVA}$ rating)."
+              ],
+              "variations": [
+                "**Over-excited vs. under-excited condenser:** Over-exciting the DC field injects **leading** reactive power (raising substation voltage during heavy load), whereas under-exciting absorbs **lagging** reactive power (pulling voltage down during light load).",
+                "**Why utilities still deploy synchronous condensers:** Unlike static capacitor banks (which switch in discrete steps), a synchronous condenser delivers **smooth, continuously adjustable** reactive power and adds spinning inertia to stabilize grid frequency."
+              ],
+              "example": "A factory draws $600\\text{ kW}$ at $0.60$ lagging ($\\tan\\theta_1 = 4/3 \\approx 1.3333$, $Q_{\\text{old}} = 800\\text{ kVAR}$). Correcting to $0.90$ lagging ($\\tan\\theta_2 \\approx 0.4843$, $Q_{\\text{new}} = 290.6\\text{ kVAR}$) with an ideal unloaded synchronous condenser requires $Q_{\\text{cond}} = 800 - 290.6 = 509.4\\text{ kVAR}$ leading.",
+              "trap": "Do not confuse an **over-excited synchronous motor / condenser** (acts like a **capacitor**, supplying leading VARs) with an **under-excited** one (acts like an **inductor**, absorbing lagging VARs).",
+              "problem": "A plant draws $600\\text{ kW}$ at $0.60$ lagging PF. An ideal unloaded, over-excited synchronous condenser ($P_{\\text{sync}} \\approx 0$) is installed to raise plant PF to $0.90$ lagging. Find its required leading kVAR rating—and explain (a) why a pure synchronous motor is not self-starting, and (b) the two jobs of damper (amortisseur) windings.",
+              "answer": "$Q_{\\text{cond}} \\approx \\mathbf{509.4\\text{ kVAR}}$ leading. (a) At standstill, the rotating stator field alternates past each rotor pole, giving **zero average torque**. (b) Damper windings provide **(1) induction starting torque** and **(2) anti-hunting oscillation damping**.",
+              "walkthrough": "Start by computing the synchronous condenser's required leading reactive power using $P_{\\text{plant}} = 600\\text{ kW}$, $\\text{PF}_1 = 0.60$ lagging, and $\\text{PF}_2 = 0.90$ lagging.\nFirst, find both power-factor angles and tangents: $\\theta_1 = \\cos^{-1}(0.60) \\approx 53.13^\\circ$ giving $\\tan\\theta_1 = 4/3 \\approx 1.3333$, and $\\theta_2 = \\cos^{-1}(0.90) \\approx 25.84^\\circ$ giving $\\tan\\theta_2 \\approx 0.4843$.\nSecond, find original and target lagging reactive powers: $Q_{\\text{old}} = 600(1.3333) = 800.0\\text{ kVAR}$ and $Q_{\\text{new}} = 600(0.48432) \\approx 290.59\\text{ kVAR}$.\nThird, subtract to size the ideal unloaded synchronous condenser: $Q_{\\text{cond}} = 800.0 - 290.59 \\approx \\mathbf{509.4\\text{ kVAR}}$ leading (about $509.4\\text{ kVA}$).\nFor the two tiebreakers: a pure synchronous motor is **non-self-starting** because at $N = 0$, the fast $60\\text{ Hz}$ stator field pulls each fixed rotor pole alternately forward and backward every half-cycle, netting zero starting torque. Embedding shorted copper **damper (amortisseur) windings** in the pole faces fixes both issues—generating **induction torque to spin up near $N_s$** before DC field pull-in, and **damping out hunting** oscillations whenever shaft load changes suddenly."
             }
           ]
         }

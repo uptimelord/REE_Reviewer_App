@@ -386,6 +386,148 @@ window.REE_STUDY_GUIDES.push({
           "problem": "**Decision Pair (Intensive vs. Extensive):** Cut a copper cable in half. Which properties stay identical (**intensive**), and which drop in half (**extensive**)?",
           "answer": "**Intensive** (unchanged): density, resistivity, temperature, boiling point. **Extensive** (halved): mass, volume, electrical resistance of the piece, heat capacity.",
           "walkthrough": "Imagine slicing a uniform copper cable cleanly into two equal halves and measuring every property on just one half. Anything that describes the material itself—its density, electrical resistivity, temperature, and boiling point—does not depend on how much copper you hold, so those properties stay identical (**intensive**). Anything that scales with the size or amount of the piece—its mass, volume, total heat capacity, and the end-to-end electrical resistance $R = \\rho L / A$ (since length $L$ was cut in half)—drops by half (**extensive**)."
+        },
+        {
+          "type": "concept",
+          "title": "Colligative Properties: Boiling, Freezing, Osmotic Pressure & Vapor Pressure",
+          "body": "**Colligative properties** depend strictly on the **number** of dissolved solute particles—not what chemical identity those particles have. As an everyday analogy, think of dissolved particles like stray traffic cones crowding a highway lane so cars take longer to leave (keeping in mind that in real solutions, solute molecules physically interfere with solvent escape and equilibrium entropy rather than acting as rigid solid barriers). For ionic salts that split into ions in water, multiply by the **van 't Hoff factor ($i$)**.",
+          "formulas": [
+            {
+              "label": "Boiling-Point Elevation & Freezing-Point Depression",
+              "eq": "\\begin{aligned} \\Delta T_b &= i\\,K_b\\,m, \\quad T_b = T_b^\\circ + \\Delta T_b \\\\ \\Delta T_f &= i\\,K_f\\,m, \\quad T_f = T_f^\\circ - \\Delta T_f \\end{aligned}",
+              "vars": [
+                [
+                  "$\\Delta T_b, \\Delta T_f$",
+                  "amount by which the boiling point rises and the freezing point drops, in degrees Celsius ($^\\circ\\text{C}$)"
+                ],
+                [
+                  "$i$",
+                  "**van 't Hoff factor**, the number of particles one formula unit breaks into in solution ($i = 1$ for sugar/glucose, $i \\approx 2$ for $\\text{NaCl}$, $i \\approx 3$ for $\\text{CaCl}_2$)"
+                ],
+                [
+                  "$K_b, K_f$",
+                  "solvent boiling and freezing constants; for pure water, $K_b = 0.512\\,^\\circ\\text{C/m}$ and $K_f = 1.86\\,^\\circ\\text{C/m}$"
+                ],
+                [
+                  "$m$",
+                  "solution **molality** in moles of solute per kilogram of pure solvent ($\\text{mol/kg}$)"
+                ]
+              ],
+              "steps": [
+                "Find the ideal van 't Hoff factor $i$ by counting how many dissolved particles form per unit (non-electrolytes like sugar stay whole with $i = 1$; strong salts count total ions: $\\text{CaCl}_2 \\to \\text{Ca}^{2+} + 2\\text{Cl}^-$, so $i = 3$).",
+                "Multiply $i \\times K_b \\times m$ for boiling elevation (always **add** to $100^\\circ\\text{C}$ for water) or $i \\times K_f \\times m$ for freezing depression (always **subtract** from $0^\\circ\\text{C}$ for water)."
+              ],
+              "variations": [
+                "**Real ionic solutions:** Because opposite ions weakly attract each other (ion pairing), real measured $i$ values are slightly smaller than ideal whole numbers at higher concentrations."
+              ],
+              "example": "Dissolving $\\text{CaCl}_2$ ($i = 3$) at $m = 0.50\\text{ m}$ in water ($K_b = 0.512$, $K_f = 1.86$) raises boiling point by $3(0.512)(0.50) = 0.768^\\circ\\text{C}$ to **`100.77 °C`** and drops freezing point by $3(1.86)(0.50) = 2.79^\\circ\\text{C}$ to **`-2.79 °C`**.",
+              "trap": "Never forget to **subtract** $\\Delta T_f$ from the solvent's freezing point ($0 - 2.79 = -2.79^\\circ\\text{C}$), and never forget $i$ when the solute is a salt like $\\text{NaCl}$ or $\\text{CaCl}_2$!",
+              "problem": "Calcium chloride ($\\text{CaCl}_2$, ideal **$i = 3$**) is dissolved in pure water at molality **$m = 0.50\\text{ m}$** ($K_b = 0.512\\,^\\circ\\text{C/m}$, $K_f = 1.86\\,^\\circ\\text{C/m}$). Find the new boiling point and new freezing point.",
+              "answer": "Boiling point **$100.77\\,^\\circ\\text{C}$** ($\\Delta T_b = 0.768^\\circ\\text{C}$); freezing point **$-2.79\\,^\\circ\\text{C}$** ($\\Delta T_f = 2.79^\\circ\\text{C}$).",
+              "walkthrough": "We are given calcium chloride ($\\text{CaCl}_2$), which splits into one $\\text{Ca}^{2+}$ ion and two $\\text{Cl}^-$ ions (ideal van 't Hoff factor $i = 3$), molality $m = 0.50\\text{ mol/kg}$, and water constants $K_b = 0.512\\,^\\circ\\text{C/m}$ and $K_f = 1.86\\,^\\circ\\text{C/m}$. Step 1 (Boiling point): Multiply $\\Delta T_b = i K_b m = 3 \\times 0.512 \\times 0.50 = 1.5 \\times 0.512 = 0.768^\\circ\\text{C}$. Add to water's normal boiling point ($100.00^\\circ\\text{C}$) to obtain $T_b = 100.768^\\circ\\text{C}$ (about $100.77\\,^\\circ\\text{C}$). Step 2 (Freezing point): Multiply $\\Delta T_f = i K_f m = 3 \\times 1.86 \\times 0.50 = 1.5 \\times 1.86 = 2.79^\\circ\\text{C}$. Subtract from water's normal freezing point ($0.00^\\circ\\text{C}$) to obtain $T_f = -2.79\\,^\\circ\\text{C}$—which is why road salts melt ice below zero."
+            },
+            {
+              "label": "Osmotic Pressure ($\\Pi = i M R T$)",
+              "eq": "\\Pi = i\\,M\\,R\\,T",
+              "vars": [
+                [
+                  "$\\Pi$",
+                  "osmotic pressure needed to stop pure solvent from flowing across a semipermeable membrane into the solution, in atmospheres (atm)"
+                ],
+                [
+                  "$i, M$",
+                  "van 't Hoff factor and **Molarity** in moles per liter ($\\text{mol/L}$)—note osmotic pressure uses Molarity $M$, not molality $m$"
+                ],
+                [
+                  "$R, T$",
+                  "universal gas constant ($0.08206\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$) and **absolute** temperature in Kelvin (K)"
+                ]
+              ],
+              "steps": [
+                "Convert temperature from Celsius to **Kelvin** by adding $273.15$, and verify the concentration is Molarity $M$ ($\\text{mol/L}$).",
+                "Count the van 't Hoff factor $i$ ($1$ for glucose/protein, $2$ for $\\text{NaCl}$).",
+                "Multiply $i \\times M \\times 0.08206 \\times T$ to obtain osmotic pressure $\\Pi$ in atmospheres (multiply by $101.325$ to convert to kilopascals)."
+              ],
+              "variations": [
+                "**Reverse osmosis (RO) desalination:** Pushing seawater at a pressure **greater than $\\Pi$** forces pure water *backward* through the membrane, leaving concentrated salt behind."
+              ],
+              "example": "A $0.10\\text{ M}$ $\\text{NaCl}$ solution ($i = 2$) at $25^\\circ\\text{C}$ ($298.15\\text{ K}$) develops osmotic pressure $\\Pi = 2(0.10)(0.08206)(298.15) =$ **`4.89 atm`** (**`495.8 kPa`**).",
+              "trap": "Do not confuse $M$ (Molarity, used in $\\Pi = iMRT$) with $m$ (molality, used in $\\Delta T_b$ and $\\Delta T_f$), and never plug Celsius directly into $T$!",
+              "problem": "Find the osmotic pressure (in $\\text{atm}$ and $\\text{kPa}$) of a **$0.10\\text{ M}$** aqueous $\\text{NaCl}$ solution (ideal **$i = 2$**) at **$25^\\circ\\text{C}$** ($R = 0.08206\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$).",
+              "answer": "**$4.89\\text{ atm}$** (**$495.8\\text{ kPa}$**).",
+              "walkthrough": "We are given Molarity $M = 0.10\\text{ mol/L}$, ideal van 't Hoff factor $i = 2$ for $\\text{NaCl}$ ($\\text{Na}^+ + \\text{Cl}^-$), temperature $T = 25^\\circ\\text{C}$, and $R = 0.08206\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$. First convert temperature to absolute Kelvin: $T = 25 + 273.15 = 298.15\\text{ K}$. Next substitute all values into $\\Pi = i M R T$: $\\Pi = 2 \\times 0.10 \\times 0.08206 \\times 298.15$. Multiply step by step: $2 \\times 0.10 = 0.20$; $0.20 \\times 0.08206 = 0.016412$; and $0.016412 \\times 298.15 = 4.8932\\text{ atm}$ (rounds to $4.89\\text{ atm}$). Finally convert to kilopascals using $1\\text{ atm} = 101.325\\text{ kPa}$: $4.8932 \\times 101.325 = 495.81\\text{ kPa}$."
+            },
+            {
+              "label": "Raoult's Law of Vapor-Pressure Lowering",
+              "eq": "\\begin{aligned} P_{\\text{soln}} &= X_{\\text{solvent}}\\,P^\\circ_{\\text{solvent}} \\\\ \\Delta P &= P^\\circ_{\\text{solvent}} - P_{\\text{soln}} = X_{\\text{solute}}\\,P^\\circ_{\\text{solvent}} \\end{aligned}",
+              "vars": [
+                [
+                  "$P_{\\text{soln}}, P^\\circ_{\\text{solvent}}$",
+                  "vapor pressure of the finished solution and vapor pressure of the **pure** solvent at the same temperature (in mmHg, torr, or kPa)"
+                ],
+                [
+                  "$X_{\\text{solvent}}, X_{\\text{solute}}$",
+                  "mole fractions of solvent and dissolved solute particles; note $X_{\\text{solvent}} + X_{\\text{solute}} = 1$"
+                ],
+                [
+                  "$\\Delta P$",
+                  "vapor-pressure lowering caused by dissolving a nonvolatile solute (using $i \\cdot n_{\\text{solute}}$ total particle moles for electrolytes)"
+                ]
+              ],
+              "steps": [
+                "Compute effective solute particle moles as $i \\times n_{\\text{solute}}$ (for sugar, $i = 1$; for $\\text{NaCl}$, $i = 2$).",
+                "Form the solvent mole fraction $X_{\\text{solvent}} = \\dfrac{n_{\\text{solvent}}}{n_{\\text{solvent}} + i\\,n_{\\text{solute}}}$.",
+                "Multiply $X_{\\text{solvent}} \\times P^\\circ_{\\text{solvent}}$ for the new vapor pressure, or subtract from $P^\\circ_{\\text{solvent}}$ to get the drop $\\Delta P$."
+              ],
+              "variations": [
+                "**Why vapor-pressure lowering causes boiling-point elevation:** A lower vapor pressure requires heating the solution to a *higher* temperature before vapor pressure equals $1\\text{ atm}$ and boiling starts!"
+              ],
+              "example": "Adding $1.0\\text{ mol}$ $\\text{NaCl}$ ($i = 2$, so $2.0\\text{ mol}$ ions) to $8.0\\text{ mol}$ pure water ($P^\\circ = 23.8\\text{ mmHg}$ at $25^\\circ\\text{C}$) gives $X_{\\text{water}} = 8/(8+2) = 0.80$, lowering vapor pressure to $0.80(23.8) =$ **`19.04 mmHg`** (a drop of **`4.76 mmHg`**).",
+              "trap": "Always count **total dissolved particle moles ($i \\cdot n_{\\text{solute}}$)** in the denominator—forgetting $i = 2$ for $\\text{NaCl}$ understates the vapor-pressure drop!",
+              "problem": "Dissolve **$1.0\\text{ mol}$** of $\\text{NaCl}$ (ideal **$i = 2$**, nonvolatile) in **$8.0\\text{ mol}$** of water at $25^\\circ\\text{C}$ ($P^\\circ_{\\text{water}} = 23.8\\text{ mmHg}$). Find $P_{\\text{soln}}$ and the vapor-pressure lowering $\\Delta P$.",
+              "answer": "**$P_{\\text{soln}} = 19.04\\text{ mmHg}$** and **$\\Delta P = 4.76\\text{ mmHg}$**.",
+              "walkthrough": "We are given $1.0\\text{ mol}$ of nonvolatile $\\text{NaCl}$ ($i = 2$, forming $2.0\\text{ mol}$ of ions), $8.0\\text{ mol}$ of pure water, and pure water vapor pressure $P^\\circ = 23.8\\text{ mmHg}$. Step 1: Total dissolved particle moles equal $n_{\\text{total}} = 8.0 + (2 \\times 1.0) = 10.0\\text{ mol}$. Step 2: Solvent mole fraction is $X_{\\text{water}} = 8.0 / 10.0 = 0.80$, and solute-particle mole fraction is $X_{\\text{solute}} = 2.0 / 10.0 = 0.20$. Step 3: Multiply by pure vapor pressure: $P_{\\text{soln}} = 0.80 \\times 23.8 = 19.04\\text{ mmHg}$. Step 4: Find the vapor-pressure lowering: $\\Delta P = 0.20 \\times 23.8 = 4.76\\text{ mmHg}$ (sanity check: $23.8 - 19.04 = 4.76\\text{ mmHg}$)."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Quantum Numbers, Electron-Filling Rules & Periodic Table Trends",
+          "headers": [
+            "Concept / Symbol",
+            "Allowed Values / Core Rule",
+            "Periodic Trend or Meaning"
+          ],
+          "rows": [
+            [
+              "**Principal ($n$)** & **Angular ($\\ell$)**",
+              "$n = 1, 2, 3, \\dots$ (shell); $\\ell = 0, 1, \\dots, n - 1$ ($s=0, p=1, d=2, f=3$)",
+              "Shell energy/size grows with $n$; $\\ell$ sets orbital shape ($s$ sphere, $p$ dumbbell)."
+            ],
+            [
+              "**Magnetic ($m_\\ell$)** & **Spin ($m_s$)**",
+              "$m_\\ell = -\\ell, \\dots, 0, \\dots, +\\ell$ ($2\\ell + 1$ orbitals); $m_s = +\\tfrac{1}{2}$ or $-\\tfrac{1}{2}$",
+              "Sets orbital orientation in space and electron spin direction (max $2$ electrons per orbital)."
+            ],
+            [
+              "**Aufbau, Pauli & Hund**",
+              "**Aufbau**: fill lowest energy first ($1s, 2s, 2p, 3s, 3p, 4s, 3d\\dots$). **Pauli**: no two electrons share all 4 quantum numbers. **Hund**: fill degenerate orbitals singly with parallel spins before pairing.",
+              "Shell holds max **$2n^2$** electrons; subshell holds max **$2(2\\ell + 1)$** electrons."
+            ],
+            [
+              "**Atomic Radius**",
+              "Distance from nucleus to outer electron cloud",
+              "**Decreases** left $\\to$ right across a period (stronger nuclear pull); **increases** down a group (new shells)."
+            ],
+            [
+              "**Ionization Energy & Electronegativity**",
+              "Energy to remove an electron / pull on shared bond electrons",
+              "**Increases** left $\\to$ right across a period; **decreases** down a group (fluorine tops electronegativity!)."
+            ]
+          ],
+          "problem": "How many maximum electrons fit inside shell **$n = 3$** and subshell **$3d$** ($\\ell = 2$)? Also rank **sodium (Na)**, **chlorine (Cl)**, and **potassium (K)** from **smallest to largest atomic radius**.",
+          "answer": "Shell **$n = 3$**: max **$18$ electrons**; **$3d$ subshell**: max **$10$ electrons**. Atomic radius: **Cl < Na < K**.",
+          "walkthrough": "Part 1 (Quantum counting): For principal quantum number $n = 3$, the shell capacity formula $2n^2$ gives $2(3^2) = 2(9) = 18$ electrons total (split across $3s = 2$, $3p = 6$, and $3d = 10$). For the $3d$ subshell ($\\ell = 2$), allowed magnetic quantum numbers are $m_\\ell = -2, -1, 0, +1, +2$—that is $2(2) + 1 = 5$ orbitals. By the Pauli exclusion principle, each orbital holds at most $2$ electrons (spins $+\\tfrac{1}{2}$ and $-\\tfrac{1}{2}$), giving $2 \\times 5 = 10$ electrons. Part 2 (Periodic trend): Na and Cl sit in the same Period 3, and higher nuclear charge pulls Cl's outer shell tighter, so **Cl < Na**. Potassium (K) sits one row below Na in Group 1 with an extra electron shell, so **Na < K**. Combining both ranks gives **Cl < Na < K** (and ionization energy reverses that order: K < Na < Cl)."
         }
       ]
     },
@@ -642,6 +784,109 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a fuel burn rate of $2\\text{ metric tons/hr}$, a fuel calorific value (heating value) of $\\text{CV} = 15\\text{ MJ/kg}$, and an overall plant efficiency of $\\eta = 25\\% = 0.25$. Because power in megawatts is megajoules per **second**, first convert the mass flow rate into kilograms per second (using $1\\text{ metric ton} = 1{,}000\\text{ kg}$ and $1\\text{ hr} = 3{,}600\\text{ s}$): $\\dot{m} = \\dfrac{2 \\times 1{,}000\\text{ kg}}{3{,}600\\text{ s}} = \\dfrac{2{,}000}{3{,}600} = 0.5556\\text{ kg/s}$. Next find the raw thermal power input entering the boiler: $P_{\\text{th}} = \\dot{m} \\cdot \\text{CV} = (0.5556\\text{ kg/s})(15\\text{ MJ/kg}) = 8.333\\text{ MW}_{\\text{th}}$. Finally multiply by the plant efficiency to get the electrical output: $P_{\\text{out}} = 0.25 \\times 8.333\\text{ MW} = 2.083\\text{ MW}$, which rounds to **$2.08\\text{ MW}$**."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Chemical Kinetics (Arrhenius Rule) & Nuclear Half-Life Decay",
+          "body": "Chemical reactions speed up sharply when heated because more colliding molecules have enough energy to clear the **activation-energy barrier ($E_a$)**. Electrical engineers meet this exact law directly as the **$10^\\circ\\text{C}$ insulation-aging rule** (Montsinger's rule): raising a transformer or motor winding's hot-spot temperature by $10^\\circ\\text{C}$ roughly **doubles** its chemical degradation rate and **cuts insulation life in half**! Meanwhile, radioactive decay follows first-order kinetics with a constant **half-life ($t_{1/2}$)**.",
+          "formulas": [
+            {
+              "label": "Arrhenius Equation & The $10^\\circ\\text{C}$ Rate-Doubling Rule",
+              "eq": "\\begin{aligned} k &= A\\,e^{-E_a / (R T)} \\\\ \\ln\\!\\left(\\frac{k_2}{k_1}\\right) &= \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right) \\end{aligned}",
+              "vars": [
+                [
+                  "$k, A$",
+                  "reaction rate constant (at temperature $T$) and collision frequency factor $A$"
+                ],
+                [
+                  "$E_a$",
+                  "activation energy in **joules per mole** ($\\text{J/mol}$)—multiply $\\text{kJ/mol}$ by $1{,}000$ to match $R$"
+                ],
+                [
+                  "$R, T_1, T_2$",
+                  "universal gas constant $8.314\\text{ J/(mol}\\cdot\\text{K)}$ and **absolute** temperatures in Kelvin (K)"
+                ]
+              ],
+              "steps": [
+                "Convert both temperatures to **Kelvin** ($+273.15$) and activation energy $E_a$ to **joules per mole** ($\\text{J/mol}$).",
+                "Evaluate $(1/T_1 - 1/T_2)$, multiply by $E_a / 8.314$ to get $\\ln(k_2 / k_1)$, and take $e^{(\\dots)}$ to find the exact speedup ratio $k_2 / k_1$.",
+                "For electrical-insulation rule-of-thumb checks, use the **$10^\\circ\\text{C}$ rule**: $L_2 = L_1 / 2^{\\Delta T / 10}$ (every $+10^\\circ\\text{C}$ halves service life)."
+              ],
+              "variations": [
+                "**Why $10^\\circ\\text{C}$ doubles reaction speed:** Near room temperature ($300\\text{ K}$ to $310\\text{ K}$), an activation energy of $E_a \\approx 53.6\\text{ kJ/mol}$ gives $k_2 / k_1 = 2.00$ exactly—that is the chemistry behind transformer insulation aging!"
+              ],
+              "example": "With $E_a = 50\\text{ kJ/mol}$ warming from $300\\text{ K}$ to $310\\text{ K}$, $\\ln(k_2/k_1) = (50{,}000/8.314)(1/300 - 1/310) = 0.6467$, so $k_2/k_1 = e^{0.6467} =$ **`1.91×` faster** (nearly doubling in just $10\\text{ K}$). By the $10^\\circ\\text{C}$ rule, insulation rated $20\\text{ yr}$ at $105^\\circ\\text{C}$ drops to **`5 yr`** at $125^\\circ\\text{C}$ ($+20^\\circ\\text{C}$).",
+              "trap": "Never plug $E_a$ in $\\text{kJ/mol}$ alongside $R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$—you will be off by a factor of $1{,}000$ inside an exponential! Also always use Kelvin.",
+              "problem": "Part A: A reaction with **$E_a = 50\\text{ kJ/mol}$** warms from **$T_1 = 300\\text{ K}$** to **$T_2 = 310\\text{ K}$** ($R = 8.314\\text{ J/(mol}\\cdot\\text{K)}$). Find $k_2 / k_1$. Part B: A motor's insulation lasts **$20\\text{ yr}$** at **$105^\\circ\\text{C}$**. Estimate its life if run continuously at **$125^\\circ\\text{C}$** (using the $10^\\circ\\text{C}$ halving rule).",
+              "answer": "Part A: **$k_2 / k_1 = 1.91$** (nearly doubles). Part B: **$5\\text{ years}$**.",
+              "walkthrough": "Part A: Convert activation energy to joules per mole: $E_a = 50 \\times 1{,}000 = 50{,}000\\text{ J/mol}$. Evaluate the reciprocal temperature difference: $1/300 - 1/310 = (310 - 300)/(300 \\times 310) = 10 / 93{,}000 = 1.0753 \\times 10^{-4}\\text{ K}^{-1}$. Multiply by $E_a / R = 50{,}000 / 8.314 = 6{,}013.95\\text{ K}$: $\\ln(k_2 / k_1) = 6{,}013.95 \\times 1.0753 \\times 10^{-4} = 0.6467$. Exponentiate: $k_2 / k_1 = e^{0.6467} = 1.9092$, or **$1.91\\times$ faster**. Part B: Temperature rose by $\\Delta T = 125 - 105 = 20^\\circ\\text{C}$, which equals $20 / 10 = 2$ ten-degree steps. Halving twice divides lifetime by $2^2 = 4$: $L_2 = 20 / 4 = \\mathbf{5\\text{ years}}$."
+            },
+            {
+              "label": "First-Order Half-Life & Nuclear Decay",
+              "eq": "t_{1/2} = \\frac{\\ln 2}{k} \\approx \\frac{0.693}{k}, \\qquad N(t) = N_0\\left(\\frac{1}{2}\\right)^{t / t_{1/2}}",
+              "vars": [
+                [
+                  "$t_{1/2}$",
+                  "half-life—time required for half of the remaining reactant or radioactive nuclei to decay (independent of starting amount $N_0$!)"
+                ],
+                [
+                  "$k$",
+                  "first-order decay rate constant (units: $\\text{s}^{-1}$, $\\text{min}^{-1}$, or $\\text{yr}^{-1}$)"
+                ],
+                [
+                  "$N_0, N(t)$",
+                  "initial quantity (grams, moles, counts, or nuclei) and remaining quantity after elapsed time $t$"
+                ]
+              ],
+              "steps": [
+                "If given the rate constant $k$, compute half-life with $t_{1/2} = 0.693 / k$ (or $\\ln 2 / k$ for higher precision).",
+                "Divide elapsed time $t$ by half-life $t_{1/2}$ to count how many half-lives have passed.",
+                "Multiply the initial amount $N_0$ by $(1/2)^{\\text{number of half-lives}}$ (equivalently $N(t) = N_0 e^{-kt}$)."
+              ],
+              "variations": [
+                "**Only first-order decay has a constant half-life:** Regardless of whether you start with $100\\text{ g}$ or $1\\text{ g}$, the time to lose half stays identical."
+              ],
+              "example": "A first-order reaction with $k = 0.0231\\text{ min}^{-1}$ has $t_{1/2} = 0.693 / 0.0231 =$ **`30.0 min`**. Separately, an $80\\text{ g}$ isotope with $t_{1/2} = 8\\text{ days}$ undergoes $24 / 8 = 3$ half-lives in $24\\text{ days}$, leaving $80 \\times (1/2)^3 = 80 / 8 =$ **`10.0 g`**.",
+              "trap": "Never multiply by $1/2$ once per day—divide total time $t$ by **$t_{1/2}$** first! And note that after $3$ half-lives you still have $1/8$ left, NOT zero ($1/2 + 1/2$ does not finish it!).",
+              "problem": "Part A: Find the half-life of a first-order reaction with **$k = 0.0231\\text{ min}^{-1}$**. Part B: An **$80\\text{ g}$** sample of iodine-131 ($t_{1/2} = 8\\text{ days}$) sits for **$24\\text{ days}$**. How much remains?",
+              "answer": "Part A: **$t_{1/2} = 30.0\\text{ min}$**. Part B: **$10.0\\text{ g}$** remaining.",
+              "walkthrough": "Part A: Apply the first-order half-life equation $t_{1/2} = \\ln 2 / k \\approx 0.693 / k$. Substituting $k = 0.0231\\text{ min}^{-1}$ gives $t_{1/2} = 0.693 / 0.0231 = 30.0\\text{ min}$ (using exact $\\ln 2 = 0.69315$ gives $30.01\\text{ min}$). Part B: Count how many half-lives fit into $24\\text{ days}$: $t / t_{1/2} = 24 / 8 = 3$ half-lives. Multiply initial mass $N_0 = 80\\text{ g}$ by $(1/2)^3 = 1/8$: $N(24) = 80 \\times (1/8) = 10.0\\text{ g}$ (step check: $80 \\to 40$ at day 8, $\\to 20$ at day 16, $\\to 10\\text{ g}$ at day 24)."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Le Chatelier's Principle (How Chemical Equilibrium Responds to Stress)",
+          "headers": [
+            "Stress Applied to Equilibrium",
+            "Shift Direction",
+            "Plain-English Reason"
+          ],
+          "rows": [
+            [
+              "**Add reactant** (or remove product)",
+              "Shifts **RIGHT** ($\\to$ products)",
+              "Consumes extra reactant or replaces missing product."
+            ],
+            [
+              "**Increase pressure** (shrink volume)",
+              "Shifts toward **FEWER gas moles**",
+              "Relieves crowding inside the container (no shift if gas moles tie!)."
+            ],
+            [
+              "**Raise temperature** ($+\\text{heat}$)",
+              "Exothermic: **LEFT**; Endothermic: **RIGHT**",
+              "Treat **heat** as a product in exothermic reactions ($\\Delta H < 0$) and as a reactant in endothermic reactions ($\\Delta H > 0$)."
+            ],
+            [
+              "**Add a catalyst**",
+              "**NO shift** (no change in $K_{\\text{eq}}$!)",
+              "Speeds forward and reverse rates **equally**, reaching equilibrium faster without moving it."
+            ]
+          ],
+          "problem": "For the exothermic Haber reaction $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g) + \\text{heat}$, which way does equilibrium shift when you (1) **increase pressure**, (2) **raise temperature**, and (3) **add an iron catalyst**?",
+          "answer": "(1) **RIGHT** (4 gas moles $\\to$ 2 gas moles); (2) **LEFT** (consumes added heat); (3) **NO shift** (speeds both directions equally).",
+          "walkthrough": "Apply Le Chatelier's principle one stress at a time. (1) **Higher pressure** favors the side with fewer total gas moles: the left side has $1 + 3 = 4$ moles of gas while the right side has only $2$ moles of gas, so equilibrium shifts **RIGHT** to make more ammonia ($\\text{NH}_3$). (2) Because the reaction is **exothermic**, heat sits on the product side; **raising temperature** adds heat, so equilibrium shifts **LEFT** to absorb that extra heat. (3) Adding an **iron catalyst** lowers activation energy in both directions identically, reaching equilibrium faster with **NO shift** in final composition or $K_{\\text{eq}}$."
         }
       ]
     },
@@ -753,7 +998,7 @@ window.REE_STUDY_GUIDES.push({
                 ],
                 [
                   "$V_{\\text{sys}}$",
-                  "nominal direct-current (DC) battery bus voltage, typically $12\text{ V}$, $24\text{ V}$, or $48\text{ V}$"
+                  "nominal direct-current (DC) battery bus voltage, typically $12\\text{ V}$, $24\\text{ V}$, or $48\\text{ V}$"
                 ]
               ],
               "steps": [
@@ -804,6 +1049,35 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a silicon photovoltaic (PV) panel of area $A = 1.6\\text{ m}^2$ under solar irradiance $G = 1{,}000\\text{ W/m}^2$, with open-circuit voltage $V_{oc} = 36\\text{ V}$, short-circuit current $I_{sc} = 10\\text{ A}$, and fill factor $\\text{FF} = 0.80$. First compute the panel's maximum electrical power output using $P_{\\max} = \\text{FF} \\cdot V_{oc} I_{sc}$: start with the ideal rectangle $V_{oc} I_{sc} = (36\\text{ V})(10\\text{ A}) = 360\\text{ W}$, then scale by the fill factor: $P_{\\max} = 0.80 \\times 360\\text{ W} = \\mathbf{288\\text{ W}}$. Next calculate the total sunlight power striking the module: $P_{\\text{in}} = G \\cdot A = (1{,}000\\text{ W/m}^2)(1.6\\text{ m}^2) = 1{,}600\\text{ W}$. Finally divide output power by input solar power and convert to percent: $\\eta = \\dfrac{288\\text{ W}}{1{,}600\\text{ W}} \\times 100\\% = 0.18 \\times 100\\% = \\mathbf{18.0\\%}$."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Corrosion & Self-Discharge: Battery Local Action & Sacrificial Anode Protection",
+          "headers": [
+            "Phenomenon",
+            "Electrochemical Mechanism",
+            "Practical Engineering Fix"
+          ],
+          "rows": [
+            [
+              "**Battery Local Action** (Self-Discharge)",
+              "Tiny metal impurities (like iron or copper specks inside a zinc battery plate) form microscopic short-circuited galvanic cells with the zinc, dissolving the plate even when **nothing is connected** externally.",
+              "Use ultra-pure zinc or historically **amalgamate** the zinc surface with trace mercury; in lead–acid cells, keep plates clean and store charged."
+            ],
+            [
+              "**Galvanic Corrosion** (Dissimilar Metals)",
+              "Connecting two different metals in a wet electrolyte turns the **more active metal** (more negative reduction potential $E^\\circ$) into the **anode**, making it corrode rapidly while the nobler metal becomes the protected cathode.",
+              "Electrically insulate copper-to-aluminum or steel-to-copper joints, and avoid pairing tiny active fasteners with huge noble plates."
+            ],
+            [
+              "**Cathodic Protection (Sacrificial Anode)**",
+              "Deliberately bolt blocks of **zinc (Zn, $E^\\circ = -0.76\\text{ V}$)** or **magnesium (Mg, $E^\\circ = -2.37\\text{ V}$)** onto steel pipes, ship hulls, or water heaters (**Fe, $E^\\circ = -0.44\\text{ V}$**) so the active metal sacrifices itself as the **anode** while steel stays the rust-free **cathode**.",
+              "Periodically replace the spent Zn or Mg blocks (galvanizing coats steel with zinc for the same sacrificial effect even if scratched!)."
+            ]
+          ],
+          "problem": "Buried steel pipelines ($E^\\circ_{\\text{Fe}} = -0.44\\text{ V}$) are bolted to **zinc** ($E^\\circ_{\\text{Zn}} = -0.76\\text{ V}$) or **magnesium** ($E^\\circ_{\\text{Mg}} = -2.37\\text{ V}$) blocks. Compute the driving cell voltage $E^\\circ_{\\text{cell}}$ for **Zn protecting Fe** and **Mg protecting Fe**, and state which metal corrodes.",
+          "answer": "Zn–Fe: **$+0.32\\text{ V}$** (Zn corrodes); Mg–Fe: **$+1.93\\text{ V}$** (Mg corrodes). Steel (Fe) stays protected as the cathode in both.",
+          "walkthrough": "Compare standard reduction potentials: steel/iron has $E^\\circ_{\\text{Fe}} = -0.44\\text{ V}$, which is **less negative (higher)** than both zinc ($-0.76\\text{ V}$) and magnesium ($-2.37\\text{ V}$). Therefore iron acts as the **cathode** (protected) and the more active metal acts as the **sacrificial anode** (corrodes/oxidizes). Using $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$: for **Zn protecting Fe**, $E^\\circ_{\\text{cell}} = -0.44 - (-0.76) = +0.32\\text{ V}$; for **Mg protecting Fe**, $E^\\circ_{\\text{cell}} = -0.44 - (-2.37) = +1.93\\text{ V}$. Because both voltages are positive, protection runs spontaneously without any outside power supply—magnesium drives harder, making it popular in low-conductivity soils."
         }
       ]
     },
@@ -1518,6 +1792,83 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given pendulum length $L = 1.5\\text{ m}$ and gravitational acceleration $g = 9.8\\text{ m/s}^2$, both already in meters and seconds. For small-angle swings, a simple pendulum's full back-and-forth period depends only on length and gravity via $T = 2\\pi\\sqrt{\\dfrac{L}{g}}$ (the bob's mass cancels out). Substitute the values: $T = 2\\pi\\sqrt{\\dfrac{1.5\\text{ m}}{9.8\\text{ m/s}^2}}$. Work from the inside out: first divide $1.5 / 9.8 = 0.15306\\text{ s}^2$; next take the square root, $\\sqrt{0.15306} = 0.39123\\text{ s}$. Finally multiply by $2\\pi \\approx 6.2832$: $T = 6.2832 \\times 0.39123 = 2.458\\text{ s}$, which rounds to **$2.46\\text{ s}$**."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Standard Mass Moments of Inertia ($I$) for Common Rigid Bodies",
+          "headers": [
+            "Rigid Body & Spin Axis",
+            "Moment of Inertia $I$",
+            "Shape Constant $c$ in $I = c M R^2$"
+          ],
+          "rows": [
+            [
+              "**Thin Hoop / Cylindrical Shell** (about center axis)",
+              "**$M R^2$**",
+              "$c = 1$ (all mass farthest out—hardest to spin!)"
+            ],
+            [
+              "**Solid Disk / Solid Cylinder** (about center axis)",
+              "**$\\frac{1}{2} M R^2$**",
+              "$c = 0.50$"
+            ],
+            [
+              "**Solid Sphere** (about center diameter)",
+              "**$\\frac{2}{5} M R^2$**",
+              "$c = 0.40$ (mass packed nearest center—fastest down a ramp!)"
+            ],
+            [
+              "**Slender Rod** (about center, perpendicular to rod)",
+              "**$\\frac{1}{12} M L^2$**",
+              "Minimum inertia for a rod of length $L$"
+            ],
+            [
+              "**Slender Rod** (about one end, perpendicular to rod)",
+              "**$\\frac{1}{3} M L^2$**",
+              "$4\\times$ larger than center (from Parallel-Axis shift $ML^2/12 + M(L/2)^2$)"
+            ]
+          ],
+          "problem": "Compare the mass moment of inertia $I$ for (a) a hoop, solid disk, and solid sphere each of mass **$M = 6.0\\text{ kg}$** and radius **$R = 0.50\\text{ m}$**, and (b) a slender rod of mass **$M = 6.0\\text{ kg}$** and length **$L = 2.0\\text{ m}$** spun about its **center** versus **one end**.",
+          "answer": "Hoop **$1.50$**, disk **$0.75$**, sphere **$0.60\\text{ kg}\\cdot\\text{m}^2$**. Rod center **$2.00$**, rod end **$8.00\\text{ kg}\\cdot\\text{m}^2$**.",
+          "walkthrough": "For the round objects, first compute $M R^2 = (6.0\\text{ kg})(0.50\\text{ m})^2 = 6.0 \\times 0.25 = 1.50\\text{ kg}\\cdot\\text{m}^2$. Multiply by each shape factor: thin hoop $= 1.0 \\times 1.50 = 1.50\\text{ kg}\\cdot\\text{m}^2$; solid disk $= \\frac{1}{2} \\times 1.50 = 0.75\\text{ kg}\\cdot\\text{m}^2$; solid sphere $= \\frac{2}{5} \\times 1.50 = 0.60\\text{ kg}\\cdot\\text{m}^2$. For the slender rod, compute $M L^2 = (6.0\\text{ kg})(2.0\\text{ m})^2 = 6.0 \\times 4.0 = 24.0\\text{ kg}\\cdot\\text{m}^2$: spinning about its center gives $24.0 / 12 = 2.00\\text{ kg}\\cdot\\text{m}^2$, while pivoting about one end gives $24.0 / 3 = 8.00\\text{ kg}\\cdot\\text{m}^2$—exactly $4\\times$ harder to swing!"
+        },
+        {
+          "type": "concept",
+          "title": "Rotational Dynamics: Angular Momentum & Rolling Kinetic Energy",
+          "body": "Spinning objects resist changes to their spin rate just like moving cars resist changes to their speed: **moment of inertia ($I$)** plays the role of mass, **angular velocity ($\\omega$)** plays the role of speed, and **angular momentum ($L = I\\omega$)** plays the role of linear momentum. When a ball or wheel rolls down a ramp **without slipping**, gravity's potential energy splits between **forward motion** and **spinning**.",
+          "formulas": [
+            {
+              "label": "Angular Momentum & Rolling Kinetic Energy",
+              "eq": "\\begin{aligned} L &= I\\,\\omega, \\quad I_1 \\omega_1 = I_2 \\omega_2 \\\\ KE_{\\text{roll}} &= \\frac{1}{2} m v^2 + \\frac{1}{2} I \\omega^2 \\quad (v = R\\omega) \\end{aligned}",
+              "vars": [
+                [
+                  "$L$",
+                  "angular momentum in $\\text{kg}\\cdot\\text{m}^2/\\text{s}$, conserved whenever net external torque is zero"
+                ],
+                [
+                  "$I, \\omega$",
+                  "mass moment of inertia ($\\text{kg}\\cdot\\text{m}^2$) and angular speed in **radians per second** ($\\text{rad/s}$)"
+                ],
+                [
+                  "$KE_{\\text{roll}}$",
+                  "total kinetic energy of a rolling object—sum of forward **translational** energy ($\\frac{1}{2}mv^2$) and **rotational** spin energy ($\\frac{1}{2}I\\omega^2$)"
+                ]
+              ],
+              "steps": [
+                "Use the no-slip constraint $v = R\\omega$ (so $\\omega = v / R$) to tie linear speed and spin speed together.",
+                "Substitute the body's shape formula $I = c m R^2$ into $KE_{\\text{roll}} = \\frac{1}{2} m v^2 (1 + c)$, which gives the bottom-of-ramp rolling speed directly: **$v = \\sqrt{\\dfrac{2 g h}{1 + c}}$**.",
+                "Remember the downhill race ranking (independent of mass and radius!): **Solid sphere** ($c=0.40$) wins, **solid cylinder** ($c=0.50$) is second, and **thin hoop** ($c=1.00$) finishes last."
+              ],
+              "variations": [
+                "**Fraction of energy going into spin:** A rolling solid disk ($c = 1/2$) puts $2/3$ of its energy into forward motion and $1/3$ into spinning; a thin hoop ($c = 1$) splits it $50/50$!"
+              ],
+              "example": "A solid disk ($m = 4.0\\text{ kg}$, $R = 0.50\\text{ m}$, $I = 0.50\\text{ kg}\\cdot\\text{m}^2$) rolling at $\\omega = 6.0\\text{ rad/s}$ ($v = 3.0\\text{ m/s}$) has $L =$ **`3.0 kg·m²/s`** and total $KE = 18 + 9 =$ **`27.0 J`**. Rolling from rest down $h = 1.5\\text{ m}$, a solid cylinder reaches **`4.43 m/s`**, beating a hoop at **`3.84 m/s`**.",
+              "trap": "Never forget the rotational term $\\frac{1}{2} I \\omega^2$ for a rolling body! Using $v = \\sqrt{2gh}$ only works for a frictionless **sliding** block that does not spin.",
+              "problem": "A solid disk (**$m = 4.0\\text{ kg}$**, **$R = 0.50\\text{ m}$**, $I = \\frac{1}{2}mR^2$) rolls without slipping at **$\\omega = 6.0\\text{ rad/s}$**. Find its angular momentum $L$, forward speed $v$, and total rolling kinetic energy $KE_{\\text{roll}}$. Then find bottom speed after rolling from rest down **$h = 1.5\\text{ m}$** ($g = 9.81\\text{ m/s}^2$).",
+              "answer": "**$L = 3.0\\text{ kg}\\cdot\\text{m}^2/\\text{s}$**, **$v = 3.0\\text{ m/s}$**, **$KE_{\\text{roll}} = 27.0\\text{ J}$**; bottom speed **$4.43\\text{ m/s}$**.",
+              "walkthrough": "Step 1 (Disk inertia & angular momentum): $I = \\frac{1}{2}(4.0)(0.50^2) = 0.50\\text{ kg}\\cdot\\text{m}^2$, so $L = I\\omega = (0.50)(6.0) = 3.0\\text{ kg}\\cdot\\text{m}^2/\\text{s}$. Step 2 (Forward speed & energy): Without slipping, $v = R\\omega = (0.50)(6.0) = 3.0\\text{ m/s}$. Translational energy is $\\frac{1}{2}(4.0)(3.0^2) = 18.0\\text{ J}$, rotational energy is $\\frac{1}{2}(0.50)(6.0^2) = 9.0\\text{ J}$, and their sum is $KE_{\\text{roll}} = 18.0 + 9.0 = 27.0\\text{ J}$. Step 3 (Ramp roll down $h = 1.5\\text{ m}$): Setting $m g h = \\frac{1}{2} m v^2 (1 + c)$ with $c = 0.50$ gives $v = \\sqrt{\\frac{2(9.81)(1.5)}{1.5}} = \\sqrt{\\frac{4}{3}(9.81)(1.5)} = \\sqrt{19.62} = 4.429\\text{ m/s}$ (rounds to **$4.43\\text{ m/s}$**, slower than a sliding block's $5.42\\text{ m/s}$ because one-third of the energy spun the disk)."
+            }
+          ]
         }
       ]
     },
@@ -1970,6 +2321,109 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A **$400\\text{ cd}$** point lamp hangs **$h = 2.0\\text{ m}$** above a bench and illuminates a point at $\\theta = 60^\\circ$ off vertical. Compute horizontal illuminance $E$.",
               "answer": "**$12.5\\text{ lx}$**.",
               "walkthrough": "We are given a point lamp with luminous intensity $I = 400\\text{ cd}$ mounted at vertical height $h = 2.0\\text{ m}$ above a horizontal bench, illuminating a spot at tilt angle $\\theta = 60^\\circ$ off vertical. Because vertical height $h$ and angle $\\theta$ are given directly, the cosine-cubed form $E = \\dfrac{I}{h^2}\\cos^3\\theta$ is the cleanest route (note that slant distance $s = h/\\cos\\theta = 2.0 / 0.50 = 4.0\\text{ m}$ gives the identical result). Compute each factor step by step: first $\\dfrac{I}{h^2} = \\dfrac{400\\text{ cd}}{(2.0\\text{ m})^2} = \\dfrac{400}{4.0} = 100\\text{ lx}$ (the brightness directly underneath the lamp). Next evaluate $\\cos 60^\\circ = 0.50$ and cube it: $(0.50)^3 = 0.50 \\times 0.50 \\times 0.50 = 0.125$. Finally multiply: $E = 100 \\times 0.125 = \\mathbf{12.5\\text{ lx}}$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Modern Physics: Photoelectric Effect, de Broglie Waves & Special Relativity",
+          "body": "At the atomic scale and near the speed of light ($c = 3.0 \\times 10^8\\text{ m/s}$), everyday Newtonian rules give way to three landmark equations: light knocks electrons out of metal as discrete energy packets (**photoelectric effect**), moving particles behave like waves (**de Broglie wavelength**), and extreme speeds stretch time, shrink lengths, and link mass directly to energy (**special relativity**).",
+          "formulas": [
+            {
+              "label": "Photoelectric Effect ($hf = \\phi + KE_{\\max}$)",
+              "eq": "\\begin{aligned} h f &= \\phi + KE_{\\max} \\\\ f_0 &= \\frac{\\phi}{h}, \\quad KE_{\\max} = e V_s \\end{aligned}",
+              "vars": [
+                [
+                  "$h f$",
+                  "energy of one incoming light photon ($h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ times frequency $f$ in Hz)"
+                ],
+                [
+                  "$\\phi$",
+                  "**work function**, the minimum escape energy needed to pry an electron loose from the metal surface (often in electron-volts, $1\\text{ eV} = 1.602 \\times 10^{-19}\\text{ J}$)"
+                ],
+                [
+                  "$KE_{\\max}, V_s$",
+                  "maximum kinetic energy of the ejected electron and the **stopping potential** $V_s$ in volts ($KE_{\\max}$ in $\\text{eV}$ numerically equals $V_s$ in volts!)"
+                ]
+              ],
+              "steps": [
+                "Convert photon energy $hf$ and work function $\\phi$ into the **same unit**—either both in joules (J) or both in electron-volts (eV).",
+                "Check threshold: if $hf < \\phi$, **zero electrons** escape regardless of how bright the lamp shines! If $hf \\ge \\phi$, subtract $KE_{\\max} = hf - \\phi$.",
+                "Dividing $KE_{\\max}$ (in eV) by $1\\text{ electron charge}$ immediately gives the stopping potential $V_s$ in volts."
+              ],
+              "variations": [
+                "**Brightness versus frequency:** Raising light **frequency** (shorter wavelength) raises each electron's maximum kinetic energy $KE_{\\max}$; raising light **intensity** (brightness) only ejects **more electrons per second** (higher photocurrent), NOT faster ones."
+              ],
+              "example": "Shining $f = 1.0 \\times 10^{15}\\text{ Hz}$ ultraviolet light onto sodium ($\\phi = 2.28\\text{ eV}$) delivers $hf = 6.626 \\times 10^{-19}\\text{ J} = 4.136\\text{ eV}$, ejecting electrons with $KE_{\\max} = 4.136 - 2.28 =$ **`1.86 eV`** (stopping potential **`1.86 V`**). Threshold frequency is $f_0 =$ **`5.51 × 10¹⁴ Hz`**.",
+              "trap": "Never subtract joules directly from electron-volts! Divide joules by $1.602 \\times 10^{-19}\\text{ J/eV}$ first so both terms are in $\\text{eV}$.",
+              "problem": "Light of frequency **$f = 1.0 \\times 10^{15}\\text{ Hz}$** hits a sodium plate (**$\\phi = 2.28\\text{ eV}$**). Compute the photon energy in eV, threshold frequency $f_0$, maximum electron kinetic energy $KE_{\\max}$, and stopping potential $V_s$.",
+              "answer": "**$hf = 4.14\\text{ eV}$**, **$f_0 = 5.51 \\times 10^{14}\\text{ Hz}$**, **$KE_{\\max} = 1.86\\text{ eV}$**, and **$V_s = 1.86\\text{ V}$**.",
+              "walkthrough": "We are given light frequency $f = 1.0 \\times 10^{15}\\text{ Hz}$, work function $\\phi = 2.28\\text{ eV}$, Planck's constant $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$, and electron charge $e = 1.602 \\times 10^{-19}\\text{ C}$. Step 1 (Photon energy): $hf = (6.626 \\times 10^{-34})(1.0 \\times 10^{15}) = 6.626 \\times 10^{-19}\\text{ J}$. Divide by $1.602 \\times 10^{-19}\\text{ J/eV}$ to convert to electron-volts: $4.136\\text{ eV}$ (rounds to $4.14\\text{ eV}$). Step 2 (Threshold frequency): convert $\\phi$ to joules ($2.28 \\times 1.602 \\times 10^{-19} = 3.6526 \\times 10^{-19}\\text{ J}$), then divide by $h$: $f_0 = 3.6526 \\times 10^{-19} / 6.626 \\times 10^{-34} = 5.512 \\times 10^{14}\\text{ Hz}$. Step 3 (Kinetic energy & stopping voltage): $KE_{\\max} = 4.136 - 2.28 = 1.856\\text{ eV}$ (about $1.86\\text{ eV}$), which numerically equals the stopping potential **$V_s = 1.86\\text{ V}$**."
+            },
+            {
+              "label": "de Broglie Matter-Wave Wavelength ($\\lambda = h / mv$)",
+              "eq": "\\lambda = \\frac{h}{p} = \\frac{h}{m v}",
+              "vars": [
+                [
+                  "$\\lambda$",
+                  "matter wavelength of a moving particle, in meters ($\\text{m}$)"
+                ],
+                [
+                  "$h$",
+                  "Planck's constant, $6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$"
+                ],
+                [
+                  "$m, v, p$",
+                  "particle mass in kilograms (electron $m_e = 9.11 \\times 10^{-31}\\text{ kg}$), speed in $\\text{m/s}$, and linear momentum $p = m v$ ($\\text{kg}\\cdot\\text{m/s}$)"
+                ]
+              ],
+              "steps": [
+                "Convert mass to **kilograms** and velocity to **meters per second** so momentum $p = m v$ lands cleanly in $\\text{kg}\\cdot\\text{m/s}$.",
+                "Divide Planck's constant $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$ by $p = m v$ to get $\\lambda$ in meters (multiply by $10^9$ to express in nanometers)."
+              ],
+              "variations": [
+                "**Why baseballs do not diffract:** Because $h$ is astronomically tiny ($10^{-34}$), macroscopic objects have negligibly tiny wavelengths, whereas lightweight electrons have wavelengths matching crystal atom spacings—enabling **electron microscopes**!"
+              ],
+              "example": "An electron ($m = 9.11 \\times 10^{-31}\\text{ kg}$) moving at $v = 2.0 \\times 10^6\\text{ m/s}$ has momentum $1.822 \\times 10^{-24}\\text{ kg}\\cdot\\text{m/s}$ and de Broglie wavelength $\\lambda = (6.626 \\times 10^{-34}) / (1.822 \\times 10^{-24}) =$ **`0.364 nm`** (comparable to X-rays!).",
+              "trap": "Always plug mass in **kilograms**, not grams, and keep track of negative exponents carefully when dividing $10^{-34}$ by $10^{-24}$ (result: $10^{-10}\\text{ m}$).",
+              "problem": "Find the de Broglie wavelength (in meters and nanometers) of an electron (**$m = 9.11 \\times 10^{-31}\\text{ kg}$**) moving at **$v = 2.0 \\times 10^6\\text{ m/s}$** ($h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$).",
+              "answer": "**$3.64 \\times 10^{-10}\\text{ m}$** (**$0.364\\text{ nm}$**).",
+              "walkthrough": "We are given electron mass $m = 9.11 \\times 10^{-31}\\text{ kg}$, speed $v = 2.0 \\times 10^6\\text{ m/s}$ (slow enough to ignore relativistic corrections since $v < 0.01c$), and Planck's constant $h = 6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}$. Step 1: Compute linear momentum $p = m v = (9.11 \\times 10^{-31})(2.0 \\times 10^6) = 1.822 \\times 10^{-24}\\text{ kg}\\cdot\\text{m/s}$. Step 2: Divide $h$ by $p$: $\\lambda = (6.626 \\times 10^{-34}) / (1.822 \\times 10^{-24})$. Divide coefficients: $6.626 / 1.822 = 3.6367$. Subtract exponents: $-34 - (-24) = -10$, giving $\\lambda = 3.64 \\times 10^{-10}\\text{ m}$. Step 3: Convert to nanometers ($1\\text{ nm} = 10^{-9}\\text{ m}$) by shifting the decimal one place left: **$0.364\\text{ nm}$**."
+            },
+            {
+              "label": "Special Relativity (Time Dilation, Length Contraction & $E = \\Delta m\\,c^2$)",
+              "eq": "\\begin{aligned} \\gamma &= \\frac{1}{\\sqrt{1 - v^2 / c^2}} \\\\ \\Delta t &= \\gamma\\,\\Delta t_0, \\quad L = \\frac{L_0}{\\gamma}, \\quad E = \\Delta m\\,c^2 \\end{aligned}",
+              "vars": [
+                [
+                  "$\\gamma$",
+                  "dimensionless **Lorentz factor**, always **$\\ge 1$** ($\\gamma = 1$ at rest; grows rapidly as speed $v$ approaches light speed $c = 3.0 \\times 10^8\\text{ m/s}$)"
+                ],
+                [
+                  "$\\Delta t_0, \\Delta t$",
+                  "proper time measured by the clock traveling with the event ($\\Delta t_0$) and longer dilated time measured by an outside observer ($\\Delta t$)"
+                ],
+                [
+                  "$L_0, L$",
+                  "proper rest length of an object ($L_0$) and shorter contracted length measured along the direction of motion ($L$)"
+                ],
+                [
+                  "$E, \\Delta m$",
+                  "energy released in joules (J) when mass $\\Delta m$ (strictly in **kilograms**) converts to energy in nuclear reactions"
+                ]
+              ],
+              "steps": [
+                "First compute the Lorentz factor $\\gamma = 1 / \\sqrt{1 - (v/c)^2}$—memorize the clean 3-4-5 triangle shortcut: at **$v = 0.6c$**, $\\gamma = 1/0.8 =$ **$1.25$**; at **$v = 0.8c$**, $\\gamma = 1/0.6 =$ **$1.667$**!",
+                "Check direction carefully: **moving clocks run slower** (so outside time $\\Delta t = \\gamma \\Delta t_0$ is **longer**), and **moving rulers shrink along motion** (so outside length $L = L_0 / \\gamma$ is **shorter**).",
+                "For mass–energy conversion, convert $\\Delta m$ strictly to **kilograms** before multiplying by $c^2 = 9.0 \\times 10^{16}\\text{ m}^2/\\text{s}^2$."
+              ],
+              "variations": [
+                "**Only length parallel to motion shrinks:** Heights and widths perpendicular to the spacecraft's travel direction stay completely unchanged."
+              ],
+              "example": "A spacecraft cruising at $v = 0.6c$ has $\\gamma = 1.25$. Four proper ship years ($\\Delta t_0 = 4.0\\text{ yr}$) take $4.0 \\times 1.25 =$ **`5.0 yr`** on Earth, and a $10.0\\text{ m}$ ship measures $10.0 / 1.25 =$ **`8.0 m`** long from Earth. Converting $\\Delta m = 1.0\\text{ g}$ ($0.001\\text{ kg}$) yields **`9.0 × 10¹³ J`** (**`25 million kWh`**!).",
+              "trap": "Never multiply rest length by $\\gamma$ or divide proper time by $\\gamma$! Always sanity-check: $\\gamma > 1$, so outside time gets **bigger** ($\\gamma \\Delta t_0$) and moving length gets **smaller** ($L_0 / \\gamma$).",
+              "problem": "Part A: A **$10.0\\text{ m}$** rocket flies past Earth at **$v = 0.60c$** for **$4.0\\text{ yr}$** on its onboard clock. Find Lorentz factor $\\gamma$, Earth elapsed time $\\Delta t$, and rocket length $L$ seen from Earth. Part B: How much energy releases if **$\\Delta m = 1.0\\text{ g}$** of matter converts completely into energy ($c = 3.0 \\times 10^8\\text{ m/s}$)?",
+              "answer": "Part A: **$\\gamma = 1.25$**, **$\\Delta t = 5.0\\text{ yr}$**, **$L = 8.0\\text{ m}$**. Part B: **$E = 9.0 \\times 10^{13}\\text{ J}$** ($2.5 \\times 10^7\\text{ kWh}$).",
+              "walkthrough": "Part A: Substitute $v / c = 0.60$ into the Lorentz factor: $v^2 / c^2 = 0.60^2 = 0.36$, so $1 - 0.36 = 0.64$, $\\sqrt{0.64} = 0.80$, and $\\gamma = 1 / 0.80 = 1.25$. Time dilation multiplies proper onboard time: $\\Delta t = \\gamma \\Delta t_0 = 1.25 \\times 4.0\\text{ yr} = 5.0\\text{ yr}$ on Earth clocks. Length contraction divides proper rest length: $L = L_0 / \\gamma = 10.0 / 1.25 = 8.0\\text{ m}$ along the direction of travel. Part B: Convert grams to kilograms first: $\\Delta m = 1.0\\text{ g} = 0.001\\text{ kg}$. Compute $c^2 = (3.0 \\times 10^8)^2 = 9.0 \\times 10^{16}\\text{ m}^2/\\text{s}^2$. Multiply: $E = (0.001)(9.0 \\times 10^{16}) = 9.0 \\times 10^{13}\\text{ J}$. Dividing by $3.6 \\times 10^6\\text{ J/kWh}$ gives $2.5 \\times 10^7\\text{ kWh}$—enough to power thousands of homes for a year!"
             }
           ]
         },

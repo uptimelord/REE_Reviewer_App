@@ -1654,6 +1654,310 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Distinguish **Oligopoly**, **Monopoly**, and **Monopsony**, and explain why basic electricity and water exhibit **inelastic** demand.",
           "answer": "**Oligopoly** = few sellers; **Monopoly** = 1 seller; **Monopsony** = 1 buyer. Necessities have **inelastic** demand ($|E_d| < 1$) because buyers cannot easily stop consuming them when price rises.",
           "walkthrough": "Break the market names down by their roots: **-poly** always refers to sellers, while **-psony** refers to buyers; **mono-** means one, **duo-** means two, and **oligo-** means a few. Therefore, a **Monopoly** has one sole seller, an **Oligopoly** has a few dominant sellers, and a **Monopsony** has one sole buyer facing many sellers. For demand elasticity, essential utilities like household electricity and tap water have no practical day-to-day substitutes, so a modest tariff increase causes only a tiny percentage drop in usage ($|\\%\\Delta Q| < |\\%\\Delta P|$). That produces an elasticity magnitude $|E_d| < 1$, which is the exact definition of **inelastic** demand."
+        },
+        {
+          "type": "concept",
+          "title": "Microeconomics: Supply & Demand, Surplus & Elasticity",
+          "body": "Prices in a competitive market settle where the quantity buyers want (**demand**) equals the quantity sellers offer (**supply**), called **market equilibrium** $(Q^*, P^*)$. At that price, two benefits appear. As an everyday analogy (a mental picture, not a literal cash refund), **Consumer Surplus (CS)** is like walking into a hardware shop ready to pay ₱500 for a multimeter and finding it priced at ₱350—you walk away with ₱150 of extra buyer value. **Producer Surplus (PS)** is the mirror image on the seller side: selling a meter for ₱350 when you would have accepted ₱250 leaves ₱100 of extra seller gain above cost. Three **elasticity** ratios then measure how strongly demand responds to price changes, rival-good price changes, and buyer income changes.",
+          "formulas": [
+            {
+              "label": "Market Equilibrium, Consumer Surplus (CS) & Producer Surplus (PS)",
+              "eq": "Q_d(P^*) = Q_s(P^*), \\quad CS = \\frac{1}{2}(P_{\\max} - P^*)Q^*, \\quad PS = \\frac{1}{2}(P^* - P_{\\min})Q^*",
+              "vars": [
+                [
+                  "$P^*, Q^*$",
+                  "equilibrium market price (₱/unit) and equilibrium quantity traded (units) where demand equals supply"
+                ],
+                [
+                  "$P_{\\max}$",
+                  "demand choke price: the price where quantity demanded falls to zero ($Q_d = 0$)"
+                ],
+                [
+                  "$P_{\\min}$",
+                  "minimum supply price: the price where quantity supplied falls to zero ($Q_s = 0$)"
+                ],
+                [
+                  "$CS, PS$",
+                  "Consumer Surplus and Producer Surplus triangles (₱); Total Surplus $= CS + PS$"
+                ]
+              ],
+              "steps": [
+                "Set the quantity-demanded equation equal to the quantity-supplied equation, $Q_d(P^*) = Q_s(P^*)$, and solve for the equilibrium price $P^*$.",
+                "Plug $P^*$ back into both equations to find the equilibrium quantity $Q^*$ and confirm both give the exact same number.",
+                "Find $P_{\\max}$ by setting $Q_d = 0$, and find $P_{\\min}$ by setting $Q_s = 0$.",
+                "Calculate the two right-triangle areas: $CS = \\frac{1}{2}(P_{\\max} - P^*)Q^*$ and $PS = \\frac{1}{2}(P^* - P_{\\min})Q^*$."
+              ],
+              "variations": [
+                "**Surplus vs. Shortage above or below $P^*$:** If a price floor is set **above** $P^*$, quantity supplied exceeds quantity demanded (**surplus / excess supply**). If a price ceiling is set **below** $P^*$, quantity demanded exceeds quantity supplied (**shortage / excess demand**).",
+                "**Total economic welfare:** Under ideal competition with no taxes or side effects, Total Surplus ($CS + PS$) reaches its maximum right at equilibrium $(Q^*, P^*)$."
+              ],
+              "example": "For demand $Q_d = 120 - 2P$ and supply $Q_s = -30 + 3P$ ($P$ in pesos), setting them equal gives $5P^* = 150 \\Rightarrow P^* = \\text{₱30}$ and $Q^* = 60$ units. With $P_{\\max} = 60$ and $P_{\\min} = 10$, Consumer Surplus is $\\frac{1}{2}(60 - 30)(60) = \\text{₱900}$ and Producer Surplus is $\\frac{1}{2}(30 - 10)(60) = \\text{₱600}$ (Total Surplus $= \\text{₱1,500}$).",
+              "trap": "Do NOT skip finding the choke price $P_{\\max}$ and supply intercept $P_{\\min}$—plugging $0$ for $P_{\\min}$ instead of solving $Q_s = 0$ exaggerates Producer Surplus!",
+              "problem": "A local market for small electrical fuses has linear demand $Q_d = 120 - 2P$ and linear supply $Q_s = -30 + 3P$ (price $P$ in ₱/unit). Find the **equilibrium price and quantity**, **Consumer Surplus (CS)**, and **Producer Surplus (PS)**.",
+              "answer": "**$P^* = \\text{₱30}$, $Q^* = 60$ units, $CS = \\text{₱900}$, and $PS = \\text{₱600}$** (Total Surplus $= \\text{₱1,500}$).",
+              "walkthrough": "Step 1 (Equilibrium price): Set quantity demanded equal to quantity supplied: $120 - 2P^* = -30 + 3P^*$. Add $2P^*$ and $30$ to both sides to obtain $150 = 5P^*$, so **$P^* = \\text{₱30}$** per unit. Step 2 (Equilibrium quantity): Plug $P^* = 30$ into demand: $Q^* = 120 - 2(30) = 60$ units. Cross-check in supply: $-30 + 3(30) = -30 + 90 = 60$ units—both match exactly. Step 3 (Price intercepts): Set $Q_d = 0$ to find the demand choke price $P_{\\max} = 120 / 2 = \\text{₱60}$. Set $Q_s = 0$ to find the minimum supply price $P_{\\min} = 30 / 3 = \\text{₱10}$. Step 4 (Surplus areas): Consumer Surplus is the upper triangle $CS = \\frac{1}{2}(60 - 30)(60) = \\frac{1}{2}(30)(60) =$ **₱900**. Producer Surplus is the lower triangle $PS = \\frac{1}{2}(30 - 10)(60) = \\frac{1}{2}(20)(60) =$ **₱600**. Adding both gives Total Surplus of **₱1,500**."
+            },
+            {
+              "label": "Price Elasticity of Demand ($|E_d|$ — Midpoint / Arc Formula)",
+              "eq": "E_d = \\frac{(Q_2 - Q_1)/[(Q_1 + Q_2)/2]}{(P_2 - P_1)/[(P_1 + P_2)/2]}",
+              "vars": [
+                [
+                  "$E_d$",
+                  "price elasticity of demand (usually negative due to the law of demand; classify using magnitude $|E_d|$)"
+                ],
+                [
+                  "$P_1, P_2$",
+                  "initial and new selling prices (₱/unit)"
+                ],
+                [
+                  "$Q_1, Q_2$",
+                  "initial and new quantities demanded (units)"
+                ]
+              ],
+              "steps": [
+                "Compute the midpoint percentage change in quantity: divide $(Q_2 - Q_1)$ by the average quantity $(Q_1 + Q_2)/2$.",
+                "Compute the midpoint percentage change in price: divide $(P_2 - P_1)$ by the average price $(P_1 + P_2)/2$.",
+                "Divide the quantity percentage change by the price percentage change, take $|E_d|$, and classify: **$> 1$ elastic**, **$< 1$ inelastic**, **$= 1$ unitary elastic**."
+              ],
+              "variations": [
+                "**Total Revenue ($TR = P \\times Q$) check:** If demand is **elastic** ($|E_d| > 1$), raising price **lowers** total revenue. If demand is **inelastic** ($|E_d| < 1$), raising price **raises** total revenue. If demand is **unitary** ($|E_d| = 1$), revenue stays unchanged.",
+                "**Extreme textbook cases:** Perfectly inelastic demand ($|E_d| = 0$, vertical line—fixed quantity at any price, e.g., emergency medicine); perfectly elastic demand ($|E_d| = \\infty$, horizontal line—any price hike loses every buyer)."
+              ],
+              "example": "When an LED panel's price rises from ₱200 to ₱250, sales drop from 100 to 60 units. Midpoint quantity change is $-40/80 = -50\\%$ and midpoint price change is $+50/225 \\approx +22.22\\%$. Thus $E_d = -0.50 / (50/225) = -2.25$, so $|E_d| = 2.25 > 1$ (**elastic**). Total revenue fell from ₱20,000 to ₱15,000, confirming elasticity.",
+              "trap": "Always check whether the exam specifies **midpoint (arc)** elasticity or **point/initial-base** percentage change—midpoint gives the same answer whether price goes up or down!",
+              "problem": "Raising the price of a decorative light-emitting diode (LED) panel from **₱200 to ₱250** cuts monthly sales from **100 units to 60 units**. Using the **midpoint (arc) formula**, compute $|E_d|$, classify demand, and verify with total revenue.",
+              "answer": "**$|E_d| = 2.25$ (elastic demand)**; total revenue drops from **₱20,000 to ₱15,000**.",
+              "walkthrough": "We are given $P_1 = \\text{₱200}$, $P_2 = \\text{₱250}$, $Q_1 = 100$ units, and $Q_2 = 60$ units. Step 1 (Midpoint % change in quantity): Find the change $Q_2 - Q_1 = 60 - 100 = -40$ and average quantity $(100 + 60)/2 = 80$, giving $-40 / 80 = -0.50$ ($-50\\%$). Step 2 (Midpoint % change in price): Find the change $P_2 - P_1 = 250 - 200 = +50$ and average price $(200 + 250)/2 = 225$, giving $50 / 225 = 2/9 \\approx +0.2222$ ($+22.22\\%$). Step 3 (Divide): $E_d = (-1/2) / (2/9) = -9/4 = -2.25$, so $|E_d| = 2.25$. Because $|E_d| > 1$, buyers respond strongly to price (**elastic demand**). Step 4 (Revenue cross-check): Initial revenue was $200 \\times 100 = \\text{₱20,000}$ and new revenue is $250 \\times 60 = \\text{₱15,000}$—raising price reduced total revenue, exactly as expected for elastic demand."
+            },
+            {
+              "label": "Cross-Price Elasticity ($E_{xy}$) & Income Elasticity ($E_I$)",
+              "eq": "E_{xy} = \\frac{\\%\\Delta Q_x}{\\%\\Delta P_y}, \\qquad E_I = \\frac{\\%\\Delta Q}{\\%\\Delta I}",
+              "vars": [
+                [
+                  "$E_{xy}$",
+                  "cross-price elasticity: **$E_{xy} > 0$ = substitutes** (rival swaps), **$E_{xy} < 0$ = complements** (used together), **$E_{xy} = 0$ = unrelated**"
+                ],
+                [
+                  "$\\%\\Delta Q_x, \\%\\Delta P_y$",
+                  "percentage change in quantity demanded of good $x$ divided by percentage change in price of good $y$"
+                ],
+                [
+                  "$E_I$",
+                  "income elasticity: **$E_I > 0$ = normal good** (demand rises with income), **$E_I < 0$ = inferior good** (demand drops as income rises)"
+                ],
+                [
+                  "$\\%\\Delta I$",
+                  "percentage change in buyer income"
+                ]
+              ],
+              "steps": [
+                "Keep the **plus or minus sign**! Unlike own-price elasticity $|E_d|$, the sign itself tells you the economic relationship.",
+                "For **cross-price elasticity** $E_{xy}$, divide $\\%\\Delta Q_x$ by $\\%\\Delta P_y$: positive means buyers switch from $y$ to $x$ (**substitutes**); negative means $x$ and $y$ are bought together (**complements**).",
+                "For **income elasticity** $E_I$, divide $\\%\\Delta Q$ by $\\%\\Delta I$: positive means **normal good** ($0 < E_I < 1$ necessity, $E_I > 1$ luxury); negative means **inferior good**."
+              ],
+              "variations": [
+                "**Substitute example ($E_{xy} > 0$):** If copper busbar prices jump $+10\\%$ and aluminum busbar demand rises $+12\\%$, then $E_{xy} = +12\\% / +10\\% = +1.2$ (**substitutes**).",
+                "**Normal luxury vs. necessity:** If a $+10\\%$ income rise lifts demand by $+15\\%$, $E_I = +1.5 > 1$ (normal **luxury**); if demand rises $+4\\%$, $E_I = +0.4$ (normal **necessity**)."
+              ],
+              "example": "A $+10\\%$ solar-inverter price hike lowers compatible battery sales by $-15\\%$, giving $E_{xy} = -15\\% / +10\\% = -1.5 < 0$ (**complements**). Meanwhile, a $+20\\%$ rise in household income cuts cheap incandescent bulb sales by $-8\\%$, giving $E_I = -8\\% / +20\\% = -0.4 < 0$ (**inferior good**).",
+              "trap": "NEVER take absolute value on $E_{xy}$ or $E_I$! Dropping the minus sign turns complements into substitutes and inferior goods into normal goods.",
+              "problem": "A **$+10\\%$** price increase in solar inverters reduces demand for compatible battery packs by **$-15\\%$**. Separately, a **$+20\\%$** rise in household income reduces demand for old incandescent bulbs by **$-8\\%$**. Compute $E_{xy}$ and $E_I$ and classify each good.",
+              "answer": "**$E_{xy} = -1.5$ (complements)** and **$E_I = -0.4$ (inferior good)**.",
+              "walkthrough": "Keep every sign intact because the sign defines the category. Step 1 (Cross-price elasticity): Divide the percentage change in battery-pack demand ($-15\\%$) by the percentage change in solar-inverter price ($+10\\%$): $E_{xy} = (-15\\%) / (+10\\%) = -1.5$. Because $E_{xy}$ is **negative** ($< 0$), pricier inverters drag down battery sales too—proving inverters and battery packs are **complements** (goods used together). Step 2 (Income elasticity): Divide the percentage change in incandescent-bulb demand ($-8\\%$) by the percentage change in household income ($+20\\%$): $E_I = (-8\\%) / (+20\\%) = -0.4$. Because $E_I$ is **negative** ($< 0$), higher-income buyers switch away to better LED lights—proving old incandescent bulbs behave here as an **inferior good**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Macroeconomics & Policy Tiebreakers: GDP vs. GNP/GNI, Fiscal vs. Monetary & Business Cycles",
+          "headers": [
+            "Concept Pair / Term",
+            "Core Rule & Who Controls It",
+            "Everyday / Philippine Exam Example"
+          ],
+          "rows": [
+            [
+              "**GDP vs. GNP / GNI** (Gross Domestic Product vs. Gross National Product / Gross National Income)",
+              "**GDP = inside Philippine borders** (regardless of who owns the factory). **GNP / GNI = earned by Filipino citizens/residents worldwide** ($\\text{GNI} = \\text{GDP} + \\text{Net Primary Income from Abroad}$).",
+              "A foreign-owned factory in Laguna counts in **Philippine GDP** (not GNI if profits leave); an **Overseas Filipino Worker (OFW)** engineer's salary abroad counts in **Philippine GNI/GNP** (not Philippine GDP)."
+            ],
+            [
+              "**Fiscal Policy**",
+              "Controlled by the **national government** (Congress and executive branch) via **taxation** and **government spending**.",
+              "**Expansionary:** cut taxes or build roads/grids during a slowdown. **Contractionary:** raise taxes or cut spending to cool overheating inflation."
+            ],
+            [
+              "**Monetary Policy**",
+              "Controlled by the **central bank — Bangko Sentral ng Pilipinas (BSP)** via **policy interest rates** (e.g., Reverse Repurchase rate), **bank reserve requirement ratio**, and **open-market operations** (buying/selling government bonds). Analogy only (not literal plumbing): like adjusting a valve controlling money flowing through banks.",
+              "**Expansionary (easy money):** cut rates, lower reserve ratio, or **buy** bonds to inject cash. **Contractionary (tight money):** raise rates, raise reserve ratio, or **sell** bonds to pull excess cash out and fight inflation."
+            ],
+            [
+              "**Recession**",
+              "Broad, sustained downturn in economic activity—commonly flagged by **two consecutive quarters** of falling Real GDP, rising unemployment, and lower spending.",
+              "Factories cut shifts, construction slows, and central banks or governments consider expansionary stimulus."
+            ],
+            [
+              "**Deflation** (vs. Disinflation)",
+              "**Deflation** = falling **general price level** (negative inflation, $< 0\\%$). Do not confuse with **disinflation** (prices still rising, just more slowly, e.g., $+6\\% \\to +3\\%$).",
+              "Buyers delay purchases expecting even cheaper prices tomorrow, shrinking business revenue and raising real debt burdens."
+            ],
+            [
+              "**Hyperinflation**",
+              "Extremely rapid, out-of-control price increases (classically **$\\ge 50\\%$ per month**), destroying public trust in the currency.",
+              "Wages lose buying power in days or hours; people rush to barter or hold hard assets/foreign currency."
+            ],
+            [
+              "**Stagflation**",
+              "**Stagnant or shrinking output + high unemployment** occurring **at the same time as high inflation**.",
+              "Classic supply-shock trap (e.g., sudden oil price spikes): standard stimulus worsens inflation, while tightening worsens unemployment."
+            ]
+          ],
+          "problem": "Classify all four Philippine scenarios: (a) An **OFW** electrical engineer's salary earned in Dubai, (b) **BSP** raising its policy interest rate and selling bonds, (c) Congress approving a ₱100B grid-upgrade budget, and (d) falling Real GDP paired with **$+12\\%$** inflation.",
+          "answer": "(a) **Philippine GNP/GNI** (not GDP); (b) **Contractionary Monetary Policy**; (c) **Expansionary Fiscal Policy**; (d) **Stagflation**.",
+          "walkthrough": "Sort each scenario by **who earns or acts** and **what moves**: (a) Because the Overseas Filipino Worker (OFW) engineer works physically outside Philippine borders, that income is **excluded from Philippine Gross Domestic Product (GDP)**, yet because it is earned by a Filipino citizen it is **included in Philippine Gross National Product / Gross National Income (GNP/GNI)**. (For example, if GDP = ₱24.0 trillion and net income from abroad = +₱1.8 trillion, GNI = ₱25.8 trillion.) (b) Interest rates and bond sales are central-bank tools run by the **Bangko Sentral ng Pilipinas (BSP)**, and raising rates while selling bonds pulls cash out of circulation—making it **contractionary monetary policy**. (c) Public infrastructure spending is controlled by Congress and the national budget, so it is **expansionary fiscal policy**. (d) Shrinking Real GDP (recession/stagnation) happening simultaneously with high $+12\\%$ inflation is the textbook definition of **stagflation**."
+        },
+        {
+          "type": "table",
+          "caption": "Business Organizations Comparison (Sole Proprietorship, Partnership, Corporation & Cooperative)",
+          "headers": [
+            "Form",
+            "Owners & PH Registration",
+            "Liability & Legal Lifespan",
+            "Control, Profits & Example"
+          ],
+          "rows": [
+            [
+              "**Sole Proprietorship**",
+              "**1 owner**; registered with **Department of Trade and Industry (DTI)**.",
+              "**Unlimited personal liability** (personal savings/house at risk); business ends if owner dies or quits.",
+              "Owner keeps **100%** of profits and makes all decisions fast; hardest to raise big capital. Example: small motor-rewinding shop."
+            ],
+            [
+              "**Partnership**",
+              "**2 or more co-owners**; registered with **Securities and Exchange Commission (SEC)**.",
+              "General partners face **unlimited personal liability** (limited partners only up to contribution); legally dissolves when a general partner exits unless re-formed.",
+              "Shared capital, skills, and profits per partnership agreement. Example: consulting electrical engineering partnership."
+            ],
+            [
+              "**Corporation** (incl. One Person Corp., **OPC**)",
+              "**Shareholders** (1 for OPC, up to 15 incorporators historically; Revised Corp. Code **R.A. 11232**); registered with **SEC**.",
+              "**Limited liability** (shareholders risk only their invested shares); **separate legal personality** and **perpetual life**.",
+              "Governed by Board of Directors; voting power is **1 share = 1 vote**; raises large capital easily via stocks/bonds. Example: power utility or grid contractor."
+            ],
+            [
+              "**Cooperative**",
+              "**Members** (voluntary open membership); registered with **Cooperative Development Authority (CDA)**.",
+              "**Limited liability** of members; **separate legal personality** with perpetual continuity.",
+              "Democratic control: **1 member = 1 vote** regardless of share capital; surplus returns as **patronage refunds** and limited interest on capital. Example: rural **electric cooperative (EC)**."
+            ]
+          ],
+          "problem": "**Decision Pair (Corporation vs. Cooperative vs. Partnership):** Three groups form power ventures: Group A needs limited liability, perpetual life, and investor voting proportional to shares; Group B is a rural electric utility giving every member exactly 1 vote and returning patronage refunds; Group C pools 3 licensed engineers sharing unlimited personal liability. Identify each legal form.",
+          "answer": "Group A = **Corporation**; Group B = **Cooperative**; Group C = **General Partnership**.",
+          "walkthrough": "Match each venture to the decisive legal features tested on engineering board exams: Step 1 (Group A): **Limited liability + perpetual corporate life + separate legal personality + investor voting proportional to shares (1 share = 1 vote)** defines a **Corporation** registered with the Securities and Exchange Commission (SEC)—under R.A. 11232 even a single owner can form a One Person Corporation (OPC). Step 2 (Group B): A utility owned by its member-consumers where voting is strictly **1 member = 1 vote** (regardless of capital contributed) and surplus goes back as **patronage refunds** is a **Cooperative**, registered with the Cooperative Development Authority (CDA)—just like Philippine rural electric cooperatives. Step 3 (Group C): Two or more co-owners pooling skills while bearing **unlimited personal liability** for business debts forms a **General Partnership** (unlike a Sole Proprietorship, which has strictly 1 owner)."
+        },
+        {
+          "type": "concept",
+          "title": "Accounting Equation & Stock Valuation Ratios (P/E & Book Value per Share)",
+          "body": "Every company Balance Sheet rests on one ironclad rule called the **Fundamental Accounting Equation**. As an everyday analogy (a mental picture, not a literal mechanical beam), picture a double-pan balance scale: everything the business **owns** (**Assets**) sits on the left pan, while everyone who has a **claim** on those assets—lenders (**Liabilities**) and owners (**Equity**)—sits on the right pan, so both pans must always stay equal. Investors then pair Net Income and Equity against stock market price using **Earnings Per Share (EPS)**, the **Price–Earnings (P/E) Ratio**, and **Book Value per Share (BVPS)**.",
+          "formulas": [
+            {
+              "label": "Fundamental Accounting Equation (Balance Sheet Identity)",
+              "eq": "\\text{Assets} = \\text{Liabilities} + \\text{Equity}",
+              "vars": [
+                [
+                  "$\\text{Assets}$",
+                  "economic resources owned by the firm: cash, receivables, inventory, equipment, land (₱)"
+                ],
+                [
+                  "$\\text{Liabilities}$",
+                  "debts owed to outside creditors: accounts payable, bank loans, bonds payable (₱)"
+                ],
+                [
+                  "$\\text{Equity}$",
+                  "owners' / stockholders' residual claim after subtracting all liabilities ($\\text{Assets} - \\text{Liabilities}$, ₱)"
+                ]
+              ],
+              "steps": [
+                "List every resource the company owns on the left (**Assets**) and every outside debt on the right (**Liabilities**).",
+                "Solve for Owners' **Equity** by subtracting Liabilities from Assets: $\\text{Equity} = \\text{Assets} - \\text{Liabilities}$.",
+                "Check any new transaction: borrowing cash raises **both** Assets and Liabilities by the same peso amount, leaving Equity unchanged!"
+              ],
+              "variations": [
+                "**Buying equipment on credit (bank loan):** Assets increase (new machine) and Liabilities increase (new loan); Equity stays constant.",
+                "**Buying equipment with cash:** One Asset goes up (machine) and another Asset goes down (cash); total Assets, Liabilities, and Equity all stay unchanged.",
+                "**Earning profit retained inside the firm:** Cash/receivables (Assets) rise and Retained Earnings (Equity) rise together."
+              ],
+              "example": "A plant-services firm holds ₱4,800,000 in Assets and ₱1,950,000 in Liabilities, so Equity equals $4{,}800{,}000 - 1{,}950{,}000 =$ **₱2,850,000**. Taking a new ₱500,000 bank loan raises Assets to ₱5,300,000 and Liabilities to ₱2,450,000—Equity stays **₱2,850,000**.",
+              "trap": "Borrowing money from a bank does NOT increase Equity! Cash (Asset) goes up, but the loan (Liability) goes up by the exact same amount.",
+              "problem": "An electrical contracting firm reports **Assets = ₱4,800,000** and **Liabilities = ₱1,950,000**. Find its **Owners' Equity**, then find the new Assets, Liabilities, and Equity immediately after it takes a **₱500,000 bank loan** to buy a test van.",
+              "answer": "Initial **Equity = ₱2,850,000**. After the loan: **Assets = ₱5,300,000**, **Liabilities = ₱2,450,000**, and **Equity = ₱2,850,000** (unchanged).",
+              "walkthrough": "Apply the Fundamental Accounting Equation $\\text{Assets} = \\text{Liabilities} + \\text{Equity}$. Step 1 (Initial Equity): Rearrange to isolate Equity: $\\text{Equity} = \\text{Assets} - \\text{Liabilities} = 4{,}800{,}000 - 1{,}950{,}000 =$ **₱2,850,000**. Step 2 (Record the ₱500,000 loan): Purchasing a ₱500,000 test van financed by a bank loan adds a ₱500,000 vehicle to **Assets** ($4{,}800{,}000 + 500{,}000 =$ **₱5,300,000**) and adds a ₱500,000 loan obligation to **Liabilities** ($1{,}950{,}000 + 500{,}000 =$ **₱2,450,000**). Step 3 (Verify balance): Subtracting gives $5{,}300{,}000 - 2{,}450{,}000 =$ **₱2,850,000**—confirming that taking debt leaves Equity completely unchanged."
+            },
+            {
+              "label": "Price–Earnings (P/E) Ratio & Earnings Per Share (EPS)",
+              "eq": "\\text{P/E} = \\frac{\\text{Market Price per Share}}{\\text{EPS}}, \\qquad \\text{EPS} = \\frac{\\text{Net Income} - \\text{Preferred Dividends}}{\\text{Common Shares}}",
+              "vars": [
+                [
+                  "$\\text{P/E}$",
+                  "Price–Earnings ratio: how many pesos investors pay per ₱1 of annual earnings per share (unitless multiple)"
+                ],
+                [
+                  "$\\text{Market Price}$",
+                  "current stock-exchange trading price of 1 common share (₱/share)"
+                ],
+                [
+                  "$\\text{EPS}$",
+                  "Earnings Per Share: annual profit belonging to each common share (₱/share)"
+                ]
+              ],
+              "steps": [
+                "Subtract any **preferred dividends** from Net Income first, then divide by the number of **common shares** outstanding to get EPS.",
+                "Divide the stock's current **Market Price per Share** by EPS to obtain the P/E ratio.",
+                "Interpret plainly: a P/E of `13.0` means buyers are paying ₱13 today for every ₱1 of current yearly profit (higher P/E often signals higher expected growth)."
+              ],
+              "variations": [
+                "**Earnings Yield (inverse of P/E):** $\\text{EPS} / \\text{Market Price} = 1 / (\\text{P/E})$. For P/E $= 13$, earnings yield is $1/13 \\approx 7.69\\%$.",
+                "**No preferred stock:** Simply set Preferred Dividends $= 0$ so $\\text{EPS} = \\text{Net Income} / \\text{Common Shares}$."
+              ],
+              "example": "A utility earns ₱1,800,000 Net Income, pays ₱200,000 in preferred dividends, and has 400,000 common shares: $\\text{EPS} = (1{,}800{,}000 - 200{,}000)/400{,}000 = \\text{₱4.00/share}$. At a share price of ₱52.00, $\\text{P/E} = 52.00 / 4.00 =$ **13.0**.",
+              "trap": "Always subtract **preferred dividends** before dividing by common shares—forgetting them inflates EPS and shrinks the P/E ratio artificially!",
+              "problem": "A power company earns **₱1,800,000** Net Income, pays **₱200,000** in preferred dividends, and has **400,000 common shares** trading at **₱52.00/share**. Compute **EPS** and the **P/E Ratio**.",
+              "answer": "**$\\text{EPS} = \\text{₱4.00/share}$** and **$\\text{P/E Ratio} = 13.0$**.",
+              "walkthrough": "We are given Net Income $= \\text{₱1,800,000}$, Preferred Dividends $= \\text{₱200,000}$, Common Shares $= 400{,}000$, and Market Price $= \\text{₱52.00/share}$. Step 1 (Earnings available to common shareholders): Preferred shareholders get paid before common shareholders, so subtract preferred dividends first: $1{,}800{,}000 - 200{,}000 = \\text{₱1,600,000}$. Step 2 (Earnings Per Share, EPS): Divide by the 400,000 common shares: $\\text{EPS} = 1{,}600{,}000 / 400{,}000 =$ **₱4.00 per share**. Step 3 (Price–Earnings, P/E Ratio): Divide the stock's current market price by EPS: $\\text{P/E} = 52.00 / 4.00 =$ **13.0**, meaning investors pay ₱13.00 for every ₱1.00 of yearly earnings per common share."
+            },
+            {
+              "label": "Book Value per Share (BVPS) & Price-to-Book (P/B)",
+              "eq": "\\text{BVPS} = \\frac{\\text{Total Equity} - \\text{Preferred Equity}}{\\text{Common Shares}}, \\qquad \\text{P/B} = \\frac{\\text{Market Price}}{\\text{BVPS}}",
+              "vars": [
+                [
+                  "$\\text{BVPS}$",
+                  "accounting net-asset value backing 1 common share on the Balance Sheet (₱/share)"
+                ],
+                [
+                  "$\\text{Total Equity}$",
+                  "Assets minus Liabilities on the Balance Sheet (₱)"
+                ],
+                [
+                  "$\\text{Preferred Equity}$",
+                  "claim belonging to preferred shareholders, subtracted before dividing among common shares (₱)"
+                ]
+              ],
+              "steps": [
+                "Subtract **Preferred Equity** from **Total Equity** to isolate **Common Stockholders' Equity**.",
+                "Divide Common Stockholders' Equity by the number of common shares outstanding to compute BVPS.",
+                "Contrast BVPS (historical accounting value) against **Market Price** (what live investors pay based on future earnings) via $\\text{P/B} = \\text{Market Price} / \\text{BVPS}$."
+              ],
+              "variations": [
+                "**Alternative numerator:** Remember $\\text{Total Equity} = \\text{Assets} - \\text{Liabilities}$, so BVPS equals $(\\text{Assets} - \\text{Liabilities} - \\text{Preferred Equity}) / \\text{Common Shares}$.",
+                "**Interpreting P/B:** A P/B $> 1$ means investors value the company above its accounting ledger value (common for profitable utilities/tech); P/B $< 1$ means the stock trades below net accounting book value."
+              ],
+              "example": "Using the same firm (Total Equity $= \\text{₱2,850,000}$, Preferred Equity $= \\text{₱450,000}$, 400,000 common shares), Common Equity is ₱2,400,000, giving $\\text{BVPS} = 2{,}400{,}000 / 400{,}000 =$ **₱6.00/share**. At a ₱52.00 market price, $\\text{P/B} = 52.00 / 6.00 =$ **8.67**.",
+              "trap": "Do NOT confuse **Book Value per Share (BVPS)** (past historical ledger balance) with **Market Price per Share** (today's stock-exchange trading price)!",
+              "problem": "A firm has **Total Stockholders' Equity = ₱2,850,000**, **Preferred Equity = ₱450,000**, and **400,000 common shares** trading on the exchange at **₱52.00/share**. Compute **BVPS** and the **Price-to-Book (P/B) Ratio**.",
+              "answer": "**$\\text{BVPS} = \\text{₱6.00/share}$** and **$\\text{P/B} = 8.67$**.",
+              "walkthrough": "We are given Total Stockholders' Equity $= \\text{₱2,850,000}$, Preferred Equity $= \\text{₱450,000}$, Common Shares $= 400{,}000$, and Market Price $= \\text{₱52.00/share}$. Step 1 (Common Equity): Preferred shareholders have a senior claim on equity in liquidation, so subtract Preferred Equity first: $2{,}850{,}000 - 450{,}000 = \\text{₱2,400,000}$. Step 2 (Book Value per Share, BVPS): Divide Common Equity by the common share count: $\\text{BVPS} = 2{,}400{,}000 / 400{,}000 =$ **₱6.00 per share**. Step 3 (Price-to-Book check): Compare today's market price against ledger book value: $\\text{P/B} = 52.00 / 6.00 \\approx$ **8.67**, showing the market trades at $8.67\\times$ historical accounting book value per share."
+            }
+          ]
         }
       ]
     },

@@ -173,6 +173,51 @@ window.REE_STUDY_GUIDES.push({
           "problem": "A pure $60\\text{ Hz}$ sinusoidal AC current is fed directly into (a) a **PMMC** ammeter and (b) a **Moving-Iron** ammeter. What does each meter indicate, and which meter mechanism measures **RF current** cleanly?",
           "answer": "The **permanent-magnet moving-coil (PMMC)** meter reads **zero** (because the average of pure symmetric AC is zero), the **moving-iron** meter reads **true root-mean-square (RMS)** current, and a **thermocouple** meter measures high-frequency radio-frequency (RF) current cleanly.",
           "walkthrough": "1. Analyze the **permanent-magnet moving-coil (PMMC)** meter on pure $60\\text{ Hz}$ alternating current (AC): deflecting torque is directly proportional to instantaneous current $i(t)$ and reverses direction every half-cycle. The pointer cannot swing back and forth $60$ times per second, so mechanical inertia averages the equal positive and negative half-cycles to **zero**.\n2. Analyze the **moving-iron** meter: magnetic attraction force depends on $i^2(t)$, which stays positive during both positive and negative half-cycles. Averaging $i^2(t)$ causes the pointer to settle at the **true root-mean-square (RMS)** value on both DC and $60\\text{ Hz}$ AC.\n3. Choose the **radio-frequency (RF)** meter: at high frequencies (kilohertz to megahertz), inductive reactance and eddy-current losses ruin moving-iron and electrodynamometer coils, so engineers use a **thermocouple** instrument whose non-inductive heater wire responds cleanly to $I_{\\text{rms}}^2$ heating."
+        },
+        {
+          "type": "table",
+          "caption": "Switchboard Meters, Insulation/Ground Testers & Industrial PLC / SCADA Systems",
+          "headers": [
+            "Meter / Control System",
+            "What It Measures or Controls",
+            "Operating Rule & Plant Application"
+          ],
+          "rows": [
+            [
+              "**Power Factor Meter**",
+              "Direct readout of load $\\cos\\theta$ (lagging or leading)",
+              "Crossed-coil electrodynamometer with no control spring; pointer rests directly at the angle between voltage and current phasors on generator and feeder switchboards."
+            ],
+            [
+              "**Synchroscope**",
+              "Relative **phase angle & frequency speed** between incoming generator and live bus",
+              "Closes safely **only** when the pointer rotates **very slowly clockwise** (slightly fast) and points straight up at **12 o'clock** (zero phase difference, matched voltages & phase sequence)."
+            ],
+            [
+              "**Megger (Megohmmeter)**",
+              "Very high **insulation resistance** ($1\\text{ M}\\Omega$ to $\\text{G}\\Omega$)",
+              "Injects high-voltage direct current (`500 V` to `5,000 V`) from a hand crank or battery inverter onto **de-energized** cables, motors, and transformer windings to catch moisture or cracked insulation."
+            ],
+            [
+              "**Earth Resistance Tester**",
+              "Ground-rod or substation grid **resistance to earth** ($\\Omega$)",
+              "Uses a **3-terminal fall-of-potential** (or 4-terminal Wenner soil-resistivity) alternating-current test to reject stray direct-current ground offsets while verifying ground rods meet the $\\le 25\\,\\Omega$ target."
+            ],
+            [
+              "**Programmable Logic Controller (PLC)**",
+              "Real-time factory relay logic, motors, valves & interlocks",
+              "Executes a continuous **cyclic scan** in milliseconds: **(1) Read Inputs $\\to$ (2) Run Logic Program (Ladder/ST) $\\to$ (3) Update Outputs $\\to$ (4) Housekeeping/Diagnostics**, then repeats endlessly."
+            ],
+            [
+              "**SCADA, RTU & HMI**",
+              "Wide-area plant/grid monitoring & remote control",
+              "**SCADA** (Supervisory Control and Data Acquisition) coordinates the whole system; **RTUs** (Remote Terminal Units) gather field sensor data and operate remote breakers; the **HMI** (Human-Machine Interface) is the operator screen showing live diagrams, trends, and alarms."
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal mechanical link), paralleling a generator with a **synchroscope** is like merging a second car onto a moving highway lane—you match speed (frequency), line up position (phase angle at 12 o'clock), and match lane width (voltage magnitude) before merging; unlike cars, closing a generator out of phase causes massive electromagnetic shaft shock currents.",
+          "problem": "Before closing a breaker to parallel an incoming generator onto a live bus, what must the **synchroscope** indicate? Also distinguish a **Megger** from an **Earth Resistance Tester**, and trace the **4 stages** of a **PLC cyclic scan** plus the roles of **SCADA**, **RTU**, and **HMI**.",
+          "answer": "The **synchroscope** must turn **very slowly toward 12 o'clock** (zero phase difference, matched frequency/voltage). A **Megger** uses HV DC to test insulation resistance ($>1\\text{ M}\\Omega$); an **Earth Resistance Tester** uses AC fall-of-potential to measure ground-rod resistance ($\\Omega$). PLC scan: **Input Scan $\\to$ Program Execution $\\to$ Output Update $\\to$ Housekeeping**. **SCADA** supervises globally, **RTU** interfaces field signals, **HMI** displays operator screens.",
+          "walkthrough": "1. **Verify safe paralleling with a synchroscope:** Operators match generator voltage magnitude and phase sequence first, then watch the **synchroscope** needle. A stationary or very slowly rotating needle approaching **12 o'clock** confirms that frequency is nearly identical and phase angle difference is passing through $0^\\circ$ so the breaker can close cleanly without damaging torque spikes.\n2. **Separate Megger and Earth Resistance Tester:** A **Megger** applies high-voltage DC to de-energized insulation to detect megaohm-scale leakage paths. An **Earth Resistance Tester** drives an alternating test current through auxiliary ground spikes (**fall-of-potential method**) so stray earth currents cannot spoil low-ohm ground-rod readings.\n3. **Trace PLC cyclic scanning and SCADA layers:** Every few milliseconds, a **Programmable Logic Controller (PLC)** freezes a snapshot of its inputs, runs user logic, writes all outputs, and completes diagnostics (**Input $\\to$ Logic $\\to$ Output $\\to$ Housekeeping**). Across a wide utility network, **Remote Terminal Units (RTUs)** sit in remote substations collecting field data, the **Supervisory Control and Data Acquisition (SCADA)** server aggregates and dispatches commands, and the **Human-Machine Interface (HMI)** displays live mimics and alarms to human operators."
         }
       ]
     },
@@ -335,6 +380,45 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Compare **Thermocouple**, **RTD (Pt100)**, and **Thermistor** on temperature range, linearity, and whether external power is required—and explain why a **piezoelectric** sensor cannot measure static (DC) weight.",
           "answer": "A **thermocouple** is active (self-generating) with the widest high-temperature range; a **resistance temperature detector (RTD)** is passive (PTC) and the most linear and accurate; a **thermistor** is passive (NTC) with the highest sensitivity over a narrow nonlinear range. A **piezoelectric** crystal's generated charge leaks away through measurement resistance, so it can only track **dynamic** changes.",
           "walkthrough": "1. Distinguish **active** from **passive** sensors: an active (self-generating) transducer creates its own electrical voltage directly from thermal or mechanical energy (such as a thermocouple, piezoelectric crystal, or photovoltaic cell). A passive transducer only changes resistance, inductance, or capacitance and requires an external power supply or bridge excitation (such as an RTD or thermistor).\n2. Compare the three temperature sensors: a **thermocouple** needs no external supply and handles extreme furnace heat above $1{,}500^\\circ\\text{C}$; a platinum **resistance temperature detector (RTD, Pt100)** needs excitation current but delivers the best repeatability and straight-line linearity; a **thermistor** also needs excitation and gives the steepest resistance change per degree, but over a narrow, strongly curved range.\n3. Explain the **piezoelectric** limitation: squeezing a crystal generates a finite packet of electric charge. Under a constant static (DC) weight, that charge steadily bleeds off through the finite input resistance of the connected amplifier until the reading decays back to zero, so piezoelectric crystals measure changing dynamic forces only."
+        },
+        {
+          "type": "concept",
+          "title": "Industrial Temperature Sensors: Pt100 RTD Lead Compensation, Type-K Thermocouple & NTC Thermistor",
+          "body": "Choosing the right temperature sensor depends on both temperature range and wiring error. A platinum **Pt100 resistance temperature detector (RTD)** changes resistance linearly by only **$0.385\\,\\Omega/^\\circ\\text{C}$**, so even a few ohms of long copper cable add large fake temperature offsets unless engineers use **3-wire** (bridge-balanced) or **4-wire** (Kelvin current-sense) lead compensation. A **Type-K thermocouple** (Chromel–Alumel alloy pair) needs zero external excitation because the **Seebeck effect** creates millivolts proportional to the temperature difference between hot tip and cold terminal block—requiring **cold-junction compensation (CJC)**. A **negative temperature coefficient (NTC) thermistor** drops sharply in resistance as heat rises, giving extreme sensitivity for narrow bands such as battery packs or motor thermal cutouts.",
+          "formulas": [
+            {
+              "label": "Pt100 RTD Linear Resistance & Lead-Wire Error Check",
+              "eq": "R_T = R_0(1 + \\alpha_{\\text{Pt}} T), \\quad \\Delta T_{\\text{lead}} = \\frac{R_{\\text{lead}}}{R_0\\,\\alpha_{\\text{Pt}}}",
+              "vars": [
+                [
+                  "$R_T, R_0$",
+                  "RTD resistance at temperature $T$ ($^\\circ\\text{C}$) and nominal $0^\\circ\\text{C}$ resistance ($R_0 = 100\\,\\Omega$ for Pt100)"
+                ],
+                [
+                  "$\\alpha_{\\text{Pt}}$",
+                  "platinum temperature coefficient of resistance ($0.00385\\,/^\\circ\\text{C}$ per International Electrotechnical Commission, IEC 60751, yielding $0.385\\,\\Omega/^\\circ\\text{C}$ for Pt100)"
+                ],
+                [
+                  "$R_{\\text{lead}}$",
+                  "total uncompensated resistance of both extension wires in a **2-wire** RTD loop ($\\Omega$)"
+                ]
+              ],
+              "steps": [
+                "Compute Pt100 resistance at temperature $T$ using $R_T = 100(1 + 0.00385\\,T)$ (for example, $0^\\circ\\text{C} \\to 100.0\\,\\Omega$ and $100^\\circ\\text{C} \\to 138.5\\,\\Omega$).",
+                "Divide any uncompensated 2-wire cable resistance $R_{\\text{lead}}$ by $0.385\\,\\Omega/^\\circ\\text{C}$ to reveal the false temperature offset.",
+                "Eliminate that cable error with **3-wire** (matched leads in adjacent bridge arms) or **4-wire** (separate constant-current force wires and high-impedance voltage-sense wires) connections."
+              ],
+              "variations": [
+                "**Thermocouple Type-K quick guide:** Chromel (+) vs. Alumel (−) generates roughly $41\\,\\mu\\text{V}/^\\circ\\text{C}$ from $-200^\\circ\\text{C}$ up to $+1{,}260^\\circ\\text{C}$; never extend it with plain copper wire—always use matching Type-K extension cable plus **cold-junction compensation (CJC)**.",
+                "**NTC Thermistor behavior:** Resistance falls roughly exponentially with rising temperature ($R(T) = R_0 e^{\\beta(1/T - 1/T_0)}$ with $T$ in kelvin), delivering huge sensitivity near room temperature but requiring software linearization."
+              ],
+              "example": "At $T = 100^\\circ\\text{C}$, a Pt100 RTD reads $R_{100} = 100(1 + 0.00385 \\times 100) = \\mathbf{138.5\\,\\Omega}$. If connected with only 2 wires totaling $R_{\\text{lead}} = 2.0\\,\\Omega$, the meter reads $140.5\\,\\Omega$, creating a false $+2.0 / 0.385 = \\mathbf{+5.19^\\circ\\text{C}}$ error—completely removed by 3-wire or 4-wire compensation.",
+              "trap": "Do not plug Celsius into the thermistor exponential equation (use **kelvin**), and do not skip **3/4-wire compensation** on a Pt100 RTD or **cold-junction compensation (CJC)** on a Type-K thermocouple.",
+              "problem": "Calculate the resistance of a **Pt100 RTD** ($R_0 = 100\\,\\Omega$, $\\alpha_{\\text{Pt}} = 0.00385\\,/^\\circ\\text{C}$) at $100^\\circ\\text{C}$, find the false temperature error caused by $2.0\\,\\Omega$ of total **2-wire** cable resistance, and name which wiring removes it versus what compensation a **Type-K thermocouple** needs.",
+              "answer": "$R_{100} = \\mathbf{138.5\\,\\Omega}$; $2.0\\,\\Omega$ cable adds a **$+5.19^\\circ\\text{C}$** false error. Remove it with **3-wire or 4-wire** RTD wiring. A **Type-K thermocouple** uses the **Seebeck effect** (mV) and requires **cold-junction compensation (CJC)** (unlike an **NTC thermistor**, whose resistance drops steeply with heat).",
+              "walkthrough": "1. **Find Pt100 resistance at $100^\\circ\\text{C}$:** Substitute $R_0 = 100\\,\\Omega$, $\\alpha_{\\text{Pt}} = 0.00385\\,/^\\circ\\text{C}$, and $T = 100^\\circ\\text{C}$ into $R_T = R_0(1 + \\alpha_{\\text{Pt}} T)$. First compute $0.00385 \\times 100 = 0.385$, add $1$ to get $1.385$, and multiply by $100\\,\\Omega$: $R_{100} = \\mathbf{138.5\\,\\Omega}$.\n2. **Calculate the uncompensated 2-wire cable error:** Platinum sensitivity is $R_0 \\cdot \\alpha_{\\text{Pt}} = 100 \\times 0.00385 = 0.385\\,\\Omega/^\\circ\\text{C}$. Dividing the stray $2.0\\,\\Omega$ loop resistance by $0.385\\,\\Omega/^\\circ\\text{C}$ gives $\\Delta T_{\\text{lead}} = 2.0 / 0.385 = \\mathbf{+5.19^\\circ\\text{C}}$ too high.\n3. **Match each temperature sensor's compensation:** **3-wire or 4-wire** wiring removes cable resistance error on a Pt100 RTD (4-wire is most exact because voltmeter sense leads draw virtually zero current). A **Type-K thermocouple** creates a Seebeck millivolt signal proportional to temperature *difference*, so it needs **cold-junction compensation (CJC)** to add back the terminal block's ambient temperature. An **NTC thermistor** requires no CJC but exhibits steep, nonlinear resistance drops as temperature rises."
+            }
+          ]
         },
         {
           "type": "alert",
@@ -696,6 +780,74 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "1. Match each given frequency-response reading to its crossover definition: at the **phase crossover** ($\\angle G = -180^\\circ$), the magnitude is $|G(j\\omega_{pc})| = 0.25$; at the **gain crossover** ($|G| = 1$, which is $0\\text{ dB}$), the phase angle is $\\angle G(j\\omega_{gc}) = -135^\\circ$.\n2. Compute the **gain margin (GM)** in decibels using $\\text{GM}_{\\text{dB}} = -20\\log_{10}|G(j\\omega_{pc})|$: note that $0.25 = 1/4$, so $-20\\log_{10}(0.25) = +20\\log_{10}(4)$. Since $\\log_{10}(4) = 0.60206$, multiplying by $20$ gives $\\text{GM}_{\\text{dB}} = 20(0.60206) \\approx \\mathbf{+12.04\\text{ dB}}$ (meaning you could multiply loop gain by $4$ before hitting instability).\n3. Compute the **phase margin (PM)** in degrees using $\\text{PM} = 180^\\circ + \\angle G(j\\omega_{gc})$: substitute $-135^\\circ$ to get $\\text{PM} = 180^\\circ + (-135^\\circ) = \\mathbf{+45^\\circ}$.\n4. Judge closed-loop stability: because the plant is open-loop stable and minimum-phase and **both** margins are strictly positive ($\\text{GM} = +12.04\\text{ dB} > 0\\text{ dB}$ and $\\text{PM} = +45^\\circ > 0^\\circ$), the closed-loop system is **stable** with healthy margin."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Modern State-Space Control: Matrices, Poles, Controllability & Observability",
+          "body": "Classical transfer functions track only a single input to a single output and assume zero initial energy. **Modern state-space control** handles multi-input, multi-output (MIMO) plants and initial energy (like pre-charged capacitors or spinning shafts) by grouping all internal memory variables inside a **state vector $\\mathbf{x}$** updated continuously by matrix equations.",
+          "formulas": [
+            {
+              "label": "State-Space Equations & Transfer Function Conversion",
+              "eq": "\\begin{aligned}\\dot{\\mathbf{x}} &= A\\mathbf{x} + B\\mathbf{u}, \\quad \\mathbf{y} = C\\mathbf{x} + D\\mathbf{u} \\\\T(s) &= C(sI - A)^{-1}B + D\\end{aligned}",
+              "vars": [
+                [
+                  "$\\mathbf{x}, \\dot{\\mathbf{x}}$",
+                  "internal **state vector** ($n \\times 1$, e.g., position and velocity or capacitor voltage and inductor current) and its time derivative $d\\mathbf{x}/dt$"
+                ],
+                [
+                  "$A, B, C, D$",
+                  "**state matrix** $A$ ($n \\times n$, governs free internal dynamics), **input matrix** $B$ ($n \\times m$), **output matrix** $C$ ($p \\times n$), and **direct feedthrough matrix** $D$ ($p \\times m$, zero in most strictly proper physical plants)"
+                ],
+                [
+                  "$I, s$",
+                  "$n \\times n$ identity matrix and Laplace complex frequency variable $s$"
+                ]
+              ],
+              "steps": [
+                "Build $sI - A$ by putting $s$ down the main diagonal and subtracting every entry of $A$.",
+                "Find the system's **poles** by computing the **eigenvalues of $A$**—solve the characteristic determinant $\\det(sI - A) = 0$. The system is asymptotically stable if and only if **every** eigenvalue has a strictly negative real part ($\\text{Re}(\\lambda_i) < 0$).",
+                "Compute the inverse $(sI - A)^{-1} = \\frac{1}{\\det(sI - A)}\\,\\text{adj}(sI - A)$, pre-multiply by $C$, post-multiply by $B$, and add $D$ to recover the classical transfer function $T(s)$."
+              ],
+              "variations": [
+                "**$2 \\times 2$ inverse shortcut:** For $\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$, swap diagonal entries $a, d$, negate off-diagonal entries $b, c$, and divide by $ad - bc$: $\\frac{1}{ad - bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$."
+              ],
+              "example": "Take $A = \\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix}, B = \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}, C = \\begin{bmatrix}1 & 0\\end{bmatrix}, D = 0$. Forming $sI - A = \\begin{bmatrix}s & -1 \\\\ 6 & s+5\\end{bmatrix}$ gives determinant $s(s+5) - (-1)(6) = s^2 + 5s + 6 = (s+2)(s+3)$, so the **poles** are $-2$ and $-3$ (both negative real $\\implies$ stable). Its inverse times $B$ picks the second column $\\frac{1}{s^2+5s+6}\\begin{bmatrix}1 \\\\ s\\end{bmatrix}$, and multiplying by $C = [1\\;0]$ yields $T(s) = \\frac{1}{s^2 + 5s + 6}$.",
+              "trap": "Always subtract $A$ from $sI$ ($sI - A$, **never** $A - sI$) when computing both the poles and the transfer function—flipping the order introduces wrong signs in the numerator!",
+              "problem": "Given the state-space model $A = \\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix}$, $B = \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}$, $C = \\begin{bmatrix}1 & 0\\end{bmatrix}$, and $D = 0$, find the system's **poles (eigenvalues of $A$)**, determine stability, and convert to the transfer function $T(s)$.",
+              "answer": "Poles at **$s = -2$ and $s = -3$** (asymptotically **stable**); **$T(s) = \\frac{1}{s^2 + 5s + 6}$**.",
+              "walkthrough": "1. **Form the matrix $sI - A$:** Subtract each entry of $A$ from the $2 \\times 2$ diagonal matrix $\\begin{bmatrix}s & 0 \\\\ 0 & s\\end{bmatrix}$: $sI - A = \\begin{bmatrix}s - 0 & 0 - 1 \\\\ 0 - (-6) & s - (-5)\\end{bmatrix} = \\begin{bmatrix}s & -1 \\\\ 6 & s + 5\\end{bmatrix}$.\n2. **Find the characteristic equation and eigenvalues (poles):** Compute the determinant: $s(s + 5) - (-1)(6) = s^2 + 5s + 6$. Factor: $(s + 2)(s + 3) = 0$, yielding eigenvalues **$s = -2$ and $s = -3$**. Because both have strictly negative real parts, the system is **asymptotically stable**.\n3. **Invert $(sI - A)$ and multiply $C(sI - A)^{-1}B + D$:** Swap diagonal entries and negate off-diagonals: $(sI - A)^{-1} = \\frac{1}{s^2 + 5s + 6}\\begin{bmatrix}s + 5 & 1 \\\\ -6 & s\\end{bmatrix}$. Multiply by $B = \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}$ to select the second column: $\\frac{1}{s^2 + 5s + 6}\\begin{bmatrix}1 \\\\ s\\end{bmatrix}$. Finally multiply on the left by $C = [1\\;0]$ to select the top entry and add $D = 0$: **$T(s) = \\frac{1}{s^2 + 5s + 6}$**."
+            },
+            {
+              "label": "Kalman Controllability & Observability Rank Tests",
+              "eq": "\\mathcal{C} = \\begin{bmatrix}B & AB & \\cdots & A^{n-1}B\\end{bmatrix}, \\quad \\mathcal{O} = \\begin{bmatrix}C \\\\ CA \\\\ \\vdots \\\\ CA^{n-1}\\end{bmatrix}",
+              "vars": [
+                [
+                  "$\\mathcal{C}$",
+                  "**Kalman Controllability Matrix** (built side-by-side in columns); tests whether an input $\\mathbf{u}(t)$ can steer **every** internal state to any target value in finite time"
+                ],
+                [
+                  "$\\mathcal{O}$",
+                  "**Kalman Observability Matrix** (stacked vertically in rows; often written in compact transpose shorthand as $[C^T\\;(CA)^T\\;\\cdots\\;(CA^{n-1})^T]^T$); tests whether watching output $\\mathbf{y}(t)$ lets you reconstruct **every** internal initial state"
+                ],
+                [
+                  "$n$",
+                  "system order (number of rows/columns of square matrix $A$). Full **rank $n$** means $\\det(\\mathcal{C}) \\neq 0$ (controllable) and $\\det(\\mathcal{O}) \\neq 0$ (observable) for single-input/single-output square matrices"
+                ]
+              ],
+              "steps": [
+                "Compute $AB, A^2B, \\dots, A^{n-1}B$ and place them **side by side as columns** to form $\\mathcal{C}$. If $\\text{rank}(\\mathcal{C}) = n$ (non-zero determinant for a single-input square matrix), the system is **completely controllable**.",
+                "Compute $CA, CA^2, \\dots, CA^{n-1}$ and **stack them as rows** to form $\\mathcal{O}$. If $\\text{rank}(\\mathcal{O}) = n$ (non-zero determinant for a single-output square matrix), the system is **completely observable**."
+              ],
+              "variations": [
+                "**Plain-English failure example:** Suppose a diagonal system has $A = \\begin{bmatrix}-2 & 0 \\\\ 0 & -3\\end{bmatrix}$ and $B = \\begin{bmatrix}1 \\\\ 0\\end{bmatrix}$. Then $AB = \\begin{bmatrix}-2 \\\\ 0\\end{bmatrix}$, so $\\mathcal{C} = \\begin{bmatrix}1 & -2 \\\\ 0 & 0\\end{bmatrix}$ has $\\det = 0$ (rank $1 < 2$)—the second state mode is completely uncoupled from the input and **uncontrollable**."
+              ],
+              "example": "Using the $n = 2$ system $A = \\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix}, B = \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}, C = [1\\;0]$: we get $AB = \\begin{bmatrix}1 \\\\ -5\\end{bmatrix}$, so $\\mathcal{C} = \\begin{bmatrix}0 & 1 \\\\ 1 & -5\\end{bmatrix}$ has $\\det = -1 \\neq 0$ (rank $2$, **controllable**). Next $CA = [0\\;1]$, so $\\mathcal{O} = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$ has $\\det = +1 \\neq 0$ (rank $2$, **observable**).",
+              "trap": "Never forget to stop at **$A^{n-1}$** (for a $2 \\times 2$ matrix, use $B$ and $AB$ only—not $A^2B$) and never stack $CA$ as a column without transposing it!",
+              "problem": "Test **controllability** and **observability** for the $n = 2$ state-space plant $A = \\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix}$, $B = \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}$, and $C = \\begin{bmatrix}1 & 0\\end{bmatrix}$ using Kalman's rank matrices.",
+              "answer": "$\\mathcal{C} = \\begin{bmatrix}0 & 1 \\\\ 1 & -5\\end{bmatrix}$ ($\\det = -1 \\neq 0$, rank $2$): **completely controllable**. $\\mathcal{O} = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$ ($\\det = 1 \\neq 0$, rank $2$): **completely observable**.",
+              "walkthrough": "1. **Build the Kalman Controllability Matrix $\\mathcal{C} = [B\\;\;AB]$:** Because $n = 2$, we stop at power $n - 1 = 1$. Compute the matrix-vector product $AB = \\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix}\\begin{bmatrix}0 \\\\ 1\\end{bmatrix} = \\begin{bmatrix}0(0)+1(1) \\\\ -6(0)-5(1)\\end{bmatrix} = \\begin{bmatrix}1 \\\\ -5\\end{bmatrix}$. Place $B$ and $AB$ side by side: $\\mathcal{C} = \\begin{bmatrix}0 & 1 \\\\ 1 & -5\\end{bmatrix}$.\n2. **Evaluate the rank of $\\mathcal{C}$:** Its determinant is $(0)(-5) - (1)(1) = -1 \\neq 0$. A non-zero $2 \\times 2$ determinant confirms full **rank $2 = n$**, so the plant is **completely controllable**.\n3. **Build the Kalman Observability Matrix $\\mathcal{O} = \\begin{bmatrix}C \\\\ CA\\end{bmatrix}$:** Compute $CA = \\begin{bmatrix}1 & 0\\end{bmatrix}\\begin{bmatrix}0 & 1 \\\\ -6 & -5\\end{bmatrix} = \\begin{bmatrix}0 & 1\\end{bmatrix}$. Stack $C$ above $CA$: $\\mathcal{O} = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$.\n4. **Evaluate the rank of $\\mathcal{O}$:** Its determinant is $(1)(1) - (0)(0) = +1 \\neq 0$, confirming full **rank $2 = n$**, so the plant is **completely observable**."
+            }
+          ]
         }
       ]
     },
@@ -880,6 +1032,46 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Distinguish **Internal Validity** from **External Validity**, and distinguish **Fabrication** from **Falsification** in engineering research ethics.",
           "answer": "**Internal validity** measures causal accuracy inside the study (freedom from confounders), whereas **external validity** measures how well results generalize outside the study. **Fabrication** means inventing fake data from scratch, whereas **falsification** means altering or cherry-picking real measurements or test setups.",
           "walkthrough": "1. Contrast **internal** and **external** validity: **internal validity** looks inward at your experimental design and asks whether your independent variable (IV) truly caused the measured change rather than a hidden confounder or selection bias. **External validity** looks outward and asks whether your conclusion still holds true in other substations, factories, or broader populations.\n2. Contrast **fabrication** and **falsification** under the fabrication, falsification, and plagiarism (FFP) research-misconduct code: **fabrication** is making up data or test runs that never happened, whereas **falsification** starts with real tests or equipment and dishonestly alters numbers, deletes inconvenient outliers, or tweaks plots to fit a desired conclusion."
+        },
+        {
+          "type": "table",
+          "caption": "Experimental Designs (CRD, RCBD, Latin Square), Likert Scale & Cronbach's Alpha",
+          "headers": [
+            "Design / Tool",
+            "Nuisance Blocking Factors",
+            "Plain-English Structure & Benchmark"
+          ],
+          "rows": [
+            [
+              "**Completely Randomized Design (CRD)**",
+              "**0** nuisance blocks",
+              "Assigns every experimental unit purely at random across treatments. Best when test specimens are **homogeneous** (such as resistors from one identical manufacturing batch)."
+            ],
+            [
+              "**Randomized Complete Block Design (RCBD)**",
+              "**1** nuisance block",
+              "Groups units into uniform blocks to remove **one** known source of variation (such as ambient room temperature or shift crew); every treatment is tested once inside each block."
+            ],
+            [
+              "**Latin Square Design ($k \\times k$)**",
+              "**2** orthogonal nuisance blocks",
+              "Arranges $k$ treatments in a $k \\times k$ grid so each treatment appears **once per row** (nuisance 1, e.g., operator) and **once per column** (nuisance 2, e.g., time of day). Requires equal numbers of treatments, rows, and columns."
+            ],
+            [
+              "**Likert Scale**",
+              "Survey rating format (typically 5-point or 7-point)",
+              "Ordered agreement items (e.g., `1 = Strongly Disagree` to `5 = Strongly Agree`). Each single item is **ordinal**, while summed multi-item total scores are checked for reliability before summarizing."
+            ],
+            [
+              "**Cronbach's Alpha ($\\alpha$)**",
+              "Multi-item internal consistency reliability",
+              "Formula: $\\alpha = \\frac{k}{k - 1}\\!\\left(1 - \\frac{\\sum \\sigma_i^2}{\\sigma_T^2}\\right)$, where $k$ = item count, $\\sigma_i^2$ = each item's variance, and $\\sigma_T^2$ = total-score variance. Standard acceptable cutoff is **$\\alpha \\ge 0.70$**."
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal mathematical proof), blocking works like taste-testing four coffees separately inside each city so differences in local water hardness do not masquerade as coffee quality; the analogy stops short because statistical blocking uses randomized assignment and Analysis of Variance (ANOVA) variance splitting rather than intuition.",
+          "problem": "Choose between **CRD**, **RCBD**, and **Latin Square** when testing $4$ motor lubricants while controlling (a) $0$ nuisance factors, (b) $1$ factor (load level), and (c) $2$ factors (machine operator and shift). Then compute **Cronbach's Alpha** for a $k = 4$-item **Likert** survey where $\\sum \\sigma_i^2 = 3.0$ and $\\sigma_T^2 = 8.0$, and judge if it meets the reliability threshold.",
+          "answer": "(a) **CRD**; (b) **RCBD**; (c) **$4 \\times 4$ Latin Square**. **Cronbach's Alpha** $= \\mathbf{0.833}$ (**passes** the $\\alpha \\ge 0.70$ acceptable internal consistency threshold).",
+          "walkthrough": "1. **Pick each experimental design by nuisance-block count:** When units are uniform with $0$ nuisance factors to control, use **Completely Randomized Design (CRD)**. To block **1** nuisance factor (motor load level), use **Randomized Complete Block Design (RCBD)**. To block **2** nuisance factors at once (operator as rows, shift as columns) with $4$ lubricants, use a **$4 \\times 4$ Latin Square**.\n2. **Substitute into Cronbach's Alpha:** With $k = 4$ Likert items, sum of individual item variances $\\sum \\sigma_i^2 = 3.0$, and total composite score variance $\\sigma_T^2 = 8.0$: first find the variance ratio $3.0 / 8.0 = 0.375$, then subtract from $1$ to get $1 - 0.375 = 0.625$.\n3. **Multiply by $\\frac{k}{k - 1}$ and judge:** $\\frac{4}{4 - 1} = \\frac{4}{3} = 1.3333$. Multiply: $\\alpha = 1.3333 \\times 0.625 = \\mathbf{0.8333 \\approx 0.833}$. Because $0.833 \\ge 0.70$, the survey demonstrates strong internal consistency reliability (and note this $\\alpha$ is completely unrelated to the $0.05$ hypothesis-test significance level)."
         }
       ]
     },

@@ -499,6 +499,39 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Sand pours at $18\\pi\\text{ cm}^3/\\text{s}$ into a cone whose height is always $1/3$ of its radius ($r = 3h$). How fast is $h$ rising when $h = 2\\text{ cm}$?",
               "answer": "**$0.5\\text{ cm/s}$**",
               "walkthrough": "Start with the cone volume formula $V = \\frac{1}{3}\\pi r^2 h$. Because the pile's shape stays geometrically similar at every instant ($h = \\frac{1}{3}r$, meaning $r = 3h$), we substitute $r = 3h$ **before** differentiating so volume depends only on $h$:\n$V = \\frac{1}{3}\\pi(3h)^2 h = \\frac{1}{3}\\pi(9h^2)h = 3\\pi h^3$.\nNow differentiate both sides with respect to time $t$ using the Chain Rule: $\\frac{dV}{dt} = 3\\pi(3h^2)\\frac{dh}{dt} = 9\\pi h^2 \\frac{dh}{dt}$.\nOnly now do we plug in the instantaneous snapshot numbers $\\frac{dV}{dt} = 18\\pi\\text{ cm}^3/\\text{s}$ and $h = 2\\text{ cm}$: $18\\pi = 9\\pi(2^2)\\frac{dh}{dt} = 36\\pi\\frac{dh}{dt}$. Dividing both sides by $36\\pi$ gives $\\frac{dh}{dt} = \\frac{18\\pi}{36\\pi} = 0.5\\text{ cm/s}$."
+            },
+            {
+              "label": "Position-Dependent Kinematics: a = dv/dt = v dv/ds",
+              "eq": "\\begin{aligned} a &= \\frac{dv}{dt} = \\frac{dv}{ds}\\cdot\\frac{ds}{dt} = v\\,\\frac{dv}{ds} \\\\ \\int_{v_0}^{v} v\\,dv &= \\int_{s_0}^{s} a(s)\\,ds \\implies \\frac{1}{2}(v^2 - v_0^2) = \\int_{s_0}^{s} a(s)\\,ds \\end{aligned}",
+              "vars": [
+                [
+                  "$a, v, s$",
+                  "acceleration, velocity, and position along a straight-line path"
+                ],
+                [
+                  "$v\\,dv/ds$",
+                  "Chain-Rule rewrite of acceleration that eliminates time $t$ when $a$ is given as a function of position $s$ or velocity $v$"
+                ],
+                [
+                  "$v_0, s_0$",
+                  "starting velocity and starting position used as lower integration limits"
+                ]
+              ],
+              "steps": [
+                "Scan the given acceleration expression: if it depends on **time $t$**, integrate $a(t)\\,dt = dv$; if it depends on **position $s$** or **velocity $v$**, immediately swap $a = v\\,dv/ds$.",
+                "Separate variables cleanly: put all $v$ terms on one side ($v\\,dv$ for $a(s)$, or $\\frac{v\\,dv}{a(v)}$ for $a(v)$) and $ds$ on the other side.",
+                "Integrate both sides between matching endpoint pairs $(s_0, v_0)$ and $(s, v)$, then solve for $v$ (keeping the sign matching the direction of travel)."
+              ],
+              "variations": [
+                "**Constant-acceleration check:** Plugging constant $a$ into $\\frac{1}{2}(v^2 - v_0^2) = a(s - s_0)$ multiplies out to the classic textbook formula $v^2 = v_0^2 + 2a\\Delta s$!",
+                "**Finding stopping distance for drag $a(v) = -kv$:** Write $v\\,dv/ds = -kv$, cancel $v$ (for $v > 0$) to get $dv/ds = -k$, and integrate directly to $v = v_0 - ks$.",
+                "**Everyday intuition (analogy, not a proof):** Imagine checking your car's speedometer against highway milepost markers instead of a stopwatch—$dv/ds$ asks how fast speed builds per meter traveled, and multiplying by your current speed $v$ converts 'per meter' back into 'per second'."
+              ],
+              "example": "A particle starts at $s_0 = 0$ with $v_0 = 2\\text{ m/s}$ and accelerates at $a(s) = 6s + 2\\text{ m/s}^2$. Writing $v\\,dv = (6s + 2)\\,ds$ and integrating from $(0, 2)$ to $(2, v)$ gives $\\frac{1}{2}(v^2 - 4) = 3(2)^2 + 2(2) = 16$, so $v^2 = 36$ and $v = 6\\text{ m/s}$.",
+              "trap": "Never integrate $a(s)$ with respect to time $t$ (or pretend $a$ is constant to plug into $v^2 = v_0^2 + 2as$)! When $a$ varies with position $s$, you MUST integrate **$v\\,dv = a(s)\\,ds$** so the factor of $\\frac{1}{2}v^2$ appears on the left.",
+              "problem": "A particle starts at position $s = 0$ with velocity $v_0 = 2\\text{ m/s}$ and moves forward under position-dependent acceleration $a(s) = 6s + 2\\text{ m/s}^2$. Find its velocity $v$ at $s = 2\\text{ m}$.",
+              "answer": "**$v = 6\\text{ m/s}$**",
+              "walkthrough": "Notice that acceleration is given as a function of **position $s$**, not time $t$. Therefore we apply the Chain-Rule identity $a = \\frac{dv}{dt} = \\frac{dv}{ds}\\cdot\\frac{ds}{dt} = v\\frac{dv}{ds}$, which removes time completely.\nStep 1 (Separate variables): Substitute $a(s) = 6s + 2$ to get $v\\frac{dv}{ds} = 6s + 2$, then multiply both sides by $ds$: $v\\,dv = (6s + 2)\\,ds$.\nStep 2 (Integrate matching limits): Integrate the left side from $v_0 = 2$ to $v$, and the right side from $s_0 = 0$ to $s = 2$:\n$\\left[\\frac{v^2}{2}\\right]_{2}^{v} = \\left[3s^2 + 2s\\right]_{0}^{2}$.\nStep 3 (Evaluate and solve): Left side gives $\\frac{v^2 - 4}{2}$. Right side gives $3(2^2) + 2(2) - 0 = 12 + 4 = 16$. Multiply both sides by $2$: $v^2 - 4 = 32 \\implies v^2 = 36$. Because the particle moves forward ($v > 0$), take the positive root: **$v = 6\\text{ m/s}$**."
             }
           ]
         }
@@ -1229,8 +1262,173 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Evaluate $\\int_0^2 \\int_0^{2x} y\\,dy\\,dx$, and explain which limits must be pure constants.",
               "answer": "**$\\dfrac{16}{3} \\approx 5.333$**; the **outer** integration limits ($0$ and $2$) must always be pure constants.",
               "walkthrough": "Evaluate the iterated double integral strictly from the **inside out**, keeping the constant bounds $0$ to $2$ on the outside while integrating with respect to $y$ first.\nStep 1 (inner integral in $y$): treat $x$ and the upper limit $2x$ as fixed constants while integrating $y\\,dy$. The antiderivative is $\\frac{y^2}{2}$. Evaluating from $y = 0$ to $y = 2x$ yields $\\left[\\frac{y^2}{2}\\right]_0^{2x} = \\frac{(2x)^2}{2} - \\frac{0^2}{2} = \\frac{4x^2}{2} = 2x^2$. Notice that $y$ has completely disappeared, leaving a function of $x$ alone.\nStep 2 (outer integral in $x$): integrate $2x^2$ over the constant outer limits $x = 0$ to $x = 2$: $\\int_0^2 2x^2\\,dx = \\left[\\frac{2x^3}{3}\\right]_0^2 = \\frac{2(2^3)}{3} - 0 = \\frac{2(8)}{3} = \\frac{16}{3} \\approx 5.333$.\nThe **outer** limits must always be pure constants so the final result is a concrete number; only the inner limits may reference the outer variable."
+            },
+            {
+              "label": "Multivariable Extremum Test (Second-Partials Discriminant D)",
+              "eq": "\\begin{aligned} f_x &= 0, \\quad f_y = 0 \\quad (\\text{critical points}) \\\\ D &= f_{xx} f_{yy} - (f_{xy})^2 \\end{aligned}",
+              "vars": [
+                [
+                  "$f_x, f_y$",
+                  "first partial derivatives set jointly equal to $0$ to locate flat-tangent candidate points $(a, b)$"
+                ],
+                [
+                  "$f_{xx}, f_{yy}, f_{xy}$",
+                  "second partial derivatives evaluated at the critical point $(a, b)$"
+                ],
+                [
+                  "$D$",
+                  "second-partials discriminant (Hessian determinant) deciding whether the flat spot is a bowl bottom, hilltop peak, or saddle pass"
+                ]
+              ],
+              "steps": [
+                "Solve the simultaneous system $f_x(x, y) = 0$ and $f_y(x, y) = 0$ to collect **all** critical points (do not divide away a variable factor like $x$—factor it out so you keep $x = 0$!).",
+                "Compute $f_{xx}$, $f_{yy}$, and the mixed partial $f_{xy}$, then evaluate $D = f_{xx}f_{yy} - (f_{xy})^2$ at each critical point separately.",
+                "Classify using the four-way rule: **$D > 0$ and $f_{xx} > 0 \\implies$ local minimum** (bowl); **$D > 0$ and $f_{xx} < 0 \\implies$ local maximum** (dome); **$D < 0 \\implies$ saddle point** (up along one direction, down along another—like a Pringles chip, as an **analogy**, not a proof); **$D = 0 \\implies$ inconclusive**."
+              ],
+              "variations": [
+                "**Why $(f_{xy})^2$ can ruin a minimum:** Even if both $f_{xx} > 0$ and $f_{yy} > 0$, a steep twisting mixed term $f_{xy}$ can make $(f_{xy})^2 > f_{xx}f_{yy}$ so $D < 0$—meaning the surface dips downward along a diagonal direction (a saddle point)!",
+                "**Checking global extrema on a closed bounded region:** Inside the region, test critical points with $D$; along the boundary curves, plug the boundary equation into $f$ to turn it into a 1-variable optimization problem, then also check all corners.",
+                "**Matrix link:** $D$ is simply the determinant of the $2 \\times 2$ Hessian matrix $\\begin{bmatrix} f_{xx} & f_{xy} \\\\ f_{xy} & f_{yy} \\end{bmatrix}$."
+              ],
+              "example": "For $f(x, y) = x^3 + y^3 - 3xy$, setting $f_x = 3x^2 - 3y = 0$ and $f_y = 3y^2 - 3x = 0$ gives $(0, 0)$ and $(1, 1)$. With $D = (6x)(6y) - (-3)^2 = 36xy - 9$: at $(0, 0)$, $D = -9 < 0$ (**saddle point**); at $(1, 1)$, $D = 27 > 0$ and $f_{xx} = 6 > 0$ (**local minimum**, $f = -1$).",
+              "trap": "Never forget to **square** $f_{xy}$ and **subtract** it! Using $D = f_{xx}f_{yy} + f_{xy}^2$ or checking $f_{xx} > 0$ alone mislabels saddle points as local minima.",
+              "problem": "Find and classify all critical points of $f(x, y) = x^3 + y^3 - 3xy$ using the second-partials discriminant $D$.",
+              "answer": "**$(0, 0)$ is a saddle point** ($f = 0$); **$(1, 1)$ is a local minimum** ($f = -1$).",
+              "walkthrough": "Step 1 (Locate critical points): Take both first partial derivatives and set them to $0$: $f_x = 3x^2 - 3y = 0 \\implies y = x^2$, and $f_y = 3y^2 - 3x = 0 \\implies y^2 = x$. Substitute $y = x^2$ into $y^2 = x$: $(x^2)^2 = x \\implies x^4 - x = 0 \\implies x(x^3 - 1) = 0$. The real solutions are $x = 0$ (giving $y = 0$) and $x = 1$ (giving $y = 1$). So the two critical points are $(0, 0)$ and $(1, 1)$.\nStep 2 (Build $D$): Compute the second partials: $f_{xx} = 6x$, $f_{yy} = 6y$, and $f_{xy} = -3$. Therefore $D = f_{xx}f_{yy} - (f_{xy})^2 = (6x)(6y) - (-3)^2 = 36xy - 9$.\nStep 3 (Classify each point): At $(0, 0)$, $D = 36(0)(0) - 9 = -9 < 0$, so $(0, 0)$ is a **saddle point** with $f(0, 0) = 0$. At $(1, 1)$, $D = 36(1)(1) - 9 = 27 > 0$ and $f_{xx}(1, 1) = 6 > 0$, so $(1, 1)$ is a **local minimum** with value $f(1, 1) = 1 + 1 - 3 = -1$."
+            },
+            {
+              "label": "Constrained Optimization: Lagrange Multipliers (∇f = λ∇g)",
+              "eq": "\\begin{aligned} \\nabla f(x, y) &= \\lambda\\,\\nabla g(x, y), \\quad g(x, y) = c \\\\ f_x &= \\lambda g_x, \\quad f_y = \\lambda g_y, \\quad g(x, y) = c \\end{aligned}",
+              "vars": [
+                [
+                  "$f(x, y)$",
+                  "objective function you want to maximize or minimize (profit, area, volume, or distance)"
+                ],
+                [
+                  "$g(x, y) = c$",
+                  "equality constraint pinning which $(x, y)$ points are allowed (budget, fixed perimeter, or surface)"
+                ],
+                [
+                  "$\\lambda$",
+                  "Lagrange multiplier scalar aligning the gradient vectors $\\nabla f$ and $\\nabla g$ (measures approximate marginal gain in $f$ per $1$-unit relaxation of $c$)"
+                ]
+              ],
+              "steps": [
+                "Write the objective function $f$ and isolate the constraint as $g(x, y) = c$.",
+                "Write the matching partial-derivative equations $f_x = \\lambda g_x$ and $f_y = \\lambda g_y$ (add $f_z = \\lambda g_z$ in 3D), paired with the constraint $g(x, y) = c$.",
+                "Eliminate $\\lambda$ cleanly (for instance, solve for $\\lambda$ in both equations and equate, checking whether $g_x$ or $g_y$ can be $0$), solve the constraint for all candidate points, and plug each candidate into $f$ to identify the maximum and minimum."
+              ],
+              "variations": [
+                "**Geometric intuition (analogy, not a proof):** Imagine hiking on a mountain map while restricted to one painted fence line $g = c$: at the highest point along the fence, the mountain's contour line just kisses the fence tangentially, meaning their uphill arrows ($\\nabla f$ and $\\nabla g$) point along the same line ($\\nabla f = \\lambda\\nabla g$).",
+                "**Economic meaning of $\\lambda$:** If the constraint budget $c$ increases by $1$ tiny unit, the optimal value of $f$ shifts by approximately $\\lambda$ (the 'shadow price').",
+                "**Alternative elimination trick:** For positive variables, dividing $f_x/f_y = g_x/g_y$ kills $\\lambda$ immediately—just be sure you did not miss a solution where $g_y = 0$ or $f_y = 0$!"
+              ],
+              "example": "To maximize $f(x, y) = xy$ subject to $2x + y = 12$ ($x, y > 0$), set $\\nabla f = \\langle y, x \\rangle = \\lambda \\langle 2, 1 \\rangle$, so $y = 2\\lambda$ and $x = \\lambda$, giving $y = 2x$. Plugging into $2x + 2x = 12$ yields $x = 3, y = 6, \\lambda = 3$, and maximum **$f(3, 6) = 18$**.",
+              "trap": "Never solve for just $\\lambda$ and stop—substitute back into **$g(x, y) = c$** to get $(x, y)$, and remember Lagrange gives **candidates only**; always compare all candidate values (and check domain endpoints) to tell a max from a min.",
+              "problem": "Maximize $f(x, y) = xy$ subject to the linear constraint $2x + y = 12$ with $x > 0$ and $y > 0$ using Lagrange multipliers.",
+              "answer": "**Maximum value $18$** at **$(x, y) = (3, 6)$** (with $\\lambda = 3$).",
+              "walkthrough": "Identify the objective $f(x, y) = xy$ and constraint $g(x, y) = 2x + y = 12$.\nStep 1 (Compute gradients): $\\nabla f = \\langle f_x, f_y \\rangle = \\langle y, x \\rangle$ and $\\nabla g = \\langle g_x, g_y \\rangle = \\langle 2, 1 \\rangle$.\nStep 2 (Set $\\nabla f = \\lambda\\nabla g$): This gives two equations: $y = 2\\lambda$ and $x = \\lambda$, paired with the constraint $2x + y = 12$.\nStep 3 (Eliminate $\\lambda$): Because $x = \\lambda$, substitute $\\lambda = x$ directly into $y = 2\\lambda$ to get $y = 2x$.\nStep 4 (Plug into the constraint): Replace $y$ with $2x$ inside $2x + y = 12$: $2x + 2x = 12 \\implies 4x = 12 \\implies x = 3$. Then $y = 2(3) = 6$ (and $\\lambda = 3$). Evaluating $f(3, 6) = 3 \\times 6 = 18$. (Sanity check: nearby feasible points like $(2, 8)$ give $16$, and $(4, 4)$ gives $16$, confirming $18$ is the global maximum on $x, y > 0$.)"
+            },
+            {
+              "label": "Total Differential & Worst-Case Relative Error Propagation",
+              "eq": "\\begin{aligned} dz &= f_x\\,dx + f_y\\,dy \\approx \\Delta z \\\\ \\left|\\frac{\\Delta(x^a y^b)}{x^a y^b}\\right|_{\\max} &\\approx |a|\\left|\\frac{\\Delta x}{x}\\right| + |b|\\left|\\frac{\\Delta y}{y}\\right| \\end{aligned}",
+              "vars": [
+                [
+                  "$dz, \\Delta z$",
+                  "linear tangent-plane approximation ($dz$) versus exact true change ($\\Delta z = f(x + dx, y + dy) - f(x, y)$)"
+                ],
+                [
+                  "$dx, dy$",
+                  "small changes or measurement tolerances ($\\Delta x, \\Delta y$) in inputs $x$ and $y$"
+                ],
+                [
+                  "$a, b$",
+                  "exponents in a product or quotient $Q = c\\,x^a y^b$ (division simply makes the exponent negative, like $1/r^2 = r^{-2}$, yet $|b|$ stays **positive**!)"
+                ]
+              ],
+              "steps": [
+                "For a **linear approximation** ($dz$), compute every partial derivative at the starting point $(x_0, y_0)$, multiply each partial by its corresponding tiny step ($dx, dy$), and add them algebraically (keeping $+$ and $-$ signs).",
+                "For **worst-case relative or percentage error** of any product/quotient $Q = c\\,x^a y^b$, take the absolute value of every exponent, multiply by that variable's percent error, and **ADD** every term together.",
+                "Notice constant multipliers like $\\pi$ or $1/2$ have zero percent error and drop out completely in relative-error propagation."
+              ],
+              "variations": [
+                "**Why worst-case errors ADD even on division:** In $x/y$, the worst error happens when the numerator is slightly **too high** ($+e_x$) AND the denominator is slightly **too low** ($-e_y$) at the same time—making the ratio double-wrong ($e_x + e_y$), never canceling!",
+                "**Power-law shortcut:** Raising a measured radius with $\\pm 2\\%$ error to the power $2$ (like area $\\pi r^2$) multiplies its percent error by $2$ ($\\pm 4\\%$); cubing it (volume) multiplies by $3$ ($\\pm 6\\%$).",
+                "**Analogy (not a literal proof):** Think of an error budget like tolerances on stacked wooden blocks—even if one block is marked 'subtract', worst-case manufacturing error happens when the subtracted block comes out short while the added block comes out long, so the tolerances always pile up."
+              ],
+              "example": "For cylinder density $\\rho = \\frac{m}{\\pi r^2 h} = \\frac{1}{\\pi} m^1 r^{-2} h^{-1}$ with errors $\\pm 1\\%$ in $m$, $\\pm 2\\%$ in $r$, and $\\pm 1\\%$ in $h$, worst-case relative error is $|1|(1\\%) + |-2|(2\\%) + |-1|(1\\%) = 6\\%$ (exact worst case: $1.01/(0.98^2 \\cdot 0.99) - 1 \\approx 6.23\\%$). For $z = x^2 y$ at $(2, 3)$ with $dx = 0.05, dy = -0.10$, $dz = (12)(0.05) + (4)(-0.10) = 0.20$.",
+              "trap": "NEVER subtract relative errors for variables in the denominator (writing $1\\% - 4\\% - 1\\%$), and never forget the factor of **$2$** on a squared variable like $r^2$! Worst-case relative errors always use **absolute values** and **add**.",
+              "problem": "Cylinder density is $\\rho = \\frac{m}{\\pi r^2 h}$. If maximum measurement errors are $\\pm 1\\%$ in mass $m$, $\\pm 2\\%$ in radius $r$, and $\\pm 1\\%$ in height $h$, estimate the worst-case maximum percentage error in $\\rho$. Also find the total differential $dz$ for $z = x^2 y$ moving from $(2, 3)$ by $dx = 0.05$ and $dy = -0.10$.",
+              "answer": "Worst-case error in $\\rho$: **$\\approx 6\\%$**; total differential **$dz = 0.20$**.",
+              "walkthrough": "Part 1 (Worst-case relative error): Rewrite $\\rho = \\pi^{-1} m^1 r^{-2} h^{-1}$. The constant $\\pi^{-1}$ contributes zero relative error. Apply the absolute-exponent sum rule (because division errors add in the worst case when the numerator is high and denominator terms are low):\n$\\left|\\frac{\\Delta\\rho}{\\rho}\\right|_{\\max} \\approx |1|\\left|\\frac{\\Delta m}{m}\\right| + |-2|\\left|\\frac{\\Delta r}{r}\\right| + |-1|\\left|\\frac{\\Delta h}{h}\\right| = 1(1\\%) + 2(2\\%) + 1(1\\%) = 1\\% + 4\\% + 1\\% = 6\\%$.\n(Sanity check against the exact worst case $m$ high by $+1\\%$, $r$ low by $-2\\%$, $h$ low by $-1\\%$: $1.01/(0.98^2 \\times 0.99) - 1 \\approx 0.0623 = 6.23\\%$, right next to our linear $6\\%$ estimate!)\nPart 2 (Total differential): For $z = x^2 y$, compute both first partials: $z_x = 2xy$ and $z_y = x^2$. Evaluate at $(2, 3)$: $z_x = 2(2)(3) = 12$ and $z_y = 2^2 = 4$. Plug into $dz = z_x\\,dx + z_y\\,dy$: $dz = 12(0.05) + 4(-0.10) = 0.60 - 0.40 = 0.20$ (exact change is $(2.05)^2(2.90) - 12 = 0.18725$)."
+            },
+            {
+              "label": "Triple Integrals: Cartesian, Cylindrical & Spherical Volume Elements",
+              "eq": "\\begin{aligned} \\iiint_E f\\,dV &= \\iiint_E f(x,y,z)\\,dz\\,dy\\,dx \\\\ &= \\iiint_E f(r,\\theta,z)\\,r\\,dz\\,dr\\,d\\theta \\\\ &= \\iiint_E f(\\rho,\\phi,\\theta)\\,\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta \\end{aligned}",
+              "vars": [
+                [
+                  "$r, \\theta, z$",
+                  "cylindrical coordinates: $x = r\\cos\\theta$, $y = r\\sin\\theta$, $z = z$, with $r^2 = x^2 + y^2$ (box-like slice area $r\\,dr\\,d\\theta$ times height $dz$)"
+                ],
+                [
+                  "$\\rho, \\phi, \\theta$",
+                  "spherical coordinates: distance $\\rho$ from origin, polar tilt $\\phi$ from the **positive $z$-axis** ($0 \\le \\phi \\le \\pi$), and horizontal azimuth $\\theta$ ($0 \\le \\theta \\le 2\\pi$)"
+                ],
+                [
+                  "$r,\\; \\rho^2\\sin\\phi$",
+                  "Jacobian volume-stretch factors required whenever switching from rectangular $dx\\,dy\\,dz$ to cylindrical or spherical coordinates"
+                ]
+              ],
+              "steps": [
+                "Match the coordinate system to the 3D solid's symmetry: **Cartesian** for flat boxes/planes, **Cylindrical** for cylinders/paraboloids around the $z$-axis ($x^2 + y^2$ present), and **Spherical** for spheres/hemispheres/cones centered at the origin ($x^2 + y^2 + z^2$ present).",
+                "Insert the exact volume element **$dV$** before integrating: $dz\\,dy\\,dx$ (Cartesian), **$r\\,dz\\,dr\\,d\\theta$** (Cylindrical), or **$\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$** (Spherical).",
+                "Evaluate from the **inside out**, making sure the **outermost** limits are pure constants (and if the integrand factors into separate functions of each variable over constant limits, multiply the three 1D integrals together!)."
+              ],
+              "variations": [
+                "**Spherical conversion formulas:** $x = \\rho\\sin\\phi\\cos\\theta$, $y = \\rho\\sin\\phi\\sin\\theta$, $z = \\rho\\cos\\phi$, and $x^2 + y^2 + z^2 = \\rho^2$. Notice $\\rho\\sin\\phi$ is simply the horizontal cylinder radius $r$!",
+                "**Finding volume vs. mass:** Setting $f = 1$ makes $\\iiint_E 1\\,dV$ equal the exact 3D **volume** of solid $E$; setting $f = \\delta(x, y, z)$ (density) gives total **mass**.",
+                "**Common $\\phi$ limits:** Full sphere: $0 \\le \\phi \\le \\pi$. Upper hemisphere ($z \\ge 0$): $0 \\le \\phi \\le \\pi/2$. Cone $z = \\sqrt{x^2 + y^2}$ ($45^\\circ$): $0 \\le \\phi \\le \\pi/4$."
+              ],
+              "example": "Upper hemisphere volume ($R = 3$): $\\int_0^{2\\pi}\\int_0^{\\pi/2}\\int_0^3 \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta = (2\\pi)(1)(9) = 18\\pi$ (matching $\\frac{2}{3}\\pi(3^3) = 18\\pi$). Cylinder integral $\\iiint z\\,dV$ for $r \\le 2, 0 \\le z \\le 5$: $\\int_0^{2\\pi}\\int_0^2\\int_0^5 z\\,r\\,dz\\,dr\\,d\\theta = (2\\pi)(2)(25/2) = 50\\pi$.",
+              "trap": "Never drop the Jacobian stretch factors **$r$** (cylindrical) or **$\\rho^2\\sin\\phi$** (spherical)! And watch the angle convention: in calculus textbooks, $\\phi$ measures tilt **down from the $+z$-axis** ($0$ at North Pole, $\\pi/2$ at equator, $\\pi$ at South Pole), NOT up from the $xy$-plane.",
+              "problem": "Use triple integrals to find (a) the volume of the upper hemisphere $x^2 + y^2 + z^2 \\le 9,\\; z \\ge 0$ in spherical coordinates, and (b) $\\iiint_E z\\,dV$ over the solid cylinder $x^2 + y^2 \\le 4,\\; 0 \\le z \\le 5$ in cylindrical coordinates.",
+              "answer": "(a) **$18\\pi$**; (b) **$50\\pi$**.",
+              "walkthrough": "Part (a) (Spherical hemisphere): The solid extends radially from $\\rho = 0$ to $\\rho = 3$ (since $\\rho^2 = 9$), tilts from the $+z$-axis down to the $xy$-plane ($0 \\le \\phi \\le \\pi/2$), and wraps completely around ($0 \\le \\theta \\le 2\\pi$). Set $f = 1$ with $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$. Because all limits are pure constants and the integrand factors cleanly, multiply the three 1D integrals:\n- $\\theta$-integral: $\\int_0^{2\\pi} 1\\,d\\theta = 2\\pi$.\n- $\\phi$-integral: $\\int_0^{\\pi/2} \\sin\\phi\\,d\\phi = [-\\cos\\phi]_0^{\\pi/2} = 0 - (-1) = 1$.\n- $\\rho$-integral: $\\int_0^3 \\rho^2\\,d\\rho = \\left[\\frac{\\rho^3}{3}\\right]_0^3 = \\frac{27}{3} = 9$.\nMultiply them: $2\\pi \\times 1 \\times 9 = $ **$18\\pi$**. (Cross-check: $\\frac{2}{3}\\pi R^3 = \\frac{2}{3}\\pi(27) = 18\\pi$!)\nPart (b) (Cylindrical integral): Over $x^2 + y^2 \\le 4$ and $0 \\le z \\le 5$, limits are $0 \\le r \\le 2$, $0 \\le \\theta \\le 2\\pi$, and $0 \\le z \\le 5$, with $dV = r\\,dz\\,dr\\,d\\theta$. Again factor the three independent integrals:\n- $\\theta$: $\\int_0^{2\\pi} d\\theta = 2\\pi$.\n- $r$: $\\int_0^2 r\\,dr = \\left[\\frac{r^2}{2}\\right]_0^2 = 2$.\n- $z$: $\\int_0^5 z\\,dz = \\left[\\frac{z^2}{2}\\right]_0^5 = \\frac{25}{2}$.\nMultiply them: $2\\pi \\times 2 \\times \\frac{25}{2} = $ **$50\\pi$**."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Triple-Integral Coordinate Selector: Cartesian vs. Cylindrical vs. Spherical",
+          "headers": [
+            "Coordinate System",
+            "Volume Element ($dV$)",
+            "Best Solid Shapes & Boundary Clues",
+            "Key Substitution Trap"
+          ],
+          "rows": [
+            [
+              "**Cartesian** $(x, y, z)$",
+              "$dz\\,dy\\,dx$ (any order)",
+              "Rectangular boxes, tetrahedra, wedges bounded by flat planes $ax + by + cz = d$",
+              "Outer limits must be constants; sketch the 2D shadow in the outer-two plane first."
+            ],
+            [
+              "**Cylindrical** $(r, \\theta, z)$",
+              "$r\\,dz\\,dr\\,d\\theta$",
+              "Circular cylinders, paraboloids ($z = x^2 + y^2$), cones with flat horizontal lids",
+              "Replace $x^2 + y^2 = r^2$ and DO NOT drop the extra **$r$** in $dV$."
+            ],
+            [
+              "**Spherical** $(\\rho, \\phi, \\theta)$",
+              "$\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+              "Spheres, hemispheres, spherical shells, ice-cream cones centered at the origin",
+              "$\\phi$ starts at the **$+z$-axis** ($0$ to $\\pi$); DO NOT drop **$\\rho^2\\sin\\phi$**."
+            ]
+          ],
+          "problem": "Pick the best coordinate system and write the exact volume element $dV$ to integrate over: (a) a tilted wedge cut by flat planes, (b) the solid between $z = x^2 + y^2$ and $z = 4$, and (c) the shell $1 \\le x^2 + y^2 + z^2 \\le 4$.",
+          "answer": "(a) **Cartesian** ($dz\\,dy\\,dx$); (b) **Cylindrical** ($r\\,dz\\,dr\\,d\\theta$); (c) **Spherical** ($\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$).",
+          "walkthrough": "Match each region's defining equations directly to the coordinate system that turns curved boundaries into simple constants or single-variable expressions.\nFor **(a)**, flat planes stay linear in $(x, y, z)$, so **Cartesian** ($dV = dz\\,dy\\,dx$) gives the cleanest limits without introducing sines or cosines.\nFor **(b)**, the boundary $z = x^2 + y^2$ collapses immediately to $z = r^2$ with circular shadow $r \\le 2$, so **Cylindrical** ($dV = r\\,dz\\,dr\\,d\\theta$) fits best (limits $r^2 \\le z \\le 4$, $0 \\le r \\le 2$, $0 \\le \\theta \\le 2\\pi$).\nFor **(c)**, the inequality $1 \\le x^2 + y^2 + z^2 \\le 4$ becomes $1 \\le \\rho \\le 2$ with $0 \\le \\phi \\le \\pi$ and $0 \\le \\theta \\le 2\\pi$, so **Spherical** ($dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$) turns the entire shell into a simple constant-limit box!"
         }
       ]
     },

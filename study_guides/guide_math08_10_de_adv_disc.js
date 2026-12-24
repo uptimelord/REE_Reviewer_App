@@ -504,6 +504,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Solve $(D^2 + 4)y = 12$, and classify the damping of a series RLC circuit with $L = 1\\text{ H}, R = 6\\,\\Omega, C = 0.2\\text{ F}$.",
               "answer": "**$y = C_1\\cos 2x + C_2\\sin 2x + 3$**; RLC is **overdamped** ($r = -1, -5$).",
               "walkthrough": "First solve $(D^2 + 4)y = 12$, which stands for $y'' + 4y = 12$. Start with the homogeneous part $y'' + 4y = 0$: its characteristic equation is $r^2 + 4 = 0$, giving purely imaginary roots $r = \\pm 2j$ ($\\alpha = 0, \\beta = 2$). Thus the complementary solution is $y_c(x) = C_1\\cos 2x + C_2\\sin 2x$.\nNext find a particular solution $y_p$ for the constant forcing term $12$. Try a constant $y_p = A$ (which does not duplicate $\\cos 2x$ or $\\sin 2x$). Since $y_p'' = 0$, substituting into $y'' + 4y = 12$ gives $0 + 4A = 12$, so $A = 3$. Combining $y_c + y_p$ yields $y(x) = C_1\\cos 2x + C_2\\sin 2x + 3$.\nFor the series resistor-inductor-capacitor (RLC) circuit with $L = 1\\text{ H}$, $R = 6\\,\\Omega$, and $C = 0.2\\text{ F}$, compute $1/C = 1/0.2 = 5$. The characteristic equation $Lr^2 + Rr + \\frac{1}{C} = 0$ becomes $r^2 + 6r + 5 = 0$, which factors into $(r + 1)(r + 5) = 0$. Because the discriminant $6^2 - 4(1)(5) = 16 > 0$ gives two distinct negative real roots ($r = -1$ and $r = -5$), the circuit is **overdamped** (it decays smoothly with no oscillation)."
+            },
+            {
+              "label": "Wronskian Linear Independence Test & Abel's Identity",
+              "eq": "\\begin{aligned} W(y_1, y_2) &= \\begin{vmatrix} y_1 & y_2 \\\\ y_1' & y_2' \\end{vmatrix} = y_1 y_2' - y_1' y_2 \\\\ W(x) &= C\\exp\\!\\left(-\\int p(x)\\,dx\\right) \\end{aligned}",
+              "vars": [
+                [
+                  "$y_1, y_2$",
+                  "two candidate solutions of a second-order homogeneous linear Ordinary Differential Equation (ODE) $y'' + p(x)y' + q(x)y = 0$"
+                ],
+                [
+                  "$W(y_1, y_2)$",
+                  "Wronskian determinant testing whether $y_1$ and $y_2$ are genuinely independent (nonzero) or redundant copies ($0$)"
+                ],
+                [
+                  "$p(x)$",
+                  "coefficient multiplying $y'$ once the leading $y''$ coefficient has been normalized to **$1$**"
+                ]
+              ],
+              "steps": [
+                "Arrange the two functions across row 1 ($y_1, y_2$) and their first derivatives across row 2 ($y_1', y_2'$), then evaluate the $2 \\times 2$ determinant $y_1 y_2' - y_1' y_2$.",
+                "If **$W(x) \\ne 0$** on an interval where the ODE coefficients are continuous, $y_1$ and $y_2$ are **linearly independent** and form a complete fundamental set for $y_c = C_1 y_1 + C_2 y_2$.",
+                "For two solutions of $y'' + p(x)y' + q(x)y = 0$, **Abel's identity** says $W$ is either **always zero** or **never zero** on the interval—so checking $W$ at one convenient point (such as $x = 0$) is enough once you know both are solutions!"
+              ],
+              "variations": [
+                "**General $n$-function Wronskian:** For $n$ candidate solutions, build an $n \\times n$ determinant stacking derivatives from order $0$ down to order $n - 1$.",
+                "**Role inside Variation of Parameters:** The Wronskian appears right in the denominator of the particular-solution formula $y_p = -y_1\\int \\frac{y_2 f}{W}\\,dx + y_2\\int \\frac{y_1 f}{W}\\,dx$.",
+                "**Everyday intuition (analogy, not a proof):** Think of $y_1$ and $y_2$ like two compass directions—if one is just a stretched copy of the other ($5e^{2x}$ vs. $e^{2x}$), they span only a line instead of the full 2D solution plane, and $W = 0$ flags that collapse."
+              ],
+              "example": "For $y_1 = e^{2x}$ and $y_2 = xe^{2x}$, $W = e^{2x}(e^{2x} + 2xe^{2x}) - (2e^{2x})(xe^{2x}) = e^{4x} \\ne 0$, confirming linear independence (matching Abel's formula for $y'' - 4y' + 4y = 0$ with $p(x) = -4$). Meanwhile $W(e^{2x}, 5e^{2x}) = 10e^{4x} - 10e^{4x} = 0$, flagging linear dependence.",
+              "trap": "Always divide through to make the coefficient of **$y''$ equal to $1$** before plugging $p(x)$ into Abel's formula $W = Ce^{-\\int p(x)\\,dx}$! And remember: for arbitrary non-ODE functions, $W \\equiv 0$ does not always imply dependence unless they solve a smooth linear ODE on the interval.",
+              "problem": "Compute the Wronskian of (a) $y_1 = e^{2x}$ and $y_2 = xe^{2x}$ (verify against Abel's identity for $y'' - 4y' + 4y = 0$), and (b) $y_1 = e^{2x}$ and $y_3 = 5e^{2x}$.",
+              "answer": "(a) **$W = e^{4x} \\ne 0$** (linearly independent); (b) **$W = 0$** (linearly dependent).",
+              "walkthrough": "Part (a): Differentiate both functions: $y_1' = 2e^{2x}$, and by the product rule $y_2' = (1)e^{2x} + x(2e^{2x}) = e^{2x}(1 + 2x)$. Plug into $W(y_1, y_2) = y_1 y_2' - y_1' y_2$:\n$W = e^{2x}\\cdot e^{2x}(1 + 2x) - (2e^{2x})(xe^{2x}) = e^{4x}(1 + 2x - 2x) = e^{4x}$.\nSince $e^{4x} > 0$ for every real $x$, $y_1$ and $y_2$ are **linearly independent** everywhere. Cross-check with Abel's identity on $y'' - 4y' + 4y = 0$: here $p(x) = -4$, so $W(x) = Ce^{-\\int(-4)\\,dx} = Ce^{4x}$ (with $C = 1$ here)—exact match!\nPart (b): For $y_1 = e^{2x}$ ($y_1' = 2e^{2x}$) and $y_3 = 5e^{2x}$ ($y_3' = 10e^{2x}$), $W = e^{2x}(10e^{2x}) - (2e^{2x})(5e^{2x}) = 10e^{4x} - 10e^{4x} = 0$. Because $y_3 = 5y_1$ is just a constant multiple of $y_1$, the pair is **linearly dependent**."
+            },
+            {
+              "label": "Cauchy–Euler (Equidimensional) ODE",
+              "eq": "\\begin{aligned} x^2 y'' + ax y' + by &= 0 \\quad (x > 0) \\\\ y = x^m &\\implies m(m - 1) + am + b = 0 \\end{aligned}",
+              "vars": [
+                [
+                  "$x^2 y'',\\; xy',\\; y$",
+                  "signature matching powers: the exponent of $x$ equals the derivative order on **every** term"
+                ],
+                [
+                  "$a, b$",
+                  "constant numerical coefficients after normalizing the coefficient of $x^2 y''$ to $1$"
+                ],
+                [
+                  "$m$",
+                  "roots of the indicial quadratic $m^2 + (a - 1)m + b = 0$"
+                ]
+              ],
+              "steps": [
+                "Spot the Cauchy–Euler pattern: $x^2$ multiplies $y''$, $x^1$ multiplies $y'$, and $x^0 = 1$ multiplies $y$. Divide through if $x^2 y''$ has a constant multiplier other than $1$.",
+                "Substitute the trial $y = x^m$ (so $xy' = m x^m$ and $x^2 y'' = m(m - 1)x^m$) to get the **indicial quadratic** $m(m - 1) + am + b = 0$ (simplified: $m^2 + (a - 1)m + b = 0$).",
+                "Write the general solution on $x > 0$ from the roots: **distinct real** $m_1, m_2 \\implies C_1 x^{m_1} + C_2 x^{m_2}$; **repeated real** $m \\implies (C_1 + C_2\\ln x)x^m$; **complex** $\\alpha \\pm j\\beta \\implies x^\\alpha[C_1\\cos(\\beta\\ln x) + C_2\\sin(\\beta\\ln x)]$."
+              ],
+              "variations": [
+                "**Why $\\ln x$ replaces $x$:** Substituting $x = e^t$ (so $t = \\ln x$) converts every Cauchy–Euler ODE into an ordinary constant-coefficient ODE in $t$! That is why $e^{mt} \\to x^m$, $t e^{mt} \\to x^m\\ln x$, and $e^{\\alpha t}\\cos(\\beta t) \\to x^\\alpha\\cos(\\beta\\ln x)$.",
+                "**Handling $x < 0$:** Replace $x$ with $|x|$ inside powers and logarithms (for example, $\\ln|x|$) on negative intervals, since $x = 0$ is a singular point.",
+                "**Watch the $-1$ shift:** Unlike constant-coefficient ODEs where $y''$ gives $r^2$, $x^2 y''$ differentiates twice and drops the power by 1 each time—producing **$m(m - 1)$**, NOT $m^2$!"
+              ],
+              "example": "For $x^2 y'' - 2xy' + 2y = 0$, $m(m - 1) - 2m + 2 = m^2 - 3m + 2 = (m - 1)(m - 2) = 0$ gives $y = C_1 x + C_2 x^2$. For $x^2 y'' + 3xy' + y = 0$, $m(m - 1) + 3m + 1 = m^2 + 2m + 1 = (m + 1)^2 = 0$ gives repeated root $m = -1$, so $y = (C_1 + C_2\\ln x)x^{-1}$.",
+              "trap": "The #1 exam blunder is writing $m^2 + am + b = 0$ instead of **$m(m - 1) + am + b = 0$**! Always remember the **$-m$** term from differentiating $m x^{m-1}$ a second time, and multiply repeated roots by **$\\ln x$** (NOT by $x$!).",
+              "problem": "Solve both Cauchy–Euler equations for $x > 0$: (a) $x^2 y'' - 2xy' + 2y = 0$, and (b) $x^2 y'' + 3xy' + y = 0$.",
+              "answer": "(a) **$y = C_1 x + C_2 x^2$**; (b) **$y = (C_1 + C_2\\ln x)x^{-1}$**.",
+              "walkthrough": "Part (a): Here $a = -2$ and $b = 2$. Substituting $y = x^m$ into $x^2 y'' + axy' + by = 0$ produces the indicial equation $m(m - 1) + am + b = 0$: $m^2 - m - 2m + 2 = 0 \\implies m^2 - 3m + 2 = 0$. Factor into $(m - 1)(m - 2) = 0$, giving two distinct real roots $m_1 = 1$ and $m_2 = 2$. Thus **$y = C_1 x + C_2 x^2$**.\nPart (b): Here $a = 3$ and $b = 1$. The indicial equation is $m(m - 1) + 3m + 1 = 0 \\implies m^2 - m + 3m + 1 = 0 \\implies m^2 + 2m + 1 = 0$. This factors as $(m + 1)^2 = 0$, a **repeated real root** $m = -1$. In a Cauchy–Euler ODE, the independent second solution multiplies by **$\\ln x$** (not by $x$), giving **$y = (C_1 + C_2\\ln x)x^{-1}$**. (Quick check on $y = x^{-1}\\ln x$: $y' = x^{-2}(1 - \\ln x)$ and $y'' = x^{-3}(-3 + 2\\ln x)$, so $x^2 y'' + 3xy' + y = x^{-1}[(-3 + 2\\ln x) + 3(1 - \\ln x) + \\ln x] = 0$!)"
             }
           ],
           "bullets": [
@@ -718,6 +784,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Verify whether $f(z) = z^2 = (x^2 - y^2) + j(2xy)$ satisfies the Cauchy–Riemann equations and Laplace's equation.",
               "answer": "**Yes—analytic everywhere** ($u_x = 2x = v_y$, $u_y = -2y = -v_x$, and $\\nabla^2 u = 2 - 2 = 0$).",
               "walkthrough": "Read the real and imaginary parts of $f(z) = z^2 = (x^2 - y^2) + j(2xy)$: $u(x, y) = x^2 - y^2$ and $v(x, y) = 2xy$.\nFirst compute all four first partial derivatives carefully: $u_x = 2x$, $u_y = -2y$, $v_x = 2y$, and $v_y = 2x$.\nNow test both Cauchy–Riemann (C–R) equations: the first equation checks $u_x = v_y$, and indeed $2x = 2x$ everywhere; the second equation checks $u_y = -v_x$, and indeed $-2y = -(2y)$ everywhere. Because all partials are continuous and both equations hold for every $(x, y)$, $f(z) = z^2$ is **entire** (analytic across the whole complex plane).\nFinally verify Laplace's equation $\\nabla^2 u = u_{xx} + u_{yy} = 0$: differentiating once more gives $u_{xx} = 2$ and $u_{yy} = -2$, so $\\nabla^2 u = 2 + (-2) = 0$ (and $\\nabla^2 v = 0 + 0 = 0$). Thus $u$ and $v$ are harmonic conjugates."
+            },
+            {
+              "label": "Cauchy's Integral Theorem & Cauchy's Integral Formula",
+              "eq": "\\begin{aligned} \\oint_C f(z)\\,dz &= 0 \\quad (f \\text{ analytic inside \\& on } C) \\\\ \\oint_C \\frac{f(z)}{z - z_0}\\,dz &= 2\\pi j\\,f(z_0) \\\\ \\oint_C \\frac{f(z)}{(z - z_0)^{n+1}}\\,dz &= \\frac{2\\pi j}{n!}\\,f^{(n)}(z_0) \\end{aligned}",
+              "vars": [
+                [
+                  "$C$",
+                  "simple closed contour traversed **counterclockwise** (positive orientation)"
+                ],
+                [
+                  "$f(z)$",
+                  "analytic (holomorphic) numerator function with NO singularities anywhere inside or on $C$"
+                ],
+                [
+                  "$z_0, n$",
+                  "singular point inside $C$ and derivative order ($n = 0$ gives plain $f(z_0)$; $n = 1$ gives $f'(z_0)$)"
+                ]
+              ],
+              "steps": [
+                "First locate every **pole / singularity** where the denominator equals $0$, and check whether each point lies strictly **inside** or **outside** the closed contour $C$.",
+                "If NO singularity sits inside $C$, **Cauchy's Integral Theorem** ends the problem in one second: the closed-loop integral equals **$0$**.",
+                "If one singularity $z_0$ sits inside $C$ with power $(z - z_0)^{n+1}$, put every remaining analytic factor into the numerator $f(z)$, differentiate $f(z)$ exactly $n$ times, evaluate at $z_0$, and multiply by $\\frac{2\\pi j}{n!}$."
+              ],
+              "variations": [
+                "**Clockwise contour flips the sign:** If a problem explicitly asks for **clockwise** traversal around $C$, multiply the answer by **$-1$**.",
+                "**Power-to-order shift:** Notice the denominator exponent is **$n + 1$**, NOT $n$! A squared factor $(z - z_0)^2$ corresponds to $n = 1$ (first derivative, divided by $1! = 1$); a cubed factor $(z - z_0)^3$ corresponds to $n = 2$ (second derivative, divided by $2! = 2$).",
+                "**Path independence:** Whenever $f$ is analytic in a simply connected region, the line integral $\\int_A^B f(z)\\,dz$ depends ONLY on endpoints $A$ and $B$, never on the curve between them."
+              ],
+              "example": "Around the counterclockwise circle $C: |z| = 3$, the point $z_0 = 2$ sits inside ($|2| < 3$), so $\\oint_C \\frac{e^z}{z - 2}\\,dz = 2\\pi j e^2$ and $\\oint_C \\frac{e^z}{(z - 2)^2}\\,dz = \\frac{2\\pi j}{1!}\\left.(e^z)'\\right|_{z=2} = 2\\pi j e^2$. Meanwhile $z_0 = 5$ sits outside ($|5| > 3$), so $\\oint_C \\frac{e^z}{z - 5}\\,dz = 0$.",
+              "trap": "Always check **$|z_0|$ against the contour radius** BEFORE plugging into $2\\pi j f(z_0)$! Any pole strictly **outside** $C$ contributes **$0$**, and mixing up $(z - z_0)^2$ with $n = 2$ divides by $2!$ and takes one derivative too many.",
+              "problem": "Traverse the circle $C: |z| = 3$ counterclockwise to evaluate: (a) $\\oint_C \\frac{e^z}{z - 2}\\,dz$, (b) $\\oint_C \\frac{e^z}{(z - 2)^2}\\,dz$, and (c) $\\oint_C \\frac{e^z}{z - 5}\\,dz$.",
+              "answer": "(a) **$2\\pi j\\,e^2$**; (b) **$2\\pi j\\,e^2$**; (c) **$0$**.",
+              "walkthrough": "The contour $C: |z| = 3$ encloses every complex number with magnitude strictly less than $3$, oriented counterclockwise ($+$ sign). In all three integrals, $f(z) = e^z$ is entire (analytic everywhere in the complex plane).\nPart (a): Denominator $z - 2 = 0$ gives $z_0 = 2$. Since $|2| = 2 < 3$, $z_0$ is inside $C$ with power $n + 1 = 1$ ($n = 0$). By Cauchy's Integral Formula, the integral equals $2\\pi j f(2) = $ **$2\\pi j\\,e^2$**.\nPart (b): Denominator $(z - 2)^2$ again puts $z_0 = 2$ inside $C$, now with $n + 1 = 2 \\implies n = 1$. Apply the derivative form $\\frac{2\\pi j}{1!} f'(2)$. Since $\\frac{d}{dz}(e^z) = e^z$, $f'(2) = e^2$, yielding **$2\\pi j\\,e^2$**.\nPart (c): Denominator $z - 5 = 0$ gives $z_0 = 5$. Since $|5| = 5 > 3$, the singularity lies strictly **outside** $C$. Therefore $\\frac{e^z}{z - 5}$ is analytic everywhere inside and on $C$, so Cauchy's Integral Theorem gives **$0$**."
+            },
+            {
+              "label": "Residue Theorem & Pole Residue Formulas",
+              "eq": "\\begin{aligned} \\oint_C f(z)\\,dz &= 2\\pi j \\sum_{z_k \\text{ inside } C} \\operatorname{Res}(f, z_k) \\\\ \\text{Simple pole: } \\operatorname{Res}(f, z_0) &= \\lim_{z \\to z_0} (z - z_0) f(z) \\\\ \\text{Order-}m\\text{ pole: } \\operatorname{Res}(f, z_0) &= \\frac{1}{(m - 1)!}\\lim_{z \\to z_0} \\frac{d^{m-1}}{dz^{m-1}}\\left[(z - z_0)^m f(z)\\right] \\end{aligned}",
+              "vars": [
+                [
+                  "$\\operatorname{Res}(f, z_k)$",
+                  "residue of $f(z)$ at isolated singularity $z_k$ (the coefficient $b_1$ of $(z - z_k)^{-1}$ in its Laurent series)"
+                ],
+                [
+                  "$z_k \\text{ inside } C$",
+                  "ONLY the isolated poles located strictly **inside** the simple closed counterclockwise contour $C$"
+                ],
+                [
+                  "$m$",
+                  "order (multiplicity) of the pole at $z_0$ ($m = 1$ for simple pole, $m = 2$ for double pole)"
+                ]
+              ],
+              "steps": [
+                "Factor the denominator completely to expose every pole $z_k$, then immediately cross out any pole lying **outside** $C$ (it contributes zero).",
+                "For each remaining **inside** pole, multiply $f(z)$ by $(z - z_0)$ (for a simple pole) to cancel the blowing-up factor, and evaluate the limit at $z_0$. (For a double pole $m = 2$, multiply by $(z - z_0)^2$, differentiate once, and take the limit.)",
+                "Sum all inside residues and multiply the grand total by **$2\\pi j$** (or $-2\\pi j$ if $C$ runs clockwise)."
+              ],
+              "variations": [
+                "**Fast quotient shortcut ($p/q$ with simple zero $q(z_0) = 0,\\; q'(z_0) \\ne 0$):** Skip factoring entirely by computing $\\operatorname{Res}(p/q, z_0) = \\frac{p(z_0)}{q'(z_0)}$!",
+                "**Partial-fractions cross-check:** For rational functions, the residue at a simple pole $z_k$ equals the exact numerator coefficient of $\\frac{A_k}{z - z_k}$ in partial fractions.",
+                "**Real improper integrals:** Closing a semicircular contour in the upper half-plane converts tough real integrals $\\int_{-\\infty}^{\\infty} R(x)\\,dx$ into $2\\pi j$ times the sum of upper-half-plane residues ($\\operatorname{Im} z_k > 0$)."
+              ],
+              "example": "To integrate $\\oint_{|z|=3} \\frac{3z + 1}{(z - 1)(z + 2)}\\,dz$ counterclockwise, both simple poles ($z = 1$ and $z = -2$) sit inside $|z| = 3$. Their residues are $\\operatorname{Res}(f, 1) = \\frac{3(1) + 1}{1 + 2} = \\frac{4}{3}$ and $\\operatorname{Res}(f, -2) = \\frac{3(-2) + 1}{-2 - 1} = \\frac{5}{3}$. Summing gives $\\frac{4}{3} + \\frac{5}{3} = 3$, so the integral equals $2\\pi j(3) = $ **$6\\pi j$**.",
+              "trap": "Never include a pole that falls **outside** the contour $C$ in the residue sum, and never forget the **$j$** (imaginary unit) inside **$2\\pi j$**! Also do NOT confuse $z + 2 = 0$ as $+2$—its pole is $z_0 = -2$.",
+              "problem": "Evaluate $\\oint_C \\frac{3z + 1}{(z - 1)(z + 2)}\\,dz$ counterclockwise around the circle $C: |z| = 3$ using the Residue Theorem.",
+              "answer": "**$6\\pi j$**",
+              "walkthrough": "Factor the denominator: $(z - 1)(z + 2) = 0$ exposes two simple poles ($m = 1$) at $z_1 = 1$ and $z_2 = -2$.\nStep 1 (Check which poles lie inside $C: |z| = 3$): $|1| = 1 < 3$ (inside) and $|-2| = 2 < 3$ (inside), so **both** poles contribute to the sum.\nStep 2 (Compute each simple-pole residue): Multiply by $(z - z_k)$ to cancel the zero factor and substitute $z_k$:\n- At $z_1 = 1$: $\\operatorname{Res}(f, 1) = \\lim_{z \\to 1} \\frac{3z + 1}{z + 2} = \\frac{3(1) + 1}{1 + 2} = \\frac{4}{3}$.\n- At $z_2 = -2$: $\\operatorname{Res}(f, -2) = \\lim_{z \\to -2} \\frac{3z + 1}{z - 1} = \\frac{3(-2) + 1}{-2 - 1} = \\frac{-5}{-3} = \\frac{5}{3}$.\nStep 3 (Apply the Residue Theorem): Add the inside residues: $\\frac{4}{3} + \\frac{5}{3} = \\frac{9}{3} = 3$. Multiply by $2\\pi j$: $\\oint_C f(z)\\,dz = 2\\pi j(3) = $ **$6\\pi j$**. (Cross-check via the $p/q'$ shortcut with $q(z) = z^2 + z - 2$, $q'(z) = 2z + 1$: $p(1)/q'(1) = 4/3$ and $p(-2)/q'(-2) = (-5)/(-3) = 5/3$—identical!)"
             }
           ]
         }
@@ -1150,6 +1282,105 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Find both eigenvalues of $A = \\begin{bmatrix}5 & 2 \\\\ 2 & 2\\end{bmatrix}$ using the trace–determinant shortcut.",
               "answer": "**$\\lambda = 6$ and $\\lambda = 1$**",
               "walkthrough": "For any $2 \\times 2$ matrix $A$, the characteristic equation $\\det(A - \\lambda I) = 0$ always simplifies to $\\lambda^2 - \\text{tr}(A)\\,\\lambda + \\det(A) = 0$.\nStep 1: Compute the trace by summing the main diagonal entries: $\\text{tr}(A) = 5 + 2 = 7$.\nStep 2: Compute the determinant: $\\det(A) = (5)(2) - (2)(2) = 10 - 4 = 6$.\nStep 3: Substitute both values into the shortcut (remembering the minus sign in front of the trace): $\\lambda^2 - 7\\lambda + 6 = 0$. Factoring gives $(\\lambda - 6)(\\lambda - 1) = 0$, so the two eigenvalues are $\\lambda_1 = 6$ and $\\lambda_2 = 1$. (Quick verification: $6 + 1 = 7 = \\text{tr}(A)$ and $6 \\times 1 = 6 = \\det(A)$.)"
+            },
+            {
+              "label": "Matrix Product Conformity & 3×3 Adjugate (Classical Adjoint) Inverse",
+              "eq": "\\begin{aligned} A_{m \\times n}\\,B_{n \\times p} &= C_{m \\times p} \\quad (\\text{inner dimensions } n \\text{ match}) \\\\ A^{-1} &= \\frac{1}{\\det A}\\,\\operatorname{adj}(A) = \\frac{1}{\\det A}\\,C_{\\text{cof}}^T \\end{aligned}",
+              "vars": [
+                [
+                  "$m \\times n,\\; n \\times p$",
+                  "row-by-column dimensions of $A$ and $B$: the inner numbers ($n$ and $n$) must match, leaving outer result size $m \\times p$"
+                ],
+                [
+                  "$C_{\\text{cof}}$",
+                  "cofactor matrix whose $(i, j)$ entry is $(-1)^{i+j} M_{ij}$ (checkerboard sign times $2 \\times 2$ minor determinant deleting row $i$ and column $j$)"
+                ],
+                [
+                  "$\\operatorname{adj}(A) = C_{\\text{cof}}^T$",
+                  "**adjugate** (classical adjoint) matrix formed by **transposing** (swapping rows and columns of) the cofactor matrix"
+                ]
+              ],
+              "steps": [
+                "Before multiplying $AB$, write sizes side by side as $(m \\times n)(n \\times p)$: if the two inner numbers match, the product exists with outer size $(m \\times p)$; in general **$AB \\ne BA$**.",
+                "To invert a $3 \\times 3$ matrix by hand, compute $\\det A$ first: if $\\det A = 0$, stop immediately (the matrix is **singular** and has no inverse).",
+                "Build all nine signed cofactors using the checkerboard signs $\\begin{bmatrix}+ & - & + \\\\ - & + & - \\\\ + & - & +\\end{bmatrix}$, **transpose** the cofactor matrix into $\\operatorname{adj}(A)$, and divide every entry by $\\det A$. Always check one row-times-column dot product of $A\\,A^{-1}$ against the identity matrix $I$!"
+              ],
+              "variations": [
+                "**Link to the $2 \\times 2$ inverse shortcut:** Applying $\\frac{1}{\\det A} C_{\\text{cof}}^T$ to $\\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$ gives $\\frac{1}{ad - bc}\\begin{bmatrix}d & -b \\\\ -c & a\\end{bmatrix}$—the exact rule you already know!",
+                "**Adjugate identity:** For every square $n \\times n$ matrix (even singular ones), $A\\,\\operatorname{adj}(A) = \\operatorname{adj}(A)\\,A = (\\det A)\\,I$.",
+                "**Order reversal on inverses and transposes:** $(AB)^{-1} = B^{-1}A^{-1}$ and $(AB)^T = B^T A^T$ (like putting on socks then shoes, and removing shoes first—an **analogy**, not a proof)."
+              ],
+              "example": "For $A_{2 \\times 3} B_{3 \\times 4}$, inner dimensions match ($3 = 3$) giving size $2 \\times 4$, while $B_{3 \\times 4} A_{2 \\times 3}$ is undefined ($4 \\ne 2$). For $A = \\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 5 & 6 & 0\\end{bmatrix}$, $\\det A = 1$, cofactors transpose to $\\operatorname{adj}(A) = \\begin{bmatrix}-24 & 18 & 5 \\\\ 20 & -15 & -4 \\\\ -5 & 4 & 1\\end{bmatrix} = A^{-1}$.",
+              "trap": "The #1 $3 \\times 3$ inverse mistake is forgetting to **transpose** the cofactor matrix (leaving row 1 column 2 swapped with row 2 column 1)! Also never swap the checkerboard signs on entries $(1, 2), (2, 1), (2, 3), (3, 2)$—all four carry minus signs.",
+              "problem": "Check whether $A_{2\\times 3}B_{3\\times 4}$ and $B_{3\\times 4}A_{2\\times 3}$ are defined, and find $A^{-1}$ for $A = \\begin{bmatrix}1 & 2 & 3 \\\\ 0 & 1 & 4 \\\\ 5 & 6 & 0\\end{bmatrix}$ using the adjugate formula.",
+              "answer": "$AB$ is **$2 \\times 4$**; $BA$ is **undefined**; $A^{-1} = \\begin{bmatrix}-24 & 18 & 5 \\\\ 20 & -15 & -4 \\\\ -5 & 4 & 1\\end{bmatrix}$.",
+              "walkthrough": "Part 1 (Conformity): Writing $A_{2 \\times 3} B_{3 \\times 4}$, the inner dimensions are both **$3$**, so $AB$ is defined with outer size **$2 \\times 4$**. Reversing to $B_{3 \\times 4} A_{2 \\times 3}$ puts inner dimensions $4$ and $2$ side by side ($4 \\ne 2$), so $BA$ is **undefined**.\nPart 2 ($3 \\times 3$ adjugate inverse): First expand $\\det A$ along row 1:\n$\\det A = 1(1\\cdot 0 - 4\\cdot 6) - 2(0\\cdot 0 - 4\\cdot 5) + 3(0\\cdot 6 - 1\\cdot 5) = -24 + 40 - 15 = 1$. Since $\\det A = 1 \\ne 0$, $A^{-1}$ exists and equals $\\operatorname{adj}(A)$ directly.\nCompute each row of the cofactor matrix $C_{\\text{cof}}$ using checkerboard signs $(+, -, + / -, +, - / +, -, +)$:\n- Row 1: $+(-24) = -24$, $-(-20) = 20$, $+(-5) = -5$.\n- Row 2: $-(0 - 18) = 18$, $+(0 - 15) = -15$, $-(6 - 10) = 4$.\n- Row 3: $+(8 - 3) = 5$, $-(4 - 0) = -4$, $+(1 - 0) = 1$.\nSo $C_{\\text{cof}} = \\begin{bmatrix}-24 & 20 & -5 \\\\ 18 & -15 & 4 \\\\ 5 & -4 & 1\\end{bmatrix}$. **Transpose** rows into columns to get $\\operatorname{adj}(A) = C_{\\text{cof}}^T$, then divide by $\\det A = 1$: **$A^{-1} = \\begin{bmatrix}-24 & 18 & 5 \\\\ 20 & -15 & -4 \\\\ -5 & 4 & 1\\end{bmatrix}$**. (Verify row 1 times col 1: $1(-24) + 2(20) + 3(-5) = -24 + 40 - 15 = 1$, and row 1 times col 2: $18 - 30 + 12 = 0$!)"
+            },
+            {
+              "label": "Matrix Rank, Rouché–Capelli Consistency & Rank–Nullity Theorem",
+              "eq": "\\begin{aligned} \\operatorname{rank}(A) + \\operatorname{nullity}(A) &= n \\\\ \\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) &\\implies \\text{consistent} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\operatorname{rank}(A)$",
+                  "number of nonzero rows (equivalently, pivot columns) left after reducing $A$ to row-echelon form"
+                ],
+                [
+                  "$\\operatorname{nullity}(A)$",
+                  "dimension of the null space ($A\\mathbf{x} = \\mathbf{0}$), equal to the count of **free variables**"
+                ],
+                [
+                  "$n,\\; [A \\mid \\mathbf{b}]$",
+                  "total number of **columns** (unknown variables) of $A$, and the augmented matrix gluing right-hand vector $\\mathbf{b}$ onto $A$"
+                ]
+              ],
+              "steps": [
+                "Use elementary row operations (swap rows, scale a row, add a multiple of one row to another) to reduce the augmented matrix $[A \\mid \\mathbf{b}]$ to row-echelon (staircase) form.",
+                "Count pivots in the left block for $\\operatorname{rank}(A)$ and pivots in the whole augmented matrix for $\\operatorname{rank}([A \\mid \\mathbf{b}])$, then apply **Rouché–Capelli**: if $\\operatorname{rank}(A) < \\operatorname{rank}([A \\mid \\mathbf{b}])$ (a row like $[0\\; 0\\; 0 \\mid 5]$), there is **NO solution**; if equal and equal to $n$, there is a **unique solution**; if equal and strictly less than $n$, there are **infinitely many solutions**.",
+                "Subtract from column count $n$ to find free variables using **Rank–Nullity**: $\\operatorname{nullity}(A) = n - \\operatorname{rank}(A)$."
+              ],
+              "variations": [
+                "**Square invertible link:** For an $n \\times n$ matrix, $\\operatorname{rank}(A) = n \\iff \\operatorname{nullity}(A) = 0 \\iff \\det A \\ne 0$ (meaning $A\\mathbf{x} = \\mathbf{b}$ has a unique solution for every $\\mathbf{b}$).",
+                "**Row rank equals column rank:** Whether you count independent rows or independent columns, you always get the exact same integer $\\operatorname{rank}(A)$.",
+                "**Homogeneous systems ($A\\mathbf{x} = \\mathbf{0}$):** Always consistent (trivial solution $\\mathbf{x} = \\mathbf{0}$ always works); nontrivial solutions exist if and only if $\\operatorname{rank}(A) < n$."
+              ],
+              "example": "Row-reducing $[A \\mid \\mathbf{b}]$ for $A = \\begin{bmatrix}1 & 2 & 1 \\\\ 2 & 4 & 2 \\\\ 1 & 3 & 2\\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix}4 \\\\ 8 \\\\ 6\\end{bmatrix}$ yields $\\begin{bmatrix}1 & 2 & 1 & 4 \\\\ 0 & 1 & 1 & 2 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}$. Two pivots give $\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = 2 < n = 3$, so $\\operatorname{nullity}(A) = 1$ and the system has **infinitely many solutions** $(t,\\; 2 - t,\\; t)$.",
+              "trap": "In Rank–Nullity, $n$ is always the number of **COLUMNS** (unknowns) of $A$, NOT the number of rows! And never compute matrix rank by eyeballing raw rows before row-reducing—a dependent row can hide as a sum of two other rows.",
+              "problem": "For $A = \\begin{bmatrix}1 & 2 & 1 \\\\ 2 & 4 & 2 \\\\ 1 & 3 & 2\\end{bmatrix}$ and $\\mathbf{b} = \\begin{bmatrix}4 \\\\ 8 \\\\ 6\\end{bmatrix}$, row-reduce $[A \\mid \\mathbf{b}]$ to determine $\\operatorname{rank}(A)$, $\\operatorname{rank}([A \\mid \\mathbf{b}])$, $\\operatorname{nullity}(A)$, and classify the solution set.",
+              "answer": "$\\operatorname{rank}(A) = \\operatorname{rank}([A \\mid \\mathbf{b}]) = $ **$2$**, $\\operatorname{nullity}(A) = $ **$1$**; **infinitely many solutions** ($x = t,\\; y = 2 - t,\\; z = t$).",
+              "walkthrough": "Form the augmented matrix $[A \\mid \\mathbf{b}] = \\begin{bmatrix}1 & 2 & 1 & 4 \\\\ 2 & 4 & 2 & 8 \\\\ 1 & 3 & 2 & 6\\end{bmatrix}$ (here there are $n = 3$ unknown columns: $x, y, z$).\nStep 1 (Row-reduce to echelon form): Replace $R_2 \\leftarrow R_2 - 2R_1$, giving $[0\\; 0\\; 0 \\mid 0]$. Replace $R_3 \\leftarrow R_3 - R_1$, giving $[0\\; 1\\; 1 \\mid 2]$. Swap $R_2$ and $R_3$ so the staircase sits cleanly: $\\begin{bmatrix}1 & 2 & 1 & 4 \\\\ 0 & 1 & 1 & 2 \\\\ 0 & 0 & 0 & 0\\end{bmatrix}$.\nStep 2 (Count pivots and apply Rouché–Capelli): Rows 1 and 2 have pivots in columns 1 and 2, while row 3 is all zeros. So $\\operatorname{rank}(A) = 2$ and $\\operatorname{rank}([A \\mid \\mathbf{b}]) = 2$. Because both ranks match, the system is **consistent**.\nStep 3 (Rank–Nullity and solution family): With $n = 3$ unknowns, $\\operatorname{nullity}(A) = 3 - 2 = 1$ (one free variable, $z = t$). Since $\\operatorname{rank}(A) = 2 < 3$, there are **infinitely many solutions**. Back-substituting gives $y + t = 2 \\implies y = 2 - t$, and $x + 2(2 - t) + t = 4 \\implies x = t$ (check at $t = 5$: $5 + 2(-3) + 5 = 4$, $10 + 4(-3) + 10 = 8$, $5 + 3(-3) + 10 = 6$—exact!)."
+            },
+            {
+              "label": "Cayley–Hamilton Theorem (P(A) = 0)",
+              "eq": "\\begin{aligned} P(\\lambda) &= \\det(A - \\lambda I) = \\lambda^n + c_{n-1}\\lambda^{n-1} + \\dots + c_0 \\\\ P(A) &= A^n + c_{n-1}A^{n-1} + \\dots + c_0 I = \\mathbf{0} \\end{aligned}",
+              "vars": [
+                [
+                  "$P(\\lambda)$",
+                  "characteristic polynomial of square $n \\times n$ matrix $A$"
+                ],
+                [
+                  "$c_0 I$",
+                  "constant term $c_0$ multiplied by the **$n \\times n$ identity matrix $I$** (never leave it as a plain scalar number!)"
+                ],
+                [
+                  "$\\mathbf{0}$",
+                  "the $n \\times n$ zero matrix obtained when $A$ is plugged back into its own characteristic equation"
+                ]
+              ],
+              "steps": [
+                "Find the characteristic polynomial $P(\\lambda)$ of square matrix $A$ (for a $2 \\times 2$ matrix, jump straight to $\\lambda^2 - \\operatorname{tr}(A)\\lambda + \\det(A) = 0$).",
+                "Replace every $\\lambda^k$ with the matrix power $A^k$, and replace the standalone constant $c_0$ with **$c_0 I$**.",
+                "Rearrange $P(A) = \\mathbf{0}$ to express high powers ($A^2, A^3, \\dots$) or the inverse ($A^{-1}$, by multiplying the whole equation by $A^{-1}$ whenever $c_0 \\ne 0$) as tiny linear combinations of lower powers of $A$ and $I$."
+              ],
+              "variations": [
+                "**Fast $2 \\times 2$ inverse via Cayley–Hamilton:** From $A^2 - \\operatorname{tr}(A)A + (\\det A)I = \\mathbf{0}$, multiply by $A^{-1}$ to get $A^{-1} = \\frac{1}{\\det A}(\\operatorname{tr}(A)I - A)$—instant check without cofactors!",
+                "**Reducing gigantic matrix powers (e.g., $A^{10}$):** Repeatedly replace every $A^2$ with $\\operatorname{tr}(A)A - (\\det A)I$ (or divide $\\lambda^{10}$ by $P(\\lambda)$ and plug $A$ into the degree-$1$ remainder $r_1 A + r_0 I$!).",
+                "**Why it never works for rectangular matrices:** Only **square** matrices have characteristic polynomials and matching powers $A^k$."
+              ],
+              "example": "For $A = \\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix}$, $\\operatorname{tr}(A) = 5$ and $\\det A = 5$, so $P(\\lambda) = \\lambda^2 - 5\\lambda + 5$. By Cayley–Hamilton, $A^2 - 5A + 5I = \\mathbf{0}$, giving $A^2 = 5A - 5I = \\begin{bmatrix}5 & 5 \\\\ 5 & 10\\end{bmatrix}$ and $A^{-1} = I - \\frac{1}{5}A = \\begin{bmatrix}0.6 & -0.2 \\\\ -0.2 & 0.4\\end{bmatrix}$.",
+              "trap": "Always attach the identity matrix **$I$** to the constant term ($c_0 I$, NOT scalar $c_0$!), and never fall into the circular trap of 'proving' Cayley–Hamilton by plugging $\\lambda = A$ into $\\det(A - \\lambda I) = 0$ (determinants take scalar entries, not matrix substitutions!).",
+              "problem": "For $A = \\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix}$, use the Cayley–Hamilton Theorem to compute both $A^2$ and $A^{-1}$ without multiplying $A$ by itself or computing cofactors.",
+              "answer": "$A^2 = \\begin{bmatrix}5 & 5 \\\\ 5 & 10\\end{bmatrix}$ and $A^{-1} = \\begin{bmatrix}0.6 & -0.2 \\\\ -0.2 & 0.4\\end{bmatrix}$.",
+              "walkthrough": "Step 1 (Characteristic polynomial): Compute trace $\\operatorname{tr}(A) = 2 + 3 = 5$ and determinant $\\det A = (2)(3) - (1)(1) = 5$. Thus $P(\\lambda) = \\lambda^2 - 5\\lambda + 5 = 0$.\nStep 2 (Apply Cayley–Hamilton): Replace $\\lambda$ with $A$ and multiply the constant $5$ by the $2 \\times 2$ identity matrix $I$: $A^2 - 5A + 5I = \\mathbf{0}$.\nStep 3 (Compute $A^2$): Rearrange to $A^2 = 5A - 5I = 5\\begin{bmatrix}2 & 1 \\\\ 1 & 3\\end{bmatrix} - 5\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}10 - 5 & 5 \\\\ 5 & 15 - 5\\end{bmatrix} = \\begin{bmatrix}5 & 5 \\\\ 5 & 10\\end{bmatrix}$. (Verify directly: row 1 times col 1 is $2^2 + 1^2 = 5$; row 2 times col 2 is $1^2 + 3^2 = 10$!)\nStep 4 (Compute $A^{-1}$): Since $\\det A = 5 \\ne 0$, multiply $A^2 - 5A + 5I = \\mathbf{0}$ by $A^{-1}$: $A - 5I + 5A^{-1} = \\mathbf{0} \\implies A^{-1} = \\frac{1}{5}(5I - A) = I - \\frac{1}{5}A = \\begin{bmatrix}1 - 0.4 & -0.2 \\\\ -0.2 & 1 - 0.6\\end{bmatrix} = \\begin{bmatrix}0.6 & -0.2 \\\\ -0.2 & 0.4\\end{bmatrix}$. (Check: $A\\,A^{-1} = \\begin{bmatrix}1.2 - 0.2 & -0.4 + 0.4 \\\\ 0.6 - 0.6 & -0.2 + 1.2\\end{bmatrix} = I$!)"
             }
           ]
         },
@@ -1453,6 +1684,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Solve the recurrence $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 2, a_1 = 5$, and verify $a_2$.",
               "answer": "**$a_n = 2^n + 3^n$** ($a_2 = 13$)",
               "walkthrough": "First move every term of $a_n = 5a_{n - 1} - 6a_{n - 2}$ to the left-hand side so the right side is $0$: $a_n - 5a_{n - 1} + 6a_{n - 2} = 0$.\nReplace $a_n \\to r^2$, $a_{n - 1} \\to r$, and $a_{n - 2} \\to 1$ to build the characteristic quadratic $r^2 - 5r + 6 = 0$. Factoring gives $(r - 2)(r - 3) = 0$, yielding two distinct roots $r_1 = 2$ and $r_2 = 3$. Thus the general closed-form solution is $a_n = A(2^n) + B(3^n)$.\nApply the two initial conditions: at $n = 0$, $a_0 = 2$ gives $A(1) + B(1) = 2$; at $n = 1$, $a_1 = 5$ gives $2A + 3B = 5$. Multiply the first equation by $2$ ($2A + 2B = 4$) and subtract from the second equation to obtain $B = 1$, and then $A = 2 - 1 = 1$.\nTherefore $a_n = 2^n + 3^n$. Verify $a_2$ two ways: from the closed form, $a_2 = 2^2 + 3^2 = 4 + 9 = 13$; from the recurrence directly, $a_2 = 5a_1 - 6a_0 = 5(5) - 6(2) = 25 - 12 = 13$—an exact match!"
+            },
+            {
+              "label": "Eulerian vs. Hamiltonian Paths/Circuits & Spanning Trees",
+              "eq": "\\begin{aligned} \\text{Eulerian circuit:} &\\; \\text{connected, } 0 \\text{ odd-degree vertices} \\\\ \\text{Eulerian path only:} &\\; \\text{connected, exactly } 2 \\text{ odd-degree vertices} \\\\ \\text{Spanning tree:} &\\; E_{\\text{tree}} = V - 1, \\quad T(K_n) = n^{n-2} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\deg(v)$",
+                  "vertex degree (count of edge endpoints touching vertex $v$); $\\sum \\deg(v) = 2E$ by the Handshaking Lemma"
+                ],
+                [
+                  "$V,\\; E_{\\text{tree}}$",
+                  "number of vertices and edges in a spanning tree (a minimal connected, cycle-free subgraph reaching every vertex)"
+                ],
+                [
+                  "$T(K_n)$",
+                  "**Cayley's formula** counting all distinct labeled spanning trees inside the complete graph $K_n$ ($n \\ge 2$)"
+                ]
+              ],
+              "steps": [
+                "Separate the two classic walk families immediately: **Eulerian** = traverse every **EDGE** exactly once (solved fast by counting odd-degree vertices!); **Hamiltonian** = visit every **VERTEX** exactly once (no universal degree-parity shortcut exists—you must inspect structure or cycles).",
+                "For a connected graph, count vertices with **odd degree**: **$0$ odd** means an **Eulerian circuit** exists (starts and ends at the same vertex); **exact $2$ odd** means an **Eulerian path** exists (must start at one odd vertex and end at the other); **$4$ or more odd** means neither exists.",
+                "To build a **spanning tree** on $V$ connected vertices, strip away redundant cycle edges until **exactly $V - 1$ edges** remain with every vertex still reachable. For labeled complete graphs $K_n$, use Cayley's count $n^{n-2}$."
+              ],
+              "variations": [
+                "**Why odd degrees come in pairs:** Because $\\sum \\deg(v) = 2E$ is always even, a graph can NEVER have $1$ or $3$ odd-degree vertices—only $0, 2, 4, \\dots$.",
+                "**Every tree property:** A graph on $V$ vertices is a tree whenever any two of these three hold: (1) connected, (2) acyclic (no cycles), (3) exactly $V - 1$ edges.",
+                "**Everyday intuition (analogy, not a proof):** Imagine a postal worker walking every street (**Eulerian**: every edge) versus a delivery driver stopping at every house once (**Hamiltonian**: every vertex); a **spanning tree** is the cheapest electrical backbone hooking up every substation with zero closed loops."
+              ],
+              "example": "A connected simple graph with degree sequence $(2, 2, 2, 3, 3)$ has $V = 5$, edges $E = 12/2 = 6$, **exactly $2$ odd-degree vertices** (so it has an **Eulerian path only**, no circuit), **$5 - 1 = 4$ edges** in any spanning tree, and $K_5$ has $5^{5-2} = $ **$125$** labeled spanning trees.",
+              "trap": "Never swap **Eulerian** (every **edge**!) with **Hamiltonian** (every **vertex**!), and never assume an all-even-degree graph must have a Hamiltonian cycle—degree parity tests **Eulerian** walks ONLY, never Hamiltonian walks.",
+              "problem": "A connected simple graph has $5$ vertices with degree sequence $(2, 2, 2, 3, 3)$. Find (a) its total edge count $E$, (b) whether it contains an Eulerian circuit or only an Eulerian path, (c) how many edges any spanning tree of it must have, and (d) how many labeled spanning trees exist in the complete graph $K_5$.",
+              "answer": "(a) **$6$ edges**; (b) **Eulerian path only** (no circuit); (c) **$4$ edges**; (d) **$125$** labeled spanning trees.",
+              "walkthrough": "Part (a) (Edge count via Handshaking Lemma): Sum the five vertex degrees: $2 + 2 + 2 + 3 + 3 = 12$. Because every edge has two endpoints and is counted twice, divide by $2$: $E = \\frac{12}{2} = $ **$6$ edges**.\nPart (b) (Eulerian test): Count vertices of odd degree in $(2, 2, 2, 3, 3)$: there are **exactly $2$ odd-degree vertices** (the two vertices of degree $3$) and $3$ even-degree vertices. Since the graph is connected and has $2$ (not $0$) odd vertices, it has **no Eulerian circuit**, but it **does have an Eulerian path** starting at one degree-$3$ vertex and ending at the other.\nPart (c) (Spanning tree): A spanning tree connects all $V = 5$ vertices with zero cycles, which always uses exactly $V - 1 = 5 - 1 = $ **$4$ edges** (meaning you drop $6 - 4 = 2$ cycle-closing edges).\nPart (d) (Cayley's formula on $K_5$): With $n = 5$ labeled vertices, $T(K_5) = n^{n - 2} = 5^{5 - 2} = 5^3 = $ **$125$** distinct labeled spanning trees."
+            },
+            {
+              "label": "Modular Congruence Arithmetic (a ≡ b mod m)",
+              "eq": "\\begin{aligned} a &\\equiv b \\pmod{m} \\iff m \\mid (a - b) \\\\ a^p &\\equiv a \\pmod{p}, \\quad a^{p - 1} \\equiv 1 \\pmod{p} \\;\\; (p \\text{ prime},\\; p \\nmid a) \\\\ ca &\\equiv cb \\pmod{m} \\implies a \\equiv b \\pmod{\\!m / \\gcd(c, m)} \\end{aligned}",
+              "vars": [
+                [
+                  "$a \\equiv b \\pmod m$",
+                  "$a$ and $b$ leave the exact same remainder when divided by positive integer modulus $m$ (equivalently $a - b$ is an exact multiple of $m$)"
+                ],
+                [
+                  "$p$",
+                  "prime modulus in **Fermat's Little Theorem** ($a^{p-1} \\equiv 1 \\pmod p$ whenever $p$ does not divide $a$)"
+                ],
+                [
+                  "$\\gcd(c, m)$",
+                  "Greatest Common Divisor (GCD) of cancelled factor $c$ and modulus $m$—you MUST divide the modulus by this GCD when cancelling!"
+                ]
+              ],
+              "steps": [
+                "Reduce big integers modulo $m$ **before** adding, subtracting, or multiplying: congruence preserves $+$, $-$, $\\times$, and positive integer powers (so $3^{20} \\bmod 7$ reduces inside the exponent cycle instead of computing $3^{20}$!).",
+                "For huge exponents modulo a **prime $p$** with $\\gcd(a, p) = 1$, divide the exponent by **$p - 1$** using Fermat's Little Theorem ($a^{p-1} \\equiv 1 \\pmod p$) and keep only the remainder exponent.",
+                "To cancel a common multiplier $c$ in $ca \\equiv cb \\pmod m$, **divide the modulus $m$ by $\\gcd(c, m)$**! Only when $\\gcd(c, m) = 1$ does the modulus stay unchanged."
+              ],
+              "variations": [
+                "**Clock arithmetic intuition (analogy, not a proof):** Standard 12-hour wall clocks perform modulo-$12$ arithmetic—adding $5$ hours to $10$ o'clock lands on $3$ o'clock because $10 + 5 = 15 \\equiv 3 \\pmod{12}$.",
+                "**Composite modulus exponent shortcut (Euler's theorem):** When $m$ is NOT prime and $\\gcd(a, m) = 1$, replace $p - 1$ with Euler's totient $\\varphi(m)$ (count of integers in $1\\dots m$ coprime to $m$), giving $a^{\\varphi(m)} \\equiv 1 \\pmod m$.",
+                "**When linear congruence $cx \\equiv b \\pmod m$ has solutions:** Solutions exist **if and only if** $d = \\gcd(c, m)$ divides $b$—and when it does, there are **exactly $d$** distinct solutions modulo $m$ spaced by $m/d$."
+              ],
+              "example": "To find $3^{20} \\bmod 7$, Fermat gives $3^6 \\equiv 1 \\pmod 7$, so $3^{20} = (3^6)^3 \\cdot 3^2 \\equiv 1^3 \\cdot 9 \\equiv 2 \\pmod 7$. Solving $4x \\equiv 6 \\pmod{10}$: since $\\gcd(4, 10) = 2$ divides $6$, divide everything **including the modulus** by $2$ to get $2x \\equiv 3 \\pmod 5 \\implies x \\equiv 4 \\pmod 5$, yielding **two** solutions mod $10$: **$4$ and $9$**.",
+              "trap": "NEVER cancel a factor from both sides of a congruence without checking $\\gcd(c, m)$! Dividing $4x \\equiv 6 \\pmod{10}$ by $2$ while keeping modulus $10$ gives only $x \\equiv 4$ and silently **drops the second valid answer $x \\equiv 9$** ($4 \\times 9 = 36 \\equiv 6 \\pmod{10}$).",
+              "problem": "(a) Find the remainder when $3^{20}$ is divided by $7$. (b) Find ALL incongruent solutions $x \\in \\{0, 1, \\dots, 9\\}$ to $4x \\equiv 6 \\pmod{10}$.",
+              "answer": "(a) Remainder **$2$**; (b) **$x \\equiv 4$ and $x \\equiv 9 \\pmod{10}$**.",
+              "walkthrough": "Part (a) (Modular exponentiation): Because $m = 7$ is prime and $7$ does not divide $3$, **Fermat's Little Theorem** guarantees $3^{7 - 1} = 3^6 \\equiv 1 \\pmod 7$. Divide the exponent $20$ by $6$: $20 = 6(3) + 2$. Rewrite $3^{20}$ modulo $7$: $3^{20} = (3^6)^3 \\cdot 3^2 \\equiv (1)^3 \\cdot 9 = 9 \\equiv 2 \\pmod 7$. So dividing $3^{20}$ by $7$ leaves remainder **$2$**.\nPart (b) (Solving a linear congruence safely): Consider $4x \\equiv 6 \\pmod{10}$. First check $d = \\gcd(4, 10) = 2$. Because $2$ divides $6$, there are **exactly $2$** distinct solutions modulo $10$. Divide **both sides AND the modulus** by $d = 2$: $2x \\equiv 3 \\pmod 5$. Since $3 \\equiv 8 \\pmod 5$, rewrite as $2x \\equiv 8 \\pmod 5$. Now $\\gcd(2, 5) = 1$, so dividing by $2$ keeps modulus $5$: $x \\equiv 4 \\pmod 5$. Lift back to modulo $10$ by adding multiples of $m/d = 5$: **$x \\equiv 4$** and **$x \\equiv 9 \\pmod{10}$**. (Check: $4(4) = 16 \\equiv 6$ and $4(9) = 36 \\equiv 6 \\pmod{10}$!)"
             }
           ]
         }

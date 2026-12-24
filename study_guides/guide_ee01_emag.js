@@ -1642,6 +1642,330 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a transformer operating at $f_1 = 60\\text{ Hz}$ with $P_{h1} = 100\\text{ W}$ and $P_{e1} = 50\\text{ W}$ (total $150\\text{ W}$), then moved to $f_2 = 50\\text{ Hz}$ at the **exact same voltage** ($V_2 = V_1$).\nFirst, use the transformer voltage equation $V \\approx 4.44 f N B_{\\max} A_c$ to see how peak flux density changes: holding $V$ constant forces $B_{\\max} \\propto 1/f$. Thus $B_{\\max,2} / B_{\\max,1} = f_1 / f_2 = 60 / 50 = 1.20$, meaning peak flux density rises by **$20\\%$**.\nNext, substitute $B_{\\max} \\propto V/f$ into eddy-current loss: $P_e \\propto f^2 B_{\\max}^2 \\propto f^2(V/f)^2 = V^2$. Because voltage did not change, frequency cancels out completely, and eddy-current loss stays at **$50.0\\text{ W}$**.\nNow substitute $B_{\\max} \\propto V/f$ into hysteresis loss: $P_h \\propto f B_{\\max}^{1.6} \\propto V^{1.6} f^{-0.6}$. Evaluate the scaling factor $(f_1 / f_2)^{0.6} = (1.20)^{0.6} \\approx 1.1156$, which raises hysteresis loss to $P_{h2} = 100(1.1156) \\approx 111.6\\text{ W}$.\nAdding both components gives the new total core loss: $P_{\\text{core},2} = 111.6 + 50.0 = 161.6\\text{ W}$ (up from $150\\text{ W}$)."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Electromagnetic Induction: Faraday's & Lenz's Law",
+          "body": "A steady magnet sitting motionless next to a coil induces zero voltage. Voltage appears only when the magnetic flux passing through the coil **changes** over time—and **Lenz's Law** guarantees that any induced current pushes back against that change so energy stays conserved. As an everyday analogy (not a literal mechanical brake), picture pushing a bicycle pump whose handle resists faster when you shove harder: you must put real mechanical work in to get electrical energy out.",
+          "formulas": [
+            {
+              "label": "Faraday's Law & Lenz's Law (Induced Voltage)",
+              "eq": "e = -N\\frac{d\\Phi}{dt} = -\\frac{d\\lambda}{dt}",
+              "vars": [
+                [
+                  "$e$",
+                  "instantaneous induced electromotive force (EMF, voltage) across the coil terminals in volts ($\\text{V}$)"
+                ],
+                [
+                  "$N$",
+                  "number of wire turns linked by the changing magnetic flux"
+                ],
+                [
+                  "$\\frac{d\\Phi}{dt}$",
+                  "rate at which magnetic flux per turn changes over time, in webers per second ($\\text{Wb/s}$; note $1\\text{ Wb/s} = 1\\text{ V}$)"
+                ],
+                [
+                  "$\\lambda = N\\Phi$",
+                  "total flux linkage of the coil in weber-turns ($\\text{Wb-turns}$)"
+                ],
+                [
+                  "$-$",
+                  "**Lenz's Law minus sign**: indicates that the induced voltage and any resulting current create a magnetic field that **opposes the change in flux** producing it"
+                ]
+              ],
+              "steps": [
+                "Find the change in magnetic flux per turn: $\\Delta\\Phi = \\Phi_{\\text{final}} - \\Phi_{\\text{initial}}$ in webers (keep the sign: negative if flux shrinks, positive if flux grows).",
+                "Divide $\\Delta\\Phi$ by the elapsed time interval $\\Delta t$ in seconds to get the average rate of flux change.",
+                "Multiply by $-N$ so the sign obeys **Lenz's Law**: a shrinking flux produces a positive induced voltage trying to prop the flux back up, while a growing flux produces an opposing negative voltage."
+              ],
+              "variations": [
+                "**Why Lenz's Law is required by conservation of energy:** If the induced current instead *aided* the flux change, a tiny nudge on a magnet would trigger runaway flux, current, and free energy from nowhere—violating energy conservation. Opposition forces you to supply mechanical work when turning a loaded generator.",
+                "**Average magnitude shortcut:** When a question asks only for the size of induced voltage across a time interval $\\Delta t$, compute $|e_{\\text{avg}}| = N |\\Delta\\Phi| / \\Delta t$."
+              ],
+              "example": "A $200$-turn coil experiences magnetic flux dropping smoothly from $0.015\\text{ Wb}$ to $0.005\\text{ Wb}$ in $0.02\\text{ s}$. Flux change is $\\Delta\\Phi = 0.005 - 0.015 = -0.010\\text{ Wb}$, rate is $-0.010 / 0.02 = -0.50\\text{ Wb/s}$, and multiplying by $-N = -200$ gives $e = +100\\text{ V}$.",
+              "trap": "Lenz's Law opposes the **change** in magnetic flux—never the flux itself. If the flux is shrinking, the induced current actually creates extra flux in the **same** direction as the original field to fight the drop.",
+              "problem": "A $200$-turn stationary coil is linked by a magnetic flux that decreases uniformly from $0.015\\text{ Wb}$ to $0.005\\text{ Wb}$ in $0.02\\text{ s}$. Compute the induced voltage $e$, and explain what the minus sign in **Lenz's Law** tells you about the direction of induced current if the coil terminals are closed.",
+              "answer": "$e = \\mathbf{+100\\text{ V}}$; by **Lenz's Law**, the minus sign means the induced current creates magnetic flux in the **same direction** as the original field to oppose the decrease, conserving energy.",
+              "walkthrough": "We are given a coil of $N = 200$ turns with initial flux $\\Phi_1 = 0.015\\text{ Wb}$, final flux $\\Phi_2 = 0.005\\text{ Wb}$, and elapsed time $\\Delta t = 0.02\\text{ s}$. Apply Faraday's and Lenz's Law in average-rate form: $e = -N(\\Delta\\Phi / \\Delta t)$.\nFirst, compute the flux change carefully with its sign: $\\Delta\\Phi = \\Phi_2 - \\Phi_1 = 0.005 - 0.015 = -0.010\\text{ Wb}$ (negative because the magnetic flux is shrinking).\nSecond, divide by elapsed time: $\\frac{\\Delta\\Phi}{\\Delta t} = \\frac{-0.010\\text{ Wb}}{0.02\\text{ s}} = -0.50\\text{ Wb/s}$.\nThird, multiply by $-N = -200$: $e = -200(-0.50\\text{ V}) = +100\\text{ V}$.\nThe minus sign expresses **Lenz's Law**: any induced current flowing around the closed coil sets up its own magnetic field opposing the *change* in flux. Because the original flux is decreasing here, the opposing push points in the same direction as the original field to resist the drop, ensuring electrical energy is never created for free."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Magnetic Material Classes, Natural Lodestone ($\\text{Fe}_3\\text{O}_4$) & Curie Temperature",
+          "headers": [
+            "Material Class",
+            "Relative Permeability ($\\mu_r$)",
+            "Field Response & Typical Examples",
+            "Curie Temperature ($T_C$) / Key Fact"
+          ],
+          "rows": [
+            [
+              "**Diamagnetic**",
+              "Slightly $< 1$ (e.g., $0.99999$)",
+              "Weakly **repelled** by a magnet; copper, bismuth, silver, water, glass",
+              "No Curie temperature (no permanent atomic dipoles)"
+            ],
+            [
+              "**Paramagnetic**",
+              "Slightly $> 1$ (e.g., $1.00002$)",
+              "Weakly **attracted** by a magnet; aluminum, platinum, air, oxygen",
+              "No Curie temperature; loses tiny alignment easily with heat"
+            ],
+            [
+              "**Ferromagnetic**",
+              "$\\gg 1$ ($100$ to $100{,}000+$)",
+              "Strongly **attracted**; exhibits saturation and hysteresis; iron, nickel, cobalt, silicon steel, neodymium alloys",
+              "Pure iron $\\approx 770^\\circ\\text{C}$; cobalt $\\approx 1{,}115^\\circ\\text{C}$; nickel $\\approx 358^\\circ\\text{C}$; NdFeB $\\approx 310^\\circ\\text{C}$"
+            ],
+            [
+              "**Ferrimagnetic (incl. Lodestone)**",
+              "$\\gg 1$ (high, lower conductivity)",
+              "Strong net magnetization with low eddy-current loss; **lodestone** (naturally magnetized magnetite, **$\\text{Fe}_3\\text{O}_4$**) and ceramic ferrites",
+              "Magnetite / **lodestone ($\\text{Fe}_3\\text{O}_4$)** $T_C \\approx 585^\\circ\\text{C}$; earliest natural compass magnet"
+            ]
+          ],
+          "vars": [
+            [
+              "$\\mu_r$",
+              "relative permeability showing how strongly a material concentrates or pushes away magnetic flux compared with empty space ($\\mu_r = 1$)"
+            ],
+            [
+              "$\\text{Fe}_3\\text{O}_4$",
+              "chemical formula of **magnetite**; naturally magnetized pieces found in rock are called **lodestone** (the first permanent magnet discovered by humans)"
+            ],
+            [
+              "$T_C$",
+              "**Curie temperature**: the critical temperature above which thermal vibration breaks up magnetic domain alignment, turning a ferromagnetic or ferrimagnetic material into an ordinary **paramagnetic** material"
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal microscopic mechanism), heating a magnet past its Curie temperature is like shaking a box of neatly lined-up toy compass needles until they point randomly in every direction—the strong net magnet disappears until it cools inside an external magnetizing field.",
+          "problem": "Name the naturally occurring magnetic iron-oxide mineral (**lodestone**) with its chemical formula, compare relative permeability $\\mu_r$ for diamagnetic, paramagnetic, and ferromagnetic materials, and state what happens if a pure iron core ($T_C \\approx 770^\\circ\\text{C}$) or lodestone ($T_C \\approx 585^\\circ\\text{C}$) is heated above its Curie temperature.",
+          "answer": "Lodestone is naturally magnetized magnetite (**$\\text{Fe}_3\\text{O}_4$**). Diamagnetic has $\\mu_r < 1$, paramagnetic has $\\mu_r$ slightly $> 1$, and ferromagnetic has $\\mu_r \\gg 1$. Above the **Curie temperature**, both iron and lodestone lose domain alignment and become **paramagnetic**.",
+          "walkthrough": "Start by distinguishing the three baseline permeability bands relative to empty space ($\\mu_r = 1$). **Diamagnetic** materials such as copper and bismuth have $\\mu_r$ slightly below $1$ and weakly push magnetic field lines away. **Paramagnetic** materials such as aluminum and oxygen have $\\mu_r$ slightly above $1$ and weakly pull field lines in. **Ferromagnetic** materials such as iron, nickel, cobalt, and silicon steel have $\\mu_r \\gg 1$ because microscopic regions called domains line up together.\n**Lodestone** is the historic naturally magnetized form of **magnetite ($\\text{Fe}_3\\text{O}_4$)**, a ferrimagnetic mineral that behaves like a natural permanent magnet.\nEvery ferromagnetic and ferrimagnetic substance has a critical **Curie temperature ($T_C$)**: roughly $770^\\circ\\text{C}$ for pure iron and $585^\\circ\\text{C}$ for magnetite/lodestone ($\\text{Fe}_3\\text{O}_4$). Heating above $T_C$ injects enough random thermal vibration to scramble all aligned domains, dropping $\\mu_r$ sharply to slightly above $1$ so the material becomes ordinary **paramagnetic** and loses its permanent magnetization."
+        },
+        {
+          "type": "table",
+          "caption": "Maxwell's Four Equations (Differential Point Form & Integral Loop/Surface Form)",
+          "headers": [
+            "Equation Name",
+            "Point (Differential) Form",
+            "Integral Form",
+            "Plain-English Physical Meaning"
+          ],
+          "rows": [
+            [
+              "**1. Gauss's Law (Electric, $E$)**",
+              "$\\nabla \\cdot \\mathbf{D} = \\rho_v$",
+              "$\\oint_S \\mathbf{D} \\cdot d\\mathbf{S} = Q_{\\text{enc}}$",
+              "Electric flux starts on positive free charges and ends on negative free charges."
+            ],
+            [
+              "**2. Gauss's Law (Magnetic, $B$)**",
+              "$\\nabla \\cdot \\mathbf{B} = 0$",
+              "$\\oint_S \\mathbf{B} \\cdot d\\mathbf{S} = 0$",
+              "No isolated magnetic monopoles exist; every magnetic field line forms a closed loop."
+            ],
+            [
+              "**3. Faraday's Law**",
+              "$\\nabla \\times \\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$",
+              "$\\oint_L \\mathbf{E} \\cdot d\\mathbf{l} = -\\frac{d\\Phi}{dt}$",
+              "A changing magnetic field creates a swirling electric field (voltage) opposing that change."
+            ],
+            [
+              "**4. Ampère–Maxwell Law**",
+              "$\\nabla \\times \\mathbf{H} = \\mathbf{J}_c + \\frac{\\partial \\mathbf{D}}{\\partial t}$",
+              "$\\oint_L \\mathbf{H} \\cdot d\\mathbf{l} = I_c + \\int_S \\frac{\\partial \\mathbf{D}}{\\partial t} \\cdot d\\mathbf{S}$",
+              "Both real conduction current ($\\mathbf{J}_c$) and changing electric flux (**displacement current $\\mathbf{J}_d = \\partial\\mathbf{D}/\\partial t$**) create swirling magnetic fields."
+            ]
+          ],
+          "vars": [
+            [
+              "$\\mathbf{D}, \\mathbf{E}$",
+              "electric flux density ($\\text{C/m}^2$) and electric field intensity ($\\text{V/m}$), linked by $\\mathbf{D} = \\varepsilon_0 \\varepsilon_r \\mathbf{E}$"
+            ],
+            [
+              "$\\mathbf{B}, \\mathbf{H}$",
+              "magnetic flux density ($\\text{T}$) and magnetic field intensity ($\\text{A-t/m}$), linked by $\\mathbf{B} = \\mu_0 \\mu_r \\mathbf{H}$"
+            ],
+            [
+              "$\\mathbf{J}_c, \\mathbf{J}_d$",
+              "conduction current density from moving charges ($\\text{A/m}^2$) and Maxwell's **displacement current density** $\\mathbf{J}_d = \\partial\\mathbf{D}/\\partial t$ ($\\text{A/m}^2$)"
+            ],
+            [
+              "$\\rho_v, Q_{\\text{enc}}$",
+              "volume free charge density ($\\text{C/m}^3$) and total free charge enclosed inside closed surface $S$ ($\\text{C}$)"
+            ]
+          ],
+          "note": "Together, equations 3 and 4 explain how radio waves, Wi-Fi, and light travel through empty space: a changing magnetic field generates an electric field, and that changing electric field generates a magnetic field back again—leapfrogging forward at the speed of light ($c = 1/\\sqrt{\\mu_0 \\varepsilon_0} \\approx 3 \\times 10^8\\text{ m/s}$).",
+          "problem": "Which of Maxwell's four equations forbids isolated magnetic poles, which one contains Maxwell's **displacement current** addition, and what happens to Faraday's Law and Ampère–Maxwell's Law under completely steady direct current (DC)?",
+          "answer": "Gauss's Law for Magnetism (**$\\nabla \\cdot \\mathbf{B} = 0$**) forbids magnetic monopoles. The **Ampère–Maxwell Law** contains displacement current density **$\\mathbf{J}_d = \\partial\\mathbf{D}/\\partial t$**. Under steady DC, all time derivatives vanish ($\\partial/\\partial t = 0$), reducing them to $\\nabla \\times \\mathbf{E} = \\mathbf{0}$ and $\\nabla \\times \\mathbf{H} = \\mathbf{J}_c$.",
+          "walkthrough": "Inspect each of Maxwell's four equations by checking its operator and whether it contains a time derivative ($\\partial/\\partial t$).\nFirst, **Gauss's Law for Magnetism** states $\\nabla \\cdot \\mathbf{B} = 0$ (zero divergence everywhere). Because flux can never start or stop on a single isolated pole, magnetic monopoles do not exist and all magnetic flux lines form closed loops.\nSecond, **Ampère–Maxwell's Law** adds **displacement current density $\\mathbf{J}_d = \\partial\\mathbf{D}/\\partial t$** beside conduction current density $\\mathbf{J}_c$ inside $\\nabla \\times \\mathbf{H} = \\mathbf{J}_c + \\partial\\mathbf{D}/\\partial t$, bridging charging capacitors and enabling electromagnetic waves in vacuum.\nThird, under steady **direct current (DC)** where nothing changes over time, every $\\partial/\\partial t$ term becomes exact zero: Faraday's Law drops to $\\nabla \\times \\mathbf{E} = \\mathbf{0}$ (conservative static electric fields), and Ampère–Maxwell's Law drops to the static Ampère's Law $\\nabla \\times \\mathbf{H} = \\mathbf{J}_c$ (electric and magnetic fields completely decouple)."
+        },
+        {
+          "type": "table",
+          "caption": "Electromagnetic Interface Boundary Conditions Between Medium 1 and Medium 2",
+          "headers": [
+            "Field Component",
+            "General Boundary Rule",
+            "Source-Free Rule ($\\rho_s = 0, K = 0$)",
+            "Practical Engineering Consequence"
+          ],
+          "rows": [
+            [
+              "**Tangential Electric ($E_t$)**",
+              "$E_{t1} = E_{t2}$",
+              "$E_{t1} = E_{t2}$ (always continuous)",
+              "Inside a perfect conductor ($E_{t2} = 0$), tangential $E$ vanishes right on the outer wall."
+            ],
+            [
+              "**Normal Electric Flux ($D_n$)**",
+              "$D_{n1} - D_{n2} = \\rho_s$",
+              "$D_{n1} = D_{n2} \\implies \\varepsilon_{r1} E_{n1} = \\varepsilon_{r2} E_{n2}$",
+              "Air voids ($\\varepsilon_r = 1$) inside solid cable insulation take $\\varepsilon_{r,\\text{ins}}$ times higher electric stress."
+            ],
+            [
+              "**Normal Magnetic Flux ($B_n$)**",
+              "$B_{n1} = B_{n2}$",
+              "$B_{n1} = B_{n2}$ (always continuous)",
+              "Flux crosses straight from a steel core into an air gap with the exact same tesla value ($B_{\\text{gap}} = B_{\\text{core}}$)."
+            ],
+            [
+              "**Tangential Magnetic ($H_t$)**",
+              "$H_{t1} - H_{t2} = K$",
+              "$H_{t1} = H_{t2} \\implies \\frac{B_{t1}}{\\mu_{r1}} = \\frac{B_{t2}}{\\mu_{r2}}$",
+              "Tangential magnetic flux stays mostly trapped inside high-$\\mu_r$ iron cores instead of leaking sideways into air."
+            ]
+          ],
+          "vars": [
+            [
+              "$t, n$ subscripts",
+              "**tangential** component (parallel to the flat interface) and **normal** component (perpendicular to the flat interface)"
+            ],
+            [
+              "$\\rho_s$",
+              "free surface charge density sitting directly on the interface in coulombs per square meter ($\\text{C/m}^2$)"
+            ],
+            [
+              "$K$",
+              "free surface current density (sheet current) flowing along the interface in amperes per meter ($\\text{A/m}$)"
+            ]
+          ],
+          "note": "Memorize the difference between the two jump conditions: $D_n$ jumps only if free surface charge $\\rho_s$ sits on the boundary, and $H_t$ jumps only if a thin surface current sheet $K$ flows along the boundary. Both $E_t$ and $B_n$ are **always** continuous.",
+          "problem": "A normal magnetic flux of $B_n = 1.0\\text{ T}$ passes straight from a steel pole ($\\mu_r = 2{,}000$) into an air gap ($\\mu_r = 1$). Find $H$ in both the steel and the air gap. Also, at a separate dielectric boundary with surface charge $\\rho_s = 10\\text{ nC/m}^2$, if $D_{n1} = 25\\text{ nC/m}^2$, find $D_{n2}$ and $E_{n2}$ in Medium 2 ($\\varepsilon_{r2} = 3$); and if a boundary carries sheet current $K = 50\\text{ A/m}$ with $H_{t1} = 120\\text{ A/m}$, find $H_{t2}$.",
+          "answer": "$H_{\\text{core}} \\approx 397.9\\text{ A-t/m}$ vs. $H_{\\text{gap}} \\approx 795{,}775\\text{ A-t/m}$ ($2{,}000\\times$ larger in air); $D_{n2} = 15\\text{ nC/m}^2$ ($E_{n2} \\approx 564.7\\text{ V/m}$); $H_{t2} = 70\\text{ A/m}$.",
+          "walkthrough": "Apply each boundary condition separately—keeping $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ H/m}$ and $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$.\nFirst, across the steel-to-air boundary, normal magnetic flux density is always continuous: $B_{n,\\text{gap}} = B_{n,\\text{core}} = 1.0\\text{ T}$. Convert $B$ to $H$ using $H = B / (\\mu_0 \\mu_r)$: inside the steel ($\\mu_r = 2{,}000$), $H_{\\text{core}} = \\frac{1.0}{(4\\pi\\times 10^{-7})(2{,}000)} \\approx 397.89\\text{ A-t/m}$. Inside the air gap ($\\mu_r = 1$), $H_{\\text{gap}} = \\frac{1.0}{4\\pi\\times 10^{-7}} \\approx 795{,}775\\text{ A-t/m}$—exactly **$2{,}000$ times larger**, which explains why tiny air gaps dominate motor and inductor magnetizing current.\nSecond, apply $D_{n1} - D_{n2} = \\rho_s$ to get $D_{n2} = D_{n1} - \\rho_s = 25 - 10 = 15\\text{ nC/m}^2 = 1.5\\times 10^{-8}\\text{ C/m}^2$. Divide by $\\varepsilon_0 \\varepsilon_{r2} = (8.854\\times 10^{-12})(3) = 2.6562\\times 10^{-11}\\text{ F/m}$ to obtain $E_{n2} = \\frac{1.5\\times 10^{-8}}{2.6562\\times 10^{-11}} \\approx 564.7\\text{ V/m}$.\nThird, apply $H_{t1} - H_{t2} = K$ to get $H_{t2} = H_{t1} - K = 120 - 50 = 70\\text{ A/m}$."
+        },
+        {
+          "type": "concept",
+          "title": "Displacement Current, Poynting Vector, Wave Impedance & Skin Depth",
+          "body": "These three formulas connect Maxwell's equations straight to practical alternating current (AC) capacitors, radio and power-line wave flow, and why high-frequency currents crowd onto the outer surface of wires.",
+          "formulas": [
+            {
+              "label": "Displacement Current Density ($\\mathbf{J}_d$)",
+              "eq": "\\mathbf{J}_d = \\frac{\\partial \\mathbf{D}}{\\partial t} = \\varepsilon_0 \\varepsilon_r \\frac{\\partial \\mathbf{E}}{\\partial t}, \\quad I_d = J_d A",
+              "vars": [
+                [
+                  "$\\mathbf{J}_d$",
+                  "displacement current density created by a time-varying electric field, in amperes per square meter ($\\text{A/m}^2$)"
+                ],
+                [
+                  "$\\varepsilon_0 \\varepsilon_r$",
+                  "total permittivity of the insulating dielectric between plates ($\\text{F/m}$)"
+                ],
+                [
+                  "$\\frac{\\partial \\mathbf{E}}{\\partial t}$",
+                  "time rate of change of electric field intensity ($\\text{V}/(\\text{m}\\cdot\\text{s})$); for a sine wave $E(t) = E_m \\sin(\\omega t)$, the peak rate is $\\omega E_m$"
+                ],
+                [
+                  "$I_d, A$",
+                  "total displacement current ($\\text{A}$) crossing flat dielectric cross-sectional area $A$ ($\\text{m}^2$)"
+                ]
+              ],
+              "steps": [
+                "Find the electric field inside the capacitor gap: $E(t) = V(t) / d$ in volts per meter.",
+                "Differentiate $E(t)$ with respect to time $t$ (for a sinusoid of peak $E_m$ and frequency $f$, the peak derivative is $2\\pi f E_m$).",
+                "Multiply by $\\varepsilon_0 \\varepsilon_r$ to obtain $J_d$, then multiply by plate area $A$ to verify that $I_d$ exactly equals the wire conduction current $I_c = C\\,dV/dt$."
+              ],
+              "variations": [
+                "**Direct current (DC) limit:** For steady DC, $E$ is constant ($\\partial E/\\partial t = 0$), so both $J_d$ and $I_d$ fall to exact zero—confirming that a capacitor blocks steady DC.",
+                "**Good conductor versus good dielectric:** At frequency $f$, the ratio of conduction current to displacement current is $\\sigma / (2\\pi f \\varepsilon)$; copper has $\\sigma / (\\omega\\varepsilon) \\gg 1$, while glass and dry air have $\\sigma / (\\omega\\varepsilon) \\ll 1$."
+              ],
+              "example": "A parallel-plate capacitor ($A = 0.05\\text{ m}^2$, $d = 2\\text{ mm}$, $\\varepsilon_r = 4$) carries $v(t) = 100\\sin(2\\pi\\cdot 60\\,t)\\text{ V}$. Peak field is $E_m = 100 / 0.002 = 50{,}000\\text{ V/m}$, $\\omega = 376.99\\text{ rad/s}$, giving $J_{d,m} = (376.99)(8.854\\times 10^{-12})(4)(50{,}000) \\approx 6.676\\times 10^{-4}\\text{ A/m}^2$ and peak $I_d = J_{d,m} A \\approx 33.38\\,\\mu\\text{A}$ (matching $I_c = \\omega C V_m$ with $C = 885.4\\text{ pF}$).",
+              "trap": "Displacement current inside an ideal capacitor carries **zero moving electrons** across the insulator—it is purely a time-varying electric field sustaining magnetic field continuity.",
+              "problem": "A parallel-plate capacitor ($A = 0.05\\text{ m}^2$, gap $d = 2\\text{ mm}$, dielectric $\\varepsilon_r = 4$) is connected to $v(t) = 100\\sin(2\\pi\\cdot 60\\,t)\\text{ V}$. Calculate the peak displacement current density $J_{d,m}$ and peak displacement current $I_{d,m}$, and verify it matches the wire conduction current $I_{c,m}$.",
+              "answer": "$J_{d,m} \\approx 6.676 \\times 10^{-4}\\text{ A/m}^2$; $I_{d,m} \\approx \\mathbf{33.38\\,\\mu\\text{A}}$, matching $I_{c,m} = \\omega C V_m = 33.38\\,\\mu\\text{A}$ identically.",
+              "walkthrough": "We are given plate area $A = 0.05\\text{ m}^2$, gap spacing $d = 2\\text{ mm} = 2\\times 10^{-3}\\text{ m}$, relative permittivity $\\varepsilon_r = 4$, peak voltage $V_m = 100\\text{ V}$, and frequency $f = 60\\text{ Hz}$ ($\\omega = 2\\pi(60) \\approx 376.99\\text{ rad/s}$).\nFirst, calculate peak electric field inside the gap: $E_m = \\frac{V_m}{d} = \\frac{100\\text{ V}}{0.002\\text{ m}} = 50{,}000\\text{ V/m}$. Because $E(t) = E_m\\sin(\\omega t)$, its peak time derivative is $\\omega E_m$.\nSecond, compute peak displacement current density using $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$: $J_{d,m} = \\varepsilon_0 \\varepsilon_r \\omega E_m = (8.854\\times 10^{-12})(4)(376.99)(50{,}000) \\approx 6.6758\\times 10^{-4}\\text{ A/m}^2$.\nThird, multiply by plate area $A = 0.05\\text{ m}^2$ to find peak displacement current: $I_{d,m} = J_{d,m} A = (6.6758\\times 10^{-4})(0.05) \\approx 3.3379\\times 10^{-5}\\text{ A} = 33.38\\,\\mu\\text{A}$.\nFinally, cross-check with circuit theory: $C = \\frac{\\varepsilon_0 \\varepsilon_r A}{d} = \\frac{(8.854\\times 10^{-12})(4)(0.05)}{0.002} = 885.4\\text{ pF}$, so peak conduction current in the leads is $I_{c,m} = \\omega C V_m = (376.99)(885.4\\times 10^{-12})(100) \\approx 33.38\\,\\mu\\text{A}$—an exact match."
+            },
+            {
+              "label": "Poynting Vector & Free-Space Wave Impedance ($\\eta_0$)",
+              "eq": "\\begin{aligned}\\mathbf{S} &= \\mathbf{E} \\times \\mathbf{H} \\;\\;(\\text{W/m}^2) \\\\\\eta_0 &= \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}} \\approx 377\\,\\Omega \\;\\;(= 120\\pi\\,\\Omega) \\\\S_{\\text{avg}} &= E_{\\text{rms}} H_{\\text{rms}} = \\frac{E_{\\text{rms}}^2}{\\eta_0}\\end{aligned}",
+              "vars": [
+                [
+                  "$\\mathbf{S}, S_{\\text{avg}}$",
+                  "instantaneous Poynting vector and time-average electromagnetic power density flowing per square meter ($\\text{W/m}^2$)"
+                ],
+                [
+                  "$\\mathbf{E}, \\mathbf{H}$",
+                  "electric field intensity ($\\text{V/m}$) and magnetic field intensity ($\\text{A/m}$), perpendicular to each other and to wave travel"
+                ],
+                [
+                  "$\\eta_0$",
+                  "intrinsic wave impedance of free space (vacuum or dry air), $\\sqrt{\\mu_0 / \\varepsilon_0} \\approx 376.73\\,\\Omega \\approx 377\\,\\Omega$ (often written $120\\pi\\,\\Omega$)"
+                ]
+              ],
+              "steps": [
+                "Compute the free-space intrinsic impedance ratio $E / H = \\eta_0 = \\sqrt{\\mu_0 / \\varepsilon_0} \\approx 377\\,\\Omega$.",
+                "Use the right-hand rule on $\\mathbf{E} \\times \\mathbf{H}$ (fingers along $\\mathbf{E}$, curl toward $\\mathbf{H}$, thumb points along power travel $\\mathbf{S}$).",
+                "For sinusoidal waves, make sure you use **root-mean-square (RMS)** values in $S_{\\text{avg}} = E_{\\text{rms}}^2 / \\eta_0$ (or include $\\frac{1}{2}$ if using peak amplitude: $S_{\\text{avg}} = E_m^2 / (2\\eta_0)$)."
+              ],
+              "variations": [
+                "**Inside a lossless dielectric ($\\varepsilon_r, \\mu_r$):** Wave impedance drops to $\\eta = \\eta_0 \\sqrt{\\mu_r / \\varepsilon_r}$ (for non-magnetic glass with $\\varepsilon_r = 4$, $\\eta \\approx 377 / 2 = 188.5\\,\\Omega$).",
+                "**Power hitting a receiving area $A$:** Multiply $P_{\\text{avg}} = S_{\\text{avg}} \\cdot A$."
+              ],
+              "example": "A uniform plane wave in free space has $E_{\\text{rms}} = 100\\text{ V/m}$ along $+\\hat{a}_x$ and $\\mathbf{H}$ along $+\\hat{a}_y$. With $\\eta_0 = 376.73\\,\\Omega$ ($\\approx 377\\,\\Omega$), $H_{\\text{rms}} = 100 / 376.73 \\approx 0.2654\\text{ A/m}$, average power density is $S_{\\text{avg}} = 100^2 / 376.73 \\approx 26.54\\text{ W/m}^2$ ($26.53\\text{ W/m}^2$ using rounded $377\\,\\Omega$), and $\\hat{a}_x \\times \\hat{a}_y = +\\hat{a}_z$.",
+              "trap": "Always verify whether the prompt specifies **peak** $E_m$ (use $S_{\\text{avg}} = E_m^2 / (2\\eta_0)$) or **RMS** $E_{\\text{rms}}$ (use $S_{\\text{avg}} = E_{\\text{rms}}^2 / \\eta_0$). Missing the factor of $2$ doubles the answer.",
+              "problem": "A uniform electromagnetic wave travels through free space ($\\eta_0 = \\sqrt{\\mu_0/\\varepsilon_0} \\approx 376.73\\,\\Omega \\approx 377\\,\\Omega$) with $E_{\\text{rms}} = 100\\text{ V/m}$ pointing along $+\\hat{a}_x$ and $\\mathbf{H}$ pointing along $+\\hat{a}_y$. Find $H_{\\text{rms}}$, average power density $S_{\\text{avg}}$, and the direction of power flow.",
+              "answer": "$H_{\\text{rms}} \\approx 0.2654\\text{ A/m}$ ($0.2653\\text{ A/m}$ using $377\\,\\Omega$); $S_{\\text{avg}} \\approx \\mathbf{26.54\\text{ W/m}^2}$ ($26.53\\text{ W/m}^2$ using $377\\,\\Omega$); direction is **$+\\hat{a}_z$**.",
+              "walkthrough": "We are given a uniform plane wave in free space with root-mean-square (RMS) electric field $E_{\\text{rms}} = 100\\text{ V/m}$ along $+\\hat{a}_x$ and magnetic field $\\mathbf{H}$ along $+\\hat{a}_y$.\nFirst, check free-space intrinsic impedance using $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ H/m}$ and $\\varepsilon_0 = 8.854\\times 10^{-12}\\text{ F/m}$: $\\eta_0 = \\sqrt{\\mu_0 / \\varepsilon_0} \\approx 376.73\\,\\Omega$ (commonly rounded to $377\\,\\Omega$ or $120\\pi\\,\\Omega$).\nSecond, find the magnetic field amplitude: $H_{\\text{rms}} = \\frac{E_{\\text{rms}}}{\\eta_0} = \\frac{100\\text{ V/m}}{376.73\\,\\Omega} \\approx 0.2654\\text{ A/m}$ (using $377\\,\\Omega$ gives $0.2653\\text{ A/m}$).\nThird, calculate average power density from the Poynting vector: $S_{\\text{avg}} = E_{\\text{rms}} H_{\\text{rms}} = \\frac{E_{\\text{rms}}^2}{\\eta_0} = \\frac{10{,}000}{376.73} \\approx 26.54\\text{ W/m}^2$ ($26.53\\text{ W/m}^2$ using rounded $377\\,\\Omega$).\nFourth, apply the cross-product direction rule to $\\mathbf{S} = \\mathbf{E} \\times \\mathbf{H}$: $\\hat{a}_x \\times \\hat{a}_y = +\\hat{a}_z$, so electromagnetic energy flows along **$+\\hat{a}_z$**."
+            },
+            {
+              "label": "Skin Depth ($\\delta$) in AC Conductors",
+              "eq": "\\delta = \\frac{1}{\\sqrt{\\pi f \\mu \\sigma}} = \\frac{1}{\\sqrt{\\pi f \\mu_0 \\mu_r \\sigma}}",
+              "vars": [
+                [
+                  "$\\delta$",
+                  "skin depth in meters ($\\text{m}$): the depth below the conductor surface where alternating current (AC) density drops to $e^{-1} \\approx 36.8\\%$ of its surface value"
+                ],
+                [
+                  "$f$",
+                  "AC frequency in hertz ($\\text{Hz}$); at direct current (DC, $f = 0$), $\\delta \\to \\infty$ (uniform current across the whole wire)"
+                ],
+                [
+                  "$\\mu = \\mu_0 \\mu_r$",
+                  "absolute magnetic permeability of the conductor ($\\text{H/m}$; $\\mu_r \\approx 1$ for copper and aluminum, much larger for steel)"
+                ],
+                [
+                  "$\\sigma$",
+                  "electrical conductivity of the metal in siemens per meter ($\\text{S/m}$; annealed copper $\\approx 5.8 \\times 10^7\\text{ S/m}$, aluminum $\\approx 3.5 \\times 10^7\\text{ S/m}$)"
+                ]
+              ],
+              "steps": [
+                "Convert frequency $f$ to hertz, conductivity $\\sigma$ to $\\text{S/m}$, and check relative permeability $\\mu_r$ ($1$ for non-magnetic copper or aluminum).",
+                "Multiply $\\pi f \\mu_0 \\mu_r \\sigma$ inside the denominator, take the square root, and take the reciprocal to obtain $\\delta$ in meters.",
+                "For scaling questions on the same metal, remember $\\delta \\propto 1 / \\sqrt{f}$: quadrupling frequency cuts skin depth in **half**, raising high-frequency AC resistance."
+              ],
+              "variations": [
+                "**Aluminum Conductor Steel-Reinforced (ACSR) insight:** At $60\\text{ Hz}$, aluminum ($\\sigma = 3.5\\times 10^7\\text{ S/m}$) has skin depth $\\delta \\approx 11.0\\text{ mm}$, so outer aluminum strands carry nearly all the current while the inner steel core supplies tensile strength.",
+                "**Radio-frequency (RF) copper thickness:** At $1\\text{ MHz}$, copper's skin depth shrinks to just **$66.1\\,\\mu\\text{m}$**—thinner than a sheet of paper—which is why RF coils use hollow tubing or finely braided **Litz wire**."
+              ],
+              "example": "For annealed copper ($\\sigma = 5.8\\times 10^7\\text{ S/m}$, $\\mu_r = 1$) at $60\\text{ Hz}$: $\\pi(60)(4\\pi\\times 10^{-7})(5.8\\times 10^7) \\approx 1.3738\\times 10^4\\text{ m}^{-2}$, giving $\\delta = 1/\\sqrt{1.3738\\times 10^4} \\approx 8.53\\text{ mm}$. Quadrupling frequency to $240\\text{ Hz}$ halves skin depth to $4.27\\text{ mm}$.",
+              "trap": "Because $\\delta$ shrinks as $1/\\sqrt{f}$ (not $1/f$), doubling frequency cuts skin depth to $0.707\\delta$—you must **quadruple** frequency to cut skin depth in **half**.",
+              "problem": "Using $\\mu_r = 1$ and conductivity $\\sigma = 5.8 \\times 10^7\\text{ S/m}$, compute the skin depth $\\delta$ of annealed copper at (a) $60\\text{ Hz}$, (b) $240\\text{ Hz}$, and (c) $1\\text{ MHz}$—and compare with aluminum ($\\sigma = 3.5 \\times 10^7\\text{ S/m}$) at $60\\text{ Hz}$.",
+              "answer": "Copper: (a) **$8.53\\text{ mm}$** at $60\\text{ Hz}$, (b) **$4.27\\text{ mm}$** at $240\\text{ Hz}$ (exact half), (c) **$66.1\\,\\mu\\text{m}$** at $1\\text{ MHz}$. Aluminum at $60\\text{ Hz}$: **$10.98\\text{ mm}$**.",
+              "walkthrough": "Apply the conductor skin-depth formula $\\delta = 1 / \\sqrt{\\pi f \\mu_0 \\mu_r \\sigma}$ with $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ H/m}$ and $\\mu_r = 1$.\nFor part (a), copper ($\\sigma = 5.8\\times 10^7\\text{ S/m}$) at $f = 60\\text{ Hz}$: evaluate the product inside the square root, $\\pi(60)(4\\pi\\times 10^{-7})(5.8\\times 10^7) \\approx 1.3738\\times 10^4\\text{ m}^{-2}$. Taking the square root gives $117.21\\text{ m}^{-1}$, and inverting gives $\\delta = \\frac{1}{117.21} \\approx 8.532\\times 10^{-3}\\text{ m} \\approx 8.53\\text{ mm}$.\nFor part (b), raising frequency $4\\times$ from $60\\text{ Hz}$ to $240\\text{ Hz}$ divides $\\delta$ by $\\sqrt{4} = 2$: $\\delta(240\\text{ Hz}) = \\frac{8.532\\text{ mm}}{2} \\approx 4.27\\text{ mm}$.\nFor part (c), at $1\\text{ MHz} = 10^6\\text{ Hz}$: the product inside the square root is $2.2897\\times 10^8\\text{ m}^{-2}$, whose reciprocal square root is $\\delta = \\frac{1}{15{,}132} \\approx 6.609\\times 10^{-5}\\text{ m} \\approx 66.1\\,\\mu\\text{m}$.\nFinally, for aluminum ($\\sigma = 3.5\\times 10^7\\text{ S/m}$) at $60\\text{ Hz}$: $\\pi(60)(4\\pi\\times 10^{-7})(3.5\\times 10^7) \\approx 8.290\\times 10^3\\text{ m}^{-2}$, yielding $\\delta = \\frac{1}{91.05} \\approx 10.98\\text{ mm}$ (slightly deeper than copper because aluminum has lower conductivity)."
+            }
+          ]
         }
       ]
     },

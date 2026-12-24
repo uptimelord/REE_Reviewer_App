@@ -562,6 +562,95 @@ window.REE_STUDY_GUIDES.push({
           "bullets": [
             "**Skewness (lopsided shape):** In a **symmetric** bell curve, $\\text{Mean} = \\text{Median} = \\text{Mode}$. In a **right-skewed** curve (long tail stretching to the right), extreme high values pull the mean upward so $\\text{Mean} > \\text{Median} > \\text{Mode}$. In a **left-skewed** curve (long tail stretching to the left), extreme low values pull the mean downward so $\\text{Mean} < \\text{Median} < \\text{Mode}$."
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Chebyshev's Theorem vs. Empirical 68–95–99.7 Rule",
+          "body": "The familiar **68–95–99.7 Empirical Rule** works **only** when measurements form a symmetric bell-shaped (Normal) curve. Whenever you have **zero guarantee** about the shape—skewed, flat, bimodal, or wildly lopsided—**Chebyshev's Theorem** gives a rock-solid **minimum** share of values guaranteed to lie within $\\pm k$ standard deviations ($\\sigma$) of the mean ($\\mu$). As a simple everyday analogy, think of Chebyshev's bound as a conservative shipping crate built to fit *any* odd-shaped machine part, whereas the Empirical Rule is a snug custom sleeve fitted only to a smooth bell shape—note this is only an analogy to compare strictness, not a proof, because real probability bounds come from algebra on squared deviations rather than physical boxes.",
+          "formulas": [
+            {
+              "label": "Chebyshev's Theorem (Any Distribution Shape) vs. Normal Empirical Rule",
+              "eq": "P(|X - \\mu| < k\\sigma) \\ge 1 - \\frac{1}{k^2} \\quad (k > 1)",
+              "vars": [
+                [
+                  "$k$",
+                  "number of standard deviations ($\\sigma$) measured away from the mean ($\\mu$) on both sides (must satisfy $k > 1$ for a useful bound)"
+                ],
+                [
+                  "$\\mu, \\sigma$",
+                  "mean and standard deviation (or sample $\\bar{x}$ and $s$) of the dataset"
+                ],
+                [
+                  "$1 - 1/k^2$",
+                  "**guaranteed minimum** fraction of all data points inside $(\\mu - k\\sigma,\\; \\mu + k\\sigma)$ for **any** distribution shape"
+                ],
+                [
+                  "$\\text{Normal Empirical Benchmarks}$",
+                  "approximate percentages ONLY for symmetric bell-shaped (Normal) curves: **$68.27\\%$** within $\\pm 1\\sigma$, **$95.45\\%$** within $\\pm 2\\sigma$, and **$99.73\\%$** within $\\pm 3\\sigma$"
+                ]
+              ],
+              "steps": [
+                "First check whether the prompt says **Normal / bell-shaped** (use the Empirical Rule: $68.3\\%, 95.4\\%, 99.7\\%$) or says **unknown / skewed / any distribution** (use Chebyshev's Theorem: $1 - 1/k^2$).",
+                "Compute how many standard deviations $k$ separate each boundary from the mean: $k = (\\text{Upper} - \\mu) / \\sigma$ (checking that the interval is symmetric around $\\mu$).",
+                "Substitute $k$ into $1 - 1/k^2$, convert to a percentage (giving the **minimum** share—actual share can be higher), and multiply by total sample count $N$ (rounding **up** to whole units if asked for 'at least how many items')."
+              ],
+              "variations": [
+                "**Core Chebyshev benchmarks to memorize:** $k = 1.5 \\implies 1 - 1/2.25 = 55.56\\%$; $k = 2 \\implies 1 - 1/4 = \\mathbf{75.00\\%}$ (vs. $95.45\\%$ Normal); $k = 2.5 \\implies 1 - 1/6.25 = 84.00\\%$; $k = 3 \\implies 1 - 1/9 = \\mathbf{88.89\\%}$ (vs. $99.73\\%$ Normal); $k = 4 \\implies 1 - 1/16 = 93.75\\%$.",
+                "**Outer-tail maximum bound:** Flipping the inequality gives the **maximum** fraction lying at least $k$ standard deviations away: $P(|X - \\mu| \\ge k\\sigma) \\le 1/k^2$ (so at most $25\\%$ outside $\\pm 2\\sigma$, and at most $11.11\\%$ outside $\\pm 3\\sigma$).",
+                "**Solving backward for $k$ from a target percentage $p$:** Set $1 - 1/k^2 = p$, rearrange to $k = 1/\\sqrt{1 - p}$, and form the symmetric interval $\\mu \\pm k\\sigma$."
+              ],
+              "example": "Suppose $N = 80$ skewed feeder voltage readings have mean $\\mu = 230\\text{ V}$ and standard deviation $\\sigma = 5\\text{ V}$ with no bell-curve assumption. The band $[220, 240]\\text{ V}$ spans $k = 10/5 = 2$ standard deviations, guaranteeing at least $1 - 1/2^2 = 75\\%$ ($0.75 \\times 80 = 60$ readings). The band $[215, 245]\\text{ V}$ spans $k = 3$, guaranteeing at least $1 - 1/3^2 = 88.89\\%$ ($\\lceil 0.8889 \\times 80 \\rceil = 72$ readings).",
+              "trap": "Never quote $95\\%$ for $\\pm 2\\sigma$ unless the distribution is known to be roughly **Normal (bell-shaped)**. Also remember $k = 1$ gives $1 - 1/1^2 = 0\\%$—Chebyshev says nothing useful at $\\pm 1\\sigma$, unlike the Empirical Rule's $68\\%$.",
+              "problem": "A skewed log of $N = 80$ substation voltage readings has mean $\\mu = 230\\text{ V}$ and standard deviation $\\sigma = 5\\text{ V}$ (distribution shape unknown). Find the **minimum** percentage and count of readings inside (a) $[220, 240]\\text{ V}$ and (b) $[215, 245]\\text{ V}$, and contrast with the Normal Empirical Rule.",
+              "answer": "**(a) At least $75.0\\%$ ($60$ readings)** vs. $95.45\\%$ Normal; **(b) At least $88.9\\%$ ($72$ readings)** vs. $99.73\\%$ Normal.",
+              "walkthrough": "Because the problem explicitly says the data are **skewed** and the distribution shape is unknown, the Normal 68–95–99.7 Empirical Rule is NOT valid—we must use **Chebyshev's Theorem**, $1 - 1/k^2$, which holds for any shape. **(a) Interval $[220, 240]\\text{ V}$:** both ends sit $10\\text{ V}$ from $\\mu = 230\\text{ V}$, so $k = 10 / 5 = 2$ standard deviations. Plug $k = 2$ into the bound: $1 - \\frac{1}{2^2} = 1 - \\frac{1}{4} = 0.75$, or **$75.0\\%$** minimum (compared with about $95.45\\%$ if bell-shaped). Multiply by $N = 80$: $0.75 \\times 80 = 60$ readings minimum. **(b) Interval $[215, 245]\\text{ V}$:** both ends sit $15\\text{ V}$ from $230\\text{ V}$, so $k = 15 / 5 = 3$ standard deviations. Plug $k = 3$ into the bound: $1 - \\frac{1}{3^2} = 1 - \\frac{1}{9} = \\frac{8}{9} \\approx 0.8889$, or **$88.9\\%$** minimum (compared with about $99.73\\%$ if bell-shaped). Multiply by $N = 80$: $\\frac{8}{9} \\times 80 = 71.11$, and because a minimum count of readings must be at least $71.11$, round **up** to **$72$ readings**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Statistical Chart & Graph Selector: Picking the Right Visual for Your Data",
+          "headers": [
+            "Chart / Graph",
+            "Data Type",
+            "What It Reveals Best & Key Distinction"
+          ],
+          "rows": [
+            [
+              "**Line graph**",
+              "One continuous variable ordered over **time**",
+              "Shows **time trends**, drift, seasonal cycles, and sudden jumps (e.g., hourly feeder load or monthly outage duration)."
+            ],
+            [
+              "**Bar graph / Pareto chart**",
+              "**Discrete categories** with counts or rates",
+              "Bars have clear gaps between categories. A **Pareto chart** sorts defect bars **tallest to shortest** with a cumulative percentage line to highlight the **80–20 rule** (the vital few defect causes producing roughly $80\\%$ of problems)."
+            ],
+            [
+              "**Pie chart**",
+              "Parts of **one single whole** ($100\\%$)",
+              "Displays **percentage breakdown** of mutually exclusive categories (e.g., share of generation from hydro, solar, gas, coal). Poor choice for comparing many small slices or changes across multiple years."
+            ],
+            [
+              "**Histogram**",
+              "One **continuous** measurement grouped into bins",
+              "Bars **touch with zero gaps** to show **distribution shape, spread, peaks, and skewness** (e.g., whether resistor readings cluster symmetrically around $100\\,\\Omega$)."
+            ],
+            [
+              "**Box-and-whisker plot**",
+              "One continuous measurement (or several groups side by side)",
+              "Displays the five-number summary at a glance: minimum, lower quartile ($Q_1$), median ($Q_2$), upper quartile ($Q_3$), **interquartile range (IQR = $Q_3 - Q_1$)** box width, and plotted **outliers** beyond $1.5 \\times \\text{IQR}$ fences."
+            ],
+            [
+              "**Scatter plot**",
+              "**Two paired** continuous variables $(x, y)$",
+              "Plots dots on two numerical axes to reveal **correlation**, slope, curves, or clusters (e.g., ambient temperature vs. transformer oil temperature)."
+            ]
+          ],
+          "note": "Board-exam rule of thumb: touching bars = Histogram (continuous shape); gapped bars sorted descending with cumulative line = Pareto (80–20 defect ranking); paired $(x, y)$ dots = Scatter plot (correlation).",
+          "problem": "Match each electrical engineering task to the best chart: (1) spotting the top 2 failure causes responsible for $80\\%$ of transformer trips, (2) checking whether $500$ cable-length measurements are skewed, (3) showing percentage shares of one utility's annual energy mix, and (4) comparing median and outliers of breakdown voltage across 3 suppliers.",
+          "answer": "(1) **Pareto chart**, (2) **Histogram**, (3) **Pie chart**, (4) **Box-and-whisker plot**.",
+          "walkthrough": "Choose each graph by matching the question's data type and analytical goal. In **(1)**, you are ranking discrete failure categories to isolate the 'vital few' causes driving roughly $80\\%$ of trips—a **Pareto chart** (a bar graph sorted tallest-to-shortest with a cumulative percentage curve) is built specifically for 80–20 defect prioritization. In **(2)**, you have one continuous variable (cable length) and want to see its distribution shape and skewness—a **histogram** bins continuous values into touching bars with no gaps. In **(3)**, you are showing how mutually exclusive energy sources add up to one single $100\\%$ whole—a **pie chart** communicates percentage share cleanly. In **(4)**, you need to compare centers, **interquartile range (IQR)** spreads, and extreme **outliers** across 3 groups simultaneously—side-by-side **box-and-whisker plots** put all three quartiles and outlier dots on one screen."
         }
       ]
     },
@@ -836,6 +925,95 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A standby generator starts with probability $p = 0.25$ on each independent push. Find the probability that its **first** start happens on the 3rd push, and the average number of pushes needed.",
               "answer": "**$0.1406$** ($14.06\\%$); average **$\\mu = 4$ pushes**",
               "walkthrough": "We are counting independent attempts until the **very first** success occurs, which is the exact definition of the Geometric distribution. Step 1 (set the failure and success chances): each push succeeds with $p = 0.25$ and fails with $1 - p = 0.75$. Step 2 (compute $P(X = 3)$): for the first start to happen on the $3$rd push, pushes $1$ and $2$ must fail and push $3$ must succeed, giving $(0.75)^2(0.25)$. Evaluate step by step: $(0.75)^2 = 0.5625$, and $0.5625 \\times 0.25 = 0.140625$, which rounds to $0.1406$ ($14.06\\%$). Step 3 (expected pushes): because each push has a $1$-in-$4$ chance of working, the average number of pushes including the start is $\\mu = 1 / p = 1 / 0.25 = 4$ pushes."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Expanding Beyond the Basics: Negative Binomial & Multinomial Distributions",
+          "body": "Two natural upgrades complete the discrete distribution toolkit. First, the **Negative Binomial** distribution generalizes the **Geometric** distribution from waiting for the **1st** success to waiting for the **$r$-th** success (e.g., testing relays until you catch the 3rd bad unit). Second, the **Multinomial** distribution generalizes the **Binomial** distribution from **2** outcomes (pass/fail) to **$k > 2$** mutually exclusive categories (e.g., pass, rework, or scrap).",
+          "formulas": [
+            {
+              "label": "5. Negative Binomial Distribution (Trials Until the r-th Success)",
+              "eq": "\\begin{aligned} P(X = k) &= \\binom{k - 1}{r - 1} p^r (1 - p)^{k - r} \\quad (k = r,\\, r+1,\\, \\dots) \\\\ \\mu &= \\frac{r}{p}, \\quad \\sigma^2 = \\frac{r(1 - p)}{p^2} \\end{aligned}",
+              "vars": [
+                [
+                  "$k$",
+                  "total number of independent trials needed to hit the **$r$-th** success (including that final winning trial)"
+                ],
+                [
+                  "$r$",
+                  "target number of successes you are waiting to reach ($r = 1$ collapses identically to the Geometric distribution)"
+                ],
+                [
+                  "$p$",
+                  "constant probability of success on each independent trial"
+                ],
+                [
+                  "$\\binom{k - 1}{r - 1}$",
+                  "number of ways to arrange the earlier $r - 1$ successes across the first $k - 1$ trials (trial $k$ itself MUST be the $r$-th success)"
+                ],
+                [
+                  "$\\mu, \\sigma^2$",
+                  "mean ($r / p$) and variance ($r(1 - p) / p^2$) of total trials required"
+                ]
+              ],
+              "steps": [
+                "Verify the story waits for the **$r$-th** success across independent yes/no trials with constant chance $p$ (no fixed total trial cap $n$).",
+                "Lock the final trial $k$ as a success, leaving $r - 1$ successes and $k - r$ failures to arrange inside the earlier $k - 1$ trials using $\\binom{k - 1}{r - 1}$.",
+                "Multiply $\\binom{k - 1}{r - 1} \\cdot p^r \\cdot (1 - p)^{k - r}$, and use $\\mu = r / p$ for the expected number of trials needed."
+              ],
+              "variations": [
+                "**Geometric special case ($r = 1$):** Setting $r = 1$ makes $\\binom{k-1}{0} = 1$, reducing the formula directly to Geometric $P(X = k) = (1 - p)^{k - 1} p$ with $\\mu = 1 / p$.",
+                "**Alternate 'failures-only' textbook convention:** Some textbooks define $Y = k - r$ as the number of *failures before* the $r$-th success, giving $P(Y = y) = \\binom{y + r - 1}{r - 1} p^r (1 - p)^y$, mean $\\mu_Y = r(1 - p)/p$, and the exact same variance $\\sigma^2 = r(1 - p)/p^2$.",
+                "**Sum of $r$ independent Geometric waits:** Think of Negative Binomial total trials as $r$ back-to-back Geometric waiting times—means add ($r \\times 1/p$) and variances add ($r \\times (1 - p)/p^2$)."
+              ],
+              "example": "Suppose each independently tested circuit breaker has a $p = 0.40$ chance of being flagged for calibration. Catching the $r = 3$rd flagged breaker on exactly the $k = 5$th test requires $2$ flagged units in the first $4$ tests and a flagged unit on test $5$: $\\binom{4}{2}(0.40)^3(0.60)^2 = 6(0.064)(0.36) = 0.13824$ ($13.82\\%$). Average tests needed: $\\mu = 3/0.40 = 7.5$ breakers.",
+              "trap": "Do NOT use Binomial $\\binom{k}{r}$! The last trial $k$ is **forced** to be the $r$-th success, so you only choose positions for the first **$r - 1$** successes out of the first **$k - 1$** trials. Also check whether a problem counts total trials ($k$) or failures only ($k - r$).",
+              "problem": "Each independently tested breaker needs calibration with constant probability $p = 0.40$. What is the probability that the **$3$rd** breaker needing calibration is found on exactly the **$5$th** test, and what are the mean $\\mu$ and standard deviation $\\sigma$ of total tests needed?",
+              "answer": "**$P(X = 5) = 0.1382$** ($13.82\\%$); **$\\mu = 7.5$ tests**, **$\\sigma = 3.354$ tests**.",
+              "walkthrough": "Because we keep testing independent breakers until the **$r = 3$rd** flagged unit appears (rather than stopping at a fixed sample size), this is a **Negative Binomial** problem with $r = 3$, $k = 5$, and $p = 0.40$ (so $1 - p = 0.60$). Step 1 (count valid arrangements): the $5$th test *must* be the $3$rd flagged breaker, leaving $r - 1 = 2$ flagged breakers placed among the first $k - 1 = 4$ tests: $\\binom{4}{2} = \\frac{4!}{2!\\,2!} = \\frac{24}{4} = 6$ ways. Step 2 (compute sequence probability): every valid arrangement has $3$ flagged units and $5 - 3 = 2$ unflagged units, giving $(0.40)^3(0.60)^2 = 0.064 \\times 0.36 = 0.02304$. Step 3 (multiply): $P(X = 5) = 6 \\times 0.02304 = 0.13824$, which rounds to **$0.1382$** ($13.82\\%$). Step 4 (mean and spread): $\\mu = \\frac{r}{p} = \\frac{3}{0.40} = 7.5$ tests, variance $\\sigma^2 = \\frac{r(1 - p)}{p^2} = \\frac{3(0.60)}{0.16} = \\frac{1.8}{0.16} = 11.25$, and standard deviation $\\sigma = \\sqrt{11.25} \\approx 3.354$ tests."
+            },
+            {
+              "label": "6. Multinomial Distribution (Fixed n Trials With k > 2 Categories)",
+              "eq": "\\begin{aligned} P(X_1 = x_1, \\dots, X_k = x_k) &= \\frac{n!}{x_1!\\,x_2!\\cdots x_k!}\\,p_1^{x_1} p_2^{x_2} \\cdots p_k^{x_k} \\\\ E[X_i] &= np_i, \\quad \\text{Var}(X_i) = np_i(1 - p_i), \\quad \\text{Cov}(X_i, X_j) = -np_i p_j \\;(i \\ne j) \\end{aligned}",
+              "vars": [
+                [
+                  "$n$",
+                  "fixed total number of independent trials (counts must satisfy $x_1 + x_2 + \\dots + x_k = n$)"
+                ],
+                [
+                  "$k$",
+                  "number of mutually exclusive outcome categories on each trial ($k > 2$; $k = 2$ reduces to Binomial)"
+                ],
+                [
+                  "$x_1, \\dots, x_k$",
+                  "target counts requested in each category (non-negative integers summing to $n$)"
+                ],
+                [
+                  "$p_1, \\dots, p_k$",
+                  "constant single-trial probabilities for each category (must satisfy $p_1 + p_2 + \\dots + p_k = 1$)"
+                ],
+                [
+                  "$\\text{Cov}(X_i, X_j)$",
+                  "covariance between two different category counts—always **negative** ($-np_i p_j$) because putting one more item into category $i$ leaves fewer slots for category $j$"
+                ]
+              ],
+              "steps": [
+                "Verify both sum checks first: target counts must add up to $n$ ($\\sum x_i = n$) and single-trial probabilities must add up to $1.00$ ($\\sum p_i = 1$).",
+                "Compute the multinomial coefficient $\\dfrac{n!}{x_1!\\,x_2!\\cdots x_k!}$ (counting distinct ways to assign all $n$ trials across the $k$ categories).",
+                "Raise each category probability $p_i$ to its matching count $x_i$, multiply them together, and multiply by the multinomial coefficient."
+              ],
+              "variations": [
+                "**Binomial special case ($k = 2$):** With two categories (success $x$ and failure $n - x$), $\\frac{n!}{x!(n-x)!} p^x (1-p)^{n-x}$ is literally the Binomial probability mass function (PMF).",
+                "**Marginal view of a single category $X_i$:** Ignoring which non-$i$ category the other items land in turns any one category count $X_i$ into a plain Binomial($n, p_i$) variable with mean $np_i$ and variance $np_i(1 - p_i)$.",
+                "**Zero-count categories:** If a category has $x_i = 0$, remember $0! = 1$ and $p_i^0 = 1$, so that category drops cleanly out of both the factorial denominator and the product."
+              ],
+              "example": "Inspecting $n = 6$ resistors where each falls into Pass ($p_1 = 0.70$), Rework ($p_2 = 0.20$), or Scrap ($p_3 = 0.10$), the probability of getting $4$ Pass, $1$ Rework, and $1$ Scrap is $\\frac{6!}{4!\\,1!\\,1!}(0.70)^4(0.20)^1(0.10)^1 = 30(0.2401)(0.02) = 0.14406$ ($14.41\\%$).",
+              "trap": "Always verify $\\sum x_i = n$ and $\\sum p_i = 1$ before multiplying—if the prompt leaves out the last category's probability or count, subtract the others from $1$ or $n$ first. Also never apply Multinomial when sampling **without replacement** from a small finite crate.",
+              "problem": "From a large production line, each independent resistor is classified as **Pass** ($70\\%$), **Rework** ($20\\%$), or **Scrap** ($10\\%$). If you inspect $n = 6$ resistors, find the exact probability of getting $4$ Pass, $1$ Rework, and $1$ Scrap, plus the expected count $E[X_1]$ and covariance $\\text{Cov}(X_1, X_2)$.",
+              "answer": "**$P(4, 1, 1) = 0.1441$** ($14.41\\%$); **$E[X_1] = 4.2$ Pass**, **$\\text{Cov}(X_1, X_2) = -0.84$**.",
+              "walkthrough": "Because each of the $n = 6$ independent resistors lands in one of $k = 3$ mutually exclusive categories (more than two!), the **Multinomial distribution** extends the Binomial rule to handle all three counts simultaneously. Step 1 (check totals): counts sum to $4 + 1 + 1 = 6 = n$, and probabilities sum to $0.70 + 0.20 + 0.10 = 1.00$. Step 2 (multinomial coefficient): $\\frac{6!}{4!\\,1!\\,1!} = \\frac{720}{24 \\times 1 \\times 1} = 30$ distinct orderings. Step 3 (probability of one ordering): compute $(0.70)^4 = 0.2401$, $(0.20)^1 = 0.20$, and $(0.10)^1 = 0.10$; multiply them together: $0.2401 \\times 0.20 \\times 0.10 = 0.004802$. Step 4 (combine): $30 \\times 0.004802 = 0.14406$, which rounds to **$0.1441$** ($14.41\\%$). Finally, the expected Pass count is $E[X_1] = 6(0.70) = 4.2$, and the covariance between Pass and Rework is $\\text{Cov}(X_1, X_2) = -np_1 p_2 = -6(0.70)(0.20) = -0.84$ (negative because each extra Pass resistor takes one slot away from Rework)."
             }
           ]
         },
@@ -1337,6 +1515,158 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "In One-Way Analysis of Variance (ANOVA), we compare average variation *between* brands against average random noise *within* each brand, so we must divide each sum of squares by its own degrees of freedom ($df$) before taking the $F$-ratio. Step 1 (degrees of freedom): between-group $df_1 = k - 1 = 3 - 1 = 2$, and within-group $df_2 = N - k = 15 - 3 = 12$ (sanity check: $2 + 12 = 14 = N - 1$). Step 2 (mean squares): divide $\\text{MSB} = \\frac{\\text{SSB}}{df_1} = \\frac{48}{2} = 24$ and $\\text{MSW} = \\frac{\\text{SSW}}{df_2} = \\frac{72}{12} = 6$. Step 3 ($F$-statistic): divide between-group mean square by within-group mean square: $F_0 = \\frac{24}{6} = 4.0$, meaning brand-to-brand variation is $4$ times larger than background noise inside the brands."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Paired vs. Two-Sample t-Tests, Chi-Square Contingency & Spearman Rank Correlation",
+          "body": "Three more hypothesis-testing tools appear frequently whenever you compare **two groups**, test **two-way category tables**, or measure **ranked/nonlinear monotonic trends** without assuming a bell curve.",
+          "formulas": [
+            {
+              "label": "Paired (Dependent) vs. Independent Two-Sample t-Tests",
+              "eq": "\\begin{aligned} \\text{Paired:} &\\quad t_0 = \\frac{\\bar{d} - \\mu_d}{s_d / \\sqrt{n}} \\quad (df = n - 1) \\\\ \\text{Two-Sample (Pooled):} &\\quad t_0 = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p\\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}}, \\quad s_p^2 = \\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2} \\\\ \\text{Two-Sample (Welch):} &\\quad t_0 = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}} \\quad (\\text{unequal variances}) \\end{aligned}",
+              "vars": [
+                [
+                  "$\\bar{d}, s_d$",
+                  "mean and standard deviation of the **$n$ within-pair differences** $d_i = x_{i,\\text{before}} - x_{i,\\text{after}}$ (used for paired/matched samples)"
+                ],
+                [
+                  "$\\bar{x}_1, \\bar{x}_2,\\; s_1, s_2$",
+                  "sample means and sample standard deviations of two **independent** groups of sizes $n_1$ and $n_2$"
+                ],
+                [
+                  "$s_p^2$",
+                  "**pooled variance**: weighted average of $s_1^2$ and $s_2^2$, valid only when both independent groups share roughly equal population variances ($\\sigma_1^2 = \\sigma_2^2$)"
+                ],
+                [
+                  "$df$",
+                  "degrees of freedom: **$n - 1$** for paired $t$, **$n_1 + n_2 - 2$** for pooled two-sample $t$, and the smaller Welch–Satterthwaite $df$ for unequal variances"
+                ]
+              ],
+              "steps": [
+                "First decide **Paired vs. Independent**: if the *same* transformer, motor, or operator is tested **before and after** (or items are naturally matched in pairs), compute each pair's difference $d_i$ and run a **Paired $t$-test** with $df = n - 1$.",
+                "If the two groups contain completely **different** randomly chosen units, check whether variances look comparable: use **Pooled $t$** ($df = n_1 + n_2 - 2$) when $\\sigma_1^2 \\approx \\sigma_2^2$, or **Welch's unpooled $t$** when variances differ (Welch is the safe default in modern software).",
+                "Compute $t_0$ and compare $|t_0|$ (two-tailed) or signed $t_0$ (one-tailed) against the $t$-table critical value at significance level $\\alpha$."
+              ],
+              "variations": [
+                "**Why pairing boosts sensitivity:** Testing the *same* $n$ machines before and after removes machine-to-machine baseline differences from the error term, making $s_d$ much smaller than comparing two separate batches.",
+                "**Choosing the sign of $d_i$ consistently:** Always subtract in the same order for every pair (e.g., $\\text{Before} - \\text{After}$ so a loss *reduction* gives positive $\\bar{d}$).",
+                "**Checking equal variances first:** Use a quick two-variance $F$-ratio ($F = s_{\\text{larger}}^2 / s_{\\text{smaller}}^2$) before assuming pooled variance is valid."
+              ],
+              "example": "Testing the *same* $n = 9$ transformers before and after re-insulation yields a mean core-loss reduction of $\\bar{d} = 4.0\\text{ W}$ with $s_d = 3.0\\text{ W}$. The paired test statistic is $t_0 = 4.0 / (3.0 / \\sqrt{9}) = 4.0 / 1.0 = 4.00$ ($df = 8$). Against two-tailed $t_{0.025, 8} = 2.306$, $|4.00| > 2.306$ ($p \\approx 0.004$), so we reject $H_0: \\mu_d = 0$ and conclude the upgrade genuinely lowered losses.",
+              "trap": "Never treat before-and-after measurements on the **same units** as an independent two-sample $t$-test—that wastes statistical power and violates independence. Likewise, never double $n$ to $2n - 2$ degrees of freedom on paired data; $n$ paired observations have only **$df = n - 1$**.",
+              "problem": "An engineer tests the **same** $n = 9$ transformers before and after re-insulation and finds a mean core-loss drop $\\bar{d} = 4.0\\text{ W}$ with $s_d = 3.0\\text{ W}$ ($t_{0.025, 8} = 2.306$). Should you run a **paired** or **independent two-sample** $t$-test? Compute $t_0$, $df$, and decide at two-tailed $\\alpha = 0.05$.",
+              "answer": "**Paired $t$-test**; **$df = 8$**, **$t_0 = 4.00$** $\\implies$ **Reject $H_0$** ($4.00 > 2.306$, genuine loss reduction).",
+              "walkthrough": "Because each 'before' reading and 'after' reading comes from the **exact same transformer**, the two lists are naturally linked (dependent)—so a **paired $t$-test** is mandatory (using an independent two-sample $t$-test would violate independence and wrongly claim $df = 16$). Step 1 (degrees of freedom): with $n = 9$ paired differences, $df = n - 1 = 9 - 1 = 8$. Step 2 (standard error of the mean difference): divide $s_d = 3.0\\text{ W}$ by $\\sqrt{n} = \\sqrt{9} = 3$, giving $\\text{SE}_d = 3.0 / 3 = 1.0\\text{ W}$. Step 3 (test statistic under $H_0: \\mu_d = 0$): $t_0 = \\frac{4.0 - 0}{1.0} = 4.00$. Step 4 (decision): compare $|t_0| = 4.00$ against the given two-tailed cutoff $t_{0.025, 8} = 2.306$ (two-tailed $p \\approx 0.0040 < 0.05$). Because $4.00 > 2.306$, we **reject $H_0$**—there is strong statistical evidence that re-insulation lowered core loss."
+            },
+            {
+              "label": "Chi-Square (χ²) Contingency Table Test of Independence",
+              "eq": "\\begin{aligned} \\chi^2_0 &= \\sum_{i=1}^{r} \\sum_{j=1}^{c} \\frac{(O_{ij} - E_{ij})^2}{E_{ij}}, \\quad E_{ij} = \\frac{(\\text{Row}_i\\text{ Total})(\\text{Col}_j\\text{ Total})}{N} \\\\ df &= (r - 1)(c - 1) \\end{aligned}",
+              "vars": [
+                [
+                  "$O_{ij}$",
+                  "observed raw count sitting in row $i$, column $j$ of the contingency table"
+                ],
+                [
+                  "$E_{ij}$",
+                  "expected count if the row and column categories were completely independent"
+                ],
+                [
+                  "$r, c$",
+                  "number of rows ($r$) and columns ($c$) of category labels (excluding the 'Total' margins)"
+                ],
+                [
+                  "$N$",
+                  "grand total count across all cells in the entire table"
+                ],
+                [
+                  "$df$",
+                  "degrees of freedom equal to **$(r - 1)(c - 1)$**"
+                ]
+              ],
+              "steps": [
+                "Sum each row, each column, and the grand total $N$, then compute every expected cell count $E_{ij} = (\\text{Row}_i \\times \\text{Col}_j) / N$.",
+                "Check the **sample-size condition**: every expected count $E_{ij}$ should be at least **$5$** (if not, combine sparse categories or switch to Fisher's exact test).",
+                "For each cell compute $(O_{ij} - E_{ij})^2 / E_{ij}$, add all cells together to obtain $\\chi^2_0$, and compare with the **right-tailed** cutoff $\\chi^2_{\\alpha,\\,df}$ where $df = (r - 1)(c - 1)$."
+              ],
+              "variations": [
+                "**Built-in arithmetic sanity check:** The expected counts in every row and every column must sum back to the exact same row and column totals as the observed counts.",
+                "**Special $2 \\times 2$ shortcut:** With $r = 2, c = 2$, $df = (2 - 1)(2 - 1) = 1$, and at $\\alpha = 0.05$ the right-tailed cutoff is $\\chi^2_{0.05, 1} = 3.841$ (notice $1.96^2 = 3.8416$!).",
+                "**Always right-tailed:** Squaring $(O - E)^2$ guarantees $\\chi^2_0 \\ge 0$; values near `0` match independence ($H_0$), while large values reject $H_0$."
+              ],
+              "example": "A factory checks $N = 100$ units across Day shift ($60$ total: $52$ Pass, $8$ Defective) and Night shift ($40$ total: $28$ Pass, $12$ Defective; totals $80$ Pass, $20$ Defective). Expected counts are $48, 12, 32, 8$ (all $\\ge 5$). Summing $(O - E)^2 / E$ gives $16/48 + 16/12 + 16/32 + 16/8 = 4.167$. With $df = (2 - 1)(2 - 1) = 1$, $4.167 > 3.841$, so defect rate depends on shift ($p \\approx 0.041$).",
+              "trap": "Always feed **raw counts** (NEVER percentages!) into the $\\chi^2$ formula, and do NOT count the 'Total' margin row or column in $r$ or $c$. Also check that every expected count $E_{ij} \\ge 5$ before trusting the $\\chi^2$ approximation.",
+              "problem": "A plant inspects $N = 100$ switches: **Day** ($52$ Pass, $8$ Defective; row total $60$) and **Night** ($28$ Pass, $12$ Defective; row total $40$), giving column totals $80$ Pass and $20$ Defective. Test whether defect status is independent of shift at $\\alpha = 0.05$ ($\\chi^2_{0.05, 1} = 3.841$).",
+              "answer": "**$\\chi^2_0 = 4.167$**, **$df = 1$** $\\implies$ **Reject $H_0$** ($4.167 > 3.841$; defect rate depends on shift).",
+              "walkthrough": "We want to test whether two categorical labels (**Shift** and **Pass/Defective**) are independent using a $2 \\times 2$ **Chi-Square ($\\chi^2$) contingency table** test. Step 1 (degrees of freedom): count category rows ($r = 2$) and columns ($c = 2$), excluding Total margins: $df = (2 - 1)(2 - 1) = 1$. Step 2 (expected counts under independence): Day-Pass $E = 60(80)/100 = 48$; Day-Def $E = 60(20)/100 = 12$; Night-Pass $E = 40(80)/100 = 32$; Night-Def $E = 40(20)/100 = 8$. All four expected counts are $\\ge 8$ (safely above $5$), and every row/column sum matches ($48 + 12 = 60$, $32 + 8 = 40$). Step 3 (sum $(O - E)^2 / E$): Day-Pass $(52 - 48)^2 / 48 = 16/48 = 0.3333$; Day-Def $(8 - 12)^2 / 12 = 16/12 = 1.3333$; Night-Pass $(28 - 32)^2 / 32 = 16/32 = 0.5000$; Night-Def $(12 - 8)^2 / 8 = 16/8 = 2.0000$. Add them: $\\chi^2_0 = 0.3333 + 1.3333 + 0.5000 + 2.0000 = 4.1667$. Step 4 (decision): because $4.167 > 3.841$ ($p \\approx 0.0412 < 0.05$), we **reject independence**—Night shift had a significantly higher defect rate ($30\\%$) than Day shift ($13.3\\%$)."
+            },
+            {
+              "label": "Spearman Rank Correlation (r_s — Monotonic & Ordinal Association)",
+              "eq": "r_s = 1 - \\frac{6\\sum_{i=1}^{n} d_i^2}{n(n^2 - 1)} \\quad (\\text{no tied ranks})",
+              "vars": [
+                [
+                  "$r_s$",
+                  "**Spearman rank correlation coefficient** (from $-1$ to $+1$): measures whether two variables move together **monotonically** (consistently rising or falling, even along a curved path)"
+                ],
+                [
+                  "$d_i$",
+                  "difference between the two rankings for item $i$: $d_i = \\text{Rank}(x_i) - \\text{Rank}(y_i)$"
+                ],
+                [
+                  "$n$",
+                  "number of paired observations"
+                ]
+              ],
+              "steps": [
+                "Rank all $x$-values from smallest (`1`) to largest (`n`), and separately rank all $y$-values from smallest (`1`) to largest (`n`).",
+                "Subtract paired ranks to find $d_i = \\text{Rank}(x_i) - \\text{Rank}(y_i)$, square each $d_i$, and sum them up to get $\\sum d_i^2$ (sanity check: $\\sum d_i$ must always equal `0`!).",
+                "Substitute $\\sum d_i^2$ and $n$ into $1 - \\dfrac{6\\sum d_i^2}{n(n^2 - 1)}$."
+              ],
+              "variations": [
+                "**What to do when ranks tie:** Assign each tied value the **average** of the rank positions it spans (e.g., two items tied for 2nd and 3rd both receive rank `2.5`), and compute ordinary Pearson correlation $r$ on those ranks—do NOT use the shortcut formula when many ties exist.",
+                "**Big advantage over Pearson's $r$:** Because Spearman works on **ranks** instead of raw spacing, it handles ordinal survey scores (`1 = Poor` to `5 = Excellent`), resists wild outliers, and returns **$r_s = +1.0$** on any strictly increasing curve (like $y = e^x$ or $y = x^3$) even when Pearson's $r < 1$."
+              ],
+              "example": "Five substation units ranked by load $x$ as `[1, 2, 3, 4, 5]` have fault-index ranks $y$ of `[1, 3, 2, 5, 4]`. The rank differences are `[0, -1, +1, -1, +1]` (sum $= 0$), squared sum $\\sum d_i^2 = 4$, and $r_s = 1 - \\frac{6(4)}{5(25 - 1)} = 1 - \\frac{24}{120} = 1 - 0.20 = +0.80$.",
+              "trap": "Always check that $\\sum d_i = 0$ before squaring—a nonzero sum guarantees you mis-ranked a value. And remember $r_s = +1$ proves a **monotonic** curve, NOT necessarily a straight line.",
+              "problem": "Five feeders ranked by load ($x$) as $[1, 2, 3, 4, 5]$ have failure-rate ranks ($y$) of $[1, 3, 2, 5, 4]$ (no ties). Compute Spearman's rank correlation $r_s$ and explain why engineers sometimes prefer $r_s$ over Pearson's $r$.",
+              "answer": "**$r_s = +0.80$**; preferred for **ordinal scales**, **outliers**, or **curved monotonic** trends where straight-line Pearson $r$ falls short.",
+              "walkthrough": "Because we are comparing two sets of **distinct ranks** with zero ties, the Spearman shortcut formula $r_s = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)}$ applies directly. Step 1 (rank differences $d_i = \\text{Rank}(x_i) - \\text{Rank}(y_i)$): $1 - 1 = 0$, $2 - 3 = -1$, $3 - 2 = +1$, $4 - 5 = -1$, and $5 - 4 = +1$. Quick sanity check: $0 - 1 + 1 - 1 + 1 = 0$. Step 2 (sum of squared differences): $\\sum d_i^2 = 0^2 + (-1)^2 + 1^2 + (-1)^2 + 1^2 = 0 + 1 + 1 + 1 + 1 = 4$. Step 3 (compute denominator and $r_s$): with $n = 5$, $n(n^2 - 1) = 5(25 - 1) = 5(24) = 120$, and the numerator is $6 \\times 4 = 24$. Therefore, $r_s = 1 - \\frac{24}{120} = 1 - 0.20 = \\mathbf{+0.80}$ (strong positive monotonic association). Engineers prefer $r_s$ over Pearson's $r$ whenever data are **ordinal rankings**, contain **extreme outliers**, or follow a **curved yet consistently rising/falling** relationship."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Non-Parametric Tests Selector (Ordinal Data or Heavily Skewed Small Samples)",
+          "headers": [
+            "Parametric Test (Assumes Bell Curve)",
+            "Non-Parametric Counterpart (Distribution-Free)",
+            "When to Switch & What It Compares"
+          ],
+          "rows": [
+            [
+              "**Paired $t$-test**",
+              "**Wilcoxon Signed-Rank Test**",
+              "Same units measured **before and after** (or matched pairs), when differences are heavily skewed, ordinal, or contain strong outliers with small $n$. Tests median difference via signed ranks of $|d_i|$."
+            ],
+            [
+              "**Independent Two-Sample $t$-test**",
+              "**Mann–Whitney U Test** (Wilcoxon Rank-Sum)",
+              "Comparing **2 independent groups** when $n$ is small and readings are ordinal or strongly non-Normal. Pools and ranks all observations together to test whether one group tends to produce higher values."
+            ],
+            [
+              "**One-Way ANOVA ($F$-test)**",
+              "**Kruskal–Wallis Test**",
+              "Comparing **3 or more independent groups** when ANOVA's normality or equal-variance rules fail. Ranks all combined readings and compares rank-sum groups using an approximate $\\chi^2$ statistic ($df = k - 1$)."
+            ],
+            [
+              "**Pearson's Correlation ($r$)**",
+              "**Spearman Rank Correlation ($r_s$)**",
+              "Measuring association between **ordinal** variables, outlier-prone small samples, or **nonlinear monotonic** curves (consistently uphill or downhill)."
+            ]
+          ],
+          "note": "Non-parametric (distribution-free) tests trade a small amount of statistical power on perfect bell curves for strong safety against skewness, outliers, and ordinal scales. As a simple analogy, picture judging runners by their finishing order (1st, 2nd, 3rd) instead of stopwatch seconds—one runner stopping for a broken shoe barely distorts the ranks (this is an analogy for robustness, not a claim that ranks keep all interval information).",
+          "problem": "An engineer compares **vibration severity ratings** (`1` to `5` ordinal scale) across **4 cooling-fan brands** using only $n = 6$ fans per brand. Why shouldn't they run ordinary One-Way Analysis of Variance (ANOVA), and which **non-parametric** test should they run instead?",
+          "answer": "Switch to the **Kruskal–Wallis Test** ($df = 4 - 1 = 3$); ordinary ANOVA assumes continuous, roughly Normal measurements with equal variances, which fail on small ordinal `1–5` ratings.",
+          "walkthrough": "Look at the three red flags in the problem: (1) the ratings are on an **ordinal** `1–5` scale (not smooth continuous measurements with equal numeric spacing), (2) the sample size per brand is **very small** ($n = 6$), so the Central Limit Theorem (CLT) cannot rescue non-normality, and (3) there are **4 independent groups** to compare. Ordinary One-Way **Analysis of Variance (ANOVA)** requires roughly Normal within-group readings and equal variances, making it risky here. Checking the non-parametric selector table maps **3 or more independent groups** directly from ANOVA to the **Kruskal–Wallis Test**, which converts all $24$ ratings into combined ranks and tests for differences across brands using an approximate Chi-Square ($\\chi^2$) statistic with $df = k - 1 = 4 - 1 = 3$."
         },
         {
           "type": "alert",

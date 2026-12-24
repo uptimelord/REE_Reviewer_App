@@ -224,6 +224,39 @@ window.REE_STUDY_GUIDES.push({
               "problem": "Find the sum of all coefficients in $(2x + 3)^4$, and find the constant term (free of $x$) in $(x^2 + 1/x)^6$.",
               "answer": "Sum of all coefficients **$625$**; constant term **$15$**.",
               "walkthrough": "For the first part, recall that replacing every variable with $1$ turns each power $x^m$ into $1$, leaving only the numerical coefficients added together. Plugging $x = 1$ into $(2x + 3)^4$ gives $(2(1) + 3)^4 = 5^4 = 625$.\nFor the second part, rewrite $(x^2 + 1/x)^6$ as $(x^2 + x^{-1})^6$. Its general term at index $k$ is $\\binom{6}{k}(x^2)^{6 - k}(x^{-1})^k = \\binom{6}{k} x^{12 - 2k - k} = \\binom{6}{k} x^{12 - 3k}$.\nA constant term has no $x$ in it, which means the net exponent of $x$ must equal $0$. Setting $12 - 3k = 0$ gives $3k = 12$, so $k = 4$. Substituting $k = 4$ into the binomial coefficient yields $\\binom{6}{4} = \\frac{6 \\times 5}{2 \\times 1} = 15$."
+            },
+            {
+              "label": "Vieta's Formulas, Descartes' Rule of Signs & Rational Root Theorem",
+              "eq": "\\begin{aligned} ax^2 + bx + c &= 0: \\; r_1 + r_2 = -\\frac{b}{a}, \\; r_1 r_2 = \\frac{c}{a} \\\\ ax^3 + bx^2 + cx + d &= 0: \\; \\sum r_i = -\\frac{b}{a}, \\; \\sum_{i<j} r_i r_j = \\frac{c}{a}, \\; r_1 r_2 r_3 = -\\frac{d}{a} \\\\ \\text{Possible rational roots} &= \\pm \\frac{\\text{factors of } a_0}{\\text{factors of } a_n} \\end{aligned}",
+              "vars": [
+                [
+                  "$a, b, c, d$",
+                  "coefficients of a quadratic or cubic polynomial written strictly in descending powers of $x$ (include $0$ for any missing power)"
+                ],
+                [
+                  "$r_1, r_2, r_3$",
+                  "all roots of the polynomial, counting repeated and complex conjugate roots"
+                ],
+                [
+                  "$a_0, a_n$",
+                  "constant term ($a_0$, numerator factors $p$) and leading coefficient ($a_n$, denominator factors $q$) for an integer-coefficient polynomial"
+                ]
+              ],
+              "steps": [
+                "Put the polynomial in descending-power standard form and insert $0$ coefficients for any skipped powers (for example, write $x^3 - 4x + 1$ as $1x^3 + 0x^2 - 4x + 1$) before reading Vieta's formulas.",
+                "Apply **Vieta's formulas** with alternating signs starting at minus: sum $= -b/a$, pairwise product sum $= +c/a$, triple product (cubic) $= -d/a$. Think of this as an **analogy** (not a literal proof) to a balanced see-saw where the coefficients encode collective totals of all roots without forcing you to locate each root individually.",
+                "To narrow down real roots before factoring, count sign changes between consecutive nonzero coefficients of $P(x)$ for the maximum positive real roots, and of $P(-x)$ for the maximum negative real roots (**Descartes' Rule of Signs**; actual counts can drop by even steps of $2$ because complex roots come in conjugate pairs). Then list candidate fractions $\\pm p/q$ using the **Rational Root Theorem**."
+              ],
+              "variations": [
+                "**General degree-$n$ Vieta pattern:** The sum of all $n$ roots is always $-a_{n-1}/a_n$, and the product of all $n$ roots is $(-1)^n (a_0 / a_n)$ (minus for odd degree, plus for even degree).",
+                "**Why Descartes counts drop by 2:** Real-coefficient polynomials force non-real roots into conjugate pairs ($\\alpha \\pm j\\beta$), so if two candidate positive roots are actually complex, the positive real count drops by $2$ (never by $1$).",
+                "**Missing constant term:** If $a_0 = 0$, immediately factor out the lowest power of $x$ (giving root $x = 0$) before applying the Rational Root Theorem or Descartes' Rule of Signs."
+              ],
+              "example": "For $P(x) = 2x^3 - 3x^2 - 8x + 12 = 0$, Vieta gives sum $= -(-3)/2 = 3/2$, pairwise sum $= -8/2 = -4$, and product $= -12/2 = -6$. Factoring by grouping gives $(2x - 3)(x - 2)(x + 2) = 0$, yielding roots $-2$, $3/2$, and $2$—matching Descartes' prediction of $2$ or $0$ positive roots and $1$ negative root.",
+              "trap": "Always check for **missing terms** (like a missing $x^2$ term in a cubic) and write in a $0$ coefficient before reading $b/a$, and remember that the Rational Root Theorem lists only **candidates**—it never detects irrational roots like $\\sqrt{2}$ or complex roots.",
+              "problem": "For $P(x) = 2x^3 - 3x^2 - 8x + 12 = 0$, list the candidate rational roots, apply Descartes' Rule of Signs, find the sum, pairwise sum, and product of the roots using Vieta's formulas, and determine all three roots.",
+              "answer": "Candidates $\\pm\\{1, 2, 3, 4, 6, 12, 1/2, 3/2\\}$; **$2$ or $0$ positive**, **$1$ negative** real root; Vieta sum **$3/2$**, pairwise sum **$-4$**, product **$-6$**; actual roots **$-2, 3/2, 2$**.",
+              "walkthrough": "Start by reading the descending-power coefficients of $P(x) = 2x^3 - 3x^2 - 8x + 12$: leading coefficient $a = a_3 = 2$, $b = -3$, $c = -8$, and constant term $d = a_0 = 12$.\nStep 1 (Rational Root Theorem): Every rational root $p/q$ in lowest terms has numerator $p$ dividing $a_0 = 12$ ($\\pm 1, 2, 3, 4, 6, 12$) and denominator $q$ dividing $a_3 = 2$ ($\\pm 1, 2$). Forming all unique ratios $\\pm p/q$ yields $\\pm\\{1, 2, 3, 4, 6, 12, 1/2, 3/2\\}$.\nStep 2 (Descartes' Rule of Signs): Scan coefficient signs of $P(x)$: $(+2, -3, -8, +12)$ changes sign **twice** ($+$ to $-$, then $-$ to $+$), so there are **$2$ or $0$ positive real roots**. Replace $x$ with $-x$ to get $P(-x) = -2x^3 - 3x^2 + 8x + 12$: the signs $(-2, -3, +8, +12)$ change **once** ($-$ to $+$), guaranteeing **exactly $1$ negative real root**.\nStep 3 (Vieta's Formulas): With alternating signs starting at minus, the sum of roots is $-b/a = -(-3)/2 = 3/2$, the pairwise product sum is $+c/a = -8/2 = -4$, and the triple product is $-d/a = -12/2 = -6$.\nStep 4 (Solve and verify): Grouping gives $x^2(2x - 3) - 4(2x - 3) = (2x - 3)(x^2 - 4) = (2x - 3)(x - 2)(x + 2) = 0$, so the three roots are $-2$, $3/2$, and $2$ (two positive, one negative). Check Vieta: $(-2) + 1.5 + 2 = 1.5 = 3/2$; $(-2)(1.5) + (-2)(2) + (1.5)(2) = -3 - 4 + 3 = -4$; and $(-2)(1.5)(2) = -6$—every single check matches exactly."
             }
           ]
         }
@@ -410,6 +443,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "At what time between 12:00 noon and 1:00 p.m. are the hour and minute hands exactly $180^\\circ$ apart?",
               "answer": "**12:32.73 p.m.** ($M = 360/11 \\approx 32.73\\text{ min}$)",
               "walkthrough": "At 12:00 noon, both hands start together at $0^\\circ$, so the starting hour parameter is $H = 0$ (not $12$). Because the minute hand gains $5.5^\\circ = \\frac{11}{2}^\\circ$ on the hour hand every minute, we apply the clock-angle formula $M = \\frac{2}{11}(30H \\pm \\theta)$ with $\\theta = 180^\\circ$.\nChoosing the minus sign would give a negative minute value ($-360/11$), so we use the plus sign: $M = \\frac{2}{11}(30(0) + 180) = \\frac{2 \\times 180}{11} = \\frac{360}{11} \\approx 32.73\\text{ min}$.\nSince $0 \\le 32.73 < 60$, this time lies cleanly inside the 12:00–1:00 window: the hands point in exact opposite directions at **12:32.73 p.m.** (roughly 12:32 and 44 seconds)."
+            },
+            {
+              "label": "Direct, Inverse, Joint & Combined Variation (Percentage Scaling)",
+              "eq": "\\begin{aligned} \\text{Direct: } y &= kx, \\quad \\text{Inverse: } y = \\frac{k}{x} \\\\ \\text{Combined: } z &= k\\frac{x^a y^b}{w^c} \\implies \\frac{z_2}{z_1} = \\left(\\frac{x_2}{x_1}\\right)^a \\left(\\frac{y_2}{y_1}\\right)^b \\left(\\frac{w_1}{w_2}\\right)^c \\end{aligned}",
+              "vars": [
+                [
+                  "$k$",
+                  "constant of proportionality (always cancels out in ratio and percentage-change problems)"
+                ],
+                [
+                  "$x, y, w$",
+                  "input quantities: **joint** variables sit in the numerator (direct proportionality), while **inverse** variables sit in the denominator"
+                ],
+                [
+                  "$a, b, c$",
+                  "exponents describing powers or roots (for example, square means $2$, cube root means $1/3$)"
+                ]
+              ],
+              "steps": [
+                "Translate the English wording straight into algebra: '**varies directly as**' or '**jointly as**' puts factors in the **numerator**, while '**varies inversely as**' puts factors in the **denominator**, all multiplied by one constant $k$.",
+                "If actual numeric values are asked for, solve for $k$ from the first snapshot and plug $k$ into the second snapshot.",
+                "If a **percentage change** is asked for, skip solving for $k$ entirely: replace each changed variable by its growth factor ($+p\\% \\to 1 + p/100$; $-p\\% \\to 1 - p/100$), multiply and divide those factors with their exponents, and compute $(z_2/z_1 - 1) \\times 100\\%$."
+              ],
+              "variations": [
+                "**Direct vs. Inverse everyday check:** Direct variation scales together (doubling hours worked at fixed pay doubles wages); inverse variation trades off (doubling crew size on a fixed job halves the completion time)—this is an intuitive **analogy** for spotting which variable goes on top versus bottom, though real-world limits like overtime or crowding can break pure proportionality.",
+                "**Eliminating $k$ with ratios:** Whenever a problem asks 'how many times larger' or 'what percent change', setting up $z_2/z_1$ cancels $k$ instantly so you never need initial values.",
+                "**Combining simultaneous percentage changes:** Never simply add percentages! Two sequential or multiplicative factors like $+20\\%$ and $+10\\%$ produce $1.20 \\times 1.10 = 1.32$ ($+32\\%$), not $+30\\%$."
+              ],
+              "example": "If $z = kx^2 y/w$, with $z = 40$ when $x = 2, y = 5, w = 1$, then $k = 40(1)/(2^2 \\cdot 5) = 2$. If $x$ increases by $20\\%$, $y$ increases by $10\\%$, and $w$ decreases by $20\\%$, the scaling ratio is $(1.20)^2(1.10)/(0.80) = 1.584/0.80 = 1.98$, which means $z$ increases by **exact $98\\%$**.",
+              "trap": "When a denominator variable **decreases** by $20\\%$, do NOT multiply $z$ by $1.20$—dividing by $0.80$ multiplies $z$ by $1/0.80 = 1.25$ ($+25\\%$), NOT $+20\\%$!",
+              "problem": "A quantity $z$ varies jointly as $x^2$ and $y$ and inversely as $w$. First find the variation constant $k$ if $z = 40$ when $x = 2, y = 5, w = 1$. Then find the exact percentage change in $z$ if $x$ increases by $20\\%$, $y$ increases by $10\\%$, and $w$ decreases by $20\\%$.",
+              "answer": "**$k = 2$**; $z$ increases by **$98\\%$**.",
+              "walkthrough": "Translate the wording into a combined variation equation: 'varies jointly as $x^2$ and $y$' places $x^2 y$ in the numerator, and 'inversely as $w$' places $w$ in the denominator, giving $z = k\\frac{x^2 y}{w}$.\nStep 1 (Find $k$): Substitute $z = 40, x = 2, y = 5, w = 1$: $40 = k\\frac{2^2(5)}{1} = 20k$, so $k = \\frac{40}{20} = 2$.\nStep 2 (Apply the percentage-scaling shortcut): Because $k$ cancels in the ratio $z_2/z_1$, replace each variable by its multiplier: $x$ increases by $20\\% \\to 1.20$, $y$ increases by $10\\% \\to 1.10$, and $w$ decreases by $20\\% \\to 1 - 0.20 = 0.80$.\nStep 3 (Compute $z_2/z_1$): $\\frac{z_2}{z_1} = \\frac{(1.20)^2(1.10)}{0.80} = \\frac{1.44 \\times 1.10}{0.80} = \\frac{1.584}{0.80} = 1.98$.\nStep 4 (Convert back to percent change): Subtract $1$ and multiply by $100\\%$: $(1.98 - 1) \\times 100\\% = +98\\%$. Because the result is positive, $z$ increases by exactly **$98\\%$**."
+            },
+            {
+              "label": "Digit-Reversal, Coin & Diophantine Whole-Number Problems",
+              "eq": "\\begin{aligned} N &= 10t + u, \\quad N_{\\text{rev}} = 10u + t \\\\ |N_{\\text{rev}} - N| &= 9|u - t|, \\quad N_{\\text{rev}} + N = 11(t + u) \\\\ ax + by &= c \\quad (x, y \\in \\mathbb{Z}_{>0}) \\end{aligned}",
+              "vars": [
+                [
+                  "$t, u$",
+                  "tens digit ($1 \\le t \\le 9$) and units digit ($0 \\le u \\le 9$, or $1 \\le u \\le 9$ if the reversed number stays two-digit)"
+                ],
+                [
+                  "$N, N_{\\text{rev}}$",
+                  "original two-digit integer value ($10t + u$) and the integer formed after swapping its digits ($10u + t$)"
+                ],
+                [
+                  "$a, b, c$",
+                  "integer unit values (coin denominations or item prices) and integer total in a linear **Diophantine equation** seeking whole-number counts $x, y$"
+                ]
+              ],
+              "steps": [
+                "In **digit problems**, NEVER write a two-digit number as $tu$ (that looks like multiplication $t \\times u$). Always expand by place value: $10t + u$ for two digits, or $100h + 10t + u$ for three digits.",
+                "Subtract or add directly using the shortcuts: reversing a two-digit number changes its value by **$9(u - t)$** (always divisible by $9$), and the sum of the original and reversed numbers is **$11(t + u)$** (always divisible by $11$).",
+                "In **coin and Diophantine problems** where there is one equation in two whole-number unknowns ($ax + by = c$), first divide out the Greatest Common Divisor (GCD) of $a, b, c$ to shrink the numbers (no integer solution exists if $\\gcd(a, b)$ does not divide $c$). Then test valid integer values of the variable with the **larger coefficient** until every pair within positive bounds is checked."
+              ],
+              "variations": [
+                "**Reversing a three-digit number ($100h + 10t + u$):** Subtracting the reversed number $100u + 10t + h$ cancels the middle digit $10t$ and leaves $99(h - u)$, always a multiple of $99$.",
+                "**Coin problems with two equations:** When total coin count ($x + y = M$) AND total monetary value ($v_1 x + v_2 y = C$) are both given, convert everything into the same smallest unit (centavos or pesos) so all coefficients are clean integers before eliminating.",
+                "**Step size between Diophantine solutions:** Once you find one valid integer pair $(x_0, y_0)$ for reduced $a'x + b'y = c'$, every other integer solution steps by $(x_0 - k b',\\; y_0 + k a')$ for integers $k$."
+              ],
+              "example": "If a two-digit number has digit sum $t + u = 11$ and reversing it adds $27$, then $9(u - t) = 27 \\implies u - t = 3$. Adding the two equations gives $2u = 14 \\implies u = 7, t = 4$, so the original number is **$47$** (reversed: $74$, and $74 - 47 = 27$). For $30x + 50y = 290$ in positive integers, reducing by $10$ gives $3x + 5y = 29$, whose positive integer solutions are $(x, y) = (8, 1)$ and $(3, 4)$.",
+              "trap": "Always check the **domain** of every answer: digits must be single integers from $0$ to $9$ (and leading digits cannot be $0$), and coin/item counts must be non-negative whole numbers—never accept a fractional count like $x = 6.33$ binders!",
+              "problem": "Part A: The digits of a two-digit number sum to $11$. Reversing the digits produces a number $27$ larger than the original. Find the original number. Part B: A shop sells notebooks at PHP 30 each and binders at PHP 50 each for a total sale of PHP 290. Find all positive whole-number combinations $(x, y)$ of notebooks and binders sold.",
+              "answer": "Part A: **$47$**; Part B: **$(8, 1)$** and **$(3, 4)$**.",
+              "walkthrough": "Part A (Digit reversal): Let $t$ be the tens digit and $u$ be the units digit, so the original number is $10t + u$ and the reversed number is $10u + t$. We know $t + u = 11$. Because reversing increases the value by $27$, write $(10u + t) - (10t + u) = 27$, which simplifies to $9u - 9t = 27$, or $u - t = 3$. Add $t + u = 11$ and $u - t = 3$ to eliminate $t$: $2u = 14$, giving $u = 7$, and then $t = 11 - 7 = 4$. The original number is **$47$** (check: $74 - 47 = 27$ and $4 + 7 = 11$).\nPart B (Diophantine whole numbers): Set $30x + 50y = 290$ with integers $x \\ge 1$ and $y \\ge 1$. Divide every term by $\\gcd(30, 50) = 10$ to get the simpler equation $3x + 5y = 29$. Test integer values of $y$ (the larger coefficient) where $5y < 29$, so $y \\in \\{1, 2, 3, 4, 5\\}$: for $y = 1$, $3x = 24 \\implies x = 8$ (valid!); for $y = 2$, $3x = 19$ (not divisible by $3$); for $y = 3$, $3x = 14$ (no); for $y = 4$, $3x = 9 \\implies x = 3$ (valid!); for $y = 5$, $3x = 4$ (no). Thus the only two positive whole-number solutions are **$(8, 1)$** and **$(3, 4)$** (check: $30(8) + 50(1) = 290$ and $30(3) + 50(4) = 290$)."
             }
           ]
         }
@@ -755,6 +854,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "How many diagonals does a $20$-sided polygon have, and what is each interior angle if it is regular?",
               "answer": "**$170$ diagonals**, **$162^\\circ$** each",
               "walkthrough": "Start with the diagonal count for an $n$-sided polygon where $n = 20$. From any single vertex, you cannot draw a diagonal to itself or to its two immediate neighbors, leaving $n - 3 = 17$ choices. Across all $20$ vertices that gives $20 \\times 17 = 340$ directed connections, and dividing by $2$ removes double-counting: $D = \\frac{20(20 - 3)}{2} = \\frac{340}{2} = 170$ diagonals.\nNext, find each interior angle of a regular $20$-gon. The sum of all interior angles is $(n - 2)180^\\circ = (20 - 2)180^\\circ = 18 \\times 180^\\circ = 3{,}240^\\circ$. Dividing equally among all $20$ vertices gives $\\theta_{\\text{int}} = \\frac{3{,}240^\\circ}{20} = 162^\\circ$. (Quick check: each exterior angle is $360^\\circ / 20 = 18^\\circ$, and $180^\\circ - 18^\\circ = 162^\\circ$.)"
+            },
+            {
+              "label": "Annulus (Circular Ring) & Reflex Angle",
+              "eq": "\\begin{aligned} A_{\\text{annulus}} &= \\pi(R^2 - r^2) = \\pi(R - r)(R + r) \\\\ 180^\\circ &< \\theta_{\\text{reflex}} < 360^\\circ \\quad (\\pi < \\theta_{\\text{reflex}} < 2\\pi) \\\\ \\theta_{\\text{reflex}} &= 360^\\circ - \\theta_{\\text{small}} \\end{aligned}",
+              "vars": [
+                [
+                  "$R, r$",
+                  "outer radius and inner hole radius of two concentric circles forming a flat ring (annulus), with $R > r$"
+                ],
+                [
+                  "$A_{\\text{annulus}}$",
+                  "shaded ring area left after punching the inner circle out of the outer circle"
+                ],
+                [
+                  "$\\theta_{\\text{reflex}}$",
+                  "angle strictly larger than a straight line ($180^\\circ$) and strictly smaller than a full turn ($360^\\circ$)"
+                ]
+              ],
+              "steps": [
+                "Think of an **annulus** as a flat washer or donut slice (**analogy** for intuition, not a literal proof): compute the big outer disk area $\\pi R^2$, subtract the punched-out hole $\\pi r^2$, and factor as $\\pi(R^2 - r^2)$ (never square the difference!).",
+                "If a problem gives a **chord of the outer circle tangent to the inner circle** (length $L$), form the right triangle with hypotenuse $R$, leg $r$, and half-chord $L/2$: $R^2 - r^2 = (L/2)^2$, giving the clever shortcut $A = \\pi(L/2)^2$!",
+                "To find a **reflex angle** around a vertex or circle center, subtract the smaller interior angle ($\\theta_{\\text{small}}$) from one complete revolution: $360^\\circ - \\theta_{\\text{small}}$ (or $2\\pi - \\theta_{\\text{small}}$ in radians)."
+              ],
+              "variations": [
+                "**Mean-circumference view:** Factoring $\\pi(R^2 - r^2) = 2\\pi\\left(\\frac{R + r}{2}\\right)(R - r)$ writes the annulus area as average circumference times ring thickness—matching Pappus's volume/area idea.",
+                "**Angle classification ladder:** Acute ($0^\\circ < \\theta < 90^\\circ$), Right ($90^\\circ$), Obtuse ($90^\\circ < \\theta < 180^\\circ$), Straight ($180^\\circ$), **Reflex** ($180^\\circ < \\theta < 360^\\circ$), and Full/Perigon ($360^\\circ$).",
+                "**Watch the chord-tangent shortcut:** When only the tangent chord length $L$ is given, you do NOT need $R$ or $r$ separately because $R^2 - r^2$ already equals $(L/2)^2$."
+              ],
+              "example": "A circular washer with outer radius $R = 10\\text{ cm}$ and inner radius $r = 6\\text{ cm}$ has ring area $A = \\pi(10^2 - 6^2) = \\pi(100 - 36) = 64\\pi \\approx 201.06\\text{ cm}^2$. If a sector cut subtends an acute angle of $70^\\circ$, the remaining reflex angle is $360^\\circ - 70^\\circ = 290^\\circ = \\frac{29\\pi}{18}\\text{ rad} \\approx 5.0615\\text{ rad}$.",
+              "trap": "Never write the annulus area as $\\pi(R - r)^2$! Subtracting radii before squaring shrinks the answer wildly (giving $16\\pi$ instead of $64\\pi$ for $R = 10, r = 6$). Always square each radius first: $\\pi(R^2 - r^2)$.",
+              "problem": "A circular concrete washer (annulus) has outer radius $R = 10\\text{ cm}$ and inner hole radius $r = 6\\text{ cm}$. Find its cross-sectional ring area, and if a radial cut subtends an interior acute angle of $70^\\circ$, find the corresponding reflex angle in both degrees and radians.",
+              "answer": "**$64\\pi \\approx 201.06\\text{ cm}^2$**; reflex angle **$290^\\circ = \\dfrac{29\\pi}{18}\\text{ rad} \\approx 5.0615\\text{ rad}$**.",
+              "walkthrough": "Part 1 (Annulus area): Start with the outer circle minus the concentric inner hole: $A = \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2)$. Substitute $R = 10\\text{ cm}$ and $r = 6\\text{ cm}$: $R^2 = 100\\text{ cm}^2$ and $r^2 = 36\\text{ cm}^2$, so $R^2 - r^2 = 100 - 36 = 64\\text{ cm}^2$. Multiplying by $\\pi$ yields $A = 64\\pi \\approx 201.06\\text{ cm}^2$. (Factor check: $(10 - 6)(10 + 6) = 4 \\times 16 = 64$.)\nPart 2 (Reflex angle): A reflex angle sits strictly between $180^\\circ$ and $360^\\circ$ (the larger 'outside' sweep around the same vertex). Subtract the given $70^\\circ$ interior angle from a full circle: $\\theta_{\\text{reflex}} = 360^\\circ - 70^\\circ = 290^\\circ$, which clearly lies in $(180^\\circ, 360^\\circ)$. Convert to radians by multiplying by $\\frac{\\pi}{180^\\circ}$: $290 \\times \\frac{\\pi}{180} = \\frac{29\\pi}{18}\\text{ rad} \\approx 5.0615\\text{ rad}$."
+            },
+            {
+              "label": "Cyclic Quadrilateral: Opposite Angles, Brahmagupta & Ptolemy",
+              "eq": "\\begin{aligned} \\angle A + \\angle C &= \\angle B + \\angle D = 180^\\circ \\\\ A &= \\sqrt{(s - a)(s - b)(s - c)(s - d)}, \\quad s = \\frac{a + b + c + d}{2} \\\\ AC \\cdot BD &= AB \\cdot CD + BC \\cdot DA = ac + bd \\end{aligned}",
+              "vars": [
+                [
+                  "$a, b, c, d$",
+                  "four consecutive side lengths around the circle in cyclic order ($AB = a, BC = b, CD = c, DA = d$), so opposite pairs are $(a, c)$ and $(b, d)$"
+                ],
+                [
+                  "$s$",
+                  "semiperimeter equal to half the total perimeter"
+                ],
+                [
+                  "$AC, BD$",
+                  "the two interior diagonals of the inscribed quadrilateral $ABCD$"
+                ]
+              ],
+              "steps": [
+                "First verify the quadrilateral is **cyclic** (all four vertices lie on a single circle, equivalently opposite interior angles add to **$180^\\circ$**). Do NOT apply Brahmagupta or Ptolemy to a non-cyclic quadrilateral.",
+                "To compute area from the four sides alone, find the semiperimeter $s = (a + b + c + d)/2$ and plug directly into **Brahmagupta's formula** (the 4-sided cousin of Heron's formula).",
+                "To connect diagonals and sides, use **Ptolemy's theorem**: the product of the **two diagonals** equals the sum of the products of the **two pairs of opposite sides** ($AC \\cdot BD = ac + bd$)."
+              ],
+              "variations": [
+                "**Notation check on Ptolemy's theorem:** In cyclic order $A\\text{-}B\\text{-}C\\text{-}D$, opposite side pairs are $(a, c)$ and $(b, d)$, giving $AC \\cdot BD = ac + bd$. Some board reviewers label the two opposite pairs directly as $(a, b)$ and $(c, d)$, writing $AC \\cdot BD = ab + cd$—always anchor your memory to the words **'opposite sides'**, never raw letters!",
+                "**General (non-cyclic) quadrilateral area (Bretschneider's formula):** If opposite angles are NOT supplementary, let $\\theta = (\\angle A + \\angle C)/2$: $A = \\sqrt{(s-a)(s-b)(s-c)(s-d) - abcd\\cos^2\\theta}$. Notice that when $\\angle A + \\angle C = 180^\\circ$, $\\cos 90^\\circ = 0$ and it collapses cleanly to Brahmagupta.",
+                "**Circumradius ($R$) of a cyclic quadrilateral (Parameshvara's formula):** $R = \\frac{\\sqrt{(ab + cd)(ac + bd)(ad + bc)}}{4A}$—useful when a circle encloses four known chord sides."
+              ],
+              "example": "Two right triangles $(7, 24, 25)$ and $(15, 20, 25)$ share diameter $AC = 25\\text{ cm}$, forming a cyclic quadrilateral with consecutive sides $a = 7, b = 24, c = 20, d = 15\\text{ cm}$. Then $s = (7 + 24 + 20 + 15)/2 = 33\\text{ cm}$, Brahmagupta gives $A = \\sqrt{26 \\times 9 \\times 13 \\times 18} = \\sqrt{54{,}756} = 234\\text{ cm}^2$, and Ptolemy gives $25 \\cdot BD = 7(20) + 24(15) = 500 \\implies BD = 20\\text{ cm}$.",
+              "trap": "In Ptolemy's theorem, always multiply **opposite** sides together—never adjacent sides! And verify opposite angles sum to $180^\\circ$ before applying Brahmagupta; on a non-cyclic rhombus, Brahmagupta wildly overestimates the area because it omits the $-abcd\\cos^2\\theta$ term.",
+              "problem": "Cyclic quadrilateral $ABCD$ is inscribed in a circle of diameter $AC = 25\\text{ cm}$, with consecutive sides $a = AB = 7\\text{ cm}$, $b = BC = 24\\text{ cm}$, $c = CD = 20\\text{ cm}$, and $d = DA = 15\\text{ cm}$ (so $\\angle B = \\angle D = 90^\\circ$). Find its area using Brahmagupta's formula and the length of the second diagonal $BD$ using Ptolemy's theorem.",
+              "answer": "Area **$234\\text{ cm}^2$**; diagonal **$BD = 20\\text{ cm}$**.",
+              "walkthrough": "First confirm the quadrilateral is cyclic: opposite angles $\\angle B = 90^\\circ$ and $\\angle D = 90^\\circ$ sum to $180^\\circ$, so all four vertices sit on the circle of diameter $AC = 25\\text{ cm}$.\nStep 1 (Brahmagupta's area): Compute the semiperimeter $s = \\frac{7 + 24 + 20 + 15}{2} = \\frac{66}{2} = 33\\text{ cm}$. Next compute the four differences: $s - a = 33 - 7 = 26$, $s - b = 33 - 24 = 9$, $s - c = 33 - 20 = 13$, and $s - d = 33 - 15 = 18$. Multiply them: $26 \\times 9 \\times 13 \\times 18 = (2 \\times 13)(9)(13)(2 \\times 9) = 2^2 \\times 9^2 \\times 13^2 = (2 \\times 9 \\times 13)^2 = 234^2 = 54{,}756$. Taking the square root gives **$A = 234\\text{ cm}^2$**. (Cross-check via the two right triangles: $\\frac{1}{2}(7)(24) + \\frac{1}{2}(15)(20) = 84 + 150 = 234\\text{ cm}^2$—exact match!)\nStep 2 (Ptolemy's theorem): Opposite side pairs are $(a, c) = (7, 20)$ and $(b, d) = (24, 15)$. Setting $AC \\cdot BD = ac + bd$ gives $25 \\cdot BD = (7)(20) + (24)(15) = 140 + 360 = 500$. Dividing by $25$ yields **$BD = \\frac{500}{25} = 20\\text{ cm}$**."
             }
           ]
         },
@@ -933,6 +1098,63 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "Because we are given both parallel end cross-sectional areas and the exact midsection area halfway along the solid's length, the **prismatoid formula** $V = \\frac{L}{6}(A_1 + 4A_m + A_2)$ gives the exact volume directly.\nSubstitute $L = 6\\text{ m}$, $A_1 = 10\\text{ m}^2$, $A_m = 16\\text{ m}^2$, and $A_2 = 26\\text{ m}^2$. First compute the weighted midsection term: $4A_m = 4 \\times 16 = 64\\text{ m}^2$. Next sum all three terms inside the parentheses: $10 + 64 + 26 = 100\\text{ m}^2$.\nFinally multiply by $\\frac{L}{6} = \\frac{6}{6} = 1\\text{ m}$, giving $V = 1 \\times 100 = 100\\text{ m}^3$."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "The Five Regular Polyhedra (Platonic Solids) & Euler's Formula ($V - E + F = 2$)",
+          "headers": [
+            "Platonic Solid",
+            "Face Shape ($p$ sides)",
+            "Faces ($F$)",
+            "Edges ($E$)",
+            "Vertices ($V$)",
+            "Euler Check ($V - E + F$)"
+          ],
+          "rows": [
+            [
+              "**Tetrahedron**",
+              "Equilateral triangle ($3$)",
+              "$4$",
+              "$6$",
+              "$4$",
+              "$4 - 6 + 4 = 2$"
+            ],
+            [
+              "**Cube (Hexahedron)**",
+              "Square ($4$)",
+              "$6$",
+              "$12$",
+              "$8$",
+              "$8 - 12 + 6 = 2$"
+            ],
+            [
+              "**Octahedron**",
+              "Equilateral triangle ($3$)",
+              "$8$",
+              "$12$",
+              "$6$",
+              "$6 - 12 + 8 = 2$"
+            ],
+            [
+              "**Dodecahedron**",
+              "Regular pentagon ($5$)",
+              "$12$",
+              "$30$",
+              "$20$",
+              "$20 - 30 + 12 = 2$"
+            ],
+            [
+              "**Icosahedron**",
+              "Equilateral triangle ($3$)",
+              "$20$",
+              "$30$",
+              "$12$",
+              "$12 - 30 + 20 = 2$"
+            ]
+          ],
+          "problem": "A regular dodecahedron has $F = 12$ congruent regular pentagonal faces ($5$ sides per face). Use edge double-counting and Euler's polyhedron formula $V - E + F = 2$ to compute its number of edges $E$ and vertices $V$.",
+          "answer": "**$E = 30$ edges** and **$V = 20$ vertices**.",
+          "walkthrough": "Only five convex polyhedra can be built from identical regular polygons meeting identically at every corner—the **Platonic solids** (memory order by face count: $4, 6, 8, 12, 20$).\nStep 1 (Find edges $E$ by double-counting): Each of the $F = 12$ pentagonal faces contributes $5$ face edges, giving $12 \\times 5 = 60$ face-side incidences. Because every edge on a closed solid is shared by **exactly $2$ neighboring faces**, divide by $2$: $E = \\frac{12 \\times 5}{2} = 30$ edges.\nStep 2 (Find vertices $V$ via Euler's formula): Every convex polyhedron obeys $V - E + F = 2$ (imagine the solid inflated like a balloon—an **analogy** only, not a formal proof—where the surface network always balances corners minus seams plus panels to $2$). Substitute $E = 30$ and $F = 12$: $V - 30 + 12 = 2 \\implies V - 18 = 2 \\implies V = 20$ vertices. (Notice the duality pair: Cube/Octahedron swap $F \\leftrightarrow V$ at $6 \\leftrightarrow 8$, and Dodecahedron/Icosahedron swap $F \\leftrightarrow V$ at $12 \\leftrightarrow 20$!)"
         }
       ]
     },
@@ -1158,6 +1380,72 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A 3D line makes angles $\\alpha = 60^\\circ$ and $\\beta = 45^\\circ$ with the positive $x$- and $y$-axes. Find its acute angle $\\gamma$ with the $z$-axis.",
               "answer": "**$\\gamma = 60^\\circ$**",
               "walkthrough": "Any straight line in 3D space obeys the direction-cosine identity $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$, which comes directly from dividing the 3D Pythagorean theorem $(\\Delta x)^2 + (\\Delta y)^2 + (\\Delta z)^2 = d^2$ by $d^2$.\nFirst evaluate the known squared cosines: $\\cos 60^\\circ = \\frac{1}{2}$ gives $\\cos^2 60^\\circ = \\frac{1}{4} = 0.25$, and $\\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$ gives $\\cos^2 45^\\circ = \\frac{2}{4} = 0.50$.\nSubstitute both values into the identity and solve for $\\cos^2\\gamma$: $\\cos^2\\gamma = 1 - 0.25 - 0.50 = 0.25 = \\frac{1}{4}$. Because the question asks for the **acute** angle ($0^\\circ < \\gamma < 90^\\circ$), take the positive square root: $\\cos\\gamma = +\\frac{1}{2}$, which yields $\\gamma = \\arccos(0.5) = 60^\\circ$."
+            },
+            {
+              "label": "Polar Coordinates & Classic Polar Curves (Cardioid, Rose & Lemniscate)",
+              "eq": "\\begin{aligned} x &= r\\cos\\theta, \\; y = r\\sin\\theta, \\; r = \\sqrt{x^2 + y^2}, \\; \\tan\\theta = \\frac{y}{x} \\\\ \\text{Cardioid: } r &= a(1 \\pm \\cos\\theta) \\text{ or } a(1 \\pm \\sin\\theta) \\\\ \\text{Rose: } r &= a\\cos(n\\theta) \\text{ or } a\\sin(n\\theta) \\\\ \\text{Lemniscate: } r^2 &= a^2\\cos(2\\theta) \\text{ or } a^2\\sin(2\\theta) \\end{aligned}",
+              "vars": [
+                [
+                  "$(r, \\theta)$",
+                  "polar radius (distance from origin) and counterclockwise angle from the positive $x$-axis"
+                ],
+                [
+                  "$a$",
+                  "positive scale parameter setting loop/petal radius (for a cardioid, maximum radius is $2a$)"
+                ],
+                [
+                  "$n$",
+                  "positive integer controlling rose-curve petal count: **odd $n$ produces $n$ petals**, **even $n$ produces $2n$ petals**"
+                ]
+              ],
+              "steps": [
+                "To convert $(x, y) \\to (r, \\theta)$, compute $r = \\sqrt{x^2 + y^2}$ and locate the **exact quadrant** of $(x, y)$ before taking $\\arctan(y/x)$: add $180^\\circ$ ($\\pi$) in Quadrants II and III, and add $360^\\circ$ ($2\\pi$) in Quadrant IV.",
+                "To recognize a polar equation on sight: $1 \\pm \\cos\\theta$ (or $\\sin\\theta$) forms a heart-shaped **cardioid** touching the origin; single trig $a\\cos(n\\theta)$ (or $\\sin(n\\theta)$) forms a **rose curve**; and **$r^2 = a^2\\cos(2\\theta)$** (or $\\sin(2\\theta)$) forms a two-loop figure-eight **lemniscate**.",
+                "For rose petal counts, check whether $n$ is odd or even: odd $n$ retraces every petal twice over $0 \\le \\theta \\le 2\\pi$ (leaving **$n$ distinct petals**), whereas even $n$ draws **$2n$ distinct petals**."
+              ],
+              "variations": [
+                "**Symmetry quick-check:** Equations using $\\cos\\theta$ alone are symmetric across the $x$-axis (polar axis); equations using $\\sin\\theta$ alone are symmetric across the $y$-axis ($\\theta = \\pi/2$).",
+                "**Limaçon family:** Generalizing a cardioid to $r = a \\pm b\\cos\\theta$ gives an **inner loop** if $a < b$, a **cardioid** if $a = b$, a **dimpled limaçon** if $b < a < 2b$, and a **convex oval** if $a \\ge 2b$.",
+                "**Polar area formula:** Area swept from $\\theta_1$ to $\\theta_2$ is $A = \\frac{1}{2}\\int_{\\theta_1}^{\\theta_2} r^2\\,d\\theta$ (notice a cardioid encloses $\\frac{3}{2}\\pi a^2$ and a lemniscate $r^2 = a^2\\cos 2\\theta$ encloses total area $a^2$)."
+              ],
+              "example": "The point $(-3, 3\\sqrt{3})$ sits in Quadrant II, so $r = \\sqrt{9 + 27} = 6$ and $\\theta = 180^\\circ - \\arctan(\\sqrt{3}) = 120^\\circ = \\frac{2\\pi}{3}$. The curve $r = 5\\cos(3\\theta)$ is a $3$-petal rose (odd $n$), $r = 5\\cos(4\\theta)$ is an $8$-petal rose (even $n$), $r = 4(1 + \\cos\\theta)$ is a cardioid reaching $r_{\\max} = 8$, and $r^2 = 16\\cos(2\\theta)$ is a lemniscate reaching $r_{\\max} = 4$.",
+              "trap": "Never trust raw calculator $\\arctan(y/x)$ blindly—for $(-3, 3\\sqrt{3})$, your calculator outputs $-60^\\circ$ (Quadrant IV!), completely opposite the true Quadrant II angle $120^\\circ$. And never forget that **even $n$ doubles** the rose petal count ($2n$, not $n$)!",
+              "problem": "Convert Cartesian point $(-3, 3\\sqrt{3})$ to polar coordinates $(r, \\theta)$ with $r > 0$ and $0 \\le \\theta < 2\\pi$. Then identify the shape, maximum radius, and petal count (if any) of: (a) $r = 4(1 + \\cos\\theta)$, (b) $r = 5\\cos(3\\theta)$, (c) $r = 5\\cos(4\\theta)$, and (d) $r^2 = 16\\cos(2\\theta)$.",
+              "answer": "**$(6,\\; 2\\pi/3)$** ($120^\\circ$); (a) cardioid, $r_{\\max} = 8$; (b) rose, **$3$ petals**, $r_{\\max} = 5$; (c) rose, **$8$ petals**, $r_{\\max} = 5$; (d) lemniscate, $r_{\\max} = 4$.",
+              "walkthrough": "Part 1 (Coordinate conversion): Compute the radius $r = \\sqrt{(-3)^2 + (3\\sqrt{3})^2} = \\sqrt{9 + 27} = \\sqrt{36} = 6$. Since $x = -3 < 0$ and $y = 3\\sqrt{3} > 0$, the point lies in **Quadrant II**. The reference angle satisfies $\\tan\\alpha = \\left|\\frac{3\\sqrt{3}}{-3}\\right| = \\sqrt{3}$, so $\\alpha = 60^\\circ = \\frac{\\pi}{3}$. Subtract from $180^\\circ$ ($\\pi$) to enter Quadrant II: $\\theta = 180^\\circ - 60^\\circ = 120^\\circ = \\frac{2\\pi}{3}$. Thus $(r, \\theta) = (6, 2\\pi/3)$ (check: $6\\cos 120^\\circ = -3$ and $6\\sin 120^\\circ = 3\\sqrt{3}$).\nPart 2 (Curve recognition): (a) $r = 4(1 + \\cos\\theta)$ matches $a(1 + \\cos\\theta)$ with $a = 4$, a **cardioid** peaking at $\\theta = 0$ with $r_{\\max} = 4(1 + 1) = 8$. (b) $r = 5\\cos(3\\theta)$ is a **rose curve** with odd $n = 3$, so it has **$3$ petals** of length $5$. (c) $r = 5\\cos(4\\theta)$ is a **rose curve** with even $n = 4$, so petal count doubles to $2(4) = $ **$8$ petals** of length $5$. (d) $r^2 = 16\\cos(2\\theta)$ matches $a^2\\cos(2\\theta)$ with $a = \\sqrt{16} = 4$, a two-loop **lemniscate** with maximum radius $r_{\\max} = 4$ (where $\\cos 2\\theta = 1$)."
+            },
+            {
+              "label": "3D Vectors: Dot, Cross & Scalar Triple Products",
+              "eq": "\\begin{aligned} \\mathbf{A} \\cdot \\mathbf{B} &= A_x B_x + A_y B_y + A_z B_z = \\|\\mathbf{A}\\|\\|\\mathbf{B}\\|\\cos\\theta \\\\ \\mathbf{A} \\times \\mathbf{B} &= \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ A_x & A_y & A_z \\\\ B_x & B_y & B_z \\end{vmatrix}, \\quad \\text{Area}_{\\text{para}} = \\|\\mathbf{A} \\times \\mathbf{B}\\| \\\\ V_{\\text{parallelepiped}} &= |\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C})| \\end{aligned}",
+              "vars": [
+                [
+                  "$\\mathbf{A} \\cdot \\mathbf{B}$",
+                  "scalar **dot product**: equals $0$ when two nonzero vectors are perpendicular ($90^\\circ$)"
+                ],
+                [
+                  "$\\mathbf{A} \\times \\mathbf{B}$",
+                  "vector **cross product** perpendicular to both $\\mathbf{A}$ and $\\mathbf{B}$; its length equals the parallelogram area"
+                ],
+                [
+                  "$\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C})$",
+                  "**scalar triple product** (equal to the $3 \\times 3$ determinant whose rows are $\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$); absolute value gives parallelepiped volume"
+                ]
+              ],
+              "steps": [
+                "Compute the **dot product** by multiplying matching components and adding them into one scalar number; divide by $\\|\\mathbf{A}\\|\\|\\mathbf{B}\\|$ whenever you need $\\cos\\theta$ between the vectors.",
+                "Compute the **cross product** using the $3 \\times 3$ determinant expansion: remember the **minus sign on the middle $\\mathbf{j}$ component**! Take the Euclidean length $\\|\\mathbf{A} \\times \\mathbf{B}\\|$ for parallelogram area (or divide by $2$ for triangle area).",
+                "For **3D parallelepiped volume**, take the absolute value of the scalar triple product $|\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C})|$. If it equals **$0$**, all three vectors lie flat in the same plane (**coplanar**)."
+              ],
+              "variations": [
+                "**Triangle area shortcut:** A triangle spanned by vectors $\\mathbf{A}$ and $\\mathbf{B}$ has exactly half the parallelogram area: $\\text{Area}_{\\triangle} = \\frac{1}{2}\\|\\mathbf{A} \\times \\mathbf{B}\\|$.",
+                "**Tetrahedron volume shortcut:** A triangular pyramid (tetrahedron) with edge vectors $\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ from one vertex has one-sixth the parallelepiped volume: $V_{\\text{tet}} = \\frac{1}{6}|\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C})|$.",
+                "**Order flips sign (anti-commutativity):** $\\mathbf{B} \\times \\mathbf{A} = -(\\mathbf{A} \\times \\mathbf{B})$, whereas the dot product is symmetric ($\\mathbf{A} \\cdot \\mathbf{B} = \\mathbf{B} \\cdot \\mathbf{A}$)."
+              ],
+              "example": "For $\\mathbf{A} = \\langle 2, 1, 0 \\rangle$, $\\mathbf{B} = \\langle 1, 3, 1 \\rangle$, and $\\mathbf{C} = \\langle 0, 1, 4 \\rangle$: $\\mathbf{A} \\cdot \\mathbf{B} = 2 + 3 + 0 = 5$, $\\mathbf{A} \\times \\mathbf{B} = \\langle 1, -2, 5 \\rangle$ giving parallelogram area $\\sqrt{1 + 4 + 25} = \\sqrt{30} \\approx 5.4772$, and $\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C}) = 18$ gives volume **$18$**.",
+              "trap": "The #1 sign error in 3D vectors is forgetting the **negative sign on the $\\mathbf{j}$ cofactor**: $\\mathbf{A} \\times \\mathbf{B} = (A_y B_z - A_z B_y)\\mathbf{i} \\mathbf{-} (A_x B_z - A_z B_x)\\mathbf{j} + (A_x B_y - A_y B_x)\\mathbf{k}$. Also take the **absolute value** for volume—a negative triple product only reflects left-handed ordering, never negative volume!",
+              "problem": "Given $\\mathbf{A} = \\langle 2, 1, 0 \\rangle$, $\\mathbf{B} = \\langle 1, 3, 1 \\rangle$, and $\\mathbf{C} = \\langle 0, 1, 4 \\rangle$, find (a) $\\mathbf{A} \\cdot \\mathbf{B}$, (b) $\\mathbf{A} \\times \\mathbf{B}$ and the area of the parallelogram spanned by $\\mathbf{A}$ and $\\mathbf{B}$, and (c) the volume of the parallelepiped spanned by $\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$.",
+              "answer": "(a) **$5$**; (b) **$\\langle 1, -2, 5 \\rangle$**, area **$\\sqrt{30} \\approx 5.4772$**; (c) volume **$18$**.",
+              "walkthrough": "Part (a) (Dot product): Multiply matching components and sum: $\\mathbf{A} \\cdot \\mathbf{B} = (2)(1) + (1)(3) + (0)(1) = 2 + 3 + 0 = 5$.\nPart (b) (Cross product and parallelogram area): Expand the $3 \\times 3$ determinant with rows $\\mathbf{i}, \\mathbf{j}, \\mathbf{k}$, then $(2, 1, 0)$, then $(1, 3, 1)$:\n- $\\mathbf{i}$-component: $(1)(1) - (0)(3) = 1$.\n- $\\mathbf{j}$-component (with minus sign!): $-[(2)(1) - (0)(1)] = -(2) = -2$.\n- $\\mathbf{k}$-component: $(2)(3) - (1)(1) = 6 - 1 = 5$.\nThus $\\mathbf{A} \\times \\mathbf{B} = \\langle 1, -2, 5 \\rangle$. (Perpendicularity check: $\\mathbf{A} \\cdot \\langle 1, -2, 5 \\rangle = 2 - 2 + 0 = 0$, and $\\mathbf{B} \\cdot \\langle 1, -2, 5 \\rangle = 1 - 6 + 5 = 0$.) Its magnitude is the parallelogram area: $\\|\\mathbf{A} \\times \\mathbf{B}\\| = \\sqrt{1^2 + (-2)^2 + 5^2} = \\sqrt{1 + 4 + 25} = \\sqrt{30} \\approx 5.4772$.\nPart (c) (Scalar triple product and volume): First compute $\\mathbf{B} \\times \\mathbf{C}$: $\\mathbf{i}$-component $(3)(4) - (1)(1) = 11$, $\\mathbf{j}$-component $-[(1)(4) - (1)(0)] = -4$, $\\mathbf{k}$-component $(1)(1) - (3)(0) = 1$, giving $\\langle 11, -4, 1 \\rangle$. Dot with $\\mathbf{A}$: $\\mathbf{A} \\cdot (\\mathbf{B} \\times \\mathbf{C}) = (2)(11) + (1)(-4) + (0)(1) = 22 - 4 + 0 = 18$. Taking the absolute value gives a parallelepiped volume of **$18$ cubic units**."
             }
           ]
         },

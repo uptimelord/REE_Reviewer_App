@@ -135,6 +135,163 @@ window.REE_STUDY_GUIDES.push({
           "problem": "A C voltage-drop program compiles with zero warnings and finishes running without crashing, yet prints `248 V` instead of `212 V` because the programmer typed `+` instead of `-`. What type of programming error is this?",
           "answer": "**Logic error**.",
           "walkthrough": "Eliminate each error category in chronological order. First, the C compiler built the program with zero warnings, which proves the code obeyed all grammar rules—so it is **not a syntax error**. Second, the executable ran from start to finish without freezing or crashing (for instance, no division by zero occurred)—so it is **not a runtime error**. Third, the program silently produced `248 V` instead of `212 V` because the programmer wrote the wrong arithmetic sign (`+` instead of `-`). A program that compiles and completes normally yet computes the wrong result always has a **logic error**."
+        },
+        {
+          "type": "table",
+          "caption": "Computer History & Electronic Generations (Abacus to Microprocessors)",
+          "headers": [
+            "Era / Generation",
+            "Key Hardware Milestone",
+            "Size, Power & Programming Shift"
+          ],
+          "rows": [
+            [
+              "**Pre-Electronic Pioneers**",
+              "**Abacus** (c. 2400 BCE beads-on-rods counter); **Charles Babbage** (1820s–1830s **Difference Engine** & programmable **Analytical Engine**)",
+              "Manual/mechanical gears—no electricity. Babbage is called the *Father of the Computer*; **Ada Lovelace** wrote the first published algorithm for his Analytical Engine."
+            ],
+            [
+              "**1st Generation** (1940s–1950s)",
+              "**Vacuum Tubes** (e.g., ENIAC, UNIVAC)",
+              "Room-sized, fragile, generated massive heat and power draw; programmed in raw binary **machine language** with punched cards."
+            ],
+            [
+              "**2nd Generation** (late 1950s–early 1960s)",
+              "**Transistors** (replacing bulky glass vacuum tubes)",
+              "Much smaller, cooler, faster, and more reliable; shifted to **Assembly language** and early high-level languages (FORTRAN, COBOL)."
+            ],
+            [
+              "**3rd Generation** (mid-1960s–1970s)",
+              "**Integrated Circuits (ICs)** (many transistors etched onto one silicon chip)",
+              "Dramatic miniaturization and speed leap; introduced keyboards, monitors, and early multi-user **Operating Systems (OS)**."
+            ],
+            [
+              "**4th Generation** (1971–present)",
+              "**Microprocessors** (VLSI / ULSI — Very / Ultra Large-Scale Integration, placing an entire CPU on one chip, e.g., Intel 4004)",
+              "Desktop personal computers, laptops, smartphones, and embedded microcontrollers inside relays and appliances."
+            ]
+          ],
+          "note": "Many textbooks list a **5th Generation** centered on **parallel computing, neural chips, and Artificial Intelligence (AI)**.",
+          "problem": "Place the four electronic computer generations in exact chronological order by switching device, and identify who designed the mechanical **Analytical Engine** versus the ancient manual **Abacus**.",
+          "answer": "**Vacuum Tubes $\\to$ Transistors $\\to$ Integrated Circuits (ICs) $\\to$ Microprocessors (VLSI/ULSI)**. **Charles Babbage** designed the Analytical Engine; the **Abacus** is the ancient beads-on-rods manual calculator.",
+          "walkthrough": "Memorize the physical shrinking chain of electronic switches from largest to smallest: **1st Generation = Vacuum Tubes** (hot glowing glass bulbs, room-sized machines like ENIAC), **2nd Generation = Transistors** (solid-state semiconductor switches), **3rd Generation = Integrated Circuits (ICs)** (combining many transistors onto a single silicon chip), and **4th Generation = Microprocessors** (packing an entire Central Processing Unit onto one Very/Ultra Large-Scale Integration chip). Before electronics existed, the **Abacus** enabled manual bead arithmetic, while **Charles Babbage** conceived the mechanical programmable **Analytical Engine** (establishing input, mill/processor, store/memory, and output concepts)."
+        },
+        {
+          "type": "table",
+          "caption": "Classic Programming Language Roles (FORTRAN through SQL)",
+          "headers": [
+            "Language",
+            "Full Name (Origin)",
+            "Primary Role & Board-Exam Trigger Words"
+          ],
+          "rows": [
+            [
+              "**FORTRAN**",
+              "*Formula Translation* (1957)",
+              "**Scientific, engineering, and heavy numerical computation** (matrix solvers, power-flow, finite-element math)."
+            ],
+            [
+              "**COBOL**",
+              "*Common Business-Oriented Language* (1959)",
+              "**Business data processing**, banking, payroll, billing, and legacy enterprise ledgers."
+            ],
+            [
+              "**BASIC**",
+              "*Beginner's All-purpose Symbolic Instruction Code* (1964)",
+              "**Teaching beginners** and early personal microcomputers (simple English-like syntax)."
+            ],
+            [
+              "**LISP & PROLOG**",
+              "*List Processing* (1958) & *Programming in Logic* (1972)",
+              "**Artificial Intelligence (AI)**, symbolic reasoning, logic rules, and expert systems."
+            ],
+            [
+              "**C**",
+              "Bell Labs systems language (1972)",
+              "**Systems programming**, Operating System kernels, device drivers, and **embedded microcontrollers** (close to hardware, fast, portable)."
+            ],
+            [
+              "**SQL**",
+              "*Structured Query Language* (1970s)",
+              "**Relational databases** — creating tables and querying, inserting, updating, or filtering stored records (`SELECT`, `WHERE`, `JOIN`)."
+            ]
+          ],
+          "problem": "Match each project to its classic programming language: (a) a bank's mainframe payroll system, (b) a scientific differential-equation solver, (c) a rule-based AI fault-diagnosis expert system, (d) an embedded protective-relay firmware, and (e) querying outage records in a relational database.",
+          "answer": "(a) **COBOL**, (b) **FORTRAN**, (c) **PROLOG or LISP**, (d) **C**, and (e) **SQL**.",
+          "walkthrough": "Tie each language acronym straight to the problem domain it was built to solve: (a) **COBOL** (*Common Business-Oriented Language*) handles massive **business payroll, banking, and accounting** records; (b) **FORTRAN** (*Formula Translation*) excels at **scientific and engineering math**; (c) **LISP** (*List Processing*) and **PROLOG** (*Programming in Logic*) are the classic **Artificial Intelligence (AI)** languages for symbolic reasoning and rule-based expert systems; (d) **C** gives direct low-level memory and hardware control, making it dominant in **systems and embedded microcontroller firmware**; and (e) **SQL** (*Structured Query Language*) queries and manages **relational databases** (while **BASIC**—*Beginner's All-purpose Symbolic Instruction Code*—was designed for introductory teaching)."
+        },
+        {
+          "type": "table",
+          "caption": "Data Structures & Operating System Failure Modes (Stack, Queue, Thrashing & Deadlock)",
+          "headers": [
+            "Concept",
+            "Rule / Everyday Analogy (analogy only)",
+            "Where It Shows Up in Computing"
+          ],
+          "rows": [
+            [
+              "**Stack — LIFO** (Last-In, First-Out)",
+              "Add (**push**) and remove (**pop**) at the **same top end**. Analogy only (not literal memory wiring): like a spring-loaded stack of cafeteria plates—the last plate placed on top is the first one lifted off.",
+              "CPU **function-call stack**, recursion return addresses, **Undo (`Ctrl+Z`)** history, and expression parsing."
+            ],
+            [
+              "**Queue — FIFO** (First-In, First-Out)",
+              "Add (**enqueue**) at the **back** and remove (**dequeue**) at the **front**. Analogy only: like a single grocery checkout line—the first person in line gets served first.",
+              "**Printer job spooling**, network packet buffers, keyboard buffers, and **fair OS task scheduling**."
+            ],
+            [
+              "**OS Thrashing**",
+              "When active programs demand more **Random Access Memory (RAM)** than physically exists, the **Operating System (OS)** spends nearly all its time **swapping virtual-memory pages** between RAM and slower disk storage instead of running instructions.",
+              "Total CPU productivity **collapses** sharply even though disk activity hits 100%; fixed by **closing programs, reducing multiprogramming degree, or adding RAM**."
+            ],
+            [
+              "**OS Deadlock**",
+              "Two or more processes freeze **forever**, each holding one resource and waiting for a resource held by another. Analogy only: two cars stuck nose-to-nose on a one-lane bridge—neither can advance until one backs up.",
+              "Requires all **4 Coffman conditions** simultaneously: (1) **Mutual Exclusion**, (2) **Hold and Wait**, (3) **No Preemption**, and (4) **Circular Wait**. Break any one condition to prevent deadlock."
+            ]
+          ],
+          "problem": "Suppose you push `A`, then `B`, then `C` into a **Stack (LIFO)** versus inserting `A`, `B`, `C` into a **Queue (FIFO)**: what exact order do items come out? Also contrast **OS Thrashing** against **OS Deadlock**.",
+          "answer": "**Stack (LIFO):** `C, B, A`. **Queue (FIFO):** `A, B, C`. **Thrashing** is excessive RAM-to-disk paging collapsing throughput; **Deadlock** is permanent mutual waiting (requires all 4 Coffman conditions).",
+          "walkthrough": "Trace each container rule carefully: (1) In a **Stack (Last-In, First-Out / LIFO)**, `A` sits at the bottom, `B` in the middle, and `C` on top; popping removes from the **top** every time, so items exit in reverse order: **`C`, then `B`, then `A`**. (2) In a **Queue (First-In, First-Out / FIFO)**, `A` enters the front first, followed by `B` and `C` behind it; dequeuing removes from the **front**, so items exit in arrival order: **`A`, then `B`, then `C`**. (3) For Operating System (OS) failures: **Thrashing** happens when RAM is overloaded and the OS constantly swaps virtual-memory pages to and from disk, doing almost zero real computing; **Deadlock** happens when processes freeze permanently in a circular wait—each holding one locked resource while waiting for another—which occurs only when Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait all hold at once."
+        },
+        {
+          "type": "concept",
+          "title": "Searching Speed: Linear Search vs. Binary Search ($O(\\log_2 n)$)",
+          "body": "When searching for one record inside a list of $n$ items, **Linear Search** checks elements one by one from start to finish (taking up to $n$ checks, written $O(n)$). **Binary Search** requires the list to be **already sorted**: it inspects the exact **middle** element and immediately throws away the half that cannot hold the target, cutting the search space in **half** on every single step—like opening a thick paper dictionary near the middle instead of reading from page 1 (an analogy only, not literal silicon logic).",
+          "formulas": [
+            {
+              "label": "Binary Search Worst-Case Comparisons ($O(\\log_2 n)$)",
+              "eq": "T_{\\max}(n) = \\lfloor \\log_2 n \\rfloor + 1 = O(\\log_2 n)",
+              "vars": [
+                [
+                  "$T_{\\max}(n)$",
+                  "maximum number of middle-element comparisons needed in the worst case (e.g., when the item is missing or found last)"
+                ],
+                [
+                  "$n$",
+                  "total number of items in a **pre-sorted** array or list"
+                ],
+                [
+                  "$\\lfloor \\cdot \\rfloor$",
+                  "floor symbol: round $\\log_2 n$ **down** to the nearest whole number before adding `1`"
+                ]
+              ],
+              "steps": [
+                "First confirm the list is **sorted** (ascending or descending). If unsorted, binary search FAILS and you must either sort first or use linear search!",
+                "Compute $\\log_2 n$ (the power of 2 reaching $n$).",
+                "Round down with the floor symbol and add `1`: $T_{\\max}(n) = \\lfloor \\log_2 n \\rfloor + 1$."
+              ],
+              "variations": [
+                "**Doubling the database barely slows Binary Search:** Jumping from $n = 1{,}024$ to $n = 2{,}048$ sorted records doubles Linear Search's worst case ($+1{,}024$ checks) yet adds only **1 extra comparison** ($11 \\to 12$) to Binary Search!",
+                "**Average-case vs. worst-case notation:** Both worst and average cases scale as $O(\\log_2 n)$; the best case (target sits right at the first midpoint) is $O(1)$."
+              ],
+              "example": "In a sorted list of $n = 1{,}024$ sensor IDs, $\\log_2(1{,}024) = 10$, so Binary Search finishes in at most $\\lfloor 10 \\rfloor + 1 =$ **11 comparisons**, whereas Linear Search could require **1,024 comparisons**.",
+              "trap": "Always check the **sorted precondition**! Running Binary Search on an **unsorted** array can silently report 'not found' even when the target is right inside the list.",
+              "problem": "A SCADA server stores **$n = 1{,}024$** substation meter IDs in **sorted order**. What is the **maximum** number of comparisons needed by **Binary Search** versus **Linear Search** in the worst case—and what fails if the list is unsorted?",
+              "answer": "**Binary Search: $11$ comparisons max** ($O(\\log_2 n)$); **Linear Search: $1{,}024$ comparisons max** ($O(n)$). On an **unsorted** list, Binary Search fails to work reliably.",
+              "walkthrough": "We are given a sorted array of $n = 1{,}024$ meter IDs. Step 1 (Confirm precondition): Because the array is **sorted**, Binary Search is valid; every middle-element probe cuts the remaining candidates roughly in half. Step 2 (Binary Search worst case): Apply $T_{\\max}(n) = \\lfloor \\log_2 n \\rfloor + 1$. Recognize that $2^{10} = 1{,}024$, so $\\log_2(1{,}024) = 10$. Taking the floor gives $10$, and adding $1$ gives $T_{\\max} = 10 + 1 =$ **11 comparisons** (verifying the halving chain on a high miss: $1024 \\to 512 \\to 256 \\to 128 \\to 64 \\to 32 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1$ takes exactly 11 probes). Step 3 (Linear Search comparison): Checking items sequentially from index 0 to index 1,023 can take all **1,024 comparisons**—nearly $93\\times$ slower. If the IDs were **unsorted**, discarding half the array after comparing the midpoint could throw away the actual target."
+            }
+          ]
         }
       ]
     },
@@ -1146,6 +1303,121 @@ window.REE_STUDY_GUIDES.push({
           "problem": "**Decision Pair (Moore vs. Mealy FSM):** Controller A writes its output values inside each state circle and updates outputs strictly on rising clock edges. Controller B writes `input / output` labels along its transition arrows and changes output immediately if an input sensor bounces between clock edges. Identify each FSM type and explain the trade-off.",
           "answer": "Controller A is a **Moore machine** (glitch-free, state-only outputs); Controller B is a **Mealy machine** (faster response and usually fewer states, but vulnerable to input glitches).",
           "walkthrough": "Match each clue directly to the architectural definition of **Moore** versus **Mealy** Finite State Machines (FSMs):\n1. **Controller A:** Its outputs sit inside the state bubbles and change only when flip-flops latch a new state at the rising clock edge. Because the output logic reads **only the current state** and ignores live inputs directly, Controller A is a **Moore machine**—cleaner and glitch-free, at the cost of a 1-cycle output delay and potentially more states.\n2. **Controller B:** Its outputs are labeled `input / output` on the arrows and react immediately to mid-cycle input changes. Because the output logic depends on **both current state and current inputs**, Controller B is a **Mealy machine**—faster and more compact in state count, but able to pass input glitches straight to the output."
+        },
+        {
+          "type": "table",
+          "caption": "Digital Logic Families: TTL vs. CMOS & Core Gate Ratings",
+          "headers": [
+            "Feature / Metric",
+            "TTL (Transistor–Transistor Logic)",
+            "CMOS (Complementary Metal–Oxide–Semiconductor)"
+          ],
+          "rows": [
+            [
+              "**Internal Transistor**",
+              "**Bipolar Junction Transistors (BJTs)** — current-controlled switches (e.g., `7400` / `74LS` series).",
+              "**MOSFETs** (*Metal–Oxide–Semiconductor Field-Effect Transistors*, paired nMOS + pMOS) — voltage-controlled switches (e.g., `CD4000` / `74HC` series)."
+            ],
+            [
+              "**Supply Voltage ($V_{CC}/V_{DD}$)**",
+              "Tightly regulated **$5\\text{ V}$** ($\\pm 5\\%$ typical, i.e., $4.75\\text{–}5.25\\text{ V}$).",
+              "Wide supply range (e.g., **$3\\text{–}15\\text{ V}$** for `CD4000`, **$2\\text{–}6\\text{ V}$** for `74HC`, or $1.8\\text{–}3.3\\text{ V}$ modern low-voltage logic)."
+            ],
+            [
+              "**Static Power Consumption**",
+              "**Moderate / higher** — draws steady DC current even while outputs sit idle.",
+              "**Ultra-low static power** — practically zero idle current because either the pMOS or nMOS path is always OFF; power rises mainly during rapid switching."
+            ],
+            [
+              "**Input Impedance & DC Fan-Out**",
+              "**Lower input impedance** (draws measurable base input current); typical **Fan-Out = 10 (`74xx`) or 20 (`74LS`)**.",
+              "**Extremely high input impedance** (insulated silicon-dioxide gate); very high DC fan-out (50+ at low frequency), though **input capacitance** limits high-speed fan-out."
+            ],
+            [
+              "**Noise Immunity & ESD Sensitivity**",
+              "Narrower typical noise margin (**$\\approx 0.4\\text{ V}$** on classic `74xx`); **rugged / less ESD-sensitive**.",
+              "Wider noise margin (**$\\approx 30\\%\\text{–}45\\%$ of $V_{DD}$**); **highly ESD-sensitive** (Electrostatic Discharge punctures ultra-thin gate oxide—use grounded wrist straps & anti-static bags)."
+            ],
+            [
+              "**Three Key Gate Ratings**",
+              "**Fan-out:** max downstream gate inputs 1 output can safely drive. **Propagation delay ($t_{pd}$):** nanosecond lag from input change to output change (sets max clock speed).",
+              "**Noise margin ($NM_H, NM_L$):** maximum stray noise voltage a logic HIGH or LOW signal can tolerate before risking a false flip (formulated right below)."
+            ]
+          ],
+          "problem": "You are designing a **battery-powered** wireless substation sensor operating for 2 years on one lithium cell, exposed to dry winter air during assembly. Should you select **TTL** or **CMOS** logic—and what extra handling rule must assemblers follow?",
+          "answer": "**CMOS** (ultra-low static power and wide battery-voltage tolerance). Assemblers must enforce **Electrostatic Discharge (ESD) protection** (grounded wrist straps, anti-static mats/bags) because thin MOSFET gate oxide is easily punctured by static shocks.",
+          "walkthrough": "Compare the two logic families directly against both project constraints: (1) **Power & supply voltage:** A **Transistor–Transistor Logic (TTL)** chip built from **Bipolar Junction Transistors (BJTs)** needs a tightly regulated **$5\\text{ V}$** supply and burns steady quiescent DC current even while waiting—draining a small battery rapidly. By contrast, a **Complementary Metal–Oxide–Semiconductor (CMOS)** chip built from paired **Metal–Oxide–Semiconductor Field-Effect Transistors (MOSFETs)** consumes **ultra-low static power** (near zero when idle) and accepts a wide voltage range as the battery discharges, making **CMOS** the clear choice. (2) **Handling precaution:** Because CMOS gates isolate the input behind an ultra-thin oxide layer (giving huge input impedance), a static spark from dry fingers causes **Electrostatic Discharge (ESD)** failure—so assemblers must wear grounded wrist straps and store boards in anti-static bags."
+        },
+        {
+          "type": "concept",
+          "title": "Logic Gate Electrical Ratings: Noise Margin & DC Fan-Out",
+          "body": "Two quick subtraction/division formulas turn datasheet voltage and current limits into exact reliability ratings. Think of **Noise Margin** (an analogy only, not literal road asphalt) like the painted shoulder lane next to a highway: it tells you how far a signal can wobble from stray electrical interference before crossing into the forbidden middle band where a gate stops knowing whether a bit is `0` or `1`. **Fan-Out** ensures one gate's output driver is not overloaded when wired to too many downstream inputs.",
+          "formulas": [
+            {
+              "label": "High & Low Logic Noise Margins ($NM_H$, $NM_L$)",
+              "eq": "NM_H = V_{OH(\\min)} - V_{IH(\\min)}, \\qquad NM_L = V_{IL(\\max)} - V_{OL(\\max)}",
+              "vars": [
+                [
+                  "$V_{OH(\\min)}, V_{OL(\\max)}$",
+                  "worst-case guaranteed driver **output** voltages for logic HIGH (minimum) and logic LOW (maximum)"
+                ],
+                [
+                  "$V_{IH(\\min)}, V_{IL(\\max)}$",
+                  "worst-case **input** voltage thresholds guaranteed to read as logic HIGH (minimum) and logic LOW (maximum)"
+                ],
+                [
+                  "$NM_H, NM_L$",
+                  "HIGH-state and LOW-state **noise margins** (volts, V); overall guaranteed noise immunity is $\\min(NM_H, NM_L)$"
+                ]
+              ],
+              "steps": [
+                "Match HIGH with HIGH for $NM_H$: subtract the receiver's minimum valid HIGH input $V_{IH(\\min)}$ from the driver's minimum guaranteed HIGH output $V_{OH(\\min)}$.",
+                "Match LOW with LOW for $NM_L$: subtract the driver's maximum guaranteed LOW output $V_{OL(\\max)}$ from the receiver's maximum valid LOW input $V_{IL(\\max)}$.",
+                "Report the **smaller** of the two margins whenever a problem asks for the gate's worst-case overall noise immunity."
+              ],
+              "variations": [
+                "**Negative noise margin:** If $NM_H < 0$ or $NM_L < 0$ (for example, driving a $5\\text{ V}$ CMOS input straight from a $3.3\\text{ V}$ TTL output), the two logic families are **incompatible** without a level shifter or pull-up interface!",
+                "**Propagation delay ($t_{pd}$):** Average switching lag is $t_{pd} = (t_{PHL} + t_{PLH}) / 2$; summing delays along the longest gate chain determines maximum safe clock frequency $f_{\\max} \\le 1 / t_{\\text{path}}$."
+              ],
+              "example": "For classic standard `74xx` TTL ($V_{OH(\\min)} = 2.4\\text{ V}$, $V_{IH(\\min)} = 2.0\\text{ V}$, $V_{IL(\\max)} = 0.8\\text{ V}$, $V_{OL(\\max)} = 0.4\\text{ V}$), $NM_H = 2.4 - 2.0 =$ **$0.4\\text{ V}$** and $NM_L = 0.8 - 0.4 =$ **$0.4\\text{ V}$**.",
+              "trap": "Keep outputs and inputs in the right subtraction order so both healthy margins come out **positive**: `OH - IH` for HIGH, and `IL - OL` for LOW!",
+              "problem": "A classic standard `74xx` TTL gate lists $V_{OH(\\min)} = 2.4\\text{ V}$, $V_{IH(\\min)} = 2.0\\text{ V}$, $V_{IL(\\max)} = 0.8\\text{ V}$, and $V_{OL(\\max)} = 0.4\\text{ V}$. Compute both **$NM_H$** and **$NM_L$**.",
+              "answer": "**$NM_H = 0.4\\text{ V}$** and **$NM_L = 0.4\\text{ V}$**.",
+              "walkthrough": "We are given the four guaranteed TTL logic voltage limits: $V_{OH(\\min)} = 2.4\\text{ V}$, $V_{IH(\\min)} = 2.0\\text{ V}$, $V_{IL(\\max)} = 0.8\\text{ V}$, and $V_{OL(\\max)} = 0.4\\text{ V}$. Step 1 (HIGH noise margin): Compare the weakest valid HIGH signal coming OUT of the driver against the lowest voltage the next gate safely reads as HIGH: $NM_H = V_{OH(\\min)} - V_{IH(\\min)} = 2.4 - 2.0 =$ **$0.4\\text{ V}$**. That means up to $0.4\\text{ V}$ of negative-going noise spike can hit a HIGH wire before risking misreading. Step 2 (LOW noise margin): Compare the highest voltage the next gate safely reads as LOW against the worst-case HIGH-ish LOW signal coming OUT of the driver: $NM_L = V_{IL(\\max)} - V_{OL(\\max)} = 0.8 - 0.4 =$ **$0.4\\text{ V}$**. Both margins are positive and equal to **$0.4\\text{ V}$**."
+            },
+            {
+              "label": "Safe DC Fan-Out (Output Current Drive Limit)",
+              "eq": "\\text{Fan-Out} = \\min\\!\\left(\\left\\lfloor \\frac{I_{OH(\\max)}}{I_{IH(\\max)}} \\right\\rfloor,\\; \\left\\lfloor \\frac{I_{OL(\\max)}}{I_{IL(\\max)}} \\right\\rfloor\\right)",
+              "vars": [
+                [
+                  "$I_{OH(\\max)}, I_{OL(\\max)}$",
+                  "maximum current the driver output can safely **source** (HIGH) or **sink** (LOW) while staying within valid voltage limits"
+                ],
+                [
+                  "$I_{IH(\\max)}, I_{IL(\\max)}$",
+                  "maximum current drawn by **each single** connected downstream gate input in the HIGH and LOW states"
+                ],
+                [
+                  "$\\lfloor \\cdot \\rfloor$",
+                  "floor symbol: always round **DOWN** because you cannot safely connect a fraction of a gate"
+                ]
+              ],
+              "steps": [
+                "Convert driver and load currents into the **same unit** (for example, both in microamperes $\\mu\\text{A}$ or both in milliamperes $\\text{mA}$) for HIGH, and similarly for LOW.",
+                "Divide $I_{OH(\\max)} / I_{IH(\\max)}$ and round down to get the HIGH fan-out limit.",
+                "Divide $I_{OL(\\max)} / I_{IL(\\max)}$ and round down to get the LOW fan-out limit, then pick the **smaller** integer of the two!"
+              ],
+              "variations": [
+                "**Mixed-family unequal limits:** If a gate can drive 20 loads in HIGH state but only 10 loads in LOW state (for instance $I_{OL(\\max)} = 4\\text{ mA}$ with $I_{IL(\\max)} = 0.4\\text{ mA}$), safe Fan-Out drops to $\\min(20, 10) =$ **10** (LOW current limits it first).",
+                "**Rounding rule:** Unlike break-even units (round UP), Fan-Out **ALWAYS rounds DOWN**—connecting 10.9 rounded to 11 loads overloads the driver!"
+              ],
+              "example": "A `74LS` Low-Power Schottky TTL gate has $I_{OH(\\max)} = 400\\text{ }\\mu\\text{A}$, $I_{IH(\\max)} = 20\\text{ }\\mu\\text{A}$, $I_{OL(\\max)} = 8\\text{ mA}$, and $I_{IL(\\max)} = 0.4\\text{ mA}$. Both ratios equal $20$, giving a safe Fan-Out of **20** downstream `74LS` inputs.",
+              "trap": "Check unit prefixes carefully ($\\mu\\text{A}$ vs. $\\text{mA}$!) and ALWAYS pick the **minimum** of the HIGH and LOW limits, rounding **down**!",
+              "problem": "A `74LS` TTL gate has $I_{OH(\\max)} = 400\\text{ }\\mu\\text{A}$ and $I_{OL(\\max)} = 8\\text{ mA}$. Each identical load input requires $I_{IH(\\max)} = 20\\text{ }\\mu\\text{A}$ and $I_{IL(\\max)} = 0.4\\text{ mA}$. Find its **safe Fan-Out** (and also check if $I_{OL(\\max)}$ dropped to $4\\text{ mA}$).",
+              "answer": "**Fan-Out = 20** loads (if $I_{OL(\\max)} = 4\\text{ mA}$, **Fan-Out = 10** loads).",
+              "walkthrough": "Evaluate the HIGH-state and LOW-state drive ratios separately while keeping matching current units. Step 1 (HIGH state, in $\\mu\\text{A}$): Divide maximum sourced output current by per-input HIGH current: $400\\text{ }\\mu\\text{A} / 20\\text{ }\\mu\\text{A} = 20$ loads. Step 2 (LOW state, in $\\text{mA}$): Divide maximum sunk output current by per-input LOW current: $8\\text{ mA} / 0.4\\text{ mA} = 20$ loads. Step 3 (Safe Fan-Out): Take the smaller whole number: $\\min(20, 20) =$ **20** downstream gate inputs. Step 4 (Reduced sink-current check): If $I_{OL(\\max)}$ dropped to $4\\text{ mA}$, LOW fan-out would fall to $4 / 0.4 = 10$ loads, pulling the safe overall Fan-Out down to $\\min(20, 10) =$ **10** loads because exceeding the LOW limit first would lift $V_{OL}$ out of spec."
+            }
+          ]
         }
       ]
     },
@@ -1381,6 +1653,134 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a $k = 4$-stage ideal pipeline executing $N = 50$ instructions with zero hazard stalls.\n1. **Pipelined clock cycles:** Instruction #1 takes all $k = 4$ cycles to travel from stage 1 through stage 4. Once the pipeline is full, each of the remaining $N - 1 = 50 - 1 = 49$ instructions finishes at a rate of 1 per clock cycle. Adding both gives $C_{\\text{piped}} = 4 + 49 =$ **`53` cycles**.\n2. **Unpipelined clock cycles:** Without overlapping stages, every instruction takes $4$ full cycles before the next starts: $C_{\\text{unpiped}} = k \\cdot N = 4 \\times 50 =$ **`200` cycles**.\n3. **Pipeline speedup ($S$):** Divide unpipelined time by pipelined time: $S = 200 / 53 \\approx$ **`3.77×`** (approaching the ideal $4\\times$ ceiling as $N$ grows larger)."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Networking: The OSI 7-Layer Model & Devices Per Layer",
+          "headers": [
+            "Layer",
+            "Name",
+            "Core Job, Key Protocols & Typical Device"
+          ],
+          "rows": [
+            [
+              "**7**",
+              "**Application**",
+              "User-facing network services: **HTTP** (*Hypertext Transfer Protocol*), **DNS** (*Domain Name System*), **SMTP** (*Simple Mail Transfer Protocol*)."
+            ],
+            [
+              "**6**",
+              "**Presentation**",
+              "Data formatting, compression, and **encryption** (e.g., **TLS/SSL** — *Transport Layer Security / Secure Sockets Layer*)."
+            ],
+            [
+              "**5**",
+              "**Session**",
+              "Opening, keeping synchronized, and closing ongoing communication dialogues between two hosts."
+            ],
+            [
+              "**4**",
+              "**Transport**",
+              "End-to-end delivery, segmentation & port numbers: **TCP** (*Transmission Control Protocol*, reliable ordered) vs. **UDP** (*User Datagram Protocol*, fast low-overhead)."
+            ],
+            [
+              "**3**",
+              "**Network**",
+              "Logical **IP** (*Internet Protocol*) addressing and routing packets **across different networks/subnets**. Key device: **Router (L3)**."
+            ],
+            [
+              "**2**",
+              "**Data Link**",
+              "Framing, error detection, and hardware **MAC** (*Media Access Control*) physical addresses inside one Local Area Network (LAN). Key devices: **Switch (L2)**, Bridge, **NIC** (*Network Interface Card*)."
+            ],
+            [
+              "**1**",
+              "**Physical**",
+              "Raw `1` and `0` bits as electrical voltages, light pulses, or radio waves over copper/fiber/air. Key devices: **Hub (L1)**, Repeater, cables."
+            ]
+          ],
+          "note": "Classic bottom-up **OSI (*Open Systems Interconnection*)** memory sentence (Layer 1 $\\to$ Layer 7): **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way (*Physical, Data Link, Network, Transport, Session, Presentation, Application*).",
+          "problem": "Contrast how a **Hub (L1)**, a **Switch (L2)**, and a **Router (L3)** forward network traffic—and state which addressing scheme each uses.",
+          "answer": "**Hub (L1):** blindly repeats raw bits to all ports (no addressing). **Switch (L2):** forwards frames to one port using **MAC addresses**. **Router (L3):** routes packets between different networks using **IP addresses**.",
+          "walkthrough": "Walk up the bottom three layers of the **Open Systems Interconnection (OSI)** model from Layer 1 to Layer 3: (1) A **Hub** works at **Layer 1 (Physical)**: it has zero memory of addresses and simply regenerates incoming electrical bits out **every** connected port, wasting bandwidth and causing collisions. (2) A **Switch** works at **Layer 2 (Data Link)**: it reads each frame's burned-in hardware **Media Access Control (MAC) address** and sends traffic selectively out the exact port holding the destination device inside one local network. (3) A **Router** works at **Layer 3 (Network)**: it reads logical **Internet Protocol (IP) addresses** to connect **separate networks or subnets** (such as linking a substation LAN to the corporate wide-area network)."
+        },
+        {
+          "type": "table",
+          "caption": "Hardware Communication Interfaces: USB, RS-232 & RS-485",
+          "headers": [
+            "Interface",
+            "Full Name & Signaling Method",
+            "Topology, Distance & Best Engineering Use"
+          ],
+          "rows": [
+            [
+              "**USB**",
+              "**Universal Serial Bus** — high-speed differential serial bus with built-in $5\\text{ V}$ power supply and hot-plug detection.",
+              "Host-to-peripheral tree; short passive cable (**$\\le 5\\text{ m}$** typical). Used for laptops, flash drives, test meters, and microcontroller programming ports."
+            ],
+            [
+              "**RS-232**",
+              "**Recommended Standard 232** — **single-ended** voltage referenced to shared ground (vulnerable to electrical noise and ground shifts).",
+              "**Point-to-point only** (1 transmitter $\\leftrightarrow$ 1 receiver); short distance (**$\\approx 15\\text{ m}$** / $50\\text{ ft}$ typical). Legacy PC serial console port."
+            ],
+            [
+              "**RS-485**",
+              "**Recommended Standard 485** — **balanced differential** signaling on a twisted wire pair (rejects common-mode plant/motor noise).",
+              "**Multi-drop bus** (up to **32 unit loads** standard, even more with fractional-load chips); **long distance up to $\\approx 1{,}200\\text{ m}$**. Standard backbone for **Modbus RTU** (*Remote Terminal Unit*) power meters & industrial PLCs."
+            ]
+          ],
+          "problem": "You must wire **12 digital power meters** along a **$600\\text{ m}$** electrically noisy factory floor back to one controller on a single twisted pair. Should you pick **USB**, **RS-232**, or **RS-485**—and why?",
+          "answer": "**RS-485** (supports **multi-drop** networking of all 12 meters, **$600\\text{ m} \\le 1{,}200\\text{ m}$** max reach, and **differential** signaling rejects factory noise).",
+          "walkthrough": "Test each standard against the three physical site constraints (**12 devices**, **$600\\text{ m}$ run**, **high electrical noise**): (1) **USB** (*Universal Serial Bus*) caps passive copper cables around $5\\text{ m}$—completely unsuitable for $600\\text{ m}$ without costly repeaters or fiber. (2) **RS-232** (*Recommended Standard 232*) allows strictly **point-to-point** links (1-to-1, so it cannot daisy-chain 12 meters on one pair), tops out near $15\\text{ m}$, and uses single-ended voltages referenced to ground that pick up motor noise easily. (3) **RS-485** (*Recommended Standard 485*) uses **balanced differential** twisted-pair signaling—canceling common-mode noise—reaches up to **$1{,}200\\text{ m}$**, and supports **multi-drop** buses of up to 32 standard unit-load meters on a single pair, making **RS-485** the clear industrial choice."
+        },
+        {
+          "type": "table",
+          "caption": "Cybersecurity Threats & Defenses (Phishing through Encryption)",
+          "headers": [
+            "Term",
+            "Category",
+            "Plain-English Definition & Core Defense"
+          ],
+          "rows": [
+            [
+              "**Phishing**",
+              "Social Engineering Attack",
+              "Fake emails, texts, or login pages disguised as a trusted bank/boss to trick users into handing over passwords or clicking malware. **Defense:** verify sender/URL + multi-factor authentication."
+            ],
+            [
+              "**Ransomware**",
+              "Malware Attack",
+              "Malicious program that locks/encrypts a victim's files or workstation and demands ransom money for the unlock key. **Defense:** offline immutable backups + patching."
+            ],
+            [
+              "**DDoS** (*Distributed Denial-of-Service*)",
+              "Availability Attack",
+              "Flooding a website or server with massive fake traffic from many hijacked devices at once so legitimate users cannot get through. **Defense:** rate limiting + upstream scrubbing/filtering."
+            ],
+            [
+              "**Man-in-the-Middle (MitM)**",
+              "Interception Attack",
+              "Attacker secretly sits between two parties who think they talk directly, spying on or altering messages in transit. **Defense:** strong end-to-end encryption + verified TLS certificates."
+            ],
+            [
+              "**SQL Injection**",
+              "Database / App Attack",
+              "Typing rogue **SQL** (*Structured Query Language*) commands inside an unvalidated web login/search box to read, bypass, or wipe database records. **Defense:** parameterized queries (prepared statements)."
+            ],
+            [
+              "**Firewall**",
+              "Defense (Access Gatekeeper)",
+              "Hardware/software rule filter that inspects network ports, IP addresses, and packet rules to **block unauthorized connections**. Analogy only (not literal bricks): like a lobby security guard checking ID badges."
+            ],
+            [
+              "**Encryption**",
+              "Defense (Data Privacy)",
+              "Scrambles readable **plaintext** into unreadable **ciphertext** using a mathematical key so eavesdroppers cannot read stolen or intercepted bytes. Analogy only: like locking a paper letter inside a combination safe."
+            ]
+          ],
+          "problem": "Match each incident: (a) typing `' OR '1'='1` in a login box dumps customer records, (b) fake HR email steals a password, (c) thousands of hijacked cameras flood a utility portal offline, and (d) why a **Firewall** alone does NOT replace **Encryption** on public Wi-Fi.",
+          "answer": "(a) **SQL Injection**, (b) **Phishing**, (c) **DDoS** (*Distributed Denial-of-Service*), and (d) a **Firewall** blocks unwanted ports/hosts, while **Encryption** hides packet contents from eavesdroppers (**MitM**) in transit.",
+          "walkthrough": "Separate each attack vector and match both defenses accurately: (a) Injecting rogue database logic (`' OR '1'='1`) into a web form exploits missing input checks, which is **SQL Injection**. (b) Deceiving an employee with a convincing fake email to capture credentials is **Phishing**. (c) Overwhelming a server with flood traffic from thousands of hijacked devices to knock it offline is a **Distributed Denial-of-Service (DDoS)** attack. (d) Finally, a **Firewall** and **Encryption** solve completely different problems: a firewall enforces who is allowed to connect on which ports, whereas packets already traveling across public Wi-Fi can still be sniffed by a **Man-in-the-Middle (MitM)** attacker unless **Encryption** scrambles the actual message into unreadable ciphertext."
         }
       ]
     },

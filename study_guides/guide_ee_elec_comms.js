@@ -335,6 +335,74 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Compare **Class B** and **Class AB** push-pull amplifiers on crossover distortion and efficiency, and state the **Barkhausen criterion** plus how **Hartley** differs from **Colpitts** oscillators.",
           "answer": "**Class B** reaches $78.5\\%$ maximum efficiency but creates **crossover distortion**; **Class AB** adds a small idle bias to remove crossover distortion at a slight efficiency cost. The **Barkhausen criterion** requires $|A\\beta| = 1$ and $0^\\circ$ (or $360^\\circ$) total phase shift; **Hartley** uses a **tapped inductor**, whereas **Colpitts** uses a **tapped capacitor**.",
           "walkthrough": "1. Contrast Class B and Class AB push-pull amplifiers: in pure **Class B**, neither silicon transistor turns on until the input signal exceeds $\\pm 0.7\\text{ V}$, which leaves a flat step right through every zero crossing (**crossover distortion**), even though zero idle current allows $78.5\\%$ peak efficiency. **Class AB** applies a small quiescent bias so both transistors stay barely conducting at zero input, wiping out crossover distortion while keeping efficiency far above Class A.\n2. Recall the oscillator rules: the **Barkhausen criterion** states that a feedback loop sustains a steady sine wave only when loop gain magnitude equals unity ($|A\\beta| = 1$) and net loop phase shift equals $0^\\circ$ (or $360^\\circ$). To tell the two classic inductor-capacitor (LC) radio-frequency oscillators apart, link **C**olpitts to a split **C**apacitor divider ($C_1, C_2$), leaving **Hartley** with the split or tapped inductor ($L_1, L_2$)."
+        },
+        {
+          "type": "concept",
+          "title": "555 Timer Circuits (Monostable & Astable)",
+          "body": "The classic **555 timer integrated circuit (IC)** uses two internal comparators (set at $\\frac{1}{3}V_{CC}$ and $\\frac{2}{3}V_{CC}$), a flip-flop, and a discharge transistor to build accurate timing pulses or square-wave clocks using just external resistors and a capacitor. In **monostable (one-shot)** mode, one trigger pulse creates one fixed-width output pulse. In **astable (free-running)** mode, it re-triggers itself endlessly to generate a continuous rectangular wave.",
+          "formulas": [
+            {
+              "label": "555 Timer Monostable Pulse Width & Astable Frequency",
+              "eq": "\\begin{aligned}T_{\\text{mono}} &= 1.1\\,R C \\\\t_H &= 0.693\\,(R_A + R_B)C, \\quad t_L = 0.693\\,R_B C \\\\f_{\\text{ast}} &= \\frac{1.44}{(R_A + 2R_B)C}, \\quad D = \\frac{R_A + R_B}{R_A + 2R_B}\\end{aligned}",
+              "vars": [
+                [
+                  "$T_{\\text{mono}}$",
+                  "single output pulse duration in **monostable (one-shot)** mode (seconds, with $R$ in $\\Omega$ and $C$ in $\\text{F}$)"
+                ],
+                [
+                  "$t_H, t_L$",
+                  "HIGH charging interval (through $R_A + R_B$) and LOW discharging interval (through $R_B$ only) in **astable** mode (note $0.693 \\approx \\ln 2$)"
+                ],
+                [
+                  "$f_{\\text{ast}}, D$",
+                  "free-running oscillation frequency in hertz (using standard datasheet constant $1.44 \\approx 1/\\ln 2$) and duty cycle $D = t_H / (t_H + t_L)$ (always **$> 50\\%$** in the basic astable circuit)"
+                ]
+              ],
+              "steps": [
+                "Convert resistances into ohms ($1\\text{ k}\\Omega = 10^3\\,\\Omega$) and capacitance into farads ($1\\,\\mu\\text{F} = 10^{-6}\\text{ F}$) so the $RC$ product is cleanly in seconds.",
+                "For **monostable** mode, multiply $1.1 \\times R \\times C$ (note $1.1 \\approx \\ln 3$ because the capacitor charges from $0$ up to $\\frac{2}{3}V_{CC}$).",
+                "For **astable** mode, remember $R_B$ is doubled in $(R_A + 2R_B)C$ because the capacitor charges through **both** $R_A + R_B$ and discharges through $R_B$ alone; divide $1.44$ by $(R_A + 2R_B)C$ for frequency in hertz."
+              ],
+              "variations": [
+                "**Achieving a duty cycle under $50\\%$:** Place a signal diode across $R_B$ so charging bypasses $R_B$ (passing through $R_A$ alone), letting engineers dial duty cycle below $50\\%$."
+              ],
+              "example": "A **monostable** 555 with $R = 100\\text{ k}\\Omega$ and $C = 10\\,\\mu\\text{F}$ gives $RC = 1.0\\text{ s}$ and $T_{\\text{mono}} = \\mathbf{1.10\\text{ s}}$. An **astable** 555 with $R_A = 10\\text{ k}\\Omega$, $R_B = 20\\text{ k}\\Omega$, and $C = 0.01\\,\\mu\\text{F}$ has $(R_A + 2R_B)C = 50{,}000 \\times 10^{-8} = 5\\times 10^{-4}\\text{ s}$, giving $f_{\\text{ast}} = 1.44 / (5\\times 10^{-4}) = \\mathbf{2.88\\text{ kHz}}$ and duty cycle $D = 30/50 = \\mathbf{60.0\\%}$.",
+              "trap": "Never forget the **`2`** on **$R_B$** in $(R_A + 2R_B)C$! Because $R_B$ carries current during *both* charge and discharge, swapping $R_A$ and $R_B$ changes both the frequency and duty cycle.",
+              "problem": "Calculate (a) the pulse width of a **555 monostable** timer using $R = 100\\text{ k}\\Omega$ and $C = 10\\,\\mu\\text{F}$, and (b) the frequency and duty cycle of a **555 astable** timer using $R_A = 10\\text{ k}\\Omega$, $R_B = 20\\text{ k}\\Omega$, and $C = 0.01\\,\\mu\\text{F}$.",
+              "answer": "(a) **$T_{\\text{mono}} = 1.10\\text{ s}$**; (b) **$f_{\\text{ast}} = 2{,}880\\text{ Hz}$ ($2.88\\text{ kHz}$)** and duty cycle **$D = 60.0\\%$**.",
+              "walkthrough": "1. **Solve the monostable pulse width:** Convert $R = 100\\text{ k}\\Omega = 10^5\\,\\Omega$ and $C = 10\\,\\mu\\text{F} = 10^{-5}\\text{ F}$. Multiply to get $RC = 10^5 \\times 10^{-5} = 1.0\\text{ s}$, then multiply by $1.1$: $T_{\\text{mono}} = 1.1 \\times 1.0\\text{ s} = \\mathbf{1.10\\text{ s}}$.\n2. **Solve the astable resistance-capacitance sum:** Convert $R_A = 10{,}000\\,\\Omega$, $R_B = 20{,}000\\,\\Omega$, and $C = 0.01\\,\\mu\\text{F} = 1.0 \\times 10^{-8}\\text{ F}$. Compute $R_A + 2R_B = 10{,}000 + 2(20{,}000) = 50{,}000\\,\\Omega$, then multiply by $C$: $50{,}000 \\times 10^{-8} = 5.0 \\times 10^{-4}\\text{ s}$.\n3. **Compute frequency and duty cycle:** Using the standard datasheet formula, $f_{\\text{ast}} = \\frac{1.44}{5.0 \\times 10^{-4}\\text{ s}} = \\mathbf{2{,}880\\text{ Hz}} = \\mathbf{2.88\\text{ kHz}}$ (exact $\\ln 2$ gives $2{,}885.4\\text{ Hz}$). Duty cycle is $D = \\frac{R_A + R_B}{R_A + 2R_B} = \\frac{10 + 20}{10 + 40} = \\frac{30}{50} = 0.60 = \\mathbf{60.0\\%}$ (always above $50\\%$ without a bypass diode)."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Active Filter Responses: Butterworth vs. Chebyshev vs. Bessel",
+          "headers": [
+            "Filter Alignment",
+            "Passband Flatness & Ripple",
+            "Roll-Off Steepness & Phase / Pulse Behavior"
+          ],
+          "rows": [
+            [
+              "**Butterworth**",
+              "**Maximally flat** passband (zero ripple)",
+              "Balanced, moderate roll-off (**$-20n\\text{ dB/decade}$** for filter order $n$); the go-to general-purpose audio and anti-aliasing filter."
+            ],
+            [
+              "**Chebyshev** (Type I / Type II)",
+              "Allows **intentional ripple** (Type I: passband ripple; Type II: stopband ripple)",
+              "**Steepest roll-off** near cutoff for a given filter order $n$, making it ideal for tight radio-frequency (RF) channel separation—but introduces heavier phase distortion and step-response ringing."
+            ],
+            [
+              "**Bessel** (Thomson)",
+              "Smooth, **rounded knee** (no ripple)",
+              "**Linear phase (constant group delay)**—every frequency component travels through with the same time delay, giving the **best square-wave/pulse shape preservation** with minimal overshoot, at the cost of the gentlest roll-off."
+            ]
+          ],
+          "note": "Remember the classic filter tradeoff triad: **Butterworth = Flat amplitude**, **Chebyshev = Sharpest cliff (with ripple)**, **Bessel = Cleanest pulses (linear phase)**.",
+          "problem": "Compare **Butterworth**, **Chebyshev**, and **Bessel** active filters: which gives a **maximally flat passband**, which achieves the **steepest transition roll-off** for a fixed order (at the expense of ripple), and which best preserves **square-wave pulse shape**?",
+          "answer": "**Butterworth** = maximally flat passband (zero ripple); **Chebyshev** = steepest roll-off for a given order (trades ripple for steepness); **Bessel** = best pulse shape preservation (linear phase / constant group delay).",
+          "walkthrough": "1. **Match flatness and steepness priorities:** When an engineer wants zero gain variation inside the passband, **Butterworth** delivers a maximally flat magnitude curve with moderate $-20n\\text{ dB/decade}$ roll-off. When the top priority is slicing off an unwanted nearby frequency as sharply as possible without adding extra op-amp stages, **Chebyshev** achieves the steepest roll-off by accepting passband ripple (Type I) or stopband ripple (Type II).\n2. **Match time-domain pulse fidelity:** Sharp frequency-domain filters delay different sine-wave harmonics unequally, causing square waves to ring and overshoot. **Bessel** optimizes **linear phase (constant group delay)** so all harmonics emerge together in time, keeping digital pulses crisp."
         }
       ]
     },
@@ -457,6 +525,46 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Why is the **IGBT** preferred over both **Power MOSFETs** and **SCRs** in medium-to-high-power Variable Frequency Drives (VFDs), and what pairs with a **TRIAC** to trigger AC dimmers symmetrically?",
           "answer": "An **insulated-gate bipolar transistor (IGBT)** combines easy voltage-controlled switching (full gate turn-on and turn-off, unlike an SCR) with low conduction voltage drop at high voltage and current (unlike high-voltage silicon MOSFETs). A **diode for alternating current (DIAC)** triggers a **triode for alternating current (TRIAC)** symmetrically.",
           "walkthrough": "1. Compare the three power switches for a medium-to-high-power variable-frequency drive (VFD) operating around $480\\text{ V}$ to $1{,}200\\text{ V}$ and tens or hundreds of amperes: standard silicon **power MOSFETs** suffer steeply rising on-state resistance $R_{DS(\\text{on})}$ at high blocking voltages, wasting excessive $I^2 R$ heat. Standard **silicon controlled rectifiers (SCRs)** cannot be turned off by their gate, making pulse-width modulation (PWM) impractical. The **insulated-gate bipolar transistor (IGBT)** solves both problems by pairing a simple voltage-driven MOS gate with a low-drop bipolar output stage.\n2. Match the alternating-current (AC) dimmer trigger device: a **diode for alternating current (DIAC)** has no gate terminal and breaks over at the same threshold voltage in both polarities, sending symmetrical firing pulses into the gate of a **triode for alternating current (TRIAC)** on every positive and negative half-cycle."
+        },
+        {
+          "type": "table",
+          "caption": "Linear Regulators (78xx / 79xx) vs. Switching DC–DC Converters (Buck, Boost, Buck–Boost)",
+          "headers": [
+            "Regulator Family",
+            "Output Equation / Polarity",
+            "Efficiency, Heat Loss & Best Use"
+          ],
+          "rows": [
+            [
+              "**78xx Series** (Linear, Positive)",
+              "Fixed **positive** step-down (`7805` = $+5\\text{ V}$, `7812` = $+12\\text{ V}$)",
+              "Acts like an automatic series resistor burning $P_{\\text{loss}} = (V_{\\text{in}} - V_{\\text{out}})I_o$ as heat; efficiency $\\eta \\approx V_{\\text{out}}/V_{\\text{in}}$ (poor for big drops), **zero switching ripple**, ultra-simple for low-current analog rails."
+            ],
+            [
+              "**79xx Series** (Linear, Negative)",
+              "Fixed **negative** step-down (`7905` = $-5\\text{ V}$, `7912` = $-12\\text{ V}$)",
+              "Mirror counterpart of `78xx` for negative op-amp supply rails (input must be at least $\\sim 2\\text{–}2.5\\text{ V}$ more negative than output to cover dropout voltage)."
+            ],
+            [
+              "**Buck Converter** (Switching)",
+              "$V_o = D\\,V_{\\text{in}}$ (**step-down**, same polarity)",
+              "High-frequency pulse-width modulation (PWM) + LC filter gives **$85\\text{–}95\\%$ efficiency** with tiny heat loss; standard for stepping `12 V` or `24 V` down to `5 V` or `3.3 V`."
+            ],
+            [
+              "**Boost Converter** (Switching)",
+              "$V_o = \\frac{V_{\\text{in}}}{1 - D}$ (**step-up**, same polarity)",
+              "Stores energy in an inductor and boosts voltage above $V_{\\text{in}}$ at high efficiency; used in solar maximum power point tracking (MPPT) stages and battery-powered LED drivers."
+            ],
+            [
+              "**Buck–Boost Converter** (Switching)",
+              "$V_o = -V_{\\text{in}}\\frac{D}{1 - D}$ (**inverting** step-up or step-down)",
+              "Steps magnitude **down** ($D < 0.5$) or **up** ($D > 0.5$) while **inverting output polarity** (negative relative to ground); useful when a battery swings above and below the target rail magnitude."
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal mechanical valve), a **linear regulator** wastes excess voltage like partially squeezing a garden-hose nozzle to slow flow (turning pressure drop into heat), whereas a **switching converter** pulses full flow on and off rapidly and smooths the pulses in a reservoir (inductor + capacitor) so very little energy turns into heat—the analogy stops short because water pipes lack magnetic induction energy storage.",
+          "problem": "A circuit needs $+5\\text{ V}$ at $1.0\\text{ A}$ from a $+12\\text{ V}$ DC battery. Compare heat wasted and efficiency using a **`7805` linear regulator** versus a **`90%`-efficient Buck converter**, and state what **`7912`** outputs plus what voltage an ideal **Buck–Boost** gives for $V_{\\text{in}} = +12\\text{ V}, D = 0.40$.",
+          "answer": "`7805`: **$7.0\\text{ W}$ wasted as heat, $\\eta = 41.7\\%$**. `90%` Buck: **$0.56\\text{ W}$ heat** ($12.6\\times$ less heat!). **`7912`** outputs **$-12\\text{ V}$**. Ideal Buck–Boost ($V_{\\text{in}} = 12\\text{ V}, D = 0.40$) outputs **$-8.0\\text{ V}$**.",
+          "walkthrough": "1. **Calculate `7805` linear-regulator loss and efficiency:** Output power is $P_o = 5\\text{ V} \\times 1.0\\text{ A} = 5.0\\text{ W}$. Because the `7805` draws the same $1.0\\text{ A}$ from the $12\\text{ V}$ battery, input power is $P_{\\text{in}} = 12\\text{ V} \\times 1.0\\text{ A} = 12.0\\text{ W}$. Excess power burns directly as heat: $P_{\\text{heat}} = (12 - 5)(1.0) = \\mathbf{7.0\\text{ W}}$, giving efficiency $\\eta = 5.0 / 12.0 = \\mathbf{41.7\\%}$.\n2. **Compare with a `90%`-efficient Buck converter:** For the same $P_o = 5.0\\text{ W}$, input power drops to $P_{\\text{in}} = 5.0 / 0.90 = 5.56\\text{ W}$, so wasted heat is only $5.56 - 5.0 = \\mathbf{0.56\\text{ W}}$ (roughly $7.0 / 0.556 = \\mathbf{12.6\\times}$ less heat than the `7805`!).\n3. **Verify `7912` and Buck–Boost polarity:** The **`79xx`** prefix denotes fixed **negative** linear regulators, so **`7912`** outputs **$-12\\text{ V}$** (requiring an input more negative than about $-14.5\\text{ V}$). For the inverting Buck–Boost at $V_{\\text{in}} = 12\\text{ V}, D = 0.40$: $V_o = -12\\left(\\frac{0.40}{1 - 0.40}\\right) = -12\\left(\\frac{0.40}{0.60}\\right) = \\mathbf{-8.0\\text{ V}}$."
         }
       ]
     },
@@ -619,6 +727,70 @@ window.REE_STUDY_GUIDES.push({
           "problem": "An AM superheterodyne receiver ($f_{\\text{IF}} = 455\\text{ kHz}$, high-side LO) is tuned to a station at $f_s = 1{,}000\\text{ kHz}$. Find the local oscillator frequency $f_{\\text{LO}}$ and the **image frequency** $f_{\\text{img}}$, and name the receiver stage that rejects it.",
           "answer": "**$f_{\\text{LO}} = 1{,}455\\text{ kHz}$** and **$f_{\\text{img}} = 1{,}910\\text{ kHz}$**; it is rejected by the **radio-frequency (RF) preselector amplifier** placed before the mixer.",
           "walkthrough": "1. List the given receiver values: desired amplitude modulation (AM) station frequency is $f_s = 1{,}000\\text{ kHz}$, standard intermediate frequency (IF) is $f_{\\text{IF}} = 455\\text{ kHz}$, and the receiver uses **high-side local oscillator (LO) injection**, meaning the local oscillator tracks above the incoming station by $f_{\\text{IF}}$.\n2. Compute the local oscillator frequency: $f_{\\text{LO}} = f_s + f_{\\text{IF}} = 1{,}000\\text{ kHz} + 455\\text{ kHz} = \\mathbf{1{,}455\\text{ kHz}}$.\n3. Compute the unwanted image frequency using $f_{\\text{img}} = f_s + 2 f_{\\text{IF}}$: first double the intermediate frequency ($2 \\times 455\\text{ kHz} = 910\\text{ kHz}$), then add the desired station frequency ($1{,}000\\text{ kHz} + 910\\text{ kHz} = \\mathbf{1{,}910\\text{ kHz}}$). Notice why this frequency causes trouble: when $1{,}910\\text{ kHz}$ mixes with $1{,}455\\text{ kHz}$, their difference is $1{,}910 - 1{,}455 = 455\\text{ kHz}$, landing squarely inside the IF filter.\n4. Identify the rejecting stage: once the image reaches the mixer, it becomes indistinguishable from the real station inside the $455\\text{ kHz}$ intermediate-frequency strip, so only the tuned **radio-frequency (RF) preselector amplifier** ahead of the mixer can attenuate it."
+        },
+        {
+          "type": "concept",
+          "title": "Class-C / Diode AM LC Tuned Tank Flywheel Effect",
+          "body": "A high-efficiency **Class-C** radio-frequency (RF) amplifier conducts for **less than $180^\\circ$** of each carrier cycle—pushing short, chopped current pulses rather than a full sine wave—and a **diode AM modulator** passes only one polarity. To turn those brief pulses back into a clean, continuous sinusoidal RF carrier (including its missing **negative RF half-cycle**), engineers connect a parallel inductor-capacitor (**LC**) resonant **tank circuit** across the output. As an everyday analogy (not a literal spinning rotor), this **flywheel effect** works like tapping a playground swing once per cycle: the inductor's magnetic field and the capacitor's electric field trade stored energy back and forth continuously so the missing negative swing completes smoothly on its own—unlike a frictionless mechanical flywheel, real coil resistance gradually damps each oscillation unless fresh carrier pulses top it up.",
+          "formulas": [
+            {
+              "label": "Parallel LC Tuned Tank Resonant Frequency (Flywheel Restoration)",
+              "eq": "f_r = \\frac{1}{2\\pi\\sqrt{L C}}",
+              "vars": [
+                [
+                  "$f_r$",
+                  "resonant carrier frequency of the parallel LC tank circuit (Hz)"
+                ],
+                [
+                  "$L, C$",
+                  "tank inductance (henrys, H) and capacitance (farads, F)"
+                ]
+              ],
+              "steps": [
+                "Convert tank inductance to henrys ($1\\,\\mu\\text{H} = 10^{-6}\\text{ H}$) and capacitance to farads ($1\\text{ pF} = 10^{-12}\\text{ F}$).",
+                "Multiply $L \\times C$, take the square root, multiply by $2\\pi$, and take the reciprocal to obtain resonant frequency $f_r$ in hertz.",
+                "Tune $f_r$ equal to the desired AM carrier frequency $f_c$ so the tank presents high impedance at $f_c$, rejects harmonics, and supplies the missing negative RF half-cycle via stored magnetic-electric energy exchange."
+              ],
+              "variations": [
+                "**Why high quality factor ($Q$) matters:** A high-$Q$ tank loses very little energy per cycle, preserving a nearly pure sine wave envelope even when driven by narrow Class-C current pulses."
+              ],
+              "example": "A parallel LC tank using $L = 100\\,\\mu\\text{H} = 10^{-4}\\text{ H}$ and $C = 253.3\\text{ pF} = 2.533 \\times 10^{-10}\\text{ F}$ has $LC = 2.533 \\times 10^{-14}\\text{ s}^2$, $\\sqrt{LC} = 1.5915 \\times 10^{-7}\\text{ s}$, and $f_r = 1 / [2\\pi(1.5915 \\times 10^{-7})] = \\mathbf{1{,}000\\text{ kHz}} = \\mathbf{1.00\\text{ MHz}}$—right in the AM broadcast band.",
+              "trap": "Do not mistake a diode/Class-C AM tank's output for a half-wave rectified sine wave—the **LC flywheel** actively supplies the **negative half-cycle** using energy stored during the brief positive pulse.",
+              "problem": "A Class-C AM transmitter drives a parallel LC tuned tank with $L = 100\\,\\mu\\text{H}$ and $C = 253.3\\text{ pF}$. Find its resonant carrier frequency $f_r$, and explain what circuit action supplies the **negative RF half-cycle** even though the transistor conducts for less than $180^\\circ$.",
+              "answer": "**$f_r \\approx 1.00\\text{ MHz}$ ($1{,}000\\text{ kHz}$)**; the **LC tank flywheel effect** continuously swaps stored energy between the inductor's magnetic field and the capacitor's electric field to generate the missing negative RF half-cycle.",
+              "walkthrough": "1. **Convert LC components to base SI units:** $L = 100\\,\\mu\\text{H} = 1.0 \\times 10^{-4}\\text{ H}$, and $C = 253.3\\text{ pF} = 2.533 \\times 10^{-10}\\text{ F}$.\n2. **Compute $LC$ and its square root:** Multiply $1.0 \\times 10^{-4} \\times 2.533 \\times 10^{-10} = 2.533 \\times 10^{-14}\\text{ s}^2$. Taking the square root yields $\\sqrt{LC} = 1.59154 \\times 10^{-7}\\text{ s}$.\n3. **Solve resonant frequency $f_r$:** Multiply by $2\\pi$: $2\\pi(1.59154 \\times 10^{-7}) = 9.9999 \\times 10^{-7}\\text{ s}$. Taking the reciprocal gives $f_r = \\mathbf{1{,}000{,}010\\text{ Hz} \\approx 1.00\\text{ MHz}}$.\n4. **Explain the negative half-cycle mechanism:** During the brief positive pulse, current charges the capacitor and energizes the inductor's magnetic field. When the transistor or diode shuts off, the collapsing magnetic field reverses current flow through the capacitor in the **opposite polarity**, supplying the full negative RF half-cycle cleanly."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Communications Transmission Modes: Simplex vs. Half-Duplex vs. Full-Duplex",
+          "headers": [
+            "Mode",
+            "Direction of Signal Flow",
+            "Everyday Examples & Key Distinction"
+          ],
+          "rows": [
+            [
+              "**Simplex**",
+              "**One-way only** (transmitter $\\to$ receiver; never reverses)",
+              "Commercial FM/AM radio broadcast, television broadcast, paging—the listener cannot talk back over the same channel."
+            ],
+            [
+              "**Half-Duplex**",
+              "**Both ways, one side at a time** (alternating turns)",
+              "Two-way walkie-talkies / push-to-talk (PTT) radios, citizen's band (CB) radio, older shared Ethernet hubs—speaking while receiving causes a collision."
+            ],
+            [
+              "**Full-Duplex**",
+              "**Both ways simultaneously** at the exact same instant",
+              "Landline and mobile telephone calls, switched Ethernet, optical-fiber backbone links—uses separate wires, frequencies, or time/wavelength channels for transmit and receive."
+            ]
+          ],
+          "note": "Board exams sometimes test duplex wording on power-line carrier (PLC) and utility radio dispatch: push-to-talk maintenance radios are **half-duplex**, whereas SCADA telemetry polling over separate TX/RX microwave frequencies is **full-duplex**.",
+          "problem": "Classify the transmission mode (Simplex, Half-Duplex, or Full-Duplex) of (a) a commercial FM broadcast tower, (b) a utility crew's push-to-talk handheld radio, and (c) a standard mobile phone call.",
+          "answer": "(a) **Simplex** (one-way only); (b) **Half-Duplex** (two-way, one speaker at a time); (c) **Full-Duplex** (two-way simultaneously).",
+          "walkthrough": "1. **Commercial FM broadcast tower:** Audio travels strictly one direction from the station antenna to listeners' receivers, with zero return path over that radio channel—making it **Simplex**.\n2. **Push-to-talk (PTT) handheld radio:** Both crew members can speak and listen over the same single frequency, but they must take turns pressing the talk button (**one direction at a time**)—making it **Half-Duplex**.\n3. **Standard mobile phone call:** Both callers can talk and hear each other **at the exact same instant** using paired separate uplink and downlink frequency/time slots—making it **Full-Duplex**."
         }
       ]
     },
@@ -742,6 +914,74 @@ window.REE_STUDY_GUIDES.push({
             "**Digital Modulation:** **Amplitude-shift keying (ASK)** varies carrier amplitude; **frequency-shift keying (FSK)** varies carrier frequency; **phase-shift keying (PSK)**—including binary phase-shift keying (BPSK) and quadrature phase-shift keying (QPSK, which packs **2 bits per symbol**)—varies carrier phase; and **quadrature amplitude modulation (QAM)** varies **both** amplitude and phase simultaneously to achieve high data rates in Wi-Fi, 5G, and cable modems.",
             "**Multiplexing (Sharing One Link):** **Frequency-division multiplexing (FDM)** assigns each user a separate frequency band; **time-division multiplexing (TDM)** assigns each user repeating time slots; **code-division multiple access (CDMA)** assigns unique orthogonal spreading codes so users share the same band and time; and **wavelength-division multiplexing (WDM)** sends multiple distinct laser wavelengths (colors) down a single optical fiber.",
             "**Duplex Modes (Direction of Flow):** **Simplex** travels strictly one way (such as commercial frequency modulation (FM) radio broadcast); **half-duplex** travels both ways, one side at a time (such as two-way push-to-talk radios); and **full-duplex** sends and receives in both directions at the same instant (such as telephones and Ethernet)."
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Wireless, Satellite & Radar Link Budgets",
+          "body": "When signals travel through open air or space instead of cables, signal strength weakens rapidly with distance. Engineers track radio links using **Effective Isotropic Radiated Power (EIRP)**, **Friis Free-Space Path Loss (FSPL)**, **geostationary (GEO) satellite orbit geometry**, and the **fourth-root Radar Range Equation**.",
+          "formulas": [
+            {
+              "label": "EIRP & Friis Free-Space Path Loss (FSPL)",
+              "eq": "\\begin{aligned}\\text{EIRP}_{\\text{dBm}} &= P_{t,\\text{dBm}} - L_{\\text{tx,dB}} + G_{t,\\text{dBi}} \\\\\\text{FSPL} &= \\left(\\frac{4\\pi d}{\\lambda}\\right)^2, \\quad \\text{FSPL}_{\\text{dB}} = 20\\log_{10}(d_{\\text{km}}) + 20\\log_{10}(f_{\\text{MHz}}) + 32.44 \\\\P_{r,\\text{dBm}} &= \\text{EIRP}_{\\text{dBm}} - \\text{FSPL}_{\\text{dB}} + G_{r,\\text{dBi}}\\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{EIRP}$",
+                  "**Effective Isotropic Radiated Power**: equivalent power an ideal omnidirectional (isotropic) antenna would need to radiate to match the actual transmitter's peak focused beam ($P_t G_t$ in linear watts)"
+                ],
+                [
+                  "$\\text{FSPL}$",
+                  "**Friis Free-Space Path Loss**: geometric spreading loss over clear line-of-sight distance $d$ (in km) at carrier frequency $f$ (in MHz); derived from $P_r = P_t G_t G_r \\left(\\frac{\\lambda}{4\\pi d}\\right)^2$ with $c = 3 \\times 10^8\\text{ m/s}$"
+                ],
+                [
+                  "$G_{t,\\text{dBi}}, G_{r,\\text{dBi}}, L_{\\text{tx,dB}}$",
+                  "transmit and receive antenna gains referenced to an isotropic radiator (`dBi`) and transmit feedline cable loss (`dB`)"
+                ]
+              ],
+              "steps": [
+                "Find **EIRP** first by adding transmit antenna gain (`dBi`) to transmitter power (`dBm` or `dBW`) and subtracting transmit cable/connector losses (`dB`).",
+                "Plug distance in **kilometers** ($d_{\\text{km}}$) and frequency in **megahertz** ($f_{\\text{MHz}}$) into $\\text{FSPL}_{\\text{dB}} = 20\\log_{10}(d_{\\text{km}}) + 20\\log_{10}(f_{\\text{MHz}}) + 32.44$ (doubling either distance or frequency adds **`+6.02 dB`** of path loss).",
+                "Subtract path loss from EIRP and add receiving antenna gain $G_{r,\\text{dBi}}$ (minus any receive cable loss) to get received power $P_r$."
+              ],
+              "variations": [
+                "**Why Friis gives $-6\\text{ dB}$ when doubling frequency:** Even though free space itself does not absorb radio waves, a fixed-gain reference antenna shrinks in physical capture area ($A_e \\propto \\lambda^2 \\propto 1/f^2$) as frequency climbs."
+              ],
+              "example": "A $6\\text{ GHz}$ ($6{,}000\\text{ MHz}$) microwave hop over $d = 10\\text{ km}$ with $P_t = 30\\text{ dBm}$, $L_{\\text{tx}} = 2\\text{ dB}$, $G_t = 30\\text{ dBi}$, and $G_r = 30\\text{ dBi}$ has $\\text{EIRP} = 30 - 2 + 30 = \\mathbf{58\\text{ dBm}}$. Its path loss is $\\text{FSPL}_{\\text{dB}} = 20\\log_{10}(10) + 20\\log_{10}(6{,}000) + 32.44 = 20 + 75.56 + 32.44 = \\mathbf{128.00\\text{ dB}}$, yielding received power $P_r = 58 - 128.00 + 30 = \\mathbf{-40.00\\text{ dBm}}$.",
+              "trap": "Always match the exact constant **`32.44`** to **$d$ in kilometers** and **$f$ in megahertz** (using meters and hertz swaps the constant to $-147.56$, and using miles and MHz uses `36.58`).",
+              "problem": "A $6{,}000\\text{ MHz}$ microwave link spans $10\\text{ km}$ with transmitter power $P_t = 30\\text{ dBm}$ ($1\\text{ W}$), transmit cable loss $2\\text{ dB}$, transmit dish gain $30\\text{ dBi}$, and receive dish gain $30\\text{ dBi}$. Find **EIRP**, **Friis Free-Space Path Loss (dB)**, and received power $P_r$ (dBm).",
+              "answer": "**$\\text{EIRP} = 58\\text{ dBm}$**, **$\\text{FSPL} \\approx 128.00\\text{ dB}$**, and **$P_r \\approx -40.00\\text{ dBm}$**.",
+              "walkthrough": "1. **Compute Effective Isotropic Radiated Power (EIRP):** Start with transmitter power $30\\text{ dBm}$, subtract the $2\\text{ dB}$ feedline loss, and add the $30\\text{ dBi}$ transmit dish gain: $\\text{EIRP} = 30 - 2 + 30 = \\mathbf{58\\text{ dBm}}$.\n2. **Compute Friis Free-Space Path Loss (FSPL):** Substitute $d = 10\\text{ km}$ and $f = 6{,}000\\text{ MHz}$ into $\\text{FSPL}_{\\text{dB}} = 20\\log_{10}(d_{\\text{km}}) + 20\\log_{10}(f_{\\text{MHz}}) + 32.44$. Evaluate each term: $20\\log_{10}(10) = 20.00\\text{ dB}$ and $20\\log_{10}(6{,}000) = 20(3.77815) = 75.563\\text{ dB}$. Sum all three: $20.00 + 75.563 + 32.44 = \\mathbf{128.00\\text{ dB}}$ (exact $20\\log_{10}(4\\pi d / \\lambda)$ at $c = 3 \\times 10^8\\text{ m/s}$ is $128.005\\text{ dB}$).\n3. **Solve received power $P_r$:** Subtract path loss and add the receive dish gain: $P_{r,\\text{dBm}} = 58 - 128.00 + 30 = \\mathbf{-40.00\\text{ dBm}}$ ($0.1\\,\\mu\\text{W}$)."
+            },
+            {
+              "label": "Geostationary (GEO) Orbit & Radar Range Equation",
+              "eq": "h_{\\text{GEO}} = 35{,}786\\text{ km}\\;(T \\approx 24\\text{ hr}), \\quad R_{\\max} = \\left[\\frac{P_t G^2 \\lambda^2 \\sigma}{(4\\pi)^3 P_{r,\\min}}\\right]^{1/4} \\propto P_t^{1/4}",
+              "vars": [
+                [
+                  "$h_{\\text{GEO}}$",
+                  "altitude of a **geostationary (GEO)** satellite directly above Earth's **equator** ($35{,}786\\text{ km}$ above the surface, $42{,}164\\text{ km}$ from Earth's center), matching Earth's rotation period of one sidereal day ($23\\text{ h }56\\text{ min} \\approx \\mathbf{24\\text{ hr}}$) so dishes stay fixed in one direction"
+                ],
+                [
+                  "$R_{\\max}$",
+                  "maximum target detection range of a monostatic radar (meters)"
+                ],
+                [
+                  "$P_t, G, \\lambda, \\sigma, P_{r,\\min}$",
+                  "radar transmit power (W), antenna gain (linear), wavelength (m), target **radar cross-section** ($\\text{m}^2$), and minimum detectable echo power (W)"
+                ]
+              ],
+              "steps": [
+                "Lock in the three defining **geostationary (GEO)** facts: **equatorial** circular plane ($0^\\circ$ inclination), **$35{,}786\\text{ km}$** altitude, and **$\\approx 24\\text{-hour}$** orbital period (minimum one-way light delay $35{,}786\\text{ km} / 3 \\times 10^5\\text{ km/s} \\approx 119.3\\text{ ms}$; ground-to-satellite-to-ground $\\approx 239\\text{ ms}$).",
+                "For **radar power scaling**, use $R_{\\max} \\propto P_t^{1/4}$—equivalently $P_t \\propto R_{\\max}^4$. To multiply maximum range by factor $k$, you must multiply transmitter power by **$k^4$**!"
+              ],
+              "variations": [
+                "**Why received radar echo drops as $1 / R^4$:** Transmitted energy spreads as $1 / R^2$ going **out** to the target, and the reflected echo spreads as $1 / R^2$ coming **back** to the radar—multiplying those gives $1 / R^4$."
+              ],
+              "example": "Doubling a radar's maximum range from $50\\text{ km}$ to $100\\text{ km}$ ($k = 2$) multiplies required transmit power by $2^4 = \\mathbf{16}$: if $P_{t1} = 10\\text{ kW}$, you need $P_{t2} = 10 \\times 16 = \\mathbf{160\\text{ kW}}$.",
+              "trap": "Never square power ($\\times 4$) when doubling radar range! One-way radio links follow $1/R^2$, but two-way **radar** echoes follow **$1/R^4$**, so doubling range always demands **$16\\times$** transmit power.",
+              "problem": "A monostatic radar detects a target out to $50\\text{ km}$ using $10\\text{ kW}$ peak power. What peak power is needed to **double** its detection range to $100\\text{ km}$? Also state a **GEO** satellite's altitude, orbit plane, period, and minimum one-way propagation delay.",
+              "answer": "**$160\\text{ kW}$** ($16\\times$ higher power). A **GEO** satellite sits **$35{,}786\\text{ km}$** above the **equator** with a **$\\approx 24\\text{-hr}$** period and **$\\approx 119.3\\text{ ms}$** minimum one-way delay.",
+              "walkthrough": "1. **Apply fourth-power scaling to the Radar Range Equation:** Because $R_{\\max} \\propto P_t^{1/4}$, raising both sides to the 4th power gives $\\frac{P_{t2}}{P_{t1}} = \\left(\\frac{R_2}{R_1}\\right)^4$. Here $R_2 / R_1 = 100\\text{ km} / 50\\text{ km} = 2$.\n2. **Solve for required peak power:** Compute $2^4 = 16$, then multiply initial power by $16$: $P_{t2} = 10\\text{ kW} \\times 16 = \\mathbf{160\\text{ kW}}$ (because the wave spreads as $1/R^2$ going out and again as $1/R^2$ returning).\n3. **State GEO satellite properties and minimum one-way delay:** A **geostationary (GEO)** satellite orbits directly above Earth's **equator** at altitude **$h_{\\text{GEO}} = 35{,}786\\text{ km}$** with a period of roughly **$24\\text{ hours}$** (one sidereal day, $23\\text{ h }56\\text{ min}$). Dividing $35{,}786\\text{ km}$ by the speed of light ($3 \\times 10^5\\text{ km/s}$) yields minimum straight-up one-way delay $t = \\frac{35{,}786}{300{,}000} = 0.11929\\text{ s} \\approx \\mathbf{119.3\\text{ ms}}$."
+            }
           ]
         }
       ]

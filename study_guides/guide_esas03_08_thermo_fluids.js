@@ -765,6 +765,157 @@ window.REE_STUDY_GUIDES.push({
         },
         {
           "type": "concept",
+          "title": "Refrigeration Tonnage, Regenerative Cycles (Stirling & Ericsson) & Bell–Coleman",
+          "body": "Air conditioners and cold-storage plants are rated in **Tons of Refrigeration (TR)**—originally the rate of cooling needed to melt one short ton ($2{,}000\\text{ lb}$) of ice in $24\\text{ hours}$. On the power-cycle side, **Stirling** and **Ericsson** engines use an internal heat-recycling device called a **regenerator** so that, ideally, they match the maximum possible Carnot efficiency. Run a gas turbine backward in a cold loop and you get the **Bell–Coleman (reversed Brayton)** air-refrigeration cycle used in aircraft cabin cooling.",
+          "formulas": [
+            {
+              "label": "Ton of Refrigeration (TR) & Cooling Power Conversion",
+              "eq": "\\begin{aligned} 1\\text{ TR} &= 200\\text{ BTU/min} = 12{,}000\\text{ BTU/hr} \\\\ 1\\text{ TR} &= 3.517\\text{ kW}, \\quad \\dot{W}_{\\text{in}} = \\frac{\\dot{Q}_L}{\\text{COP}_R} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{TR}$",
+                  "Ton of Refrigeration (also written TOR), the standard cooling-capacity rating of air conditioners and chillers"
+                ],
+                [
+                  "$\\text{BTU/min}, \\text{BTU/hr}$",
+                  "British thermal units (BTU) of heat removed per minute or per hour ($1\\text{ BTU}$ warms $1\\text{ lb}$ of water by $1^\\circ\\text{F}$)"
+                ],
+                [
+                  "$\\dot{Q}_L, \\dot{W}_{\\text{in}}$",
+                  "cooling rate removed from the cold room and electrical/shaft compressor power input, both in kilowatts ($\\text{kW}$)"
+                ],
+                [
+                  "$\\text{COP}_R$",
+                  "refrigerator coefficient of performance (cooling removed divided by compressor work input)"
+                ]
+              ],
+              "steps": [
+                "Multiply the rated Tons of Refrigeration (TR) by $3.517\\text{ kW/TR}$ to convert cooling capacity into kilowatts (or by $12{,}000\\text{ BTU/hr}$ or $200\\text{ BTU/min}$ for English units).",
+                "Divide the cooling rate $\\dot{Q}_L$ by $\\text{COP}_R$ to find the required compressor power input $\\dot{W}_{\\text{in}}$.",
+                "Add cooling rate and compressor power together ($\\dot{Q}_H = \\dot{Q}_L + \\dot{W}_{\\text{in}}$) to get the total waste heat dumped outside by the condenser."
+              ],
+              "variations": [
+                "**Power per ton shortcut:** Dividing $3.517\\text{ kW/TR}$ by $0.746\\text{ kW/hp}$ shows that compressor horsepower per ton is $\\text{hp/TR} = \\dfrac{4.714}{\\text{COP}_R}$ (at $\\text{COP}_R = 4.7$, roughly $1\\text{ hp}$ per ton of cooling).",
+                "**Total heat rejected at the condenser:** Outdoor cooling towers must handle **both** the indoor cooling load and the electrical work added by the compressor, never $\\dot{Q}_L$ alone."
+              ],
+              "example": "A $5\\text{ TR}$ chiller removes $5 \\times 3.517 = 17.585\\text{ kW}$ ($60{,}000\\text{ BTU/hr} = 1{,}000\\text{ BTU/min}$). At $\\text{COP}_R = 4.0$, its compressor draws $17.585 / 4.0 =$ **`4.40 kW`** and its condenser rejects $17.585 + 4.396 =$ **`21.98 kW`**.",
+              "trap": "Do not confuse $1\\text{ TR} = 3.517\\text{ kW}$ of **cooling** with $3.517\\text{ kW}$ of **electricity**! A chiller with $\\text{COP}_R = 4$ removes $3.517\\text{ kW}$ of heat while drawing only about $0.88\\text{ kW}$ of electrical power.",
+              "problem": "A **$5\\text{ TR}$** air-conditioning chiller operates at **$\\text{COP}_R = 4.0$**. Express its cooling capacity in $\\text{BTU/min}$, $\\text{BTU/hr}$, and $\\text{kW}$, and find its compressor power input and condenser heat rejection rate.",
+              "answer": "**$1{,}000\\text{ BTU/min}$**, **$60{,}000\\text{ BTU/hr}$**, **$17.59\\text{ kW}$** cooling; **$4.40\\text{ kW}$** compressor input; **$21.98\\text{ kW}$** condenser heat rejection.",
+              "walkthrough": "We are given a cooling capacity of $5\\text{ TR}$ (Tons of Refrigeration) and a refrigerator coefficient of performance of $\\text{COP}_R = 4.0$. First convert $5\\text{ TR}$ into all three standard cooling-rate units using $1\\text{ TR} = 200\\text{ BTU/min} = 12{,}000\\text{ BTU/hr} = 3.517\\text{ kW}$: in BTU/min, $5 \\times 200 = 1{,}000\\text{ BTU/min}$; in BTU/hr, $5 \\times 12{,}000 = 60{,}000\\text{ BTU/hr}$; and in kilowatts, $\\dot{Q}_L = 5 \\times 3.517 = 17.585\\text{ kW}$ (rounding to $17.59\\text{ kW}$). Next find compressor shaft power input from $\\text{COP}_R = \\dot{Q}_L / \\dot{W}_{\\text{in}}$, so $\\dot{W}_{\\text{in}} = 17.585 / 4.0 = 4.396\\text{ kW}$ (about $4.40\\text{ kW}$). Finally apply the First Law across the whole chiller loop: heat rejected outdoors equals indoor cooling load plus compressor work, $\\dot{Q}_H = 17.585 + 4.396 = 21.981\\text{ kW}$ (about $21.98\\text{ kW}$)."
+            },
+            {
+              "label": "Stirling, Ericsson & Bell–Coleman (Reversed Brayton) Cycles",
+              "eq": "\\begin{aligned} \\eta_{\\text{Stirling}} &= \\eta_{\\text{Ericsson}} = 1 - \\frac{T_L}{T_H} \\\\ \\text{COP}_{\\text{Bell–Coleman}} &= \\frac{1}{r_p^{(k-1)/k} - 1} \\end{aligned}",
+              "vars": [
+                [
+                  "$T_H, T_L$",
+                  "hot-reservoir and cold-sink temperatures strictly in **absolute Kelvin** (or degrees Rankine)"
+                ],
+                [
+                  "$r_p$",
+                  "pressure ratio $P_{\\text{high}} / P_{\\text{low}}$ across the air compressor in a Bell–Coleman (reversed Brayton) air-refrigeration cycle"
+                ],
+                [
+                  "$k$",
+                  "specific heat ratio of air ($k = 1.40$ for standard dry air calculations)"
+                ]
+              ],
+              "steps": [
+                "For an **ideal regenerative Stirling or Ericsson cycle**, convert $T_H$ and $T_L$ to absolute Kelvin and plug straight into the Carnot formula $1 - T_L / T_H$—perfect regeneration cancels internal heat exchange.",
+                "Know the process pair that separates them: **Stirling** runs between two **constant-volume** ($V$) regenerator legs plus two isotherms; **Ericsson** runs between two **constant-pressure** ($P$) regenerator legs plus two isotherms.",
+                "For a **Bell–Coleman (reversed Brayton) air refrigerator**, compute $r_p^{(k-1)/k}$, subtract $1$, and take the reciprocal to find its ideal $\\text{COP}$."
+              ],
+              "variations": [
+                "**Real-world role of Bell–Coleman:** Because air never condenses at ordinary temperatures, reversed Brayton cycles have lower COP than vapor-compression systems, yet aircraft use them for cabin air conditioning because pressurized bleed air is lightweight, safe, and already available from the jet engine."
+              ],
+              "example": "An ideal regenerative Stirling or Ericsson engine between $T_H = 800\\text{ K}$ and $T_L = 320\\text{ K}$ reaches $\\eta = 1 - 320/800 =$ **`60.0%`** (matching Carnot). An ideal Bell–Coleman air refrigerator with $r_p = 4$ and $k = 1.40$ gives $4^{0.2857} = 1.4860$, so $\\text{COP} = 1 / (1.4860 - 1) =$ **`2.06`**.",
+              "trap": "Exam writers love swapping constant volume and constant pressure! Lock them in: **Stirling = constant $V$** regeneration; **Ericsson = constant $P$** regeneration; **Bell–Coleman = reversed Brayton** (air refrigeration, NOT steam).",
+              "problem": "Find the ideal thermal efficiency of a regenerative **Stirling cycle** operating between **$T_H = 800\\text{ K}$** and **$T_L = 320\\text{ K}$**, AND find the ideal $\\text{COP}$ of a **Bell–Coleman** air refrigerator with pressure ratio **$r_p = 4$** ($k = 1.40$).",
+              "answer": "Stirling: **$\\eta = 60.0\\%$** (same as Carnot and Ericsson); Bell–Coleman: **$\\text{COP} = 2.06$**.",
+              "walkthrough": "Part 1: Both temperatures for the Stirling cycle are already in absolute Kelvin ($T_H = 800\\text{ K}$, $T_L = 320\\text{ K}$). With ideal constant-volume regeneration, heat rejected during cooling exactly supplies the heat needed during heating, so only the two isothermal legs exchange heat with the outside reservoirs—giving the exact Carnot limit: $\\eta = 1 - T_L / T_H = 1 - 320 / 800 = 1 - 0.40 = 0.60$, or $60.0\\%$ (an ideal Ericsson cycle between those same temperatures also equals $60.0\\%$). Part 2: For the Bell–Coleman (reversed Brayton) cycle using air ($k = 1.40$) at pressure ratio $r_p = 4$, first compute the exponent $(k - 1)/k = (1.40 - 1)/1.40 = 0.40 / 1.40 = 0.2857$. Next raise $r_p$ to that exponent: $4^{0.2857} = 1.4860$. Subtract $1$ to get $0.4860$, and take the reciprocal: $\\text{COP} = 1 / 0.4860 = 2.058$, which rounds to $2.06$."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "The Four Core Components of a Vapor-Compression Refrigeration Cycle",
+          "headers": [
+            "Component (In Flow Order)",
+            "What It Does to the Refrigerant",
+            "Energy Transfer & Ideal Model"
+          ],
+          "rows": [
+            [
+              "**1. Evaporator** (Indoor Cold Coil)",
+              "Low-pressure liquid refrigerant **boils** into low-pressure vapor, soaking up room or freezer heat.",
+              "Absorbs cooling load **$+Q_L$** at **constant pressure** ($P_L$) and constant boiling temperature."
+            ],
+            [
+              "**2. Compressor** (Heart of the Loop)",
+              "Squeezes cool low-pressure vapor into hot, high-pressure vapor so it can dump heat outdoors.",
+              "Takes **work input $W_{\\text{in}}$**; modeled ideally as **isentropic** (constant entropy, $s_1 = s_2$)."
+            ],
+            [
+              "**3. Condenser** (Outdoor Hot Coil)",
+              "Hot high-pressure vapor **condenses** back into high-pressure liquid, releasing heat to outdoor air.",
+              "Rejects heat **$-Q_H$** ($Q_L + W_{\\text{in}}$) at **constant pressure** ($P_H$)."
+            ],
+            [
+              "**4. Expansion / Throttling Valve**",
+              "Forces high-pressure liquid through a tiny restriction so pressure and boiling temperature plummet sharply.",
+              "No work and no heat ($Q = 0, W = 0$); **isenthalpic** (**constant enthalpy**, $h_3 = h_4$), irreversible ($\\Delta S > 0$)."
+            ]
+          ],
+          "problem": "**Decision Pair (Vapor-Compression Component Roles):** Which component absorbs the indoor cooling load ($Q_L$), and which component drops refrigerant pressure at **constant enthalpy** ($h_3 = h_4$) rather than constant entropy?",
+          "answer": "The **evaporator** absorbs $Q_L$ (liquid boiling into vapor inside the cooled space); the **expansion (throttling) valve** drops pressure at **constant enthalpy** ($h_3 = h_4$, irreversible so $\\Delta S > 0$).",
+          "walkthrough": "Trace the refrigerant around the loop like a heat sponge carried by a conveyor belt (as an everyday analogy, squeezing a wet sponge drops water outside while releasing it lets it soak up water inside—remembering that a real refrigerant changes phase between liquid and vapor rather than merely soaking water). Inside the cold room, the **evaporator** lets cold low-pressure liquid boil into vapor, pulling in the useful cooling load **$Q_L$**. The **compressor** then pumps that vapor to high pressure using electrical work $W_{\\text{in}}$ (modeled ideally as isentropic, $s_1 = s_2$). Outdoors, the **condenser** turns the hot high-pressure vapor back to liquid, rejecting $Q_H = Q_L + W_{\\text{in}}$. Finally, the **expansion (throttling) valve** forces the liquid through a narrow orifice so its pressure crashes back down—with no heat or shaft work, enthalpy stays constant ($h_3 = h_4$, isenthalpic), making it strongly irreversible ($\\Delta S > 0$)."
+        },
+        {
+          "type": "concept",
+          "title": "Psychrometrics: Moist Air, Relative Humidity & Humidity Ratio",
+          "body": "**Psychrometrics** tracks mixtures of dry air and water vapor—essential for air conditioning, cooling towers, and keeping electrical substations dry enough to prevent condensation flashover. Three temperatures tell the whole story: **dry-bulb temperature ($T_{db}$)** is a plain thermometer reading; **wet-bulb temperature ($T_{wb}$)** is read with a damp wick that cools by evaporation; and **dew-point temperature ($T_{dp}$)** is the temperature where invisible vapor begins condensing into liquid droplets.",
+          "formulas": [
+            {
+              "label": "Relative Humidity ($\\phi$) & Humidity Ratio ($\\omega$)",
+              "eq": "\\begin{aligned} \\phi &= \\frac{P_v}{P_{\\text{sat}}(T_{db})} \\times 100\\% \\\\ \\omega &= 0.622\\,\\frac{P_v}{P - P_v} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\phi$",
+                  "**relative humidity (RH)**, how full the air is with water vapor compared to the maximum vapor pressure $P_{\\text{sat}}$ at dry-bulb temperature $T_{db}$"
+                ],
+                [
+                  "$P_v, P_{\\text{sat}}$",
+                  "actual partial pressure of water vapor in the air and saturation vapor pressure of water at $T_{db}$, both in kilopascals ($\\text{kPa}$)"
+                ],
+                [
+                  "$\\omega$",
+                  "**humidity ratio** (also called specific humidity), measured in kilograms of water vapor per kilogram of **dry air** ($\\text{kg}_v / \\text{kg}_{da}$)"
+                ],
+                [
+                  "$P$",
+                  "total barometric pressure of the moist air mixture (standard sea level $P = 101.325\\text{ kPa}$)"
+                ]
+              ],
+              "steps": [
+                "First multiply the decimal relative humidity ($\\phi$) by the saturation vapor pressure $P_{\\text{sat}}$ at the dry-bulb temperature to obtain the actual vapor pressure $P_v = \\phi P_{\\text{sat}}$.",
+                "Subtract $P_v$ from total atmospheric pressure $P$ to get the dry-air partial pressure $P_{da} = P - P_v$ in the denominator.",
+                "Multiply $0.622$ (the molecular-weight ratio of water to dry air, $18.015 / 28.97$) by $P_v / (P - P_v)$ to find humidity ratio $\\omega$ in $\\text{kg}_v / \\text{kg}_{da}$ (multiply by $1{,}000$ for grams of moisture per kilogram of dry air)."
+              ],
+              "variations": [
+                "**Dry-bulb, wet-bulb & dew-point ordering:** In normal unsaturated air ($\\phi < 100\\%$), the three temperatures always sit in the order **$T_{dp} < T_{wb} < T_{db}$**. Right at **$100\\%$ relative humidity (saturated air)**, evaporation stops completely and **all three temperatures become equal: $T_{db} = T_{wb} = T_{dp}$**.",
+                "**Heating air without adding moisture:** Warming room air raises $P_{\\text{sat}}$ sharply while leaving $P_v$ unchanged, so **humidity ratio $\\omega$ stays constant** and **dew point $T_{dp}$ stays constant**, while **relative humidity $\\phi$ drops**."
+              ],
+              "example": "At $T_{db} = 30^\\circ\\text{C}$ ($P_{\\text{sat}} = 4.246\\text{ kPa}$), $P = 101.325\\text{ kPa}$, and $\\phi = 60\\%$, actual vapor pressure is $P_v = 0.60(4.246) = 2.548\\text{ kPa}$, leaving dry-air pressure $98.777\\text{ kPa}$. Multiplying $0.622 \\times (2.548 / 98.777)$ gives $\\omega =$ **`0.01604 kg/kg dry air`** (**`16.04 g/kg`**).",
+              "trap": "Always subtract $P_v$ from $P$ in the denominator of $\\omega = 0.622 P_v / (P - P_v)$—forgetting to subtract $P_v$ treats moist air pressure as pure dry air pressure! Also remember **all three temperatures ($T_{db}, T_{wb}, T_{dp}$) are equal ONLY at $100\\%$ RH**.",
+              "problem": "Room air at **$P = 101.325\\text{ kPa}$** and **$T_{db} = 30^\\circ\\text{C}$** ($P_{\\text{sat}} = 4.246\\text{ kPa}$) has **relative humidity $\\phi = 60\\%$**. Find the partial vapor pressure $P_v$ and humidity ratio $\\omega$. Also state how $T_{db}$, $T_{wb}$, and $T_{dp}$ compare when $\\phi = 100\\%$.",
+              "answer": "**$P_v = 2.55\\text{ kPa}$** and **$\\omega = 0.01604\\text{ kg}_v/\\text{kg}_{da}$** ($16.04\\text{ g/kg}$). At **$100\\%$ RH**, **$T_{db} = T_{wb} = T_{dp}$**.",
+              "walkthrough": "We are given dry-bulb temperature $T_{db} = 30^\\circ\\text{C}$, saturation vapor pressure $P_{\\text{sat}} = 4.246\\text{ kPa}$, total air pressure $P = 101.325\\text{ kPa}$, and relative humidity $\\phi = 60\\% = 0.60$. Step 1: Solve $\\phi = P_v / P_{\\text{sat}}$ for actual water-vapor partial pressure: $P_v = 0.60 \\times 4.246\\text{ kPa} = 2.5476\\text{ kPa}$ (rounds to $2.55\\text{ kPa}$). Step 2: Find the dry-air partial pressure in the denominator: $P - P_v = 101.325 - 2.5476 = 98.7774\\text{ kPa}$. Step 3: Compute humidity ratio using the water-to-air molar mass ratio $0.622$: $\\omega = 0.622 \\times (2.5476 / 98.7774) = 0.622 \\times 0.025791 = 0.01604\\text{ kg}_v / \\text{kg}_{da}$, or $16.04\\text{ g}$ of moisture per kilogram of dry air. Finally, when relative humidity reaches $100\\%$, the air is fully saturated so no net evaporation cools the wet bulb and vapor begins condensing immediately upon cooling, making **$T_{db} = T_{wb} = T_{dp}$**."
+            }
+          ]
+        },
+        {
+          "type": "concept",
           "title": "Three Modes of Heat Transfer: Conduction, Convection & Radiation",
           "body": "Heat always travels spontaneously from hotter regions to colder regions through three physical mechanisms. **Conduction** passes vibrational energy directly from molecule to molecule through a solid wall or metal bar. **Convection** carries thermal energy away on moving currents of air, water, or transformer oil. **Radiation** broadcasts electromagnetic waves that require no matter at all, which is how sunlight crosses the vacuum of space to warm Earth.",
           "formulas": [
@@ -878,6 +1029,81 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A **$1.0\\text{ m}^2$** panel ($\\varepsilon = 0.90$) at **$500\\text{ K}$** radiates to **$300\\text{ K}$** surroundings ($\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$). Find net radiated power.",
               "answer": "**$2{,}776\\text{ W}$**.",
               "walkthrough": "We are given surface area $A = 1.0\\text{ m}^2$, emissivity $\\varepsilon = 0.90$, panel temperature $T = 500\\text{ K}$, surrounding temperature $T_{\\text{surr}} = 300\\text{ K}$ (both already in absolute Kelvin), and the Stefan–Boltzmann constant $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m}^2\\cdot\\text{K}^4)$. Because the panel exchanges electromagnetic heat with its surroundings, we use $\\dot{Q}_{\\text{net}} = \\varepsilon \\sigma A (T^4 - T_{\\text{surr}}^4)$. First raise each temperature to the fourth power separately: $500^4 = 6.25 \\times 10^{10}\\text{ K}^4$ and $300^4 = 0.81 \\times 10^{10}\\text{ K}^4$. Subtract them to obtain $T^4 - T_{\\text{surr}}^4 = (6.25 - 0.81) \\times 10^{10} = 5.44 \\times 10^{10}\\text{ K}^4$. Next multiply the front constants: $(0.90)(5.67 \\times 10^{-8})(1.0) = 5.103 \\times 10^{-8}\\text{ W/K}^4$. Finally multiply both parts together: $\\dot{Q}_{\\text{net}} = (5.103 \\times 10^{-8})(5.44 \\times 10^{10}) = 2{,}776.03\\text{ W}$, which rounds to $2{,}776\\text{ W}$."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Thermal Resistance Networks & Log-Mean Temperature Difference (LMTD)",
+          "body": "Real walls never have just bare conduction—heat must fight its way through an inside air film, one or more solid wall layers, and an outside air film. Adding those layers like **series electrical resistors** (an analogy for steady one-dimensional heat flow only—unlike fixed wire resistors, convection resistance changes with wind speed and radiation acts in parallel) gives the total thermal resistance $R_{\\text{th}}$. In heat exchangers where both fluids change temperature as they pass each other, we replace a simple $\\Delta T$ with the **Log-Mean Temperature Difference (LMTD)**.",
+          "formulas": [
+            {
+              "label": "Series Thermal Resistance Network (Conduction + Convection)",
+              "eq": "\\begin{aligned} R_{\\text{th}} &= \\frac{1}{h_{\\text{in}} A} + \\frac{L}{k A} + \\frac{1}{h_{\\text{out}} A} \\\\ \\dot{Q} &= \\frac{T_{\\text{in}} - T_{\\text{out}}}{R_{\\text{th}}} \\end{aligned}",
+              "vars": [
+                [
+                  "$R_{\\text{th}}$",
+                  "total thermal resistance across the wall and both air films, in kelvins per watt ($\\text{K/W}$)"
+                ],
+                [
+                  "$L, k$",
+                  "solid wall thickness in meters ($\\text{m}$) and thermal conductivity in $\\text{W/(m}\\cdot\\text{K)}$"
+                ],
+                [
+                  "$h_{\\text{in}}, h_{\\text{out}}$",
+                  "inside and outside convective heat-transfer coefficients, in $\\text{W/(m}^2\\cdot\\text{K)}$"
+                ],
+                [
+                  "$A$",
+                  "heat-transfer face area perpendicular to the heat flow, in square meters ($\\text{m}^2$)"
+                ]
+              ],
+              "steps": [
+                "Compute each individual resistance in $\\text{K/W}$: solid layer $L / (k A)$ and each fluid boundary film $1 / (h A)$.",
+                "Add all series resistances together to get $R_{\\text{th}}$ (if the wall has multiple solid layers, add an extra $L_i / (k_i A)$ term for each layer).",
+                "Divide the overall air-to-air temperature difference $\\Delta T = T_{\\text{in}} - T_{\\text{out}}$ by $R_{\\text{th}}$ to find steady heat loss $\\dot{Q}$ in watts."
+              ],
+              "variations": [
+                "**Overall heat-transfer coefficient ($U$):** Notice $R_{\\text{th}} = 1 / (U A)$, so $\\dfrac{1}{U} = \\dfrac{1}{h_{\\text{in}}} + \\dfrac{L}{k} + \\dfrac{1}{h_{\\text{out}}}$ lets you write $\\dot{Q} = U A \\Delta T$ directly.",
+                "**Finding an interface temperature:** Once $\\dot{Q}$ is known, each layer's temperature drop is simply $\\Delta T_i = \\dot{Q} R_i$, just like Ohm's law $V_i = I R_i$."
+              ],
+              "example": "Take the same $0.20\\text{ m}$ concrete wall ($k = 0.80\\text{ W/(m}\\cdot\\text{K)}$, $A = 10\\text{ m}^2$, $\\Delta T = 20^\\circ\\text{C}$) but include air films ($h_{\\text{in}} = 10$ and $h_{\\text{out}} = 25\\text{ W/(m}^2\\cdot\\text{K)}$). Resistances are $0.010 + 0.025 + 0.004 = 0.039\\text{ K/W}$, cutting heat flow from $800\\text{ W}$ down to $20 / 0.039 =$ **`512.8 W`**.",
+              "trap": "Never forget the two fluid-film resistances ($1/(hA)$) when a problem gives inside and outside **air temperatures** instead of solid **surface temperatures**. Adding air films always increases $R_{\\text{th}}$ and lowers $\\dot{Q}$.",
+              "problem": "A **$0.20\\text{ m}$** concrete wall ($k = 0.80\\text{ W/(m}\\cdot\\text{K)}$, $A = 10\\text{ m}^2$) separates **$30^\\circ\\text{C}$** indoor air ($h_{\\text{in}} = 10\\text{ W/(m}^2\\cdot\\text{K)}$) from **$10^\\circ\\text{C}$** outdoor air ($h_{\\text{out}} = 25\\text{ W/(m}^2\\cdot\\text{K)}$). Find total $R_{\\text{th}}$ and heat loss $\\dot{Q}$.",
+              "answer": "**$R_{\\text{th}} = 0.039\\text{ K/W}$** and **$\\dot{Q} = 512.8\\text{ W}$**.",
+              "walkthrough": "We are given wall thickness $L = 0.20\\text{ m}$, conductivity $k = 0.80\\text{ W/(m}\\cdot\\text{K)}$, area $A = 10\\text{ m}^2$, inside convection $h_{\\text{in}} = 10\\text{ W/(m}^2\\cdot\\text{K)}$, outside convection $h_{\\text{out}} = 25\\text{ W/(m}^2\\cdot\\text{K)}$, and air-to-air difference $\\Delta T = 30 - 10 = 20\\text{ K}$. Compute each of the three series resistances in $\\text{K/W}$: inside film $R_{\\text{in}} = 1 / (10 \\times 10) = 0.010\\text{ K/W}$; concrete slab $R_{\\text{cond}} = 0.20 / (0.80 \\times 10) = 0.20 / 8.0 = 0.025\\text{ K/W}$; and outside film $R_{\\text{out}} = 1 / (25 \\times 10) = 0.004\\text{ K/W}$. Add all three in series: $R_{\\text{th}} = 0.010 + 0.025 + 0.004 = 0.039\\text{ K/W}$. Finally divide the overall temperature drop by total resistance: $\\dot{Q} = 20\\text{ K} / 0.039\\text{ K/W} = 512.82\\text{ W}$ (about $512.8\\text{ W}$)—notice this is noticeably lower than the $800\\text{ W}$ bare-wall conduction result because the two air films add extra thermal resistance."
+            },
+            {
+              "label": "Heat Exchangers & Log-Mean Temperature Difference (LMTD)",
+              "eq": "\\begin{aligned} \\dot{Q} &= U A\\,\\Delta T_{\\text{lm}} \\\\ \\Delta T_{\\text{lm}} &= \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\dot{Q}$",
+                  "total rate of heat transferred from the hot fluid to the cold fluid, in watts ($\\text{W}$) or kilowatts ($\\text{kW}$)"
+                ],
+                [
+                  "$U, A$",
+                  "overall heat-transfer coefficient in $\\text{W/(m}^2\\cdot\\text{K)}$ and total tube/plate exchange surface area in square meters ($\\text{m}^2$)"
+                ],
+                [
+                  "$\\Delta T_1, \\Delta T_2$",
+                  "temperature differences $(T_{\\text{hot}} - T_{\\text{cold}})$ measured at the **left end** and the **right end** of the heat exchanger"
+                ]
+              ],
+              "steps": [
+                "Sketch the two flow arrows side by side: for **counterflow** (opposite directions), pair $T_{h,\\text{in}} - T_{c,\\text{out}}$ at End 1 and $T_{h,\\text{out}} - T_{c,\\text{in}}$ at End 2; for **parallel flow** (same direction), pair $T_{h,\\text{in}} - T_{c,\\text{in}}$ and $T_{h,\\text{out}} - T_{c,\\text{out}}$.",
+                "Compute $\\Delta T_{\\text{lm}} = (\\Delta T_1 - \\Delta T_2) / \\ln(\\Delta T_1 / \\Delta T_2)$ using the **natural logarithm `ln`** (never base-10 `log`). Notice that swapping $\\Delta T_1$ and $\\Delta T_2$ flips both signs and gives the exact same positive answer.",
+                "Multiply $U \\times A \\times \\Delta T_{\\text{lm}}$ to obtain heat transfer rate $\\dot{Q}$ (divide by $1{,}000$ for kilowatts)."
+              ],
+              "variations": [
+                "**Why counterflow beats parallel flow:** For the same four inlet and outlet temperatures, counterflow keeps a steadier temperature gap along the tubes, giving a **larger $\\Delta T_{\\text{lm}}$** (so it needs less area $A$) and even allowing the cold exit temperature to rise **above** the hot exit temperature.",
+                "**Equal-gap special case ($\\Delta T_1 = \\Delta T_2$):** When both ends have the exact same gap (so $\\ln 1 = 0$), $\\Delta T_{\\text{lm}}$ simply equals that common gap $\\Delta T_1$."
+              ],
+              "example": "In a counterflow exchanger, hot oil cools from $120^\\circ\\text{C}$ to $60^\\circ\\text{C}$ while cold water warms from $20^\\circ\\text{C}$ to $50^\\circ\\text{C}$. The end gaps are $\\Delta T_1 = 120 - 50 = 70^\\circ\\text{C}$ and $\\Delta T_2 = 60 - 20 = 40^\\circ\\text{C}$, giving $\\Delta T_{\\text{lm}} = 30 / \\ln(70/40) =$ **`53.61 °C`**. With $U = 500\\text{ W/(m}^2\\cdot\\text{K)}$ and $A = 2.0\\text{ m}^2$, heat rate is **`53.61 kW`**.",
+              "trap": "Make sure you match temperatures at the **same physical end** of the exchanger! Pairing inlet-to-inlet on a counterflow exchanger gives the parallel-flow LMTD (`39.09 °C` instead of `53.61 °C`), which understates heat transfer by nearly $30\\%$.",
+              "problem": "In a **counterflow** heat exchanger ($U = 500\\text{ W/(m}^2\\cdot\\text{K)}$, $A = 2.0\\text{ m}^2$), hot fluid cools from **$120^\\circ\\text{C}$** to **$60^\\circ\\text{C}$** while cold fluid heats from **$20^\\circ\\text{C}$** to **$50^\\circ\\text{C}$**. Find $\\Delta T_{\\text{lm}}$ and heat transfer rate $\\dot{Q}$. Compare with parallel flow.",
+              "answer": "Counterflow: **$\\Delta T_{\\text{lm}} = 53.6\\,^\\circ\\text{C}$** and **$\\dot{Q} = 53.6\\text{ kW}$** (parallel flow would give only $39.1\\,^\\circ\\text{C}$).",
+              "walkthrough": "We are given a counterflow heat exchanger with $U = 500\\text{ W/(m}^2\\cdot\\text{K)}$, $A = 2.0\\text{ m}^2$, hot stream $120^\\circ\\text{C} \\to 60^\\circ\\text{C}$, and cold stream $20^\\circ\\text{C} \\to 50^\\circ\\text{C}$. Because the streams flow in opposite directions, match hot inlet with cold outlet at End 1 and hot outlet with cold inlet at End 2: $\\Delta T_1 = 120 - 50 = 70^\\circ\\text{C}$ and $\\Delta T_2 = 60 - 20 = 40^\\circ\\text{C}$. Substitute into the LMTD formula: $\\Delta T_{\\text{lm}} = (70 - 40) / \\ln(70 / 40) = 30 / \\ln(1.75)$. Since $\\ln(1.75) = 0.55962$, we obtain $\\Delta T_{\\text{lm}} = 30 / 0.55962 = 53.608^\\circ\\text{C}$ (about $53.6\\,^\\circ\\text{C}$—sensibly just below the arithmetic average $55^\\circ\\text{C}$). Now multiply by $U A$: $\\dot{Q} = (500)(2.0)(53.608) = 53{,}608\\text{ W} = 53.61\\text{ kW}$. By contrast, parallel flow matches $120 - 20 = 100^\\circ\\text{C}$ and $60 - 50 = 10^\\circ\\text{C}$, giving only $90 / \\ln(10) = 39.09^\\circ\\text{C}$."
             }
           ]
         }
@@ -1172,7 +1398,7 @@ window.REE_STUDY_GUIDES.push({
               ],
               "variations": [
                 "**Horizontal-pipe pressure form ($z_1 = z_2$):** Solving for downstream pressure gives $P_2 = P_1 + \\tfrac{1}{2}\\rho(v_1^2 - v_2^2) = P_1 - \\tfrac{1}{2}\\rho(v_2^2 - v_1^2)$. Whenever fluid speeds up ($v_2 > v_1$), static pressure must drop—known as the **Venturi effect**.",
-                "**Energy Grade Line (EGL) versus Hydraulic Grade Line (HGL):** The energy grade line ($\text{EGL} = P/\\gamma + v^2/(2g) + z$) always lies above the hydraulic grade line ($\\text{HGL} = P/\\gamma + z$) by exactly the velocity head $v^2 / (2g)$.",
+                "**Energy Grade Line (EGL) versus Hydraulic Grade Line (HGL):** The energy grade line ($\\text{EGL} = P/\\gamma + v^2/(2g) + z$) always lies above the hydraulic grade line ($\\text{HGL} = P/\\gamma + z$) by exactly the velocity head $v^2 / (2g)$.",
                 "**Pitot tube velocity measurement:** Bringing moving fluid to a smooth stop ($v_2 = 0$) at a stagnation tip converts kinetic energy into extra pressure, letting you measure flow speed via $v = \\sqrt{2(P_{\\text{stag}} - P_{\\text{static}}) / \\rho}$."
               ],
               "example": "Water ($\\rho = 1{,}000\\text{ kg/m}^3$) in a horizontal reducer speeds up from $v_1 = 2\\text{ m/s}$ (at $P_1 = 200\\text{ kPa}$) to $v_2 = 8\\text{ m/s}$. Dynamic pressure increases by $\\tfrac{1}{2}(1{,}000)(64 - 4) = 30{,}000\\text{ Pa} = 30\\text{ kPa}$, so static pressure drops to $P_2 = 200 - 30 =$ **`170 kPa`**.",
@@ -1332,6 +1558,155 @@ window.REE_STUDY_GUIDES.push({
           "problem": "**Decision Pair (Hydro Turbine Selection):** Site A is a mountain dam with **$450\\text{ m}$ head** and low flow; Site B is a wide river barrage with **$12\\text{ m}$ head** and huge flow. Which hydro turbine fits each site?",
           "answer": "Site A uses a **Pelton** impulse wheel (very high head, low flow); Site B uses a **Kaplan / Propeller** axial-flow reaction turbine (low head, huge flow).",
           "walkthrough": "Hydroelectric turbine selection matches the waterfall's height (head) and river volume (discharge) to runner geometry. At Site A ($450\\text{ m}$ steep mountain drop, low flow), water arrives with huge pressure energy that a nozzle converts into a thin, ultra-fast jet; a **Pelton wheel** impulse turbine captures that jet cleanly without needing a massive pressurized casing. At Site B ($12\\text{ m}$ low river drop, enormous flow), you need a wide-open passage that lets huge water volume sweep parallel to the shaft with minimal blockage; a **Kaplan or Propeller** axial-flow reaction turbine fits best. In between those two extremes (medium head and medium flow), **Francis** mixed-flow reaction turbines dominate large dams. Across all reaction turbines and centrifugal pumps, engineers must also guard against **cavitation**, which begins whenever local static liquid pressure drops below the liquid's vapor pressure."
+        },
+        {
+          "type": "concept",
+          "title": "Pump Affinity Laws, Cavitation (NPSH), Orifice Flow & Manning's Open Channels",
+          "body": "Beyond basic Bernoulli and pipe friction, board exams frequently test four applied hydraulics tools: **pump affinity laws** (how changing motor speed transforms flow, head, and power), **Net Positive Suction Head (NPSH)** (preventing destructive boiling bubbles called **cavitation**), real **orifice coefficients** (why real jets shrink and slow down), and **Manning's equation** for gravity-driven open channels like canals and storm drains.",
+          "formulas": [
+            {
+              "label": "Pump Affinity Laws (Speed Change, Same Impeller)",
+              "eq": "\\frac{Q_2}{Q_1} = \\frac{N_2}{N_1}, \\quad \\frac{H_2}{H_1} = \\left(\\frac{N_2}{N_1}\\right)^2, \\quad \\frac{P_2}{P_1} = \\left(\\frac{N_2}{N_1}\\right)^3",
+              "vars": [
+                [
+                  "$N_1, N_2$",
+                  "original and new pump rotational speeds, in revolutions per minute (RPM) or radians per second"
+                ],
+                [
+                  "$Q_1, Q_2$",
+                  "volumetric flow rate (scales **linearly** with speed ratio)"
+                ],
+                [
+                  "$H_1, H_2$",
+                  "developed pump head in meters (scales with speed ratio **squared**)"
+                ],
+                [
+                  "$P_1, P_2$",
+                  "required shaft power in kilowatts or horsepower (scales with speed ratio **cubed**)"
+                ]
+              ],
+              "steps": [
+                "First form the dimensionless speed ratio $r = N_2 / N_1$.",
+                "Multiply original flow $Q_1$ by $r$, original head $H_1$ by $r^2$, and original power $P_1$ by $r^3$.",
+                "Remember the huge variable-frequency drive (VFD) payoff: slowing a cooling-water pump down to $80\\%$ speed cuts its electrical power draw to $0.80^3 = 51.2\\%$!"
+              ],
+              "variations": [
+                "**Same speed, trimmed impeller diameter ($D$):** When changing impeller diameter at constant RPM, $Q \\propto D$, $H \\propto D^2$, and $P \\propto D^3$ (strictly assuming geometric similarity)."
+              ],
+              "example": "Speeding a pump from $1{,}200\\text{ RPM}$ to $1{,}800\\text{ RPM}$ multiplies speed by $1.5$. Flow rises from $0.04$ to **`0.06 m³/s`**, head jumps from $20$ to $20(1.5^2) =$ **`45.0 m`**, and power surges from $10$ to $10(1.5^3) =$ **`33.75 kW`**.",
+              "trap": "Never assume power rises in proportion to flow! Raising speed by $50\\%$ raises flow by $50\\%$ but demands **$3.375\\times$** as much shaft power—easily overloading an undersized electric motor.",
+              "problem": "A centrifugal pump running at **$1{,}200\\text{ RPM}$** delivers **$Q_1 = 0.04\\text{ m}^3/\\text{s}$** at head **$H_1 = 20\\text{ m}$** while drawing **$P_1 = 10\\text{ kW}$**. Find $Q_2$, $H_2$, and $P_2$ if speed increases to **$1{,}800\\text{ RPM}$**.",
+              "answer": "**$Q_2 = 0.06\\text{ m}^3/\\text{s}$**, **$H_2 = 45.0\\text{ m}$**, and **$P_2 = 33.75\\text{ kW}$**.",
+              "walkthrough": "We are given initial speed $N_1 = 1{,}200\\text{ RPM}$, new speed $N_2 = 1{,}800\\text{ RPM}$, initial flow $Q_1 = 0.04\\text{ m}^3/\\text{s}$, head $H_1 = 20\\text{ m}$, and shaft power $P_1 = 10\\text{ kW}$ with the same impeller diameter. Step 1: Compute the speed ratio $N_2 / N_1 = 1{,}800 / 1{,}200 = 1.5$. Step 2: Apply the three pump affinity exponents: flow scales linearly ($Q_2 = 0.04 \\times 1.5 = 0.06\\text{ m}^3/\\text{s}$); head scales with the square ($1.5^2 = 2.25$, so $H_2 = 20 \\times 2.25 = 45.0\\text{ m}$); and power scales with the cube ($1.5^3 = 3.375$, so $P_2 = 10 \\times 3.375 = 33.75\\text{ kW}$). Notice the practical warning: a $50\\%$ RPM boost more than triples the motor power required."
+            },
+            {
+              "label": "Cavitation & Net Positive Suction Head (NPSH)",
+              "eq": "\\begin{aligned} \\text{NPSH}_A &= \\frac{P_{\\text{atm}}}{\\gamma} - z_s - h_{f,\\text{suction}} - \\frac{P_v}{\\gamma} \\\\ \\text{Safe:} &\\quad \\text{NPSH}_A > \\text{NPSH}_R \\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{NPSH}_A, \\text{NPSH}_R$",
+                  "Net Positive Suction Head **Available** (set by your piping layout) and **Required** (listed on the pump manufacturer's datasheet), in meters ($\\text{m}$)"
+                ],
+                [
+                  "$P_{\\text{atm}}, P_v$",
+                  "absolute atmospheric pressure on the suction tank and the liquid's **vapor pressure** at pumping temperature (in $\\text{kPa}$; divide by $\\gamma = 9.81\\text{ kN/m}^3$ for meters of water)"
+                ],
+                [
+                  "$z_s, h_{f,\\text{suction}}$",
+                  "vertical suction lift from the open tank surface up to the pump eye (positive if tank is below pump) and suction-pipe friction head loss, in meters ($\\text{m}$)"
+                ]
+              ],
+              "steps": [
+                "Convert both absolute atmospheric pressure $P_{\\text{atm}}$ and liquid vapor pressure $P_v$ into meters of liquid head by dividing kilopascals by specific weight $\\gamma$ ($9.81\\text{ kN/m}^3$ for cold water).",
+                "Subtract vertical suction lift $z_s$, suction-line friction loss $h_{f,\\text{suction}}$, and vapor-pressure head $P_v / \\gamma$ from $P_{\\text{atm}} / \\gamma$ to compute $\\text{NPSH}_A$.",
+                "Compare against $\\text{NPSH}_R$: to prevent **cavitation** (vapor bubbles forming and violently collapsing against the impeller), you must keep **$\\text{NPSH}_A > \\text{NPSH}_R$** (plus a practical safety margin)."
+              ],
+              "variations": [
+                "**Flooded suction (tank above pump):** If the tank water sits *above* the pump centerline, $z_s$ flips sign and **adds** to $\\text{NPSH}_A$—the easiest way to stop cavitation!",
+                "**Hot water raises cavitation risk:** Raising water temperature drives vapor pressure $P_v$ sharply upward (approaching $101.3\\text{ kPa}$ at $100^\\circ\\text{C}$), shrinking $\\text{NPSH}_A$ to zero."
+              ],
+              "example": "Pumping $25^\\circ\\text{C}$ water ($P_v = 3.17\\text{ kPa}$) at sea level ($P_{\\text{atm}} = 101.3\\text{ kPa}$) with suction lift $z_s = 3.0\\text{ m}$ and friction loss $h_f = 1.2\\text{ m}$ gives $\\text{NPSH}_A = 10.33 - 3.0 - 1.2 - 0.32 =$ **`5.80 m`**—safe for a pump requiring $\\text{NPSH}_R = 4.0\\text{ m}$.",
+              "trap": "Always use **absolute** pressure for $P_{\\text{atm}}$ and $P_v$ in the NPSH equation! Never plug gauge pressure (`0`) for an open tank—that would falsely say there is zero atmospheric push lifting water into the pump.",
+              "problem": "A centrifugal pump lifts **$25^\\circ\\text{C}$** water ($P_v = 3.17\\text{ kPa}$, $\\gamma = 9.81\\text{ kN/m}^3$) from an open sump **$z_s = 3.0\\text{ m}$** below the pump eye at sea level ($P_{\\text{atm}} = 101.3\\text{ kPa}$), with suction friction loss **$h_{f,\\text{suction}} = 1.2\\text{ m}$**. Find $\\text{NPSH}_A$ and check whether a pump with $\\text{NPSH}_R = 4.0\\text{ m}$ will cavitate.",
+              "answer": "**$\\text{NPSH}_A = 5.80\\text{ m}$** (**no cavitation**, since $5.80\\text{ m} > 4.0\\text{ m}$).",
+              "walkthrough": "We are given open-tank atmospheric pressure $P_{\\text{atm}} = 101.3\\text{ kPa}$, water vapor pressure $P_v = 3.17\\text{ kPa}$, specific weight $\\gamma = 9.81\\text{ kN/m}^3$, suction lift $z_s = 3.0\\text{ m}$, and suction-pipe friction loss $h_{f,\\text{suction}} = 1.2\\text{ m}$. First convert both pressures into meters of water head: atmospheric head is $101.3 / 9.81 = 10.326\\text{ m}$, and vapor-pressure head is $3.17 / 9.81 = 0.323\\text{ m}$. Next subtract the lift, friction loss, and vapor head from atmospheric head: $\\text{NPSH}_A = 10.326 - 3.0 - 1.2 - 0.323 = 5.803\\text{ m}$ (rounding to $5.80\\text{ m}$). Because $\\text{NPSH}_A = 5.80\\text{ m}$ exceeds $\\text{NPSH}_R = 4.0\\text{ m}$ with a healthy $1.80\\text{ m}$ margin, the pump operates safely without cavitation."
+            },
+            {
+              "label": "Orifice Coefficients ($C_d = C_c C_v$) & Manning's Open-Channel Equation",
+              "eq": "\\begin{aligned} C_d &= C_c C_v, \\quad Q = C_d A_o \\sqrt{2 g h} \\\\ v &= \\frac{1}{n}\\,R_h^{2/3}\\,S^{1/2}, \\quad R_h = \\frac{A}{P_{\\text{wet}}} \\end{aligned}",
+              "vars": [
+                [
+                  "$C_c, C_v, C_d$",
+                  "contraction coefficient ($A_{\\text{jet}}/A_o$, vena contracta narrowing), velocity coefficient ($v_{\\text{act}}/\\sqrt{2gh}$), and combined discharge coefficient ($C_d = C_c C_v$)"
+                ],
+                [
+                  "$n$",
+                  "Manning's dimensionless channel roughness coefficient (smooth concrete $\\approx 0.012\\text{–}0.015$, rough earth higher)"
+                ],
+                [
+                  "$R_h, A, P_{\\text{wet}}$",
+                  "hydraulic radius ($\\text{m}$), cross-sectional flow area ($\\text{m}^2$), and **wetted perimeter** ($\\text{m}$—only the bottom and submerged walls touching water, NEVER the open air surface!)"
+                ],
+                [
+                  "$S$",
+                  "dimensionless bed slope of the open channel (vertical drop divided by horizontal run, $\\text{m/m}$)"
+                ]
+              ],
+              "steps": [
+                "For a sharp-edged tank orifice, multiply $C_c \\times C_v$ to get $C_d$, then compute actual discharge $Q = C_d A_o \\sqrt{2 g h}$ (note actual jet speed uses only $C_v$, while flow rate uses $C_d$).",
+                "For open-channel flow (canals, culverts, drainage ditches), compute cross-sectional flow area $A$ and **wetted perimeter** $P_{\\text{wet}}$ (omit the open top surface touching air!) to get hydraulic radius $R_h = A / P_{\\text{wet}}$.",
+                "Plug $n$, $R_h^{2/3}$, and $S^{1/2}$ into Manning's equation $v = (1/n) R_h^{2/3} S^{1/2}$ in SI meters and seconds, then multiply $Q = A v$ for discharge."
+              ],
+              "variations": [
+                "**English-unit Manning equation:** When lengths are in feet instead of meters, multiply the SI form by $1.486$: $v(\\text{ft/s}) = \\dfrac{1.486}{n} R_h^{2/3} S^{1/2}$.",
+                "**Full circular pipe versus hydraulic diameter:** Remember hydraulic **radius** is $R_h = A / P_{\\text{wet}}$ ($= D/4$ for a full pipe), whereas hydraulic **diameter** in Darcy–Weisbach is $D_h = 4 R_h = 4A / P_{\\text{wet}}$!"
+              ],
+              "example": "A sharp orifice ($C_c = 0.62$, $C_v = 0.98$, $A_o = 0.005\\text{ m}^2$) under $h = 4.0\\text{ m}$ has $C_d = 0.6076$, $v_{\\text{ideal}} = 8.859\\text{ m/s}$, and $Q = 0.6076(0.005)(8.859) =$ **`26.91 L/s`**. Separately, a concrete rectangular canal ($b = 2.0\\text{ m}$, water depth $y = 1.0\\text{ m}$, $n = 0.015$, $S = 0.0009$) has $R_h = 2.0/4.0 = 0.50\\text{ m}$, giving $v = (1/0.015)(0.50^{2/3})(0.03) =$ **`1.26 m/s`** and $Q =$ **`2.52 m³/s`**.",
+              "trap": "Two classic traps! First, in an open channel, **never include the open top water surface in $P_{\\text{wet}}$**—a $2\\text{ m}$ wide, $1\\text{ m}$ deep rectangular channel has $P_{\\text{wet}} = 1 + 2 + 1 = 4\\text{ m}$, not $6\\text{ m}$. Second, remember **$R_h = D_h / 4$** (do not plug $D_h$ into Manning's formula).",
+              "problem": "Part A: An orifice ($A_o = 0.005\\text{ m}^2$, $C_c = 0.62$, $C_v = 0.98$) drains a tank under **$h = 4.0\\text{ m}$** head. Find $C_d$, actual jet speed, and flow rate $Q$. Part B: A rectangular concrete channel (**$b = 2.0\\text{ m}$** wide, **$y = 1.0\\text{ m}$** deep, $n = 0.015$, slope $S = 0.0009$) carries water. Find velocity $v$ and flow rate $Q$ using Manning's equation.",
+              "answer": "Part A: **$C_d = 0.608$**, **$v_{\\text{act}} = 8.68\\text{ m/s}$**, **$Q = 26.9\\text{ L/s}$**. Part B: **$v = 1.26\\text{ m/s}$**, **$Q = 2.52\\text{ m}^3/\\text{s}$**.",
+              "walkthrough": "Part A (Orifice): Multiply contraction and velocity coefficients to obtain discharge coefficient $C_d = C_c C_v = 0.62 \\times 0.98 = 0.6076$ (rounds to $0.608$). Compute ideal Torricelli speed: $v_{\\text{ideal}} = \\sqrt{2 \\times 9.81 \\times 4.0} = \\sqrt{78.48} = 8.859\\text{ m/s}$. Actual jet speed is $v_{\\text{act}} = C_v v_{\\text{ideal}} = 0.98 \\times 8.859 = 8.682\\text{ m/s}$ (rounds to $8.68\\text{ m/s}$). Actual discharge is $Q = C_d A_o v_{\\text{ideal}} = 0.6076 \\times 0.005 \\times 8.859 = 0.02691\\text{ m}^3/\\text{s} = 26.91\\text{ L/s}$ (rounds to $26.9\\text{ L/s}$). Part B (Manning): Area is $A = 2.0 \\times 1.0 = 2.0\\text{ m}^2$. Wetted perimeter includes two vertical walls and the bottom only (never the open water top): $P_{\\text{wet}} = 1.0 + 2.0 + 1.0 = 4.0\\text{ m}$. Thus $R_h = 2.0 / 4.0 = 0.50\\text{ m}$. Evaluate $R_h^{2/3} = 0.50^{2/3} = 0.6300$ and $S^{1/2} = \\sqrt{0.0009} = 0.03$. Then $v = (1 / 0.015)(0.6300)(0.03) = 2.0 \\times 0.6300 = 1.26\\text{ m/s}$, and discharge is $Q = A v = 2.0 \\times 1.26 = 2.52\\text{ m}^3/\\text{s}$."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Key Dimensionless Numbers in Fluid Mechanics (Force Ratios)",
+          "headers": [
+            "Number & Symbol",
+            "Formula",
+            "Force Ratio",
+            "Engineering Regime / Application"
+          ],
+          "rows": [
+            [
+              "**Reynolds** ($Re$)",
+              "$Re = \\dfrac{\\rho v D}{\\mu} = \\dfrac{v D}{\\nu}$",
+              "Inertia / **Viscous** force",
+              "Pipe flow: laminar ($< 2{,}100$), transitional, turbulent ($> 4{,}000$)."
+            ],
+            [
+              "**Froude** ($\\text{Fr}$)",
+              "$\\text{Fr} = \\dfrac{v}{\\sqrt{g L}}$",
+              "Inertia / **Gravity** force",
+              "Open channels & spillways: subcritical ($< 1$), critical ($= 1$), supercritical ($> 1$)."
+            ],
+            [
+              "**Mach** ($Ma$)",
+              "$Ma = \\dfrac{v}{c}$",
+              "Flow speed / **Sound speed** (compressibility)",
+              "Aerodynamics & nozzles: subsonic ($< 1$), sonic ($= 1$), supersonic ($> 1$)."
+            ],
+            [
+              "**Weber** ($We$)",
+              "$We = \\dfrac{\\rho v^2 L}{\\sigma}$",
+              "Inertia / **Surface tension** force",
+              "Droplets, sprays, atomizers, and thin liquid films."
+            ]
+          ],
+          "problem": "Classify the flow regime for: (1) water moving at **$v = 2.0\\text{ m/s}$** in a **$0.50\\text{ m}$** deep open canal ($g = 9.81\\text{ m/s}^2$), and (2) an aircraft flying at **$510\\text{ m/s}$** where local sound speed is **$c = 340\\text{ m/s}$**.",
+          "answer": "(1) **$\\text{Fr} = 0.90$ (subcritical** open-channel flow, since $\\text{Fr} < 1$); (2) **$Ma = 1.50$ (supersonic** flight, since $Ma > 1$).",
+          "walkthrough": "Dimensionless numbers compare inertia against a competing physical effect so engineers can classify flow regimes instantly regardless of scale. For Case (1), open-channel waves are controlled by gravity, so compute the Froude number with depth $L = 0.50\\text{ m}$: first find $\\sqrt{g L} = \\sqrt{9.81 \\times 0.50} = \\sqrt{4.905} = 2.215\\text{ m/s}$ (the shallow-water wave speed). Divide flow speed by wave speed: $\\text{Fr} = 2.0 / 2.215 = 0.903$ (about $0.90$). Because $\\text{Fr} < 1$, ripples can travel upstream and the flow is **subcritical**. For Case (2), high-speed air is governed by compressibility, so compute the Mach number: $Ma = v / c = 510 / 340 = 1.50$. Because $Ma > 1$, the aircraft outruns its own sound waves and flies **supersonically**."
         }
       ]
     },

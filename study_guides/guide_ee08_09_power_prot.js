@@ -1304,6 +1304,99 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Identify the protective function and typical zone for IEEE device numbers `21`, `32`, `50/51`, `52`, `67`, `79`, `86`, and `87`.",
           "answer": "`21` Distance (high-voltage lines), `32` Reverse/Directional Power (generators), `50/51` Instantaneous/Time Overcurrent (feeders), `52` AC Circuit Breaker, `67` Directional Overcurrent (ring/parallel lines), `79` Auto-Recloser (overhead lines), `86` Hand-Reset Lockout, `87` Differential (transformers/generators/buses).",
           "walkthrough": "1. **Group the overcurrent and breaker family:** `50` trips instantaneously on severe faults, `51` adds inverse time delay for feeder coordination, `52` is the physical AC circuit breaker itself, and `67` adds directional sensing for parallel or looped lines.\n2. **Group the high-speed zone and switching family:** `21` measures fault impedance distance along high-voltage transmission lines, `32` stops reverse power flow (motoring) into generators, `79` automatically recloses overhead line breakers after transient faults, `86` locks out severely faulted equipment pending manual reset, and `87` provides high-speed unit differential protection across transformers, generators, and busbars."
+        },
+        {
+          "type": "table",
+          "caption": "Specialized Protective Relays & Automatic Circuit Recloser vs. Sectionalizer",
+          "headers": [
+            "Device / Relay",
+            "Primary Fault / Operating Condition",
+            "How It Works & Key Board-Exam Distinction"
+          ],
+          "rows": [
+            [
+              "**Reverse Power Relay (ANSI 32)**",
+              "Generator **motoring** (loss of prime mover)",
+              "Monitors the direction of real power ($P = VI\\cos\\theta$) at synchronous generator terminals. If steam, water, or fuel fails and the grid starts pushing real power **backward** into the machine (running it like a motor), ANSI 32 trips the breaker to protect turbines and engines."
+            ],
+            [
+              "**Distance Relay (ANSI 21) — Reactance Type**",
+              "**Short** high-voltage transmission lines",
+              "Measures only the fault reactance ($X = Z\\sin\\theta$), making its reach unaffected by high-resistance electric arc faults. It is non-directional on its own, so it needs a separate directional starting unit."
+            ],
+            [
+              "**Distance Relay (ANSI 21) — Impedance Type**",
+              "**Medium-length** transmission lines",
+              "Measures impedance magnitude ($|Z| = V/I$), forming a circle centered at the origin on the resistance–reactance ($R\\text{–}X$) diagram. It trips for faults inside that circle in **any** direction unless paired with a directional relay."
+            ],
+            [
+              "**Distance Relay (ANSI 21) — Mho (Admittance) Type**",
+              "**Long** transmission lines & weak grids",
+              "Plots as a circle **passing through the origin** on the $R\\text{–}X$ diagram. Because the circle sits mainly in the forward quadrant, it is **inherently directional** and is the most **resistant to power swings** (avoiding false trips when distant generators briefly wobble in angle)."
+            ],
+            [
+              "**Buchholz Relay**",
+              "Oil-immersed power transformer **internal incipient faults**",
+              "Mechanical gas-and-oil-actuated relay fitted inside the sloped pipe between a transformer's main oil tank and its conservator tank. Slow insulation arcing breaks down oil into gas bubbles that tip an upper **alarm** float; a violent internal fault sends an oil surge slamming a lower **trip** flap. Cannot be used on dry-type transformers or sealed tanks without a conservator."
+            ],
+            [
+              "**Undervoltage Relay (ANSI 27)**",
+              "Excessive bus voltage sag (motor protection)",
+              "Trips when supply voltage falls below a preset threshold (often $80\\%$ of nominal). Protects **induction motors** from drawing heavy overheating current while struggling under low torque, and prevents dangerous automatic restart of all motors at once when utility power returns."
+            ],
+            [
+              "**Automatic Circuit Recloser (ACR)**",
+              "**Temporary** overhead-line faults (lightning, branches)",
+              "Self-contained pole-mounted switch with **full fault-interrupting rating**. It detects fault current, interrupts the arc, waits a brief dead time, and recloses (typically $1$ to $3$ times) so temporary faults self-clear; it locks open only if the fault stays permanent."
+            ],
+            [
+              "**Sectionalizer**",
+              "Isolating a **permanently** faulted lateral branch",
+              "Automatic line switch with **NO fault-interrupting rating**. It counts upstream recloser trips and **opens only during the recloser's dead time (when line current is zero)**, dropping the faulted tap so the recloser can restore healthy customers on the main feeder."
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal electrical mechanism), picture a **recloser** as a lifeguard who stops the pool swimmers during a splash and waves them back in if the alarm was temporary, while a **sectionalizer** is a lane rope attendant who closes off the problem lane only during that quiet zero-movement pause—the analogy stops short because a real sectionalizer physically lacks an arc-extinguishing chamber and would explode if opened under live fault current.",
+          "problem": "Match **Reactance**, **Impedance**, and **Mho** distance relays (American National Standards Institute, ANSI 21) to short, medium, and long transmission lines, explain which one is inherently directional and swing-resistant, and state why a **sectionalizer** can only open during a **recloser's dead time**.",
+          "answer": "**Reactance** = short lines; **Impedance** = medium lines; **Mho (Admittance)** = long lines (**inherently directional and most swing-resistant**). A **sectionalizer** has **no fault-interrupting rating**, so it must open when current is zero (during the recloser's dead time) while the upstream recloser actually breaks the fault arc.",
+          "walkthrough": "1. **Match the three ANSI 21 distance relays to line length:** On **short lines**, arc resistance can be nearly as large as line reactance, so the **Reactance** relay measures only $X$ to ignore arc resistance. On **medium lines**, the **Impedance** relay checks total magnitude $|Z| = V/I$. On **long lines**, load impedance sits closer to fault impedance and power swings can enter a centered circle, so engineers pick the **Mho (Admittance)** relay, whose off-center circle passes through the origin—making it both **inherently directional** and **most immune to power swings**.\n2. **Contrast the recloser and sectionalizer roles:** An **Automatic Circuit Recloser (ACR)** owns a real fault-interrupting chamber and breaks live short-circuit current, then recloses to clear temporary faults. A **sectionalizer** only counts those upstream interruptions and has **zero fault-interrupting rating**, so it waits until the recloser opens and current drops to zero (**dead time**) before opening to isolate a permanently faulted branch."
+        },
+        {
+          "type": "concept",
+          "title": "Distance Relay (ANSI 21) Secondary Impedance Reach",
+          "body": "Protective relays never connect directly to high-voltage transmission lines; they read scaled-down voltage from a **potential transformer (PT)** and scaled-down current from a **current transformer (CT)**. Because apparent impedance is voltage divided by current ($Z = V / I$), the impedance seen inside the relay equals the real primary line impedance multiplied by the ratio of CT ratio ($\\text{CTR}$) to PT ratio ($\\text{PTR}$).",
+          "formulas": [
+            {
+              "label": "Secondary Impedance Seen by a Distance Relay (ANSI 21)",
+              "eq": "Z_{\\text{sec}} = \\frac{V_{\\text{sec}}}{I_{\\text{sec}}} = Z_{\\text{pri}} \\cdot \\frac{\\text{CTR}}{\\text{PTR}}",
+              "vars": [
+                [
+                  "$Z_{\\text{sec}}, Z_{\\text{pri}}$",
+                  "fault impedance measured at the relay terminals (secondary ohms) and true physical impedance of the protected transmission line (primary ohms)"
+                ],
+                [
+                  "$\\text{CTR} = I_{\\text{pri}} / I_{\\text{sec}}$",
+                  "current transformer (CT) turns ratio (for example, `600 / 5 = 120`)"
+                ],
+                [
+                  "$\\text{PTR} = V_{\\text{pri}} / V_{\\text{sec}}$",
+                  "potential transformer (PT) voltage ratio (for example, `138,000 / 115 = 1,200`)"
+                ]
+              ],
+              "steps": [
+                "Compute the current transformer ratio $\\text{CTR} = I_{\\text{pri,rated}} / I_{\\text{sec,rated}}$ and the potential transformer ratio $\\text{PTR} = V_{\\text{pri,rated}} / V_{\\text{sec,rated}}$ (making sure both numerator and denominator of each ratio use the same unit, such as volts over volts).",
+                "Divide $\\text{CTR}$ by $\\text{PTR}$ to form the impedance scaling factor.",
+                "Multiply the primary line impedance $Z_{\\text{pri}}$ by $\\text{CTR} / \\text{PTR}$ to get the secondary ohm setting programmed into the ANSI 21 distance relay."
+              ],
+              "variations": [
+                "**Zone 1, Zone 2, and Zone 3 reach convention:** Typically **Zone 1** protects $80\\text{–}85\\%$ of the local line instantaneously (leaving margin so it never overreaches onto the next bus), **Zone 2** covers $120\\%$ (into the next line after a short delay), and **Zone 3** provides remote backup out to $200\\text{–}250\\%$."
+              ],
+              "example": "A $138\\text{ kV}$ line section with primary impedance $Z_{\\text{pri}} = 20\\,\\Omega$ uses a `600/5 A` CT ($\\text{CTR} = 120$) and a `138,000/115 V` PT ($\\text{PTR} = 1{,}200$). The impedance factor is $120 / 1{,}200 = 0.10$, so the distance relay sees $Z_{\\text{sec}} = 20 \\times 0.10 = 2.0\\,\\Omega$.",
+              "trap": "Never multiply primary ohms by $\\text{PTR} / \\text{CTR}$ upside down! Because $Z_{\\text{sec}} = (V_{\\text{pri}}/\\text{PTR}) / (I_{\\text{pri}}/\\text{CTR})$, the current transformer ratio **$\\text{CTR}$ sits in the numerator** and **$\\text{PTR}$ sits in the denominator**.",
+              "problem": "A $138\\text{ kV}$ transmission line zone has primary impedance $Z_{\\text{pri}} = 20\\,\\Omega$. It is metered through a `600/5 A` current transformer (CT) and a `138 kV / 115 V` potential transformer (PT). Calculate the secondary impedance $Z_{\\text{sec}}$ seen by the ANSI 21 distance relay.",
+              "answer": "**$Z_{\\text{sec}} = 2.0\\,\\Omega$**.",
+              "walkthrough": "1. **Find the CT and PT ratios in matching units:** For the current transformer, $\\text{CTR} = 600\\text{ A} / 5\\text{ A} = 120$. For the potential transformer, convert $138\\text{ kV}$ to $138{,}000\\text{ V}$ so both numbers are in volts: $\\text{PTR} = 138{,}000\\text{ V} / 115\\text{ V} = 1{,}200$.\n2. **Compute the impedance scaling factor $\\text{CTR} / \\text{PTR}$:** Dividing $120$ by $1{,}200$ yields $\\frac{120}{1{,}200} = 0.10$ (dimensionless).\n3. **Calculate secondary relay impedance:** Multiply the true primary line impedance $Z_{\\text{pri}} = 20\\,\\Omega$ by $0.10$: $Z_{\\text{sec}} = 20\\,\\Omega \\times 0.10 = \\mathbf{2.0\\,\\Omega}$. Notice the sanity check: putting primary ohms through higher-ratio PT reduction than CT reduction always scales the relay ohm setting *down* into a small practical value like $2.0\\,\\Omega$."
+            }
+          ]
         }
       ]
     },
@@ -1548,6 +1641,98 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Which circuit breaker type dominates `13.8 kV` switchgear versus `230–500 kV` EHV substations, what is the maximum secondary load impedance for a `50 VA`, `5 A` CT, and what happens to a differential relay (`87`) if one CT's polarity (`H1/X1`) is wired backward?",
           "answer": "**Vacuum CB** dominates `13.8 kV` medium voltage; **$\\text{SF}_6$ CB** dominates `230–500 kV` extra-high voltage. Max CT burden impedance is $Z_b = 50/5^2 = \\mathbf{2.0\\,\\Omega}$. Reversing one CT's polarity makes normal load currents **add instead of cancel**, causing **immediate false tripping** on healthy load.",
           "walkthrough": "1. **Match breaker medium to voltage class:** Medium-voltage switchgear (`13.8 kV`) relies mainly on **vacuum circuit breakers (VCBs)** for compact reliability, whereas `230–500 kV` extra-high-voltage substations rely on **sulfur hexafluoride ($\\text{SF}_6$) gas breakers**.\n2. **Calculate maximum CT burden impedance:** Rearrange $S_b = I_s^2 Z_b$ to $Z_b = S_b / I_s^2$. Substitute $S_b = 50\\text{ VA}$ and $I_s = 5\\text{ A}$: $Z_b = 50 / 5^2 = 50 / 25 = \\mathbf{2.0\\,\\Omega}$.\n3. **Trace reversed CT polarity in a differential (`87`) relay:** Under healthy load, secondary currents from both ends enter and cancel each other so the operating coil sees zero current. Reversing one CT flips its phase by $180^\\circ$, forcing the two normal load currents to **add together** ($2I$) inside the operating coil and causing an immediate **false trip**."
+        },
+        {
+          "type": "table",
+          "caption": "Philippine Grid & Distribution Codes, Governance Bodies & System Grounding Modes",
+          "headers": [
+            "Code / Mode / Body",
+            "Core Exam Rule or Threshold",
+            "Plain-English Purpose & Key Contrast"
+          ],
+          "rows": [
+            [
+              "**Energy Regulatory Commission (ERC)**",
+              "Independent national power-sector regulator",
+              "Approves electricity rates, distribution utility caps, grid/distribution codes, and enforces compliance across Philippine generation, transmission, and distribution."
+            ],
+            [
+              "**Grid Management Committee (GMC)**",
+              "Administers the **Philippine Grid Code (PGC)**",
+              "Oversees technical rules, reliability, and performance monitoring for the high-voltage **transmission grid** (operated by the National Grid Corporation of the Philippines, NGCP)."
+            ],
+            [
+              "**Distribution Management Committee (DMC)**",
+              "Administers the **Philippine Distribution Code (PDC)**",
+              "Oversees technical standards, power quality, and service reliability monitoring for **distribution utilities (DUs)** and electric cooperatives."
+            ],
+            [
+              "**PGC Normal Frequency & Voltage Limits**",
+              "Frequency: **$60\\text{ Hz} \\pm 0.6\\text{ Hz}$** (`59.4–60.6 Hz`); Voltage: **$\\pm 5\\%$** of nominal (`95%–105%`)",
+              "Keeps generators synchronized and customer motors/electronics operating safely during normal steady-state grid conditions (wider bands apply temporarily during contingencies)."
+            ],
+            [
+              "**System Loss vs. Collection Efficiency**",
+              "System Loss $= \\frac{E_{\\text{in}} - E_{\\text{billed}}}{E_{\\text{in}}}$; Collection Efficiency $= \\frac{\\text{Amount Collected}}{\\text{Amount Billed}}$",
+              "**System loss** measures missing **energy** (technical wire/core heat plus non-technical pilferage and metering errors). **Collection efficiency** is a **financial billing** metric—never a technical electrical loss index."
+            ],
+            [
+              "**Ungrounded System**",
+              "No intentional neutral-to-earth bond",
+              "A single line-to-ground fault sends only tiny capacitive charging current (letting critical plants keep running briefly), **but** healthy line-to-ground voltages jump to full line-to-line voltage ($\\sqrt{3}\\times$ normal) and intermittent sparks trigger dangerous **transient arcing-ground overvoltages** ($5\\text{–}6\\times$ peak phase voltage) that pierce insulation."
+            ],
+            [
+              "**Grounded Systems (Solid vs. Resistance Grounding)**",
+              "**Solid**: direct wire to earth; **Resistance**: neutral grounding resistor (NGR) to earth",
+              "**Solid grounding** holds healthy-phase voltages steady and guarantees fast breaker tripping, though ground-fault currents can be massive. **Resistance grounding** inserts an NGR to limit fault current to safe levels while still **suppressing arcing-ground overvoltages** and enabling selective ground-fault relaying."
+            ]
+          ],
+          "note": "As an everyday analogy (not a literal electrical proof), an **ungrounded** system with an arcing ground fault behaves like bouncing a ball higher and higher on a trampoline—each brief spark traps leftover electric charge on the system's capacitance and kicks the next voltage peak even higher. The analogy stops short because a real electrical arcing ground follows alternating-current zero crossings and line capacitance, not gravity.",
+          "problem": "Name the Philippine oversight bodies for the **Grid Code (PGC)**, **Distribution Code (PDC)**, and overall rate/code regulation; state the PGC normal **frequency** and **voltage** bands; and explain the main insulation hazard of an **ungrounded** system versus **resistance grounding**.",
+          "answer": "**ERC** regulates overall; **GMC** oversees the PGC (transmission); **DMC** oversees the PDC (distribution). PGC normal band: **$60\\text{ Hz} \\pm 0.6\\text{ Hz}$** and **$\\pm 5\\%$ voltage**. **Ungrounded** systems suffer severe **transient arcing-ground overvoltages** (plus $\\sqrt{3}\\times$ healthy-phase voltage), whereas **resistance grounding** caps fault current while suppressing arcing-ground overvoltages.",
+          "walkthrough": "1. **Sort the three Philippine governance bodies by scope:** The **Energy Regulatory Commission (ERC)** sits at the top as the independent regulator approving rates and codes. Underneath it, the **Grid Management Committee (GMC)** monitors compliance with the **Philippine Grid Code (PGC)** on high-voltage transmission, while the **Distribution Management Committee (DMC)** monitors the **Philippine Distribution Code (PDC)** for local distribution utilities.\n2. **Recall the PGC normal steady-state band:** Grid frequency must remain within **$60\\text{ Hz} \\pm 0.6\\text{ Hz}$** ($59.4\\text{ Hz}$ to $60.6\\text{ Hz}$), and steady-state bus voltage stays within **$\\pm 5\\%$** of nominal ($95\\%$ to $105\\%$).\n3. **Compare ungrounded versus resistance-grounded operation:** Leaving a system completely ungrounded allows intermittent ground arcs to trap direct-current charge on line-to-ground capacitances, producing destructive **transient arcing-ground overvoltages** up to $5$–$6$ times normal peak voltage. Inserting a **neutral grounding resistor (NGR)** drains that trapped charge safely to suppress overvoltages while limiting ground-fault current below damaging solid-ground levels."
+        },
+        {
+          "type": "concept",
+          "title": "Distribution Reliability Indices (SAIFI, SAIDI & CAIDI)",
+          "body": "Regulators such as the Energy Regulatory Commission (ERC) track how often customers lose power and how long outages last using three standardized technical reliability indices—**SAIFI** (frequency), **SAIDI** (total outage minutes per customer served), and **CAIDI** (average outage length per interrupted customer).",
+          "formulas": [
+            {
+              "label": "SAIFI, SAIDI & CAIDI Reliability Formulas",
+              "eq": "\\begin{aligned}\\text{SAIFI} &= \\frac{\\sum N_i}{N_T}, \\quad \\text{SAIDI} = \\frac{\\sum (r_i N_i)}{N_T} \\\\\\text{CAIDI} &= \\frac{\\text{SAIDI}}{\\text{SAIFI}} = \\frac{\\sum (r_i N_i)}{\\sum N_i}\\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{SAIFI}$",
+                  "**System Average Interruption Frequency Index**: average number of sustained outages experienced per customer served over the period (interruptions per customer)"
+                ],
+                [
+                  "$\\text{SAIDI}$",
+                  "**System Average Interruption Duration Index**: average total outage minutes (or hours) experienced per customer served (minutes per customer)"
+                ],
+                [
+                  "$\\text{CAIDI}$",
+                  "**Customer Average Interruption Duration Index**: average restoration time **for each outage experienced** (minutes per interruption)"
+                ],
+                [
+                  "$N_i, r_i, N_T$",
+                  "customers affected during event $i$, duration of event $i$ (minutes or hours), and **total** customers served on the feeder or utility"
+                ]
+              ],
+              "steps": [
+                "Sum the number of customer interruptions across all events ($\\sum N_i$); if the same customer loses power twice, count them twice.",
+                "Multiply each event's affected customer count by its outage duration ($r_i N_i$) and sum those products to get total customer-minutes interrupted.",
+                "Divide both sums by **total customers served ($N_T$)** to get **SAIFI** and **SAIDI**, then divide **SAIDI by SAIFI** to obtain **CAIDI** (checking that units are consistent—minutes or hours)."
+              ],
+              "variations": [
+                "**Distinguishing technical reliability from financial billing metrics:** **SAIFI**, **SAIDI**, and **CAIDI** measure physical service continuity, and **System Loss** measures missing kilowatt-hours ($E_{\\text{in}} - E_{\\text{billed}}$ divided by $E_{\\text{in}}$). By contrast, **Collection Efficiency** (pesos collected divided by pesos billed) is a **non-technical financial metric**—never confuse it with a power-loss or reliability index."
+              ],
+              "example": "A feeder serving $N_T = 2{,}000$ customers has two outages: $400$ customers for $30\\text{ min}$ and $600$ customers for $60\\text{ min}$. Total interruptions $= 1{,}000$, total customer-minutes $= 12{,}000 + 36{,}000 = 48{,}000$. Thus $\\text{SAIFI} = 0.50\\text{ interruptions/customer}$, $\\text{SAIDI} = 24.0\\text{ min/customer}$, and $\\text{CAIDI} = 24.0 / 0.50 = 48.0\\text{ min/interruption}$.",
+              "trap": "Always divide **SAIFI** and **SAIDI** by **total customers served ($N_T$)**—not just interrupted customers! Only **CAIDI** divides by total customer interruptions ($\\sum N_i$), which is why $\\text{CAIDI} = \\text{SAIDI} / \\text{SAIFI}$.",
+              "problem": "A distribution feeder serves $N_T = 2{,}000$ customers. During one month, Outage 1 interrupts $400$ customers for $30\\text{ min}$, and Outage 2 interrupts $600$ customers for $60\\text{ min}$. Compute **SAIFI**, **SAIDI**, and **CAIDI**—and distinguish **System Loss** from **Collection Efficiency**.",
+              "answer": "$\\text{SAIFI} = \\mathbf{0.50\\text{ int./cust.}}$, $\\text{SAIDI} = \\mathbf{24.0\\text{ min/cust.}}$, $\\text{CAIDI} = \\mathbf{48.0\\text{ min/int.}}$. **System Loss** tracks missing energy ($\\text{kWh}$); **Collection Efficiency** tracks paid bills (pesos collected / pesos billed) and is non-technical.",
+              "walkthrough": "1. **Find total customer interruptions and calculate SAIFI:** Add customers interrupted across both events: $\\sum N_i = 400 + 600 = 1{,}000$ customer interruptions. Divide by total customers served ($N_T = 2{,}000$): $\\text{SAIFI} = \\frac{1{,}000}{2{,}000} = \\mathbf{0.50\\text{ interruptions per customer}}$.\n2. **Find total customer-minutes and calculate SAIDI:** Multiply each event's customer count by its outage length: Outage 1 gives $400 \\times 30 = 12{,}000\\text{ customer-min}$, and Outage 2 gives $600 \\times 60 = 36{,}000\\text{ customer-min}$. Sum them: $12{,}000 + 36{,}000 = 48{,}000\\text{ customer-min}$. Divide by $N_T = 2{,}000$: $\\text{SAIDI} = \\frac{48{,}000}{2{,}000} = \\mathbf{24.0\\text{ minutes per customer}}$.\n3. **Calculate CAIDI and check the ratio:** Divide SAIDI by SAIFI: $\\text{CAIDI} = \\frac{24.0}{0.50} = \\mathbf{48.0\\text{ minutes per interruption}}$ (cross-check: $48{,}000 / 1{,}000 = 48.0\\text{ min}$). Notice also that **System Loss** counts lost kilowatt-hours ($E_{\\text{in}} = 10{,}000\\text{ MWh}, E_{\\text{billed}} = 9{,}100\\text{ MWh} \\to 9.0\\%$ energy loss), whereas **Collection Efficiency** counts collected pesos versus billed pesos (e.g., $\\text{PHP }8.645\\text{M} / \\text{PHP }9.10\\text{M} = 95.0\\%$)—strictly a financial metric, not a technical loss."
+            }
+          ]
         }
       ]
     },

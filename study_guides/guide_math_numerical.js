@@ -104,6 +104,90 @@ window.REE_STUDY_GUIDES.push({
             "**Round-Off Error:** Error introduced because digital computers store only a finite number of decimal digits. **Crucial tradeoff:** shrinking step size $h$ cuts truncation error, **but** making $h$ too tiny causes subtractive cancellation and makes round-off error climb sharply.",
             "**Accuracy vs. Precision:** **Accuracy** measures how close readings are to the true calibrated benchmark, whereas **precision** (repeatability) measures how tightly repeated readings cluster together. For example, five voltmeter readings tightly grouped between `214.8 V` and `215.0 V` against a calibrated `220.0 V` standard show **high precision with low accuracy** (caused by a systematic offset or calibration bias of about `-5.1 V`). By contrast, readings scattered widely between `216 V` and `224 V` show **low precision**—even though their average sits near `220.0 V`, individual readings vary too much to trust."
           ]
+        },
+        {
+          "type": "concept",
+          "title": "IEEE 754 Floating-Point Representation & Machine Epsilon",
+          "body": "Digital computers store real numbers in binary scientific notation governed by the **Institute of Electrical and Electronics Engineers (IEEE) 754** standard. Every normal floating-point number packs three fields—a **sign bit**, a **biased exponent**, and a **stored mantissa (fraction)** with an implicit leading `1`—into either **32 bits (single precision)** or **64 bits (double precision)**. Because only finitely many fraction bits fit, there is a finite gap above `1.0` called **machine epsilon ($\\varepsilon_{\\text{mach}}$)**, the smallest positive number satisfying $1 + \\varepsilon > 1$ in computer arithmetic.",
+          "formulas": [
+            {
+              "label": "IEEE 754 Value Formula, Machine Epsilon & Subtractive Cancellation",
+              "eq": "\\begin{aligned} x &= (-1)^s \\times (1.f)_2 \\times 2^{e - \\text{bias}} \\\\ \\varepsilon_{\\text{mach}} &= 2^{-p} \\quad \\big(\\text{32-bit: } 2^{-23} \\approx 1.19\\times 10^{-7};\\; \\text{64-bit: } 2^{-52} \\approx 2.22\\times 10^{-16}\\big) \\end{aligned}",
+              "vars": [
+                [
+                  "$s$",
+                  "**sign bit** (`0` = positive, `1` = negative)"
+                ],
+                [
+                  "$e, \\text{bias}$",
+                  "unsigned integer stored in the exponent field minus the fixed bias (**`127`** for 32-bit single; **`1023`** for 64-bit double) so both tiny and huge powers of `2` fit without a separate sign bit"
+                ],
+                [
+                  "$f, p$",
+                  "stored mantissa (fraction) bits with length **$p$** (**`23`** bits single, **`52`** bits double); normalized binary numbers carry an **implicit hidden `1.`** before the binary point (`24` or `53` bits total significand precision)"
+                ],
+                [
+                  "$\\varepsilon_{\\text{mach}}$",
+                  "**machine epsilon**: smallest positive gap $\\varepsilon$ such that computer arithmetic evaluates **$1 + \\varepsilon > 1$** (adding anything smaller rounds right back to `1.0`)"
+                ]
+              ],
+              "steps": [
+                "Convert the magnitude $|x|$ into binary scientific form $(1.f)_2 \\times 2^{E}$ so exactly one `1` sits to the left of the binary point.",
+                "Set the sign bit (`0` positive, `1` negative), add the precision bias (`127` single or `1023` double) to the true exponent $E$ to get the stored exponent $e$, and drop the implicit leading `1` to keep the fraction bits $f$.",
+                "Watch the three finite-precision failure modes: **overflow** (exceeding max normal magnitude $\\to \\pm\\infty$), **underflow** (dropping below smallest positive normal magnitude $\\to$ subnormal numbers or `0`), and **subtractive cancellation** (subtracting two nearly equal numbers wipes out leading significant digits)."
+              ],
+              "variations": [
+                "**Unit roundoff versus machine epsilon:** Some textbooks define unit roundoff $u = \\frac{1}{2}\\varepsilon_{\\text{mach}} = 2^{-(p+1)}$ as the maximum relative rounding error under round-to-nearest—for IEEE 754 spacing at `1.0`, the smallest $1 + \\varepsilon > 1$ is $\\varepsilon_{\\text{mach}} = 2^{-23}$ (single) or $2^{-52}$ (double).",
+                "**Why `0.1 + 0.2 !== 0.3` in code:** Fractions like $0.1_{10}$ repeat infinitely in base 2 (analogous to $1/3 = 0.333\\dots$ in base 10—this analogy explains repeating expansions, though base 2 affects denominators with factor `5` rather than `3`).",
+                "**Fixing subtractive cancellation:** Rewrite expressions like $\\sqrt{a + 1} - \\sqrt{a}$ by multiplying numerator and denominator by the conjugate to get $\\dfrac{1}{\\sqrt{a + 1} + \\sqrt{a}}$, turning a dangerous subtraction into a safe addition."
+              ],
+              "example": "Encoding $-6.5_{10}$ in 32-bit IEEE 754 single precision: sign $s = 1$; $6.5_{10} = 110.1_2 = 1.101_2 \\times 2^2$; biased exponent $e = 2 + 127 = 129_{10} = 10000001_2$; fraction $f = 10100000000000000000000_2$. Decoding checks $(-1)^1(1 + 2^{-1} + 2^{-3}) \\times 2^{129 - 127} = -1.625 \\times 4 = -6.5$. Meanwhile, on a 5-significant-digit rounded calculator, direct $\\sqrt{10001} - \\sqrt{10000}$ rounds $100.0049999 \\to 100.00$ and gives $0.000000$ (**$100\\%$ error!**), whereas rationalizing to $1 / (\\sqrt{10001} + \\sqrt{10000}) = 1 / 200.00$ gives **$0.0050000$** ($0.0025\\%$ error vs. exact $0.004999875$).",
+              "trap": "Never test exact equality (`a == b`) on floating-point numbers—compare $|a - b| < \\text{tol}$ instead. Also remember the bias is **`127`** (single) and **`1023`** (double), NOT `128` or `1024` (because all-zero and all-one exponent patterns are reserved for zero/subnormals and infinity/NaN).",
+              "problem": "Encode **$-6.5_{10}$** in 32-bit IEEE 754 single precision (sign, 8-bit exponent, leading mantissa bits), verify it decodes back to $-6.5$, and explain why a 5-significant-digit calculator loses all accuracy computing $\\sqrt{10001} - \\sqrt{10000}$ directly versus rationalizing it.",
+              "answer": "**`1 | 10000001 | 10100000000000000000000`** ($-1.625 \\times 2^2 = -6.5$); direct subtraction suffers **subtractive cancellation** ($100.00 - 100.00 = 0$, $100\\%$ error), while rationalizing to $\\frac{1}{\\sqrt{10001}+\\sqrt{10000}}$ gives **$0.0050000$** ($0.0025\\%$ error).",
+              "walkthrough": "Let us encode **$-6.5_{10}$** into 32-bit IEEE 754 single precision field by field. Step 1 (sign bit): because $-6.5$ is negative, $s = 1$. Step 2 (normalize in binary): $6 = 110_2$ and $0.5 = 0.1_2$, so $6.5_{10} = 110.1_2$. Shift the binary point left $2$ places to leave one leading `1`: $1.101_2 \\times 2^2$ (true exponent $E = 2$). Step 3 (8-bit biased exponent): add single-precision bias `127`: $e = 2 + 127 = 129_{10} = 128 + 1 = 10000001_2$. Step 4 (23-bit mantissa): drop the implicit leading `1`, keeping `101` padded with twenty `0`s (`10100000000000000000000`). Check by decoding: $(-1)^1(1 + 0.5 + 0.125) \\times 2^{129 - 127} = -1.625 \\times 4 = -6.5$. Now watch **subtractive cancellation** on $\\sqrt{10001} - \\sqrt{10000}$ (exact value $0.004999875$): rounded to $5$ significant digits, $\\sqrt{10001} = 100.0049999 \\to 100.00$, so $100.00 - 100.00 = 0$ (all digits wiped out—$100\\%$ error!). Rationalizing to $\\frac{1}{\\sqrt{10001} + \\sqrt{10000}} = \\frac{1}{100.00 + 100.00} = 0.0050000$ avoids subtracting close numbers and cuts relative error to $0.0025\\%$."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "IEEE 754 Single (32-Bit) vs. Double (64-Bit) Precision Summary",
+          "headers": [
+            "Property",
+            "Single Precision (32-bit `float`)",
+            "Double Precision (64-bit `double`)"
+          ],
+          "rows": [
+            [
+              "**Bit Layout (Sign / Exponent / Mantissa)**",
+              "**1** sign / **8** exponent / **23** stored mantissa (`24` effective bits)",
+              "**1** sign / **11** exponent / **52** stored mantissa (`53` effective bits)"
+            ],
+            [
+              "**Exponent Bias**",
+              "**`127`** (normal $E$ range: $-126$ to $+127$)",
+              "**`1023`** (normal $E$ range: $-1022$ to $+1023$)"
+            ],
+            [
+              "**Machine Epsilon ($\\varepsilon_{\\text{mach}}$)**",
+              "$2^{-23} \\approx \\mathbf{1.19 \\times 10^{-7}}$ (~`7` decimal digits)",
+              "$2^{-52} \\approx \\mathbf{2.22 \\times 10^{-16}}$ (~`15–16` decimal digits)"
+            ],
+            [
+              "**Overflow Threshold (Max Normal)**",
+              "$\\approx 3.40 \\times 10^{38}$ (larger values overflow to $\\pm\\infty$)",
+              "$\\approx 1.80 \\times 10^{308}$ (larger values overflow to $\\pm\\infty$)"
+            ],
+            [
+              "**Underflow Threshold (Min Positive Normal)**",
+              "$\\approx 1.18 \\times 10^{-38}$ (smaller magnitudes become subnormal or flush to `0`)",
+              "$\\approx 2.23 \\times 10^{-308}$ (smaller magnitudes become subnormal or flush to `0`)"
+            ]
+          ],
+          "note": "In IEEE 754 double precision (used by JavaScript and Python `float`), `1 + 2^-53 === 1` evaluates to true because $2^{-53}$ falls below half the spacing above `1.0`, whereas `1 + 2^-52 > 1` is true.",
+          "problem": "How many significant decimal digits can **32-bit single precision** reliably hold compared with **64-bit double precision**, and what happens when a calculation exceeds $3.40 \\times 10^{38}$ or falls below $1.18 \\times 10^{-38}$ in 32-bit floating point?",
+          "answer": "Single holds **~7 digits** ($\\varepsilon_{\\text{mach}} = 2^{-23} \\approx 1.19\\times 10^{-7}$) vs. Double's **~15–16 digits** ($2^{-52} \\approx 2.22\\times 10^{-16}$); exceeding max **overflows to $\\pm\\infty$**, while falling below min normal **underflows** into reduced-precision subnormals or **`0`**.",
+          "walkthrough": "Read precision directly from the stored mantissa length plus the hidden leading `1` bit. In **32-bit single precision**, $p = 23$ stored bits gives $24$ bits of significand precision, so machine epsilon is $2^{-23} \\approx 1.19 \\times 10^{-7}$—roughly **7 significant decimal digits** (since $\\log_{10}(2^{24}) \\approx 7.22$). In **64-bit double precision**, $p = 52$ stored bits gives $53$ effective bits, so $\\varepsilon_{\\text{mach}} = 2^{-52} \\approx 2.22 \\times 10^{-16}$—roughly **15 to 16 decimal digits** ($\\log_{10}(2^{53}) \\approx 15.95$). Going past the upper exponent limit ($3.40 \\times 10^{38}$ in 32-bit) causes **overflow**, saturating the result to $\\pm\\infty$; dropping below the smallest positive normal ($1.18 \\times 10^{-38}$) causes **underflow**, transitioning through reduced-precision subnormal numbers down to `0`."
         }
       ]
     },
@@ -362,6 +446,50 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Why might an engineer choose **Secant** over **Newton-Raphson**, and why might they fall back to **Bisection** instead of either?",
           "answer": "Choose **Secant** when $f'(x)$ is costly or unavailable (retaining $\\phi \\approx 1.618$ superlinear speed); fall back to **Bisection** when reliability matters most because a sign-changing bracket on a continuous curve is **guaranteed to converge**.",
           "walkthrough": "Compare each solver's tradeoff between inputs, speed, and safety. First, pick **Secant** over **Newton-Raphson** whenever evaluating an exact derivative $f'(x)$ is algebraically messy, expensive, or unavailable (for instance, when $f(x)$ comes from a circuit simulator)—Secant approximates the slope from two points and still converges at superlinear order $\\phi \\approx 1.618$. Second, fall back to **Bisection** whenever guaranteed convergence outweighs raw speed: both Newton-Raphson and Secant are open methods that can overshoot or diverge from poor starting guesses or near flat tangents, whereas Bisection on a continuous sign-changing bracket is **mathematically guaranteed to converge**."
+        },
+        {
+          "type": "concept",
+          "title": "Multivariable Systems: Newton–Raphson With the Jacobian Matrix",
+          "body": "Real electrical power-flow and nonlinear circuit equations rarely contain just one unknown—they couple $n$ nonlinear equations $\\mathbf{F}(\\mathbf{x}) = \\mathbf{0}$ in $n$ unknowns $\\mathbf{x}$. **Multivariable Newton–Raphson** replaces the single scalar derivative $f'(x)$ with the **$n \\times n$ Jacobian matrix $\\mathbf{J}$** of partial derivatives, solving one linear correction step $\\mathbf{J}\\,\\Delta\\mathbf{x} = -\\mathbf{F}$ at each iteration (avoiding computing the inverse $\\mathbf{J}^{-1}$ explicitly).",
+          "formulas": [
+            {
+              "label": "Multivariable Newton–Raphson (Jacobian Linear Step)",
+              "eq": "\\begin{aligned} \\mathbf{J}(\\mathbf{x}_k)\\,\\Delta\\mathbf{x}_k &= -\\mathbf{F}(\\mathbf{x}_k), \\quad \\mathbf{x}_{k+1} = \\mathbf{x}_k + \\Delta\\mathbf{x}_k \\\\ J_{ij} &= \\frac{\\partial F_i}{\\partial x_j} \\end{aligned}",
+              "vars": [
+                [
+                  "$\\mathbf{F}(\\mathbf{x}_k)$",
+                  "column vector of residuals $[F_1, F_2, \\dots, F_n]^T$ evaluated at current guess $\\mathbf{x}_k$ (target is $\\mathbf{0}$)"
+                ],
+                [
+                  "$\\mathbf{J}(\\mathbf{x}_k)$",
+                  "$n \\times n$ **Jacobian matrix** collecting every first partial derivative $\\partial F_i / \\partial x_j$ (row = equation $i$, column = variable $j$)"
+                ],
+                [
+                  "$\\Delta\\mathbf{x}_k$",
+                  "step-update vector found by solving the linear system $\\mathbf{J}\\,\\Delta\\mathbf{x}_k = -\\mathbf{F}$ (using lower–upper (LU) or Gaussian elimination)"
+                ],
+                [
+                  "$\\mathbf{x}_{k+1}$",
+                  "next improved vector guess $\\mathbf{x}_k + \\Delta\\mathbf{x}_k$"
+                ]
+              ],
+              "steps": [
+                "Move all terms to the left side so every equation reads $F_i(x_1, \\dots, x_n) = 0$, and evaluate the residual vector $\\mathbf{F}(\\mathbf{x}_k)$.",
+                "Build the Jacobian matrix $\\mathbf{J}$ by taking partial derivatives of each row equation $F_i$ with respect to every unknown $x_j$, then evaluate $\\mathbf{J}$ at $\\mathbf{x}_k$.",
+                "Solve the linear system $\\mathbf{J}\\,\\Delta\\mathbf{x}_k = -\\mathbf{F}(\\mathbf{x}_k)$ (remember the **minus sign**!) and update $\\mathbf{x}_{k+1} = \\mathbf{x}_k + \\Delta\\mathbf{x}_k$ until $\\|\\Delta\\mathbf{x}_k\\|$ is below tolerance."
+              ],
+              "variations": [
+                "**Direct link to 1D Newton–Raphson:** For $n = 1$, $J = f'(x)$ and $f'(x_k)\\,\\Delta x_k = -f(x_k)$ immediately yields $x_{k+1} = x_k - f(x_k)/f'(x_k)$.",
+                "**AC power-grid load flow:** Power engineers use multivariable Newton–Raphson to solve real and reactive power-mismatch equations for bus voltage angles and magnitudes—usually locking in to high accuracy in 3 to 5 iterations.",
+                "**Why solving $\\mathbf{J}\\,\\Delta\\mathbf{x} = -\\mathbf{F}$ beats inverting $\\mathbf{J}^{-1}$:** Forming $\\mathbf{J}^{-1}$ explicitly costs roughly $3\\times$ more work and introduces worse rounding error than solving the linear system directly."
+              ],
+              "example": "Solving $F_1 = x^2 + y^2 - 5 = 0$ and $F_2 = x - y - 1 = 0$ (exact root $(2, 1)$) from $(x_0, y_0) = (1.5, 1.0)$ gives $\\mathbf{F} = [-1.75,\\; -0.50]^T$ and $\\mathbf{J} = \\begin{bmatrix}3.0 & 2.0 \\\\ 1 & -1\\end{bmatrix}$. Solving $3\\Delta x + 2\\Delta y = 1.75$ and $\\Delta x - \\Delta y = 0.50$ gives $\\Delta x = 0.55,\\; \\Delta y = 0.05$, updating to $(2.05, 1.05)$—and iteration 2 lands at $(2.0008, 1.0008)$.",
+              "trap": "Two easy mistakes ruin an iteration: (1) forgetting the **minus sign** on $-\\mathbf{F}(\\mathbf{x}_k)$, and (2) letting the Jacobian become **singular ($\\det \\mathbf{J} = 0$)**—analogous to $f'(x) = 0$ in 1D (in power-grid analysis, a singular Jacobian signals the voltage-collapse nose point).",
+              "problem": "Run **one** multivariable Newton–Raphson step on $F_1(x, y) = x^2 + y^2 - 5 = 0$ and $F_2(x, y) = x - y - 1 = 0$ starting from $(x_0, y_0) = (1.5, 1.0)$, and state what causes the method to fail.",
+              "answer": "**$(x_1, y_1) = (2.05,\\; 1.05)$** (step $\\Delta x = 0.55,\\; \\Delta y = 0.05$); fails whenever the Jacobian is **singular ($\\det \\mathbf{J} = 0$)** or from a poor starting guess.",
+              "walkthrough": "Step 1 (evaluate residuals $\\mathbf{F}$ at $(1.5, 1.0)$): $F_1 = 1.5^2 + 1.0^2 - 5 = 2.25 + 1.0 - 5 = -1.75$, and $F_2 = 1.5 - 1.0 - 1 = -0.50$. Thus the right-hand side is $-\\mathbf{F} = [+1.75,\\; +0.50]^T$. Step 2 (form and evaluate the Jacobian $\\mathbf{J}$): row 1 partial derivatives are $\\partial F_1/\\partial x = 2x$ and $\\partial F_1/\\partial y = 2y$; row 2 partial derivatives are $\\partial F_2/\\partial x = 1$ and $\\partial F_2/\\partial y = -1$. At $(1.5, 1.0)$, $\\mathbf{J} = \\begin{bmatrix}3.0 & 2.0 \\\\ 1 & -1\\end{bmatrix}$ (determinant $-3 - 2 = -5 \\ne 0$). Step 3 (solve $\\mathbf{J}\\,\\Delta\\mathbf{x} = -\\mathbf{F}$): equations read $3\\Delta x + 2\\Delta y = 1.75$ and $\\Delta x - \\Delta y = 0.50$. From the second equation, $\\Delta x = \\Delta y + 0.50$; plug into the first: $3(\\Delta y + 0.50) + 2\\Delta y = 1.75 \\implies 5\\Delta y = 0.25 \\implies \\Delta y = 0.05$, and $\\Delta x = 0.55$. Step 4 (update): $(1.5 + 0.55,\\; 1.0 + 0.05) = \\mathbf{(2.05,\\; 1.05)}$, jumping close to exact $(2, 1)$ in one step. Like 1D division by $f'(x) = 0$, this method fails when **$\\det \\mathbf{J} = 0$** (singular Jacobian)."
+            }
+          ]
         }
       ]
     },
@@ -458,6 +586,162 @@ window.REE_STUDY_GUIDES.push({
             "**Gaussian Elimination:** Zeroes out every entry below the main diagonal (forward elimination), then solves from the bottom row up (back substitution). **Partial Pivoting** swaps rows to place the **largest-magnitude** entry on the diagonal—preventing division by zero and minimizing round-off error.",
             "**Gauss-Jordan Elimination:** Continues eliminating both above and below the diagonal until the coefficient matrix becomes the plain identity matrix, reading off $x$ directly.",
             "**Ill-Conditioned System:** A linear system with a huge **condition number** $\\kappa(A)$ (whose equations are nearly parallel), meaning even a tiny $0.1\\%$ measurement error in $b$ triggers a massive swing in the computed answer $x$."
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "LU Factorization Variants: Doolittle, Crout & Cholesky (A = L L^T)",
+          "body": "Factoring a square matrix $A$ into triangular factors **once** costs $O(n^3)$ floating-point operations (FLOPs), yet solving every new right-hand side (RHS) load vector $b$ afterward costs only $O(n^2)$ substitutions—an enormous speedup when simulating many fault or loading scenarios. The three classic conventions differ only in **where the diagonal `1`s sit** and whether $A$ is **symmetric positive definite (SPD)**.",
+          "formulas": [
+            {
+              "label": "Doolittle vs. Crout LU & Operation-Count Savings",
+              "eq": "\\begin{aligned} \\text{Doolittle:} &\\quad L_{ii} = 1 \\quad (A = LU,\\; U \\text{ holds row pivots}) \\\\ \\text{Crout:} &\\quad U_{ii} = 1 \\quad (A = LU,\\; L \\text{ holds column pivots}) \\\\ \\text{Cost (}m\\text{ RHS vectors):} &\\quad \\underbrace{\\tfrac{2}{3}n^3}_{\\text{factor once}} + \\underbrace{m \\cdot 2n^2}_{\\text{triangular solves}} \\ll m \\cdot \\tfrac{2}{3}n^3 \\end{aligned}",
+              "vars": [
+                [
+                  "$L, U$",
+                  "lower triangular ($L$) and upper triangular ($U$) matrices whose product equals $A$ (or $PA$ with row pivoting)"
+                ],
+                [
+                  "$L_{ii} = 1$ (Doolittle)",
+                  "**Doolittle** convention: puts `1`s along the main diagonal of **$L$**, storing elimination multipliers below the diagonal and upper echelon pivots in $U$"
+                ],
+                [
+                  "$U_{ii} = 1$ (Crout)",
+                  "**Crout** convention: puts `1`s along the main diagonal of **$U$**, keeping all nontrivial diagonal entries inside $L$"
+                ],
+                [
+                  "$n, m$",
+                  "matrix size ($n \\times n$) and number of right-hand side (RHS) load vectors $b_1, \\dots, b_m$"
+                ]
+              ],
+              "steps": [
+                "Choose **Doolittle** ($L_{ii} = 1$, standard output of Gaussian elimination) or **Crout** ($U_{ii} = 1$, common in textbook compact storage).",
+                "Solve for the entries of $L$ and $U$ row by row or column by column so that multiplying $LU$ reproduces every entry of $A$ (with partial pivoting $PA = LU$ when needed).",
+                "Reuse the single stored pair $(L, U)$ for every new right-hand vector $b$: solve $Ly = b$ top-down, then $Ux = y$ bottom-up in just $\\approx 2n^2$ operations each."
+              ],
+              "variations": [
+                "**Real speedup check ($n = 100,\\; m = 10$ load vectors):** Factoring once plus $10$ triangular solves takes $\\frac{2}{3}(100)^3 + 10(2)(100)^2 \\approx 866{,}667$ FLOPs, whereas repeating full Gaussian elimination $10$ times takes $\\approx 6{,}666{,}667$ FLOPs—roughly **$7.7\\times$ faster**!",
+                "**Finding $A^{-1}$ with LU:** Factor $A = LU$ once, then solve $LUx_j = e_j$ for each unit column vector $e_j$ (still cleaner and faster than naive Gauss–Jordan when solving multiple vectors directly)."
+              ],
+              "example": "Both conventions factor $A = \\begin{bmatrix}2 & 1 \\\\ 4 & 5\\end{bmatrix}$ identically into the same product: **Doolittle** gives $L = \\begin{bmatrix}1 & 0 \\\\ 2 & 1\\end{bmatrix}, U = \\begin{bmatrix}2 & 1 \\\\ 0 & 3\\end{bmatrix}$ (`1`s on $L$), while **Crout** shifts the pivots left to $L = \\begin{bmatrix}2 & 0 \\\\ 4 & 3\\end{bmatrix}, U = \\begin{bmatrix}1 & 0.5 \\\\ 0 & 1\\end{bmatrix}$ (`1`s on $U$).",
+              "trap": "Do NOT mix the two conventions—**D**oolittle puts `1`s on the diagonal of **$L$**, whereas **C**rout puts `1`s on the diagonal of **$U$**. Also remember that if a zero pivot appears on the diagonal, you must swap rows (**partial pivoting**, $PA = LU$).",
+              "problem": "Factor $A = \\begin{bmatrix}2 & 1 \\\\ 4 & 5\\end{bmatrix}$ using **both** Doolittle and Crout conventions, and compare the approximate floating-point operation (FLOP) cost of solving $m = 10$ load vectors for an $n = 100$ system by **LU once + 10 solves** versus **10 separate Gaussian eliminations**.",
+              "answer": "Doolittle: $L = \\begin{bmatrix}1 & 0\\\\2 & 1\\end{bmatrix}, U = \\begin{bmatrix}2 & 1\\\\0 & 3\\end{bmatrix}$; Crout: $L = \\begin{bmatrix}2 & 0\\\\4 & 3\\end{bmatrix}, U = \\begin{bmatrix}1 & 0.5\\\\0 & 1\\end{bmatrix}$; **$866{,}667$ vs. $6{,}666{,}667$ FLOPs** (**$7.7\\times$ faster**).",
+              "walkthrough": "Start with $A = \\begin{bmatrix}2 & 1 \\\\ 4 & 5\\end{bmatrix}$. **Doolittle ($L_{ii} = 1$):** match $L_{11}U_{11} = 2 \\implies U_{11} = 2$; $L_{11}U_{12} = 1 \\implies U_{12} = 1$; $L_{21}U_{11} = 4 \\implies L_{21} = 2$; and $L_{21}U_{12} + L_{22}U_{22} = 5 \\implies 2(1) + U_{22} = 5 \\implies U_{22} = 3$. Check: $\\begin{bmatrix}1 & 0\\\\2 & 1\\end{bmatrix}\\begin{bmatrix}2 & 1\\\\0 & 3\\end{bmatrix} = \\begin{bmatrix}2 & 1\\\\4 & 5\\end{bmatrix}$. **Crout ($U_{ii} = 1$):** match $L_{11}(1) = 2 \\implies L_{11} = 2$; $L_{11}U_{12} = 1 \\implies U_{12} = 0.5$; $L_{21}(1) = 4 \\implies L_{21} = 4$; and $L_{21}U_{12} + L_{22}(1) = 5 \\implies 4(0.5) + L_{22} = 5 \\implies L_{22} = 3$. **FLOP savings ($n = 100, m = 10$):** factoring once costs $\\frac{2}{3}(100)^3 \\approx 666{,}667$ FLOPs plus $10 \\times 2(100)^2 = 200{,}000$ FLOPs of triangular solves $= \\mathbf{866{,}667}$ FLOPs—versus $10 \\times 666{,}667 = \\mathbf{6{,}666{,}667}$ FLOPs for repeating Gaussian elimination, making LU about **$7.7\\times$ faster**."
+            },
+            {
+              "label": "Cholesky Decomposition (A = L L^T — Symmetric Positive Definite Only)",
+              "eq": "\\begin{aligned} A &= L L^T \\quad (\\text{cost } \\approx \\tfrac{1}{3}n^3\\text{ FLOPs}) \\\\ L_{ii} &= \\sqrt{A_{ii} - \\sum_{k=1}^{i-1} L_{ik}^2}, \\quad L_{ji} = \\frac{1}{L_{ii}}\\left(A_{ji} - \\sum_{k=1}^{i-1} L_{jk} L_{ik}\\right) \\;(j > i) \\end{aligned}",
+              "vars": [
+                [
+                  "$A$",
+                  "**symmetric positive definite (SPD)** matrix ($A = A^T$ and $x^T A x > 0$ for every nonzero vector $x$)"
+                ],
+                [
+                  "$L, L^T$",
+                  "single lower triangular factor $L$ and its transpose $L^T$ (replaces both separate $L$ and $U$ matrices, halving storage)"
+                ],
+                [
+                  "$L_{ii}$",
+                  "strictly positive diagonal entry computed with a square root"
+                ],
+                [
+                  "$L_{ji}$",
+                  "off-diagonal entry below the diagonal ($j > i$) inside column $i$"
+                ]
+              ],
+              "steps": [
+                "First verify symmetry ($A = A^T$); if any diagonal square root turns zero or negative during factorization, $A$ is NOT positive definite and Cholesky cannot be used.",
+                "Proceed column by column: compute diagonal $L_{ii} = \\sqrt{A_{ii} - \\sum L_{ik}^2}$, then fill every entry below it in column $i$ by dividing by $L_{ii}$.",
+                "Solve $Ax = b$ by running $Ly = b$ forward, then $L^T x = y$ backward (no row pivoting is required for SPD matrices)."
+              ],
+              "variations": [
+                "**Why it runs twice as fast:** Because $U = L^T$ mirrors $L$ identically, Cholesky computes only half the entries (~$\\frac{1}{3}n^3$ FLOPs vs. ~$\\frac{2}{3}n^3$ for general LU) and needs **zero pivoting**.",
+                "**Common electrical engineering appearances:** Resistive direct-current (DC) conductance matrices (with ground connections) and least-squares normal-equation matrices $A^T A$ are naturally symmetric positive definite (SPD)."
+              ],
+              "example": "For the SPD matrix $A = \\begin{bmatrix}4 & 12 & -16 \\\\ 12 & 37 & -43 \\\\ -16 & -43 & 98\\end{bmatrix}$, Cholesky computes column 1 as $L_{11}=2, L_{21}=6, L_{31}=-8$; column 2 as $L_{22}=\\sqrt{37-36}=1, L_{32}=(-43-(-48))/1=5$; and column 3 as $L_{33}=\\sqrt{98-64-25}=\\sqrt{9}=3$, giving exact $L = \\begin{bmatrix}2 & 0 & 0 \\\\ 6 & 1 & 0 \\\\ -8 & 5 & 3\\end{bmatrix}$.",
+              "trap": "Never attempt Cholesky on a non-symmetric or indefinite matrix—taking the square root of a negative number fails immediately. Switch to general pivoted LU ($PA = LU$) whenever symmetry or positive definiteness is not guaranteed.",
+              "problem": "Compute the Cholesky factor $L$ ($A = LL^T$) for the symmetric positive definite (SPD) matrix $A = \\begin{bmatrix}4 & 12 & -16 \\\\ 12 & 37 & -43 \\\\ -16 & -43 & 98\\end{bmatrix}$, and state two advantages over general Doolittle LU.",
+              "answer": "**$L = \\begin{bmatrix}2 & 0 & 0 \\\\ 6 & 1 & 0 \\\\ -8 & 5 & 3\\end{bmatrix}$**; cuts work & storage in **half** ($\\sim \\frac{1}{3}n^3$ FLOPs) and needs **no pivoting**.",
+              "walkthrough": "First verify $A$ is symmetric ($A_{12} = A_{21} = 12$, $A_{13} = A_{31} = -16$, $A_{23} = A_{32} = -43$), then build lower triangular $L$ column by column. **Column 1:** $L_{11} = \\sqrt{4} = 2$; $L_{21} = 12 / 2 = 6$; $L_{31} = -16 / 2 = -8$. **Column 2:** $L_{22} = \\sqrt{37 - L_{21}^2} = \\sqrt{37 - 36} = \\sqrt{1} = 1$; $L_{32} = \\frac{-43 - L_{31}L_{21}}{L_{22}} = \\frac{-43 - (-8)(6)}{1} = -43 + 48 = 5$. **Column 3:** $L_{33} = \\sqrt{98 - L_{31}^2 - L_{32}^2} = \\sqrt{98 - 64 - 25} = \\sqrt{9} = 3$. Every square root stayed strictly positive, confirming $A$ is symmetric positive definite (SPD) and yielding $L = \\begin{bmatrix}2 & 0 & 0 \\\\ 6 & 1 & 0 \\\\ -8 & 5 & 3\\end{bmatrix}$ (check bottom-right: $(-8)^2 + 5^2 + 3^2 = 64 + 25 + 9 = 98$). Compared with Doolittle LU, Cholesky cuts both FLOPs ($\\frac{1}{3}n^3$ vs. $\\frac{2}{3}n^3$) and matrix storage in half while staying numerically stable **without row pivoting**."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "LU Factorization Selector: Doolittle vs. Crout vs. Cholesky",
+          "headers": [
+            "Method",
+            "Diagonal Convention",
+            "Matrix Requirement & Pivoting",
+            "Cost (Factor Once)"
+          ],
+          "rows": [
+            [
+              "**Doolittle**",
+              "$L_{ii} = 1$ (unit lower)",
+              "Any invertible square matrix; partial pivoting ($PA = LU$) prevents zero/tiny pivots.",
+              "$\\approx \\frac{2}{3}n^3$ FLOPs"
+            ],
+            [
+              "**Crout**",
+              "$U_{ii} = 1$ (unit upper)",
+              "Any invertible square matrix; partial pivoting when needed.",
+              "$\\approx \\frac{2}{3}n^3$ FLOPs"
+            ],
+            [
+              "**Cholesky ($LL^T$)**",
+              "$U = L^T$ ($L_{ii} > 0$)",
+              "**Symmetric Positive Definite (SPD)** only; **no pivoting required**.",
+              "$\\approx \\frac{1}{3}n^3$ FLOPs (half!)"
+            ]
+          ],
+          "problem": "You need to solve a $200 \\times 200$ resistive direct-current (DC) nodal conductance matrix (symmetric positive definite) for $25$ different load-current vectors $b$. Which factorization should you pick and why?",
+          "answer": "**Cholesky decomposition ($A = LL^T$)**—factors once in half the work ($\\sim \\frac{1}{3}n^3$), stores one triangle, needs no pivoting, and solves each of the $25$ vectors in $O(n^2)$.",
+          "walkthrough": "Check two clues: (1) **multiple right-hand side (RHS) vectors** ($25$ different load currents with the same circuit matrix $A$) means you want to **factor once** and reuse triangular solves ($O(n^2)$ each) rather than re-running full elimination $25$ times; (2) the matrix is **symmetric positive definite (SPD)**, which unlocks **Cholesky ($A = LL^T$)**. Compared with Doolittle or Crout LU, Cholesky cuts the one-time factorization cost and memory footprint in **half** ($\\sim \\frac{1}{3}n^3$ vs. $\\sim \\frac{2}{3}n^3$) and requires zero row pivoting."
+        },
+        {
+          "type": "concept",
+          "title": "Eigenvalues of Large Matrices: Power Method",
+          "body": "When a matrix is too huge to expand a degree-$n$ characteristic polynomial $\\det(A - \\lambda I) = 0$, the **Power Method** finds the single **dominant eigenvalue** (largest magnitude $|\\lambda_1|$) and its matching eigenvector simply by multiplying a guess vector by $A$ over and over and rescaling. Think of it as an analogy to repeated echo amplification in a room: whatever natural pitch rings loudest quickly drowns out every quieter pitch (this analogy builds intuition for why $|\\lambda_1|$ takes over—the actual proof expands the starting vector as a linear combination of eigenvectors, so each step multiplies component $i$ by $\\lambda_i^k$).",
+          "formulas": [
+            {
+              "label": "Power Method Iteration (Dominant Eigenvalue |λ₁|)",
+              "eq": "\\begin{aligned} \\mathbf{w}_{k+1} &= A\\mathbf{v}_k \\\\ \\lambda^{(k+1)} &= \\text{entry of } \\mathbf{w}_{k+1} \\text{ with largest } |\\cdot| \\quad \\left(\\text{or Rayleigh: } \\frac{\\mathbf{v}_k^T A\\mathbf{v}_k}{\\mathbf{v}_k^T \\mathbf{v}_k}\\right) \\\\ \\mathbf{v}_{k+1} &= \\frac{\\mathbf{w}_{k+1}}{\\lambda^{(k+1)}} \\end{aligned}",
+              "vars": [
+                [
+                  "$A$",
+                  "square $n \\times n$ matrix whose largest-magnitude eigenvalue $|\\lambda_1|$ is wanted"
+                ],
+                [
+                  "$\\mathbf{v}_k$",
+                  "current normalized approximate eigenvector (starting guess $\\mathbf{v}_0$ must have a nonzero component along the dominant eigenvector)"
+                ],
+                [
+                  "$\\mathbf{w}_{k+1}$",
+                  "unscaled matrix-vector product $A\\mathbf{v}_k$"
+                ],
+                [
+                  "$\\lambda^{(k+1)}$",
+                  "estimated dominant eigenvalue (keeping its **signed** value so negative dominant eigenvalues like $-5$ keep their minus sign!)"
+                ]
+              ],
+              "steps": [
+                "Pick a simple nonzero starting vector $\\mathbf{v}_0$ (such as $[1, 0, \\dots]^T$ or $[1, 1, \\dots]^T$).",
+                "Multiply $\\mathbf{w}_{k+1} = A\\mathbf{v}_k$ and record the **signed** entry of $\\mathbf{w}_{k+1}$ that has the largest absolute magnitude as $\\lambda^{(k+1)}$ (or compute the Rayleigh quotient for symmetric matrices).",
+                "Divide every entry of $\\mathbf{w}_{k+1}$ by $\\lambda^{(k+1)}$ to get the normalized next vector $\\mathbf{v}_{k+1}$ (keeping its largest magnitude equal to `1.0`), and repeat until $\\varepsilon_a < \\varepsilon_s$."
+              ],
+              "variations": [
+                "**Convergence speed:** Error shrinks roughly by $|\\lambda_2 / \\lambda_1|^k$ per step—fast when $|\\lambda_1|$ towers far above $|\\lambda_2|$, slow when they are close in magnitude.",
+                "**Inverse Power Method (smallest eigenvalue):** Running the exact same loop on $A^{-1}$ (solving $A\\mathbf{w}_{k+1} = \\mathbf{v}_k$ using LU factorization) converges to $1 / \\lambda_{\\min}$—essential for finding a system's smallest-magnitude eigenvalue or lowest natural frequency.",
+                "**Shifted Power Method:** Applying the method to $(A - \\sigma I)^{-1}$ zeroes in on whichever eigenvalue sits closest to target shift $\\sigma$."
+              ],
+              "example": "For $A = \\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}$ (true eigenvalues $3$ and $1$) starting from $\\mathbf{v}_0 = [1, 0]^T$: pass 1 gives $\\mathbf{w}_1 = [2, 1]^T \\implies \\lambda^{(1)} = 2,\\; \\mathbf{v}_1 = [1, 0.5]^T$; pass 2 gives $\\mathbf{w}_2 = [2.5, 2.0]^T \\implies \\lambda^{(2)} = 2.5,\\; \\mathbf{v}_2 = [1, 0.8]^T$; pass 3 gives $\\mathbf{w}_3 = [2.8, 2.6]^T \\implies \\lambda^{(3)} = 2.8,\\; \\mathbf{v}_3 = [1, 0.9286]^T$—marching cleanly toward $\\lambda_1 = 3$ and $[1, 1]^T$ (while the Rayleigh quotient already hits $2.9756$ on pass 3!).",
+              "trap": "Always keep the **minus sign** when scaling by a negative largest-magnitude entry (never divide blindly by $|w_{\\max}|$ or a negative dominant eigenvalue will flip sign every pass). The Power Method also stalls if $|\\lambda_1| = |\\lambda_2|$ (a tie like $+4$ and $-4$) or if $\\mathbf{v}_0$ happens to be perfectly orthogonal to the dominant eigenvector.",
+              "problem": "Run **3 iterations** of the Power Method on $A = \\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}$ starting from $\\mathbf{v}_0 = [1, 0]^T$, and state two cases where the Power Method fails to converge.",
+              "answer": "**$\\lambda^{(1)} = 2.0,\\; \\lambda^{(2)} = 2.5,\\; \\lambda^{(3)} = 2.8$** ($\\mathbf{v}_3 = [1,\\; 0.9286]^T$, approaching exact $\\lambda_1 = 3, [1, 1]^T$); fails if **$|\\lambda_1| = |\\lambda_2|$** (tied dominant magnitudes) or if $\\mathbf{v}_0$ has **zero component** along the dominant eigenvector.",
+              "walkthrough": "Each pass multiplies the current vector by $A = \\begin{bmatrix}2 & 1 \\\\ 1 & 2\\end{bmatrix}$ and divides by the signed entry of largest magnitude so entries never overflow. **Iteration 1:** $\\mathbf{w}_1 = A[1, 0]^T = [2(1)+1(0),\\; 1(1)+2(0)]^T = [2.0,\\; 1.0]^T$. Largest magnitude entry is $\\lambda^{(1)} = 2.0$, giving $\\mathbf{v}_1 = [1.0,\\; 0.5]^T$. **Iteration 2:** $\\mathbf{w}_2 = A[1.0, 0.5]^T = [2.0+0.5,\\; 1.0+1.0]^T = [2.5,\\; 2.0]^T$. Largest magnitude entry is $\\lambda^{(2)} = 2.5$, giving $\\mathbf{v}_2 = [2.5/2.5,\\; 2.0/2.5]^T = [1.0,\\; 0.8]^T$. **Iteration 3:** $\\mathbf{w}_3 = A[1.0, 0.8]^T = [2.0+0.8,\\; 1.0+1.6]^T = [2.8,\\; 2.6]^T$. Largest magnitude entry is $\\lambda^{(3)} = 2.8$, giving $\\mathbf{v}_3 = [1.0,\\; 2.6/2.8]^T \\approx [1.0,\\; 0.9286]^T$. Notice the Rayleigh quotient on pass 3 gives $\\frac{1(2.8)+0.8(2.6)}{1^2+0.8^2} = \\frac{4.88}{1.64} \\approx 2.9756$, even closer to exact $\\lambda_1 = 3$. Two classic failure cases: **tied dominant magnitudes** ($|\\lambda_1| = |\\lambda_2|$, such as $+3$ and $-3$ or complex conjugate pairs) and a starting vector **orthogonal** to the dominant eigenvector."
+            }
           ]
         },
         {
@@ -988,6 +1272,53 @@ window.REE_STUDY_GUIDES.push({
               "problem": "For $\\int_0^2 x^2\\,dx$ (exact $= 8/3$) with $n = 2$ ($h = 1$), compute both the **Midpoint** estimate $M_2$ and **Trapezoidal** estimate $T_2$, compare their errors $E_M / E_T$, and apply one Romberg step to $T_1 = 4.0$ and $T_2 = 3.0$.",
               "answer": "**$M_2 = 2.50$** ($E_M = +1/6$), **$T_2 = 3.00$** ($E_T = -1/3$), ratio **$E_M / E_T = -1/2$**, Romberg $= \\mathbf{8/3}$ (exact).",
               "walkthrough": "Let us trace both rules on $[0, 2]$ with $n = 2$ panels ($h = 1$) and see how Romberg removes their $O(h^2)$ error. Step 1 (Midpoint Rule $M_2$): the midpoints of $[0, 1]$ and $[1, 2]$ are $0.5$ and $1.5$, with heights $0.5^2 = 0.25$ and $1.5^2 = 2.25$, so $M_2 = 1(0.25 + 2.25) = 2.50$. Its true error is $E_M = \\frac{8}{3} - 2.50 = +\\frac{1}{6}$ (underestimates). Step 2 (Trapezoidal Rule $T_2$): using $f_0 = 0, f_1 = 1, f_2 = 4$, $T_2 = \\frac{1}{2}[0 + 2(1) + 4] = 3.00$, giving true error $E_T = \\frac{8}{3} - 3.00 = -\\frac{1}{3}$ (overestimates). Step 3 (error ratio): $E_M / E_T = (1/6) / (-1/3) = -1/2$—confirming Midpoint is twice as accurate with the opposite sign. Step 4 (Romberg extrapolation): combine $T_1 = 4.0$ and $T_2 = 3.0$ via $\\frac{4}{3}(3.0) - \\frac{1}{3}(4.0) = 4.0 - \\frac{4}{3} = \\frac{8}{3}$ (exact!)."
+            }
+          ]
+        },
+        {
+          "type": "concept",
+          "title": "Two-Point Gaussian Quadrature (Maximum Polynomial Accuracy)",
+          "body": "Newton–Cotes rules (Trapezoidal and Simpson's) lock their sample points at **equally spaced** grid locations and only choose weights. **Gaussian Quadrature** frees **both** the sample locations (nodes $t_i$) and the weights ($w_i$), doubling the polynomial degree integrated exactly: with just **$n = 2$** smartly placed interior points ($\\pm 1/\\sqrt{3}$), Two-Point Gaussian Quadrature integrates **every polynomial up to cubic degree ($2n - 1 = 3$)** with zero error!",
+          "formulas": [
+            {
+              "label": "Two-Point Gauss–Legendre Quadrature & Interval Shift",
+              "eq": "\\begin{aligned} \\int_{-1}^{1} g(t)\\,dt &\\approx g\\!\\left(-\\frac{1}{\\sqrt{3}}\\right) + g\\!\\left(+\\frac{1}{\\sqrt{3}}\\right) \\\\ x(t) &= \\frac{b - a}{2}\\,t + \\frac{a + b}{2}, \\quad dx = \\frac{b - a}{2}\\,dt \\\\ \\int_{a}^{b} f(x)\\,dx &\\approx \\frac{b - a}{2}\\left[f\\!\\left(x\\!\\left(-\\tfrac{1}{\\sqrt{3}}\\right)\\right) + f\\!\\left(x\\!\\left(+\\tfrac{1}{\\sqrt{3}}\\right)\\right)\\right] \\end{aligned}",
+              "vars": [
+                [
+                  "$t_1, t_2$",
+                  "standard Gauss–Legendre nodes on $[-1, 1]$: **$-1/\\sqrt{3} \\approx -0.577350$** and **$+1/\\sqrt{3} \\approx +0.577350$** (both weights equal `1.0`)"
+                ],
+                [
+                  "$[a, b]$",
+                  "original physical integration limits before shifting to $[-1, 1]$"
+                ],
+                [
+                  "$x(t)$",
+                  "linear change-of-variable map sending $t = -1 \\to x = a$ and $t = +1 \\to x = b$"
+                ],
+                [
+                  "$\\frac{b - a}{2}$",
+                  "half-width scaling factor ($dx / dt$)—**never forget to multiply by this factor** after adding the two heights!"
+                ],
+                [
+                  "$2n - 1 = 3$",
+                  "degree of precision: exact for constant, linear, quadratic, and **cubic** polynomials using just `2` function evaluations"
+                ]
+              ],
+              "steps": [
+                "Compute the midpoint $m = (a + b) / 2$ and half-width $c = (b - a) / 2$ of your interval $[a, b]$.",
+                "Find the two physical sample points directly: $x_1 = m - c/\\sqrt{3}$ and $x_2 = m + c/\\sqrt{3}$ (using $1/\\sqrt{3} \\approx 0.577350$).",
+                "Evaluate $f(x_1)$ and $f(x_2)$, add them together, and multiply the sum by the half-width **$c = (b - a) / 2$**."
+              ],
+              "variations": [
+                "**Why it beats Trapezoidal with the same 2 points:** Evaluating at the endpoints $a$ and $b$ (Trapezoidal) is exact only up to **degree 1** (straight lines), whereas placing those same 2 points at $\\pm 1/\\sqrt{3}$ hits **degree 3** (all cubics)—matching Simpson's 1/3 precision with one fewer evaluation!",
+                "**Where it stops being exact (degree 4 test):** On $\\int_{-1}^{1} t^4\\,dt$, exact calculus gives $2/5 = 0.4000$, while Two-Point Gaussian Quadrature gives $(-1/\\sqrt{3})^4 + (+1/\\sqrt{3})^4 = 1/9 + 1/9 = 2/9 \\approx 0.2222$ (use $n = 3$ points for up to degree $5$)."
+              ],
+              "example": "To integrate $\\int_0^4 x^3\\,dx$ (exact $= 4^4 / 4 = 64.0$), set midpoint $m = (0 + 4)/2 = 2$ and half-width $c = (4 - 0)/2 = 2$, so $x(t) = 2t + 2$ and $dx = 2\\,dt$. The nodes land at $x_1 = 2 - 2/\\sqrt{3} \\approx 0.845299$ and $x_2 = 2 + 2/\\sqrt{3} \\approx 3.154701$. Evaluating $0.845299^3 + 3.154701^3 = 0.603993 + 31.396007 = 32.000000$, and multiplying by $c = 2$ returns **$64.0$ exactly**!",
+              "trap": "The #1 exam slip is forgetting the Jacobian scaling factor **$(b - a)/2$** when your limits are NOT $[-1, 1]$. Also remember Gaussian nodes sit strictly **inside** the interval—so it cannot reuse fixed equally spaced table rows unless you can evaluate $f(x)$ directly.",
+              "problem": "Evaluate $\\int_0^4 x^3\\,dx$ using **Two-Point Gaussian Quadrature** (shift $[0, 4]$ to $[-1, 1]$), compare with the exact integral, and state the highest polynomial degree for which Two-Point Gaussian Quadrature is exact.",
+              "answer": "**$64.0$** (exact match!); exact up to **cubic degree ($2n - 1 = 3$)**.",
+              "walkthrough": "Because $f(x) = x^3$ is a degree-3 polynomial and $n = 2$ Gaussian Quadrature is exact up to degree $2n - 1 = 2(2) - 1 = 3$, this two-point calculation will match exact calculus ($[x^4 / 4]_0^4 = 256 / 4 = 64.0$) with zero error. Step 1 (interval shift to $[-1, 1]$): compute half-width $\\frac{b - a}{2} = \\frac{4 - 0}{2} = 2$ and midpoint $\\frac{a + b}{2} = \\frac{0 + 4}{2} = 2$, so $x(t) = 2t + 2$ and $dx = 2\\,dt$. Step 2 (locate the two physical nodes at $t = \\pm 1/\\sqrt{3} \\approx \\pm 0.577350$): $x_1 = 2(-0.577350) + 2 = 0.845299$, and $x_2 = 2(+0.577350) + 2 = 3.154701$. Step 3 (evaluate and sum): $f(x_1) = 0.845299^3 \\approx 0.603993$ and $f(x_2) = 3.154701^3 \\approx 31.396007$; their sum is $0.603993 + 31.396007 = 32.000000$. Step 4 (apply the scaling factor $dx / dt = 2$): $I \\approx 2 \\times 32.000000 = \\mathbf{64.0}$ (exact!)."
             }
           ]
         }

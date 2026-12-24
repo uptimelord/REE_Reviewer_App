@@ -410,6 +410,202 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "For the direct current (DC) source ($V_{\\text{th}} = 20\\text{ V}$, $R_{\\text{th}} = 2\\,\\Omega$), maximum power transfer requires matching load resistance directly to source resistance: $R_L = R_{\\text{th}} = 2.0\\,\\Omega$.\nCalculate maximum load power: $P_{\\max} = \\frac{V_{\\text{th}}^2}{4 R_{\\text{th}}} = \\frac{20^2}{4(2)} = \\frac{400}{8} = 50.0\\text{ W}$. Because total resistance is $2 + 2 = 4\\,\\Omega$, current is $I = 20 / 4 = 5\\text{ A}$, delivering $5^2(2) = 50\\text{ W}$ to the load while also losing $50\\text{ W}$ inside $R_{\\text{th}}$, which gives efficiency $\\eta = \\frac{50}{50 + 50} \\times 100\\% = 50\\%$.\nFor the alternating current (AC) source with $\\mathbf{Z}_{\\text{th}} = 3 + j4\\,\\Omega$ feeding a **purely resistive** load ($X_L = 0$), reactance cannot be canceled, so maximum power occurs when $R_L$ equals the impedance magnitude: $R_L = |\\mathbf{Z}_{\\text{th}}| = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.0\\,\\Omega$."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Network Theorem Validity Matrix & Ideal Source Limits",
+          "headers": [
+            "Theorem / Concept",
+            "Required Circuit Conditions",
+            "Core Rule / Result",
+            "When It Fails (Classic Exam Trap)"
+          ],
+          "rows": [
+            [
+              "**Linearity & Superposition**",
+              "Linear elements ($R, L, C$, linear dependent sources); homogeneity ($f(kx) = kf(x)$) + additivity",
+              "Sum individual $V$ or $I$ responses with one independent source active at a time",
+              "**NEVER sums same-frequency power directly** ($P = I^2 R$ is nonlinear); keep dependent sources active."
+            ],
+            [
+              "**Reciprocity Theorem**",
+              "Linear, **bilateral**, **passive** network with **one** independent source",
+              "Swapping the ideal source and ideal response meter leaves the transfer ratio unchanged",
+              "Fails whenever **dependent sources**, diodes/transistors, or active amplifiers are present."
+            ],
+            [
+              "**Millman's Theorem**",
+              "Linear parallel practical voltage-source branches feeding one common node",
+              "$V = \\dfrac{\\sum V_k Y_k}{\\sum Y_k}$ (uses conductance $G_k = 1/R_k$ in DC, admittance $\\mathbf{Y}_k = 1/\\mathbf{Z}_k$ in AC)",
+              "Cannot include a pure zero-impedance voltage branch without setting that node directly to $V_k$."
+            ],
+            [
+              "**Thevenin / Norton**",
+              "Any linear two-terminal network (dependent sources allowed inside)",
+              "Same external $V$–$I$ curve via $(V_{\\text{th}}, Z_{\\text{th}})$ or $(I_N, Y_N)$",
+              "Internal resistor heat loss does **not** match; never turn off dependent sources when finding $Z_{\\text{th}}$."
+            ],
+            [
+              "**Ideal Voltage vs. Current Source**",
+              "Idealized circuit-model limits (constant $V$ vs. constant $I$)",
+              "Ideal **voltage** source: **$R_{\\text{int}} = 0$**; Ideal **current** source: **$G_{\\text{int}} = 0$** ($R_{\\text{int}} = \\infty$)",
+              "Never short an ideal voltage source or open-circuit an ideal current source in real hardware."
+            ]
+          ],
+          "vars": [
+            [
+              "$\\text{Bilateral}$",
+              "a component whose impedance looks identical regardless of current direction (resistors, inductors, capacitors—unlike diodes)"
+            ],
+            [
+              "$R_{\\text{int}}, G_{\\text{int}}$",
+              "internal series resistance of a voltage source ($0\\,\\Omega$ when ideal) and internal parallel conductance of a current source ($0\\text{ S}$, meaning open-circuit $\\infty\\,\\Omega$, when ideal)"
+            ],
+            [
+              "$V_k, Y_k$",
+              "source voltage and branch admittance ($1/Z_k$) of parallel branch $k$ in Millman's Theorem"
+            ]
+          ],
+          "note": "Remember the exact duality of ideal sources: turning **off** an ideal voltage source sets $V = 0$ (**short circuit**, matching $R_{\\text{int}} = 0$), while turning **off** an ideal current source sets $I = 0$ (**open circuit**, matching $G_{\\text{int}} = 0$).",
+          "problem": "Check three classic theorem traps: (a) A circuit contains a dependent source $3v_x$—is Reciprocity still valid, and is Thevenin still valid? (b) What are $R_{\\text{int}}$ of an ideal voltage source and $G_{\\text{int}}$ of an ideal current source? (c) A $4\\,\\Omega$ resistor carries $I_1 = 3\\text{ A}$ from DC Source 1 alone and $I_2 = 2\\text{ A}$ (same direction) from DC Source 2 alone. Why does $P_1 + P_2$ fail?",
+          "answer": "(a) **Reciprocity fails**, while **Thevenin stays valid**. (b) Ideal voltage source: **$R_{\\text{int}} = 0$**; ideal current source: **$G_{\\text{int}} = 0$** ($R_{\\text{int}} = \\infty$). (c) $P_1 + P_2 = 36 + 16 = 52\\text{ W}$ misses the cross-term $2I_1I_2R = 48\\text{ W}$; true power is $(3 + 2)^2(4) = \\mathbf{100\\text{ W}}$.",
+          "walkthrough": "Test each theorem's exact validity rule before computing.\nIn part (a), **Reciprocity** requires a linear, bilateral, **passive** network with no dependent sources; because $3v_x$ is an active dependent source, Reciprocity is **invalid**. By contrast, **Thevenin's Theorem** allows linear dependent sources (keeping them active while computing $V_{\\text{oc}}/I_{\\text{sc}}$ or applying a test source), so Thevenin stays **valid**.\nIn part (b), an ideal voltage source maintains constant terminal voltage regardless of load current, requiring zero internal series drop (**$R_{\\text{int}} = 0$**). An ideal current source delivers constant current regardless of load voltage, requiring zero parallel leakage (**$G_{\\text{int}} = 0$**, i.e., $R_{\\text{int}} = \\infty$).\nIn part (c), Superposition sums currents linearly ($I_T = 3 + 2 = 5\\text{ A}$), never powers. Computing individual powers gives $P_1 = 3^2(4) = 36\\text{ W}$ and $P_2 = 2^2(4) = 16\\text{ W}$, totaling only $52\\text{ W}$. Squaring the summed current gives the true power: $P_T = (3 + 2)^2(4) = 25(4) = 100\\text{ W}$—because $(I_1 + I_2)^2 R = I_1^2 R + I_2^2 R + 2I_1 I_2 R$, where the missing cross-term is $2(3)(2)(4) = 48\\text{ W}$."
+        },
+        {
+          "type": "concept",
+          "title": "Millman's Theorem (Parallel Practical Sources)",
+          "body": "Whenever multiple practical voltage sources (each in series with its own resistance or impedance) connect in parallel to a single common bus node, **Millman's Theorem** collapses all of them into one weighted-average voltage in a single fraction—working identically for both direct current (DC) and alternating current (AC).",
+          "formulas": [
+            {
+              "label": "Millman's Theorem ($V = \\sum V_k Y_k / \\sum Y_k$)",
+              "eq": "V_{\\text{bus}} = \\frac{\\sum_{k=1}^{n} V_k Y_k}{\\sum_{k=1}^{n} Y_k} = \\frac{V_1 Y_1 + V_2 Y_2 + \\dots + V_n Y_n}{Y_1 + Y_2 + \\dots + Y_n}",
+              "vars": [
+                [
+                  "$V_{\\text{bus}}$",
+                  "common terminal voltage across all parallel branches measured with respect to the bottom reference node ($\\text{V}$)"
+                ],
+                [
+                  "$V_k$",
+                  "open-circuit voltage of branch $k$ (enter $0\\text{ V}$ for a plain passive shunt load resistor or impedance; keep polarity signs)"
+                ],
+                [
+                  "$Y_k$",
+                  "admittance of branch $k$ ($Y_k = 1/Z_k$ in siemens, $\\text{S}$; equals conductance $G_k = 1/R_k$ in DC circuits)"
+                ]
+              ],
+              "steps": [
+                "Pick the bottom common wire as the $0\\text{ V}$ reference node and write each parallel branch's admittance $Y_k = 1/Z_k$ (or $G_k = 1/R_k$ in DC).",
+                "Convert any pure passive branch (with no source) into $V_k = 0\\text{ V}$ while keeping its $Y_k$ in the denominator sum.",
+                "Multiply each branch voltage $V_k$ by its admittance $Y_k$ (preserving polarity signs), sum the numerator, and divide by the sum of all admittances."
+              ],
+              "variations": [
+                "**Adding a parallel independent current source $I_s$:** Add $+I_s$ directly to the numerator (if pointing into the top node) and $0$ to the denominator (since an ideal current source has $G_{\\text{int}} = 0$).",
+                "**Unbalanced 3-phase floating neutral:** Applying Millman's Theorem to a 3-wire Wye load immediately gives the neutral-shift voltage $V_{O'O}$."
+              ],
+              "example": "Three DC branches connect in parallel: $+18\\text{ V}$ via $2\\,\\Omega$ ($G_1 = 0.50\\text{ S}$), $+6\\text{ V}$ via $3\\,\\Omega$ ($G_2 = 1/3\\text{ S}$), and $-12\\text{ V}$ via $6\\,\\Omega$ ($G_3 = 1/6\\text{ S}$). Numerator is $18/2 + 6/3 - 12/6 = 9 + 2 - 2 = 9\\text{ A}$; denominator is $1/2 + 1/3 + 1/6 = 1.0\\text{ S}$; dividing gives $V_{\\text{bus}} = 9.0\\text{ V}$.",
+              "trap": "Never forget to include a passive shunt load branch's admittance $Y_L$ in the **denominator** (with $V_L = 0$ in the numerator)—omitting $Y_L$ treats the load as unplugged.",
+              "problem": "Three DC source branches meet at one common bus node relative to ground: $V_1 = +18\\text{ V}$ through $2\\,\\Omega$, $V_2 = +6\\text{ V}$ through $3\\,\\Omega$, and $V_3 = -12\\text{ V}$ (polarity reversed) through $6\\,\\Omega$. Use Millman's Theorem to compute the common bus voltage $V_{\\text{bus}}$.",
+              "answer": "**$V_{\\text{bus}} = +9.0\\text{ V}$**.",
+              "walkthrough": "Each branch has a voltage source in series with a resistance, so Millman's Theorem computes $V_{\\text{bus}} = \\sum (V_k G_k) / \\sum G_k$ directly using conductances $G_k = 1/R_k$.\nFirst, calculate each branch conductance: $G_1 = \\frac{1}{2} = 0.50\\text{ S}$, $G_2 = \\frac{1}{3} \\approx 0.3333\\text{ S}$, and $G_3 = \\frac{1}{6} \\approx 0.1667\\text{ S}$. Sum the denominator: $\\sum G_k = \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{6} = \\frac{3 + 2 + 1}{6} = \\frac{6}{6} = 1.0\\text{ S}$.\nSecond, compute each weighted numerator term (preserving the minus sign on $V_3 = -12\\text{ V}$): $V_1 G_1 = \\frac{18}{2} = +9\\text{ A}$, $V_2 G_2 = \\frac{6}{3} = +2\\text{ A}$, and $V_3 G_3 = \\frac{-12}{6} = -2\\text{ A}$. Sum them: $9 + 2 - 2 = +9\\text{ A}$.\nFinally, divide numerator by denominator: $V_{\\text{bus}} = \\frac{+9\\text{ A}}{1.0\\text{ S}} = +9.0\\text{ V}$."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Two-Port Network Parameters ($[Z], [Y], [h], [ABCD]$), Reciprocity & Symmetry",
+          "headers": [
+            "Parameter Set & Name",
+            "Defining Equations",
+            "Passive Reciprocity Rule",
+            "Symmetry Rule"
+          ],
+          "rows": [
+            [
+              "**$[Z]$ Open-Circuit Impedance**",
+              "$V_1 = Z_{11}I_1 + Z_{12}I_2$; $V_2 = Z_{21}I_1 + Z_{22}I_2$",
+              "$Z_{12} = Z_{21}$",
+              "$Z_{11} = Z_{22}$"
+            ],
+            [
+              "**$[Y]$ Short-Circuit Admittance**",
+              "$I_1 = Y_{11}V_1 + Y_{12}V_2$; $I_2 = Y_{21}V_1 + Y_{22}V_2$",
+              "$Y_{12} = Y_{21}$",
+              "$Y_{11} = Y_{22}$"
+            ],
+            [
+              "**$[h]$ Hybrid Parameters**",
+              "$V_1 = h_{11}I_1 + h_{12}V_2$; $I_2 = h_{21}I_1 + h_{22}V_2$",
+              "$h_{12} = -h_{21}$",
+              "$h_{11}h_{22} - h_{12}h_{21} = 1$"
+            ],
+            [
+              "**$[ABCD]$ Transmission (Cascade)**",
+              "$V_1 = A V_2 + B I_{2,\\text{out}}$; $I_1 = C V_2 + D I_{2,\\text{out}}$",
+              "$AD - BC = 1$",
+              "$A = D$"
+            ]
+          ],
+          "vars": [
+            [
+              "$I_2$ vs. $I_{2,\\text{out}}$",
+              "in $[Z], [Y], [h]$, port-2 current $I_2$ enters the network; in transmission $[ABCD]$, output current $I_{2,\\text{out}} = -I_2$ leaves toward the load"
+            ],
+            [
+              "$\\text{Reciprocal}$",
+              "a passive linear bilateral two-port whose forward and reverse transfer responses match (no dependent sources or transistors)"
+            ],
+            [
+              "$\\text{Symmetrical}$",
+              "a two-port whose input and output terminals can be swapped without changing external circuit behavior"
+            ]
+          ],
+          "note": "In power transmission lines and cascaded filters, **$[ABCD]$** parameters shine because connecting two-port blocks end-to-end (**cascading**) simply multiplies their $2\\times 2$ matrices: $[T_{\\text{tot}}] = [T_1][T_2]$.",
+          "problem": "A resistive T-network has left series arm $R_a = 10\\,\\Omega$, right series arm $R_b = 20\\,\\Omega$, and center shunt arm $R_c = 40\\,\\Omega$. Find its open-circuit $[Z]$ matrix and hybrid $[h]$ matrix, then check whether the network is **reciprocal** and whether it is **symmetrical**.",
+          "answer": "$[Z] = \\begin{bmatrix}50 & 40\\\\40 & 60\\end{bmatrix}\\,\\Omega$, $[h] \\approx \\begin{bmatrix}23.33\\,\\Omega & 0.6667\\\\-0.6667 & 0.01667\\text{ S}\\end{bmatrix}$; **reciprocal** ($Z_{12}=Z_{21}$, $h_{12}=-h_{21}$), **not symmetrical** ($Z_{11} \\neq Z_{22}$, $\\det[h] = 5/6 \\neq 1$).",
+          "walkthrough": "For a T-network, open-circuit impedance parameters come directly from leaving the opposite port open ($I = 0$): $Z_{11} = R_a + R_c = 10 + 40 = 50\\,\\Omega$, $Z_{22} = R_b + R_c = 20 + 40 = 60\\,\\Omega$, and the shared shunt branch gives $Z_{12} = Z_{21} = R_c = 40\\,\\Omega$.\nCompute the determinant $\\Delta Z = Z_{11}Z_{22} - Z_{12}Z_{21} = (50)(60) - (40)(40) = 3{,}000 - 1{,}600 = 1{,}400\\,\\Omega^2$.\nNow convert $[Z]$ to hybrid $[h]$ parameters using standard relations: $h_{11} = \\Delta Z / Z_{22} = 1{,}400 / 60 \\approx 23.33\\,\\Omega$, $h_{12} = Z_{12} / Z_{22} = 40 / 60 \\approx 0.6667$, $h_{21} = -Z_{21} / Z_{22} = -40 / 60 \\approx -0.6667$, and $h_{22} = 1 / Z_{22} = 1 / 60 \\approx 0.01667\\text{ S}$.\nCheck **reciprocity**: $Z_{12} = Z_{21} = 40\\,\\Omega$ and $h_{12} = -h_{21} = 0.6667$, confirming it **is reciprocal**. Check **symmetry**: $Z_{11} = 50\\,\\Omega \\neq Z_{22} = 60\\,\\Omega$ (and $h_{11}h_{22} - h_{12}h_{21} = 1400/3600 + 1600/3600 = 3000/3600 = 5/6 \\neq 1$), confirming it is **not symmetrical**."
+        },
+        {
+          "type": "concept",
+          "title": "Cascading Two-Port Networks with Transmission $[ABCD]$ Matrices",
+          "body": "Two-port transmission matrices let you glue series impedances, shunt admittances, and transmission lines end-to-end by ordinary matrix multiplication—turning a multi-stage circuit into four compact numbers $A, B, C, D$.",
+          "formulas": [
+            {
+              "label": "Transmission $[ABCD]$ Matrix & Cascading Rule",
+              "eq": "\\begin{aligned}\\begin{bmatrix}V_1\\\\I_1\\end{bmatrix} &= \\begin{bmatrix}A & B\\\\C & D\\end{bmatrix}\\begin{bmatrix}V_2\\\\I_{2,\\text{out}}\\end{bmatrix} \\\\\\begin{bmatrix}T_{\\text{tot}}\\end{bmatrix} &= \\begin{bmatrix}T_1\\end{bmatrix}\\begin{bmatrix}T_2\\end{bmatrix}, \\quad AD - BC = 1\\end{aligned}",
+              "vars": [
+                [
+                  "$A, D$",
+                  "dimensionless voltage-ratio and current-ratio parameters (for a symmetrical network, $A = D$)"
+                ],
+                [
+                  "$B$",
+                  "transfer impedance parameter in ohms ($\\Omega$); a pure series impedance $Z$ has $[T] = \\begin{bmatrix}1 & Z\\\\0 & 1\\end{bmatrix}$"
+                ],
+                [
+                  "$C$",
+                  "transfer admittance parameter in siemens ($\\text{S}$); a pure shunt admittance $Y$ has $[T] = \\begin{bmatrix}1 & 0\\\\Y & 1\\end{bmatrix}$"
+                ],
+                [
+                  "$I_{2,\\text{out}}$",
+                  "output current leaving port 2 toward the connected load ($\\text{A}$)"
+                ]
+              ],
+              "steps": [
+                "Write the $2\\times 2$ transmission matrix for Stage 1 ($[T_1]$) and Stage 2 ($[T_2]$) in exact left-to-right order.",
+                "Multiply $[T_1][T_2]$ using row-by-column matrix multiplication—order matters because matrix multiplication is not commutative.",
+                "Verify your arithmetic on any passive reciprocal network by checking **$AD - BC = 1$**."
+              ],
+              "variations": [
+                "**Short-circuit admittance $[Y]$ from $[Z]$:** For a two-port with nonzero $\\Delta Z = Z_{11}Z_{22} - Z_{12}Z_{21}$, invert the matrix directly: $[Y] = [Z]^{-1}$. For example, a symmetrical T-network with $Z_{11} = Z_{22} = 50\\,\\Omega$ and $Z_{12} = Z_{21} = 40\\,\\Omega$ has $\\Delta Z = 900$, giving $Y_{11} = Y_{22} = 50/900 \\approx 0.0556\\text{ S}$ and $Y_{12} = Y_{21} = -40/900 \\approx -0.0444\\text{ S}$.",
+                "**Power-system checks:** A short lossless line of impedance $Z$ gives $A = D = 1$, $B = Z$, $C = 0$, immediately satisfying $AD - BC = 1$."
+              ],
+              "example": "Cascading a series $Z = 10\\,\\Omega$ resistor followed by a shunt $Y = 0.05\\text{ S}$ ($20\\,\\Omega$) resistor multiplies $\\begin{bmatrix}1 & 10\\\\0 & 1\\end{bmatrix}\\begin{bmatrix}1 & 0\\\\0.05 & 1\\end{bmatrix} = \\begin{bmatrix}1.5 & 10\\\\0.05 & 1\\end{bmatrix}$. Check: $AD - BC = 1.5(1) - 10(0.05) = 1.0$.",
+              "trap": "Always multiply transmission matrices in the **exact physical order** from input to output ($[T_1][T_2]$)—reversing them gives a different circuit.",
+              "problem": "A series resistor $Z = 10\\,\\Omega$ is cascaded in front of a shunt branch $Y = 0.05\\text{ S}$ ($20\\,\\Omega$). Find the combined $[ABCD]$ matrix, check reciprocity ($AD - BC = 1$) and symmetry ($A = D$), and verify the input $V_1, I_1$ required when port 2 feeds a $20\\,\\Omega$ load at $V_2 = 20\\text{ V}$ ($I_{2,\\text{out}} = 1\\text{ A}$).",
+              "answer": "$[ABCD] = \\begin{bmatrix}1.5 & 10\\\\0.05 & 1\\end{bmatrix}$; **reciprocal** ($AD - BC = 1$), **not symmetrical** ($A = 1.5 \\neq D = 1$); $V_1 = 40\\text{ V}$, $I_1 = 2\\text{ A}$.",
+              "walkthrough": "Write each elementary block's transmission matrix in order from source (port 1) to load (port 2): Stage 1 (series $10\\,\\Omega$) is $[T_1] = \\begin{bmatrix}1 & 10\\\\0 & 1\\end{bmatrix}$, and Stage 2 (shunt $0.05\\text{ S}$) is $[T_2] = \\begin{bmatrix}1 & 0\\\\0.05 & 1\\end{bmatrix}$.\nMultiply row-by-column: $A = (1)(1) + (10)(0.05) = 1.5$, $B = (1)(0) + (10)(1) = 10\\,\\Omega$, $C = (0)(1) + (1)(0.05) = 0.05\\text{ S}$, and $D = (0)(0) + (1)(1) = 1$.\nVerify reciprocity: $AD - BC = (1.5)(1) - (10)(0.05) = 1.5 - 0.5 = 1$, confirming reciprocity. Because $A = 1.5 \\neq D = 1$, the L-network is **not symmetrical**.\nFinally, plug in $V_2 = 20\\text{ V}$ and $I_{2,\\text{out}} = 1\\text{ A}$: $V_1 = 1.5(20) + 10(1) = 40\\text{ V}$ and $I_1 = 0.05(20) + 1(1) = 2\\text{ A}$. Direct check: the shunt $20\\,\\Omega$ in parallel with the $20\\,\\Omega$ load equals $10\\,\\Omega$, plus the series $10\\,\\Omega$ equals $20\\,\\Omega$ total, so $40\\text{ V} / 20\\,\\Omega = 2\\text{ A}$ and $V_2 = 2(10) = 20\\text{ V}$—an exact match."
+            }
+          ]
         }
       ]
     },
@@ -1201,6 +1397,129 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given two wattmeter readings on a balanced three-phase motor: $W_1 = 8\\text{ kW}$ and $W_2 = 4\\text{ kW}$.\nFirst, sum the two readings for total three-phase real power: $P = W_1 + W_2 = 8 + 4 = 12\\text{ kW}$.\nSecond, subtract the readings ($W_1 - W_2 = 8 - 4 = 4\\text{ kW}$) and multiply by $\\sqrt{3} \\approx 1.73205$ for reactive power: $Q = \\sqrt{3}(W_1 - W_2) = (1.73205)(4\\text{ kW}) \\approx 6.93\\text{ kVAR}$.\nThird, find the power-factor angle from $\\tan\\theta = Q / P = \\frac{4\\sqrt{3}}{12} = \\frac{\\sqrt{3}}{3} = \\frac{1}{\\sqrt{3}} \\approx 0.5774$. Taking the inverse tangent gives $\\theta = \\tan^{-1}(0.5774) = 30.0^\\circ$, so the power factor is $\\text{PF} = \\cos 30.0^\\circ \\approx 0.866$.\nFinally, because $W_2 = V_L I_L \\cos(30^\\circ + \\theta)$, meter $W_2$ reads exact zero when $30^\\circ + \\theta = 90^\\circ$, meaning $\\theta = 60^\\circ$ and **$\\text{PF} = \\cos 60^\\circ = 0.50$**."
             }
           ]
+        },
+        {
+          "type": "concept",
+          "title": "Harmonics, Total Harmonic Distortion (THD) & Distortion Power Factor",
+          "body": "Nonlinear loads such as computer power supplies, light-emitting diode (LED) drivers, and variable-frequency drives (VFDs) draw choppy, non-sinusoidal current pulses made of a $60\\text{ Hz}$ **fundamental ($I_1$)** plus higher integer multiples called **harmonics** ($I_2, I_3, I_5, I_7, \\dots$). Even when a load's displacement angle looks near zero, heavy harmonic distortion inflates root-mean-square (RMS) heating current and pulls true power factor down.",
+          "formulas": [
+            {
+              "label": "Total Harmonic Distortion (THD) & True RMS Current",
+              "eq": "\\begin{aligned}\\text{THD}_I &= \\frac{\\sqrt{I_2^2 + I_3^2 + I_4^2 + \\dots}}{I_1} \\times 100\\% \\\\I_{\\text{rms}} &= \\sqrt{\\sum_{h=1}^{\\infty} I_h^2} = I_1\\sqrt{1 + \\text{THD}_I^2}\\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{THD}_I$",
+                  "**Total Harmonic Distortion** of current, comparing the root-sum-square of all higher harmonics against the fundamental $I_1$ (as a decimal inside the $\\sqrt{1 + \\text{THD}_I^2}$ formula)"
+                ],
+                [
+                  "$I_1$",
+                  "fundamental ($60\\text{ Hz}$) root-mean-square (RMS) current ($\\text{A}$)"
+                ],
+                [
+                  "$I_h$",
+                  "RMS current of the $h$-th harmonic at frequency $h f_1$ (if a DC offset $I_0$ is present, add $I_0^2$ under the true RMS square root)"
+                ],
+                [
+                  "$I_{\\text{rms}}$",
+                  "true effective RMS heating current measured by a **true-RMS** clamp meter ($\\text{A}$)"
+                ]
+              ],
+              "steps": [
+                "Square every harmonic RMS current from $h = 2$ upward, add them together, and take the square root to get the total harmonic distortion current $I_H$.",
+                "Divide $I_H$ by the fundamental $I_1$ (and multiply by $100\\%$) to get $\\text{THD}_I$.",
+                "Compute true RMS current using either $I_{\\text{rms}} = \\sqrt{I_1^2 + I_H^2}$ or $I_1\\sqrt{1 + \\text{THD}_I^2}$ (entering $\\text{THD}_I$ as a decimal such as $0.50$, not $50$)."
+              ],
+              "variations": [
+                "**Voltage THD ($\\text{THD}_V$):** Computed with the exact same formula using harmonic RMS voltages $V_h$ over fundamental $V_1$.",
+                "**Why standard average-responding meters lie:** Older non-true-RMS clamp meters assume a pure sine wave and under-read peaked harmonic currents dangerously—always use a **true-RMS** meter on nonlinear feeders."
+              ],
+              "example": "A nonlinear load draws RMS components $I_1 = 10\\text{ A}$, $I_5 = 3\\text{ A}$, and $I_7 = 4\\text{ A}$. Total harmonic RMS is $\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5.0\\text{ A}$, giving $\\text{THD}_I = (5/10)\\times 100\\% = 50\\%$, and true RMS current is $I_{\\text{rms}} = \\sqrt{10^2 + 5^2} = \\sqrt{125} \\approx 11.18\\text{ A}$.",
+              "trap": "Never plug percentage THD (like $50$) directly into $\\sqrt{1 + \\text{THD}^2}$—convert $50\\%$ to decimal **$0.50$** first.",
+              "problem": "A balanced nonlinear load draws fundamental RMS current $I_1 = 10\\text{ A}$, 5th harmonic $I_5 = 3\\text{ A}$, and 7th harmonic $I_7 = 4\\text{ A}$. Calculate $\\text{THD}_I$ and the true RMS current $I_{\\text{rms}}$.",
+              "answer": "$\\text{THD}_I = \\mathbf{50.0\\%}$; $I_{\\text{rms}} \\approx \\mathbf{11.18\\text{ A}}$.",
+              "walkthrough": "We are given three distinct-frequency root-mean-square (RMS) current components: fundamental $I_1 = 10\\text{ A}$, 5th harmonic $I_5 = 3\\text{ A}$, and 7th harmonic $I_7 = 4\\text{ A}$.\nFirst, calculate the combined RMS magnitude of the higher harmonics ($h \\ge 2$): $I_H = \\sqrt{I_5^2 + I_7^2} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5.0\\text{ A}$.\nSecond, divide by the fundamental current $I_1 = 10\\text{ A}$ to find Total Harmonic Distortion (THD): $\\text{THD}_I = \\frac{5.0}{10.0} \\times 100\\% = 50.0\\%$ (decimal $0.50$).\nThird, compute true RMS current by including $I_1$ in quadrature: $I_{\\text{rms}} = \\sqrt{10^2 + 3^2 + 4^2} = \\sqrt{100 + 25} = \\sqrt{125} \\approx 11.18\\text{ A}$. Cross-checking with $I_1\\sqrt{1 + \\text{THD}_I^2} = 10\\sqrt{1 + 0.50^2} = 10\\sqrt{1.25} \\approx 11.18\\text{ A}$ confirms the result."
+            },
+            {
+              "label": "Displacement vs. Distortion Power Factor (Sinusoidal Voltage)",
+              "eq": "\\begin{aligned}\\text{PF}_{\\text{dist}} &= \\frac{I_1}{I_{\\text{rms}}} = \\frac{1}{\\sqrt{1 + \\text{THD}_I^2}} \\\\\\text{PF}_{\\text{true}} &= \\text{PF}_{\\text{disp}} \\times \\text{PF}_{\\text{dist}} = \\frac{\\cos\\theta_1}{\\sqrt{1 + \\text{THD}_I^2}}\\end{aligned}",
+              "vars": [
+                [
+                  "$\\text{PF}_{\\text{disp}} = \\cos\\theta_1$",
+                  "fundamental **displacement power factor**, set solely by the phase angle $\\theta_1$ between fundamental voltage and fundamental current"
+                ],
+                [
+                  "$\\text{PF}_{\\text{dist}}$",
+                  "**distortion power factor** ($I_1 / I_{\\text{rms}} \\le 1$), measuring how strongly harmonic currents inflate apparent power without adding real average watts"
+                ],
+                [
+                  "$\\text{PF}_{\\text{true}}$",
+                  "true overall power factor ($P / S = P / (V_1 I_{\\text{rms}})$) seen by transformers, feeders, and utility meters"
+                ]
+              ],
+              "steps": [
+                "Confirm the supply voltage is nearly sinusoidal (negligible voltage harmonics), so real power comes only from fundamental voltage and current: $P = V_1 I_1 \\cos\\theta_1$.",
+                "Compute distortion power factor $\\text{PF}_{\\text{dist}} = 1 / \\sqrt{1 + \\text{THD}_I^2}$ (using decimal $\\text{THD}_I$).",
+                "Multiply displacement power factor $\\cos\\theta_1$ by distortion power factor $\\text{PF}_{\\text{dist}}$ to get true power factor $\\text{PF}_{\\text{true}}$."
+              ],
+              "variations": [
+                "**Why capacitor banks cannot fix harmonic distortion:** Shunt capacitors shift fundamental angle $\\theta_1$ to improve $\\text{PF}_{\\text{disp}}$, yet they do nothing to reduce $\\text{THD}_I$—and can even trigger destructive **harmonic resonance** with transformer inductance.",
+                "**Ceiling on true PF:** Even if displacement angle is zero ($\\cos\\theta_1 = 1.00$), a load with $50\\%$ current THD can never exceed $\\text{PF}_{\\text{true}} = 1 / \\sqrt{1.25} \\approx 0.894$."
+              ],
+              "example": "Using the load above ($\\text{THD}_I = 50\\% = 0.50$) with fundamental displacement factor $\\cos\\theta_1 = 0.98$: distortion factor is $1 / \\sqrt{1 + 0.50^2} = 1 / \\sqrt{1.25} \\approx 0.8944$, so true power factor drops to $0.98 \\times 0.8944 \\approx 0.877$.",
+              "trap": "Never mistake a utility meter's $\\cos\\theta_1 = 0.98$ reading for true power factor on a harmonic-heavy VFD or LED building—harmonic current drags true PF well below $\\cos\\theta_1$.",
+              "problem": "Suppose the nonlinear load above ($\\text{THD}_I = 50\\%$) operates on a pure sinusoidal voltage with fundamental displacement power factor $\\cos\\theta_1 = 0.98$. Compute the distortion power factor and true power factor, and explain why adding a plain capacitor bank will not raise $\\text{PF}_{\\text{true}}$ to $1.00$.",
+              "answer": "$\\text{PF}_{\\text{dist}} \\approx \\mathbf{0.8944}$; $\\text{PF}_{\\text{true}} \\approx \\mathbf{0.8765}$ ($0.877$). Plain capacitors adjust only $\\cos\\theta_1$ and cannot eliminate harmonic currents (and risk harmonic resonance).",
+              "walkthrough": "Because the supply voltage is pure sinusoidal, harmonic currents carry zero average real power ($P = V_1 I_1 \\cos\\theta_1$) while still inflating total apparent power ($S = V_1 I_{\\text{rms}}$).\nFirst, convert $\\text{THD}_I = 50\\%$ to decimal $0.50$ and calculate distortion power factor: $\\text{PF}_{\\text{dist}} = \\frac{1}{\\sqrt{1 + 0.50^2}} = \\frac{1}{\\sqrt{1.25}} \\approx 0.8944$ (equivalently $I_1 / I_{\\text{rms}} = 10 / 11.1803 \\approx 0.8944$).\nSecond, multiply displacement power factor ($0.98$) by distortion power factor ($0.8944$) to obtain true power factor: $\\text{PF}_{\\text{true}} = (0.98)(0.8944) \\approx 0.8765$.\nEven if a plain capacitor bank pushed $\\cos\\theta_1$ all the way to $1.00$, harmonic current still caps $\\text{PF}_{\\text{true}}$ at $0.8944$—fixing distortion requires harmonic filters or active front-end rectifiers, not plain shunt capacitors."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Three-Phase Harmonic Sequence Behavior (Positive, Negative & Triplen Zero Sequence)",
+          "headers": [
+            "Harmonic Order ($h$)",
+            "Sequence & Phase Shift",
+            "3-Phase Wye Neutral Behavior",
+            "Delta & Motor Shaft Effect"
+          ],
+          "rows": [
+            [
+              "**$1, 4, 7, 10, 13, \\dots$** ($3k + 1$)",
+              "**Positive sequence** ($ABC$, forward rotation; $120^\\circ$ apart)",
+              "Cancel identically at neutral ($I_N = 0$ when balanced)",
+              "Fundamental produces main torque; **7th** creates weak **forward** rotating field and minor ripple."
+            ],
+            [
+              "**$2, 5, 8, 11, 14, \\dots$** ($3k - 1$)",
+              "**Negative sequence** ($ACB$, reverse rotation; $-120^\\circ$ apart)",
+              "Cancel identically at neutral ($I_N = 0$ when balanced)",
+              "**5th** rotates **backward**, opposing rotation (**brakes motors**) and causing extra rotor heating."
+            ],
+            [
+              "**$3, 9, 15, 21, \\dots$** (**Triplen**, odd multiples of 3)",
+              "**Zero sequence** ($0^\\circ$ apart; all three phases rise and fall together)",
+              "**DO NOT cancel**—add directly in a 4-wire Wye neutral to **$I_N = 3 I_3$**",
+              "Stay **trapped circulating inside closed Delta windings** (absent from outer Delta supply lines)."
+            ]
+          ],
+          "vars": [
+            [
+              "$\\text{Triplen}$",
+              "odd multiples of $3$ ($3\\text{rd}, 9\\text{th}, 15\\text{th}, \\dots$); multiplying a $120^\\circ$ three-phase shift by $3$ gives $360^\\circ \\equiv 0^\\circ$, placing all three phases strictly **in phase**"
+            ],
+            [
+              "$I_N = 3 I_3$",
+              "neutral current from a balanced 3rd-harmonic load in a 4-wire Wye system (can exceed phase current if 3rd harmonic exceeds $33\\%$)"
+            ],
+            [
+              "$\\text{5th vs. 7th}$",
+              "5th harmonic rotates **backward** (negative sequence, braking torque); 7th harmonic rotates **forward** (positive sequence)"
+            ]
+          ],
+          "note": "In offices packed with single-phase switch-mode power supplies, **3rd-harmonic currents** can push the neutral conductor current above the phase wire current—which is why engineers oversize neutrals and specify **K-rated** or Delta–Wye isolation transformers that trap triplens in the Delta primary.",
+          "problem": "A balanced 4-wire Wye feeder supplies three phases each carrying $I_1 = 100\\text{ A}$ fundamental ($60\\text{ Hz}$) and $I_3 = 20\\text{ A}$ 3rd harmonic ($180\\text{ Hz}$). Find the neutral current $I_N$, and contrast how **3rd**, **5th**, and **7th** harmonics affect a 3-phase induction motor and a Delta transformer winding.",
+          "answer": "$I_N = \\mathbf{60\\text{ A}}$ ($3 \\times 20\\text{ A}$). **3rd (triplen, zero-sequence)** adds in Wye neutrals and **circulates inside Delta**; **5th (negative-sequence)** rotates backward and **brakes motors**; **7th (positive-sequence)** rotates forward.",
+          "walkthrough": "To find the balanced 4-wire Wye neutral current, treat each frequency separately using its three-phase phase separation.\nFirst, at the **fundamental** ($h = 1$, $60\\text{ Hz}$), the three $100\\text{ A}$ phase currents sit $120^\\circ$ apart (positive sequence $ABC$), so their vector sum cancels to exact **$0\\text{ A}$** in the neutral.\nSecond, at the **3rd harmonic** ($h = 3$, $180\\text{ Hz}$), multiplying the $120^\\circ$ separation by $3$ yields $3 \\times 120^\\circ = 360^\\circ \\equiv 0^\\circ$. All three $20\\text{ A}$ currents are **in phase** (zero sequence), so instead of canceling they add straight up in the neutral wire: $I_N = 20 + 20 + 20 = 3 I_3 = \\mathbf{60\\text{ A}}$.\nThird, check system effects: in a closed **Delta** transformer winding, zero-sequence triplen currents (3rd, 9th) circulate internally around the triangle and cannot exit into the three outer supply lines. Meanwhile, the **5th harmonic** ($5 \\times 120^\\circ = 600^\\circ \\equiv -120^\\circ$) is **negative sequence** ($ACB$), spinning backward to **brake** motors and heat rotors, while the **7th harmonic** ($7 \\times 120^\\circ = 840^\\circ \\equiv +120^\\circ$) is **positive sequence** ($ABC$), spinning forward."
         }
       ]
     },

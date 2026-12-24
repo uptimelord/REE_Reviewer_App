@@ -431,6 +431,49 @@ window.REE_STUDY_GUIDES.push({
               "problem": "A $120\\text{ m}^2$ office installs $20$ LED troffers drawing $40\\text{ W}$ each (including driver). Find total lighting power and Lighting Power Density (LPD) in $\\text{W/m}^2$.",
               "answer": "$P_{\\text{tot}} = 800\\text{ W}$; $\\text{LPD} \\approx 6.67\\text{ W/m}^2$.",
               "walkthrough": "1. **Find total connected lighting power ($P_{\\text{tot}}$):** We have $N = 20$ installed LED fixtures drawing $P_{\\text{fix}} = 40\\text{ W}$ each (driver losses already included). Multiply: $P_{\\text{tot}} = 20 \\times 40\\text{ W} = \\mathbf{800\\text{ W}}$ ($0.80\\text{ kW}$).\n2. **Calculate Lighting Power Density (LPD):** Divide total lighting watts by floor area $A = 120\\text{ m}^2$: $\\text{LPD} = 800\\text{ W} / 120\\text{ m}^2 = 6.667\\text{ W/m}^2 \\approx \\mathbf{6.67\\text{ W/m}^2}$."
+            },
+            {
+              "label": "Exterior Floodlighting Design: Required Lamp Count ($N$)",
+              "eq": "N = \\frac{E \\cdot A \\cdot \\text{WLF}}{\\Phi \\cdot \\text{CBF} \\cdot \\text{MF}}",
+              "vars": [
+                [
+                  "$N$",
+                  "minimum number of floodlight projectors needed to illuminate an exterior facade, sign, or sports yard (always round **up** to the next whole fixture)"
+                ],
+                [
+                  "$E, A$",
+                  "target maintained illuminance (in lux for area in $\\text{m}^2$, or foot-candles for area in $\\text{ft}^2$) and total surface area $A$ being floodlit"
+                ],
+                [
+                  "$\\text{WLF}$",
+                  "**Waste Light Factor** (always **$> 1$**; typically $1.2$ for rectangular facades and up to $1.5$ for irregular shapes or statues): accounts for beam light that spills outside the target boundary"
+                ],
+                [
+                  "$\\Phi$",
+                  "initial total luminous flux emitted by each lamp (in lumens, $\\text{lm}$)"
+                ],
+                [
+                  "$\\text{CBF}$",
+                  "**Coefficient of Beam Factor** (also called Beam Utilization Factor, $0 < \\text{CBF} < 1$, commonly $0.3$ to $0.7$): fraction of lamp lumens actually aimed inside the useful projector beam"
+                ],
+                [
+                  "$\\text{MF}$",
+                  "**Maintenance Factor** ($0 < \\text{MF} < 1$, commonly $0.60$ to $0.80$ outdoors): accounts for dirt, weather haze, and gradual lamp aging"
+                ]
+              ],
+              "steps": [
+                "Match the area unit to the illuminance unit (lux with $\\text{m}^2$, or foot-candles with $\\text{ft}^2$), then multiply $E \\cdot A$ by the **Waste Light Factor ($\\text{WLF} > 1$)** in the numerator.",
+                "Multiply lamp lumens $\\Phi$ by **Coefficient of Beam Factor ($\\text{CBF} < 1$)** and **Maintenance Factor ($\\text{MF} < 1$)** in the denominator.",
+                "Divide numerator by denominator and round **up** to the next integer fixture count. As an everyday analogy (not a literal optical proof), shining a flashlight at a rectangular billboard wastes some glow past the edges (WLF), loses stray glow inside the reflector housing (CBF), and dims as dust coats the glass (MF)—unlike a simple flashlight, real projectors also overlap multiple beams for smooth uniformity."
+              ],
+              "variations": [
+                "**Depreciation Factor swap:** If a problem gives a **Depreciation Factor ($\\text{DF} = 1/\\text{MF} > 1$)** instead of a Maintenance Factor ($< 1$), multiply $\\text{DF}$ in the **numerator** rather than dividing by it in the denominator."
+              ],
+              "example": "Floodlighting a $30\\text{ m} \\times 12\\text{ m}$ ($A = 360\\text{ m}^2$) rectangular facade to $E = 150\\text{ lux}$ with $\\text{WLF} = 1.2$, $\\Phi = 18{,}000\\text{ lm/lamp}$, $\\text{CBF} = 0.60$, and $\\text{MF} = 0.75$ gives numerator $150 \\times 360 \\times 1.2 = 64{,}800$ and denominator $18{,}000 \\times 0.60 \\times 0.75 = 8{,}100$, so $N = 64{,}800 / 8{,}100 = \\mathbf{8}$ floodlights.",
+              "trap": "Check where every factor belongs by its size: **Waste Light Factor ($> 1$)** goes in the **numerator** (requiring *more* lamps to make up for edge spill), while **Coefficient of Beam Factor ($< 1$)** and **Maintenance Factor ($< 1$)** go in the **denominator**.",
+              "problem": "A rectangular building facade measuring $30\\text{ m} \\times 12\\text{ m}$ must be floodlit to $150\\text{ lux}$. Each floodlight projector uses an $18{,}000\\text{ lm}$ lamp with Coefficient of Beam Factor $\\text{CBF} = 0.60$, Waste Light Factor $\\text{WLF} = 1.2$, and Maintenance Factor $\\text{MF} = 0.75$. How many projectors are required?",
+              "answer": "**$8$ floodlight projectors**.",
+              "walkthrough": "1. **Calculate the illuminated area and numerator:** The rectangular facade has area $A = 30\\text{ m} \\times 12\\text{ m} = 360\\text{ m}^2$. Multiply target illuminance ($150\\text{ lux}$), area ($360\\text{ m}^2$), and Waste Light Factor ($\\text{WLF} = 1.2$, because some beam light spills past the building edges): $150 \\times 360 = 54{,}000\\text{ lm}$, then $54{,}000 \\times 1.2 = 64{,}800\\text{ lm}$.\n2. **Calculate usable maintained lumens per floodlight (denominator):** Multiply initial lamp lumens ($18{,}000\\text{ lm}$) by Coefficient of Beam Factor ($0.60$): $18{,}000 \\times 0.60 = 10{,}800\\text{ lm}$. Multiply by Maintenance Factor ($0.75$): $10{,}800 \\times 0.75 = 8{,}100\\text{ usable lm/projector}$.\n3. **Divide to get projector count:** $N = \\frac{64{,}800}{8{,}100} = \\mathbf{8}$ floodlight projectors exactly (if a non-integer occurred, you would always round up to maintain at least $150\\text{ lux}$)."
             }
           ]
         }
@@ -782,6 +825,103 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Distinguish PEC official definitions of **Approved**, **Identified**, **Listed**, and **Labeled**, and explain why a building under construction can still be classified as a **Dry location**.",
           "answer": "**Approved** = acceptable to the AHJ (OBO); **Identified** = suitable for a specific use/environment; **Listed** = in a testing lab's published list; **Labeled** = bears an attached testing-lab mark. A **Dry location** is not normally subject to dampness, though it may be **temporarily** subject to dampness or wetness (as during construction).",
           "walkthrough": "1. **Separate the four official approval and suitability terms:** **Approved** refers strictly to acceptance by the local authority having jurisdiction (such as the Office of the Building Official). **Identified** refers to suitability for a specific purpose or environment. **Listed** means appearing in a testing organization's published catalog, while **Labeled** means carrying that organization's physical mark or sticker.\n2. **Apply the exact PEC Dry-location wording:** PEC Article 1.1 defines a **Dry location** as one not normally subject to dampness or wetness, explicitly noting that it may be **temporarily** subject to dampness or wetness—as occurs in an unroofed building during construction."
+        },
+        {
+          "type": "table",
+          "caption": "PEC Rule Categories, Grounding Conductors & Article 5.0 Hazardous Locations",
+          "headers": [
+            "PEC Topic",
+            "Official Classification / Conductor",
+            "Exact Rule, Role & Board-Exam Trap"
+          ],
+          "rows": [
+            [
+              "**Rule Categories**",
+              "**Mandatory Rules** (`shall` / `shall not`)",
+              "Strict, legally enforceable requirements that permit **no** deviation unless granted formal special permission by the authority having jurisdiction (AHJ)."
+            ],
+            [
+              "**Rule Categories**",
+              "**Permissive Rules** (`shall be permitted` / `shall not be required`)",
+              "Options or alternatives explicitly allowed—never forced—by the code."
+            ],
+            [
+              "**Rule Categories**",
+              "**Explanatory Material** (Informational / Fine Print Notes, Appendices)",
+              "Clarifying text and design tips that are **NOT enforceable**. Exam trap: **`\"Construction Rule\"` is NOT a PEC rule category!**"
+            ],
+            [
+              "**Grounding Conductors**",
+              "**Grounding Electrode Conductor (GEC)**",
+              "Connects the system grounded conductor and/or equipment grounding bus at the service straight to the **earth grounding electrode** (ground rod, plate, water pipe, or concrete-encased rebar)."
+            ],
+            [
+              "**Grounding Conductors**",
+              "**Equipment Grounding Conductor (EGC)**",
+              "**Green**, green-with-yellow stripe, or bare safety wire tying metal enclosures, frames, and conduits back to the panel so fault current trips the breaker quickly. Carries **zero** normal load current."
+            ],
+            [
+              "**Grounding Conductors**",
+              "**Grounded (Neutral) Conductor**",
+              "**White or gray** insulated circuit wire intentionally bonded to earth at the service only. Unlike the EGC, it **carries normal return load current** every day."
+            ],
+            [
+              "**Article 5.0 Hazard Classes**",
+              "**Class I** (Gases/Vapors) · **Class II** (Dusts) · **Class III** (Fibers/Flyings)",
+              "Class I covers flammable vapors/gases (gasoline, methane, paint booths); Class II covers combustible dusts (flour mills, coal, grain silos); Class III covers easily ignitable fibers or flyings (cotton lint, sawmills, textile plants)."
+            ],
+            [
+              "**Article 5.0 Divisions**",
+              "**Division 1** (normal) vs. **Division 2** (abnormal)",
+              "**Division 1**: ignitable concentrations exist under **normal** daily operation (or frequent repair/maintenance). **Division 2**: hazardous fuels are normally sealed inside closed pipes/tanks and escape only during **abnormal** leaks, ruptures, or ventilation failure."
+            ]
+          ],
+          "note": "Keep the three grounding conductors separate at a glance: **Neutral (Grounded)** = white/gray return current; **EGC** = green/bare metal-box fault path; **GEC** = thick wire tying the service panel down into the earth ground rod.",
+          "problem": "Which of the following is **NOT** a PEC rule category: Mandatory Rule, Permissive Rule, Explanatory Note, or Construction Rule? Also distinguish **GEC**, **EGC**, and **Grounded (Neutral) Conductor**, and classify an enclosed tank room where flammable gasoline vapor escapes only if a pipe ruptures.",
+          "answer": "**`\"Construction Rule\"`** is **NOT** a PEC rule category (the three are Mandatory, Permissive, and Explanatory). **GEC** runs from the service panel to the earth electrode; **EGC** (green/bare) bonds metal frames for fault current only; **Grounded (Neutral)** (white/gray) carries normal return current. Sealed gasoline piping that leaks only abnormally is **Class I, Division 2**.",
+          "walkthrough": "1. **Identify the fake PEC rule category:** The Philippine Electrical Code (PEC) organizes text strictly into **Mandatory Rules** (`shall` / `shall not`), **Permissive Rules** (`shall be permitted` / `shall not be required`), and **Explanatory Notes** (Informational / Fine Print Notes and Appendices, non-mandatory). **`\"Construction Rule\"`** is a classic exam distractor and does not exist as a PEC rule category.\n2. **Separate the three grounding-system conductors:** The **Grounded (Neutral) Conductor** (white/gray) is an active circuit wire carrying normal return current back to the source. The **Equipment Grounding Conductor (EGC)** (green/bare) stays idle during normal use and only guides fault current from energized metal enclosures to trip the breaker. The **Grounding Electrode Conductor (GEC)** ties the service panel's grounding bus directly into the buried earth electrode (rod, plate, or rebar).\n3. **Classify the hazardous tank room under Article 5.0:** Gasoline produces flammable **vapors/gases**, placing it in **Class I**. Because the vapor is normally sealed inside closed pipes and escapes only during an **abnormal** pipe rupture or valve leak, the room is **Division 2**—making the full classification **Class I, Division 2**."
+        },
+        {
+          "type": "concept",
+          "title": "Substation Grounding Safety (IEEE Std 80: Step vs. Touch Potential)",
+          "body": "During a high-voltage substation ground fault, thousands of amperes pour into the earth grid, raising the soil voltage in a steep funnel around the substation. **Step potential** is the voltage difference between a worker's **two feet spaced $1\\text{ m}$ apart** while walking. **Touch potential** is the voltage difference between a worker's **hand touching a grounded metal structure or fence** and their **feet standing $1\\text{ m}$ away**. Because touch-potential current flows across the **heart and chest**—and passes through two foot resistances in **parallel** instead of series—**touch potential is far more dangerous** than step potential. As an everyday analogy (not a literal insulating guarantee), spreading an $8\\text{–}15\\text{ cm}$ blanket of high-resistivity **crushed-rock gravel** across a switchyard works like laying a rough rubber mat underfoot to choke down shock current—the analogy stops short because wet or dusty gravel still conducts electricity, which is why engineers apply a thin-layer derating factor $C_s$.",
+          "formulas": [
+            {
+              "label": "IEEE Std 80 Tolerable Step & Touch Potentials (50 kg Body)",
+              "eq": "\\begin{aligned}E_{\\text{step},50} &= (1{,}000 + 6\\,C_s\\,\\rho_s)\\frac{0.116}{\\sqrt{t_s}} \\\\E_{\\text{touch},50} &= (1{,}000 + 1.5\\,C_s\\,\\rho_s)\\frac{0.116}{\\sqrt{t_s}}\\end{aligned}",
+              "vars": [
+                [
+                  "$E_{\\text{step},50}, E_{\\text{touch},50}$",
+                  "maximum tolerable step and touch voltages (in volts) before risking ventricular fibrillation in a $50\\text{ kg}$ person (Institute of Electrical and Electronics Engineers, IEEE Std 80; heavier $70\\text{ kg}$ benchmark uses $0.157$ instead of $0.116$)"
+                ],
+                [
+                  "$1{,}000\\,\\Omega$",
+                  "assumed internal electrical resistance of the human body hand-to-foot or foot-to-foot"
+                ],
+                [
+                  "$\\rho_s, C_s$",
+                  "electrical resistivity of the **crushed-rock surface layer** ($\\Omega\\cdot\\text{m}$; typically $2{,}500\\text{ to }3{,}000\\,\\Omega\\cdot\\text{m}$ when wet) and dimensionless surface-layer derating factor $C_s \\le 1$ (accounts for finite gravel thickness over lower-resistivity soil)"
+                ],
+                [
+                  "$t_s$",
+                  "duration of the fault shock in seconds (faster protective-relay clearing lowers $\\sqrt{t_s}$ and dramatically raises safe voltage limits)"
+                ]
+              ],
+              "steps": [
+                "Compute the safe body-current factor $0.116 / \\sqrt{t_s}$ first using the relay/breaker fault clearing time $t_s$ in seconds (for $50\\text{ kg}$ body weight; use $0.157 / \\sqrt{t_s}$ for $70\\text{ kg}$).",
+                "Multiply the surface-layer derating factor $C_s$ by crushed-rock resistivity $\\rho_s$ to get the effective surface resistivity $C_s\\rho_s$.",
+                "Add $6\\,C_s\\rho_s$ to $1{,}000\\,\\Omega$ for **step potential** (two feet in **series**: $3\\rho_s + 3\\rho_s = 6\\rho_s$), or add $1.5\\,C_s\\rho_s$ to $1{,}000\\,\\Omega$ for **touch potential** (two feet in **parallel**: $\\frac{1}{2}\\times 3\\rho_s = 1.5\\rho_s$), then multiply by $0.116 / \\sqrt{t_s}$."
+              ],
+              "variations": [
+                "**Why crushed-rock gravel multiplies safety:** On bare damp soil ($\\rho_s = 100\\,\\Omega\\cdot\\text{m}, C_s = 1.0$) with $t_s = 0.5\\text{ s}$, tolerable touch voltage is only $1{,}150 \\times 0.16405 \\approx 188.7\\text{ V}$. Adding a wet crushed-rock layer ($\\rho_s = 2{,}500\\,\\Omega\\cdot\\text{m}, C_s = 0.80$) raises tolerable touch voltage nearly **$3.5\\times$** to **$656.2\\text{ V}$**!"
+              ],
+              "example": "For a $50\\text{ kg}$ worker during a $t_s = 0.5\\text{ s}$ fault on a wet crushed-rock yard ($\\rho_s = 2{,}500\\,\\Omega\\cdot\\text{m}, C_s = 0.80$), $C_s\\rho_s = 2{,}000\\,\\Omega\\cdot\\text{m}$ and $0.116 / \\sqrt{0.5} = 0.16405\\text{ A}$. Therefore $E_{\\text{step},50} = (1{,}000 + 12{,}000)(0.16405) = \\mathbf{2{,}132.6\\text{ V}}$, whereas $E_{\\text{touch},50} = (1{,}000 + 3{,}000)(0.16405) = \\mathbf{656.2\\text{ V}}$.",
+              "trap": "Never swap the `6` and `1.5` foot-resistance coefficients: **step** puts two feet in **series** (`6`, higher tolerable voltage), while **touch** puts two feet in **parallel** (`1.5`, much **lower** tolerable voltage—so touch potential almost always governs substation grid safety).",
+              "problem": "Using IEEE Std 80 for a $50\\text{ kg}$ person, find the tolerable **step** and **touch** potentials for fault duration $t_s = 0.5\\text{ s}$ on a wet crushed-rock substation yard ($\\rho_s = 2{,}500\\,\\Omega\\cdot\\text{m}$, $C_s = 0.80$). Compare touch potential against bare soil ($\\rho_s = 100\\,\\Omega\\cdot\\text{m}, C_s = 1.0$).",
+              "answer": "Crushed rock: $E_{\\text{step},50} \\approx \\mathbf{2{,}132.6\\text{ V}}$, $E_{\\text{touch},50} \\approx \\mathbf{656.2\\text{ V}}$ (bare soil touch: **$188.7\\text{ V}$**—gravel raises tolerable touch voltage by **$3.48\\times$**).",
+              "walkthrough": "1. **Compute the fault-duration current term and effective gravel resistivity:** With $t_s = 0.5\\text{ s}$, $\\sqrt{0.5} = 0.70711$, so $\\frac{0.116}{\\sqrt{0.5}} = 0.164049\\text{ A}$. For the wet crushed-rock layer, multiply $C_s \\cdot \\rho_s = 0.80 \\times 2{,}500 = 2{,}000\\,\\Omega\\cdot\\text{m}$.\n2. **Calculate tolerable Step Potential (two feet in series):** Add $6 \\times 2{,}000 = 12{,}000\\,\\Omega$ to the $1{,}000\\,\\Omega$ body resistance to get $13{,}000\\,\\Omega$ total. Multiply by $0.164049\\text{ A}$: $E_{\\text{step},50} = 13{,}000 \\times 0.164049 = \\mathbf{2{,}132.6\\text{ V}}$.\n3. **Calculate tolerable Touch Potential (two feet in parallel):** Add $1.5 \\times 2{,}000 = 3{,}000\\,\\Omega$ to $1{,}000\\,\\Omega$ to get $4{,}000\\,\\Omega$ total. Multiply by $0.164049\\text{ A}$: $E_{\\text{touch},50} = 4{,}000 \\times 0.164049 = \\mathbf{656.2\\text{ V}}$.\n4. **Compare against bare soil:** With no gravel ($\\rho_s = 100\\,\\Omega\\cdot\\text{m}, C_s = 1.0$), touch resistance is only $1{,}000 + 1.5(100) = 1{,}150\\,\\Omega$, giving $E_{\\text{touch},50} = 1{,}150 \\times 0.164049 = \\mathbf{188.7\\text{ V}}$. High-resistivity crushed rock increases the tolerable touch voltage by $4{,}000 / 1{,}150 = \\mathbf{3.48\\times}$ because it places extra electrical resistance directly in series with the human body."
+            }
+          ]
         }
       ]
     },

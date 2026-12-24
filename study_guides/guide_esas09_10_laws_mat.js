@@ -549,6 +549,39 @@ window.REE_STUDY_GUIDES.push({
           "walkthrough": "Break down both Engineering Management questions step by step:\n1. **POLC function (Planning, Organizing, Leading, Controlling):** The supervisor measures actual cable-pulling output, compares it against the baseline schedule (finding a $10\\%$ shortfall), and reassigns technicians to bring progress back on track. That classic three-step loop—**measure, compare to plan, correct**—is the exact definition of **Controlling**.\n2. **Matrix vs. Functional organization:** In a **Functional** organization, every engineer reports to a single department head (such as the Electrical Design Head). In a **Matrix** organization, engineers work under **dual reporting**—reporting both to their technical functional manager and to a cross-functional project manager. (Also keep **Herzberg's Two-Factor Theory** ready: salary and working conditions are **Hygiene factors** that prevent dissatisfaction, whereas achievement and recognition are **Motivators**.)"
         },
         {
+          "type": "table",
+          "caption": "Five Management Functions (POSDC), Motivation Theories & SWOT Analysis",
+          "headers": [
+            "Model / Framework",
+            "Core Categories & Exact Exam Meaning"
+          ],
+          "rows": [
+            [
+              "**5 Management Functions (POSDC)**",
+              "Expands 4-function POLC by separating **Staffing**: (1) **Planning** (setting goals & methods), (2) **Organizing** (assigning roles & structure), (3) **Staffing** (recruiting, hiring, training & placing qualified people), (4) **Directing / Leading** (guiding & motivating teams), and (5) **Controlling** (measuring results vs. plan & correcting gaps)."
+            ],
+            [
+              "**Maslow's Hierarchy of Needs** (bottom $\\to$ top)",
+              "5 stacked needs: (1) **Physiological** (food, water, rest), (2) **Safety** (safe workplace, job security), (3) **Social / Belonging** (teamwork, friendship), (4) **Esteem** (respect, promotion, status), and (5) **Self-Actualization** (reaching full creative potential)."
+            ],
+            [
+              "**Herzberg's Two-Factor Theory**",
+              "**Hygiene factors** (base pay, safe conditions, policies, supervision) only **prevent dissatisfaction**—fixing them stops complaints, yet rarely inspires extra effort. **Motivators** (achievement, recognition, meaningful responsibility, growth) **actively drive job satisfaction** and high performance."
+            ],
+            [
+              "**McGregor's Theory X vs. Theory Y**",
+              "**Theory X** (pessimistic view): assumes workers naturally dislike work, avoid responsibility, and need strict control or threats. **Theory Y** (optimistic view): assumes workers can enjoy meaningful work, seek responsibility, and self-direct when committed to shared goals."
+            ],
+            [
+              "**SWOT Analysis**",
+              "**Internal** (inside the organization, controllable): **S**trengths (skilled engineers, modern plant) and **W**eaknesses (aging switchgear, high debt). **External** (outside environment): **O**pportunities (rising rooftop-solar demand) and **T**hreats (new rival firms, stricter grid rules)."
+            ]
+          ],
+          "problem": "Classify four engineering-management scenarios: (a) interviewing and onboarding 4 new REEs, (b) upgrading breakroom air-conditioning and base pay to stop resignations, (c) trusting engineers to schedule their own testing milestones, and (d) sorting **aging plant switchgear** vs. **rising rooftop-solar demand** into **SWOT**.",
+          "answer": "(a) **Staffing**; (b) **Herzberg Hygiene factors**; (c) **McGregor's Theory Y**; (d) aging switchgear = **Weakness (internal)**, rising solar demand = **Opportunity (external)**.",
+          "walkthrough": "Match each real plant situation to its classic management model: (a) Recruiting, interviewing, training, and placing qualified Registered Electrical Engineers (REEs) is the explicit **Staffing** function inside the 5-function **POSDC** framework (Planning, Organizing, Staffing, Directing/Leading, Controlling). (b) Comfortable air-conditioning and fair base pay remove sources of complaint without necessarily sparking passion—making them **Herzberg Hygiene factors** (unlike recognition or achievement, which are **Motivators**). (c) Assuming skilled engineers willingly take ownership and self-direct without micromanagement reflects **McGregor's Theory Y** (contrasting with **Theory X**, which assumes close policing is needed). (d) Inside **SWOT** (Strengths, Weaknesses, Opportunities, Threats), **aging plant switchgear** sits inside the firm's own control (**Weakness — internal**), whereas **rising rooftop-solar demand** arises outside in the market (**Opportunity — external**)."
+        },
+        {
           "type": "concept",
           "title": "PERT & CPM Project Scheduling Formulas",
           "body": "Engineers map large electrical construction jobs (such as building a substation) as a network of dependent activities. The **Critical Path Method (CPM)** uses single fixed durations to locate the slowest bottleneck chain, while the **Program Evaluation and Review Technique (PERT)** handles uncertain activity times using three estimates: optimistic ($t_o$), most likely ($t_m$), and pessimistic ($t_p$).",
@@ -788,6 +821,48 @@ window.REE_STUDY_GUIDES.push({
           "walkthrough": "Connect both startup methodologies into one logical workflow. First, the **Empathize** and **Define** stages of **Design Thinking** ensure the founding engineers understand an actual customer pain point instead of guessing in isolation. Second, rather than immediately paying for expensive molds, printed-circuit-board (PCB) production runs, and inventory, the **Lean Startup** method builds a **Minimum Viable Product (MVP)** to test the venture's riskiest demand assumption with minimal time and cash burn. Measuring real customer behavior supplies validated learning so founders can either **Pivot** cheaply if the assumption fails or **Persevere** confidently before committing heavy manufacturing capital."
         },
         {
+          "type": "concept",
+          "title": "Market Sizing: TAM, SAM & SOM (Plus MVP & R.A. 8293 IP Code Reminder)",
+          "body": "After validating a **Minimum Viable Product (MVP)** and checking **Republic Act (R.A.) 8293** Intellectual Property (**IP**) protection terms above (Invention Patent **$20\\text{ yr}$** non-renewable; Utility Model **$7\\text{ yr}$**, no inventive step, non-renewable; Industrial Design **$5\\text{ yr}$**, renewable $2\\times$ to $15\\text{ yr}$ max; Trademark **$10\\text{ yr}$**, indefinitely renewable; Copyright **life $+ 50\\text{ yr}$**), founders estimate realistic revenue using three nested market tiers. As a quick analogy (a mental picture only, not literal market geometry), picture three concentric dartboard rings: **TAM** (*Total Addressable Market*) is the entire board, **SAM** (*Serviceable Available Market*) is the ring your product's region and specs can actually serve, and **SOM** (*Serviceable Obtainable Market*) is the realistic wedge your startup can capture early on.",
+          "formulas": [
+            {
+              "label": "Bottom-Up TAM, SAM & SOM Market Sizing",
+              "eq": "\\text{SOM} \\le \\text{SAM} \\le \\text{TAM}, \\qquad \\text{Market Size} = N_{\\text{customers}} \\times \\text{ARPU}",
+              "vars": [
+                [
+                  "$\\text{TAM}$",
+                  "**Total Addressable Market:** maximum theoretical yearly revenue if you served 100% of every possible buyer everywhere (₱/yr)"
+                ],
+                [
+                  "$\\text{SAM}$",
+                  "**Serviceable Available Market:** portion of TAM that fits your product's geography, language, regulations, and technical design (₱/yr)"
+                ],
+                [
+                  "$\\text{SOM}$",
+                  "**Serviceable Obtainable Market:** realistic short-term revenue share of SAM your team can actually win over years 1–3 (₱/yr)"
+                ],
+                [
+                  "$\\text{ARPU}$",
+                  "**Average Revenue Per User / Unit** per year (₱/customer-yr)"
+                ]
+              ],
+              "steps": [
+                "Multiply the **total** potential customer count $N_{\\text{total}}$ by annual **ARPU** to compute **TAM**.",
+                "Filter to the customers inside your actual target region and product compatibility ($N_{\\text{SAM}}$), then multiply by **ARPU** to compute **SAM**.",
+                "Multiply **SAM** by a realistic early capture percentage (such as $5\\%$) to compute **SOM**, and verify the order $\\text{SOM} \\le \\text{SAM} \\le \\text{TAM}$."
+              ],
+              "variations": [
+                "**Sanity check for investors:** Claiming you will capture 50% of TAM in Year 1 destroys credibility—always anchor Year 1–3 projections on bottom-up **SOM** (number of sales reps, pilots, or installations achievable)."
+              ],
+              "example": "At ₱10,000/yr per building, 50,000 commercial buildings nationwide give **TAM $= \\text{₱500M/yr}$**, 12,000 compatible Luzon buildings give **SAM $= \\text{₱120M/yr}$**, and a realistic $5\\%$ 3-year share gives **SOM $= \\text{₱6M/yr}$** (600 buildings).",
+              "trap": "Do NOT multiply the entire country's market directly by a hopeful fraction without trimming to **SAM** first—regional rules, voltage standards, and sales reach shrink TAM down to SAM!",
+              "problem": "A smart power-meter startup charges **₱10,000/year** Average Revenue Per User (**ARPU**). There are **50,000** commercial buildings nationwide, **12,000** compatible buildings inside its Luzon launch area, and a realistic 3-year target of **$5\\%$** of that launch market. Compute **TAM**, **SAM**, and **SOM**.",
+              "answer": "**TAM = ₱500M/yr**, **SAM = ₱120M/yr**, and **SOM = ₱6M/yr** ($600$ buildings).",
+              "walkthrough": "Compute each nested tier from widest to narrowest using $\\text{Market Size} = N \\times \\text{ARPU}$ with $\\text{ARPU} = \\text{₱10,000/building-yr}$. Step 1 (**TAM**, *Total Addressable Market*): Multiply all 50,000 commercial buildings nationwide by ₱10,000: $50{,}000 \\times 10{,}000 =$ **₱500,000,000/yr (₱500M/yr)**. Step 2 (**SAM**, *Serviceable Available Market*): Restrict to the 12,000 compatible buildings in the Luzon launch zone: $12{,}000 \\times 10{,}000 =$ **₱120,000,000/yr (₱120M/yr)**. Step 3 (**SOM**, *Serviceable Obtainable Market*): Multiply SAM by the realistic $5\\%$ ($0.05$) 3-year capture share: $0.05 \\times \\text{₱120,000,000} =$ **₱6,000,000/yr (₱6M/yr)**, which equals $0.05 \\times 12{,}000 = 600$ paying buildings. Cross-check: $\\text{₱6M} \\le \\text{₱120M} \\le \\text{₱500M}$."
+            }
+          ]
+        },
+        {
           "type": "table",
           "caption": "Startup Financing (Debt vs. Equity) & PH Business Registration",
           "headers": [
@@ -962,11 +1037,15 @@ window.REE_STUDY_GUIDES.push({
             [
               "**P.D. 1586** (1978)",
               "**Philippine Environmental Impact Statement (EIS) System:** Requires an **Environmental Compliance Certificate (ECC)** from the Department of Environment and Natural Resources–Environmental Management Bureau (DENR-EMB) for Environmentally Critical Projects or Areas (such as large power plants), and issues a **Certificate of Non-Coverage (CNC)** for low-impact non-covered projects."
+            ],
+            [
+              "**R.A. 9729** (2009)",
+              "**Climate Change Act of 2009:** Mainstreams climate-change **adaptation** and **mitigation** into government planning and creates the **Climate Change Commission (CCC)** (later amended by **R.A. 10174**, adding the **People's Survival Fund** for local climate resilience projects)."
             ]
           ],
           "problem": "**Decision Pair (R.A. 6969 vs. R.A. 9003 & ECC vs. CNC):** A substation disposes of old PCB-filled transformer oil and fluorescent lamps, while planning a new $150\\text{ MW}$ power plant versus a small office repainting. Which laws and DENR-EMB certificates apply?",
           "answer": "PCB oil and mercury lamps fall under **R.A. 6969** (accredited TSD, never municipal R.A. 9003 trash). Under **P.D. 1586**, the $150\\text{ MW}$ plant needs an **ECC**, while the small office qualifies for a **CNC**.",
-          "walkthrough": "Match each waste stream and construction project to its exact Philippine environmental statute:\n1. **Hazardous waste vs. municipal solid waste:** Polychlorinated Biphenyl (PCB) insulating oil and mercury-bearing fluorescent lamps are toxic hazardous wastes governed by **R.A. 6969**—they must be tracked on manifests and sent to a DENR-accredited Treatment, Storage, and Disposal (TSD) facility, NEVER thrown into regular municipal solid waste under **R.A. 9003**.\n2. **ECC vs. CNC under Presidential Decree (P.D.) 1586:** A new $150\\text{ MW}$ power plant is an Environmentally Critical Project requiring a full Environmental Impact Assessment and an **Environmental Compliance Certificate (ECC)**, whereas a low-impact office repainting qualifies for a **Certificate of Non-Coverage (CNC)**. (Lock in all four major R.A. numbers: **6969** = Toxics/Hazardous, **8749** = Clean Air, **9003** = Solid Waste, **9275** = Clean Water.)"
+          "walkthrough": "Match each waste stream and construction project to its exact Philippine environmental statute:\n1. **Hazardous waste vs. municipal solid waste:** Polychlorinated Biphenyl (PCB) insulating oil and mercury-bearing fluorescent lamps are toxic hazardous wastes governed by **R.A. 6969**—they must be tracked on manifests and sent to a DENR-accredited Treatment, Storage, and Disposal (TSD) facility, NEVER thrown into regular municipal solid waste under **R.A. 9003**.\n2. **ECC vs. CNC under Presidential Decree (P.D.) 1586:** A new $150\\text{ MW}$ power plant is an Environmentally Critical Project requiring a full Environmental Impact Assessment and an **Environmental Compliance Certificate (ECC)**, whereas a low-impact office repainting qualifies for a **Certificate of Non-Coverage (CNC)**. (Lock in all six major Philippine environmental law numbers: **P.D. 1586** = EIA/ECC, **R.A. 6969** = Toxics/Hazardous, **R.A. 8749** = Clean Air, **R.A. 9003** = Solid Waste, **R.A. 9275** = Clean Water, and **R.A. 9729** = Climate Change.)"
         },
         {
           "type": "table",
@@ -1068,6 +1147,40 @@ window.REE_STUDY_GUIDES.push({
               "walkthrough": "We are given a leaked mass of $m_{\\text{gas}} = 1.8\\text{ kg}$ of sulfur hexafluoride ($\\text{SF}_6$) with a 100-year Global Warming Potential of $\\text{GWP}_{100} = 23{,}500$. Step 1: Multiply the leaked mass by $\\text{GWP}_{100}$ to find equivalent carbon dioxide in kilograms: $m_{\\text{CO}_2\\text{e}} = 1.8\\text{ kg} \\times 23{,}500 = 42{,}300\\text{ kg CO}_2\\text{e}$. Step 2: Because the question asks for **metric tons** ($1\\text{ metric ton} = 1{,}000\\text{ kg}$), divide by $1{,}000$: $42{,}300 / 1{,}000 =$ **`42.3 metric tons of CO₂e`**—illustrating why even a tiny breaker gas leak carries a large climate footprint."
             }
           ]
+        },
+        {
+          "type": "table",
+          "caption": "Earth Science: The Rock Cycle (Igneous, Sedimentary & Metamorphic Rocks)",
+          "headers": [
+            "Rock Class",
+            "How It Forms",
+            "Cooling / Texture Cue & Classic Examples"
+          ],
+          "rows": [
+            [
+              "**Igneous** (*from fire*)",
+              "Cools and solidifies directly from molten rock (**magma** underground or **lava** at the surface).",
+              "**Intrusive / plutonic** (slow cooling underground $\\to$ **large visible crystals**, e.g., **granite**). **Extrusive / volcanic** (fast cooling on surface $\\to$ **fine-grained or glassy**, e.g., **basalt**, obsidian, pumice)."
+            ],
+            [
+              "**Sedimentary** (*settled layers*)",
+              "Weathered rock fragments, dissolved minerals, or organic remains are **deposited, compacted, and cemented (lithified)** in flat layers.",
+              "Often layered (**stratified**) and the **only main rock class that preserves fossils**; e.g., **sandstone**, **limestone**, **shale**, **coal**."
+            ],
+            [
+              "**Metamorphic** (*changed form*)",
+              "Pre-existing igneous, sedimentary, or metamorphic rock is transformed in the **solid state** by intense **heat and pressure** (no full melting!).",
+              "**Foliated** (banded/layered, e.g., **slate** from shale, **schist**, **gneiss**) vs. **non-foliated** (e.g., **marble** from **limestone**, **quartzite** from **sandstone**)."
+            ],
+            [
+              "**Rock Cycle Loop**",
+              "Any rock type can transform into any other over geologic time via melting + cooling (**$\\to$ igneous**), weathering + burial + cementation (**$\\to$ sedimentary**), or heat + pressure (**$\\to$ metamorphic**).",
+              "Analogy only (not literal geology): like recycling material through three workshops—melting back to liquid, pressing crumbs into sheets, or baking/squeezing solid blocks."
+            ]
+          ],
+          "problem": "Trace **limestone** turned into **marble** deep underground, then melted completely into magma and cooled slowly underground into a coarse-grained rock. Identify each rock class and explain why **granite** has larger crystals than **basalt**.",
+          "answer": "**Limestone = Sedimentary**, **Marble = Metamorphic** (solid-state heat & pressure), slow-cooled magma = **Granite (intrusive Igneous)**. **Granite** cools **slowly** underground (large crystals), whereas **basalt** cools **quickly** as surface lava (fine grains).",
+          "walkthrough": "Follow the rock-cycle clues one transformation at a time: Step 1 (**Limestone**): Built from compacted and cemented marine shells and carbonate sediment in flat layers, placing it in the **Sedimentary** class (the class where fossils appear). Step 2 (**Marble**): When limestone is squeezed and heated deep underground **without fully melting**, it recrystallizes in the solid state into non-foliated **Metamorphic** rock—**marble**. Step 3 (**Slowly cooled magma**): Once rock melts completely into liquid magma and solidifies slowly below Earth's surface, slow cooling gives mineral crystals plenty of time to grow large, producing **granite** (an **intrusive / plutonic Igneous** rock). By contrast, **basalt** forms from lava erupting and cooling **rapidly** at the surface, leaving only tiny fine crystals."
         }
       ]
     },
@@ -1628,6 +1741,66 @@ window.REE_STUDY_GUIDES.push({
           "walkthrough": "Trace how cooling rate controls atomic carbon diffusion in hot austenitic steel:\n1. **Full Annealing (slow furnace cool):** Cooling slowly inside a shut-off furnace gives carbon atoms plenty of time to diffuse out and form coarse, soft **pearlite**, maximizing ductility and relieving internal stresses.\n2. **Quenching + Tempering (rapid water cool, then moderate reheat):** Plunging hot steel into water freezes carbon atoms instantly without time to diffuse, shearing the crystal into ultra-hard yet glass-brittle **Body-Centered Tetragonal (BCT) martensite**. Immediately **tempering** the steel between $250^\\circ\\text{C}$ and $650^\\circ\\text{C}$ (below the $727^\\circ\\text{C}$ eutectoid line) allows tiny carbide precipitates to form, relieving internal stress and restoring practical **toughness** while keeping high hardness."
         },
         {
+          "type": "table",
+          "caption": "Cast Iron Family: Gray, Ductile (Nodular), White & Malleable (> 2.11 wt% C)",
+          "headers": [
+            "Cast Iron Type",
+            "Carbon Shape / Microstructure",
+            "Key Properties & Typical Applications"
+          ],
+          "rows": [
+            [
+              "**Gray Cast Iron**",
+              "**Graphite flakes** inside iron matrix (gray fracture face).",
+              "Very cheap, easy to machine, strong in **compression**, **excellent vibration damping**, but brittle in tension. Used for engine blocks, motor frames, and heavy machine bases."
+            ],
+            [
+              "**Ductile (Nodular) Cast Iron**",
+              "**Spherical graphite nodules** (formed by adding small **magnesium [Mg] or cerium [Ce]**).",
+              "Eliminates sharp flake crack tips $\\to$ **much stronger and more ductile** (behaves closer to steel!). Used for pressurized water pipes, crankshafts, and heavy valves."
+            ],
+            [
+              "**White Cast Iron**",
+              "Carbon locked as hard **cementite ($\\text{Fe}_3\\text{C}$)** (fast cool, low Si; bright white fracture).",
+              "**Extremely hard, wear-resistant, very brittle**, and nearly impossible to machine. Used for rock-crusher liners, slurry pumps, and grinding balls."
+            ],
+            [
+              "**Malleable Cast Iron**",
+              "White cast iron **heat-treated long term** to decompose cementite into **temper-carbon clusters (rosettes)**.",
+              "Good **shock resistance, toughness, and machinability**. Used for conduit fittings, pipe elbows, and small automotive/hardware brackets."
+            ]
+          ],
+          "note": "Quick non-ferrous check: **Brass** = Copper + **Zinc (Zn)**; **Bronze** = Copper + **Tin (Sn)** (mnemonic: `Z` is NOT in `Bronze`, so Tin goes with Bronze and Zinc goes with Brass!).",
+          "problem": "Select the right cast iron for three jobs: (a) a heavy pump base needing top **vibration damping**, (b) a pressurized city water pipe needing **bending toughness / ductility**, and (c) an abrasive **rock-crusher liner** needing extreme hardness.",
+          "answer": "(a) **Gray Cast Iron**; (b) **Ductile (Nodular) Cast Iron**; (c) **White Cast Iron**.",
+          "walkthrough": "Match the shape of the carbon phase directly to mechanical behavior: (a) **Gray Cast Iron** holds thin graphite **flakes** that absorb vibrational energy naturally and excel under compression, making it ideal for heavy pump bases and motor frames. (b) Sharp flakes act like tiny internal cracks when pulled in tension, so pressurized water pipes instead use **Ductile (Nodular) Cast Iron**, where adding a trace of magnesium or cerium rounds the graphite into **spheres/nodules** that deliver real ductility and strength. (c) For severe abrasion without heavy tension, **White Cast Iron** locks carbon inside ultra-hard **cementite ($\\text{Fe}_3\\text{C}$)** to resist wear in rock-crusher liners (whereas **Malleable Cast Iron** is made by long heat treatment of white cast iron to restore toughness in fittings)."
+        },
+        {
+          "type": "table",
+          "caption": "Surface (Case) Hardening: Carburizing vs. Nitriding",
+          "headers": [
+            "Process",
+            "Diffused Element & Temperature",
+            "Quench Needed? & Key Exam Trade-Off"
+          ],
+          "rows": [
+            [
+              "**Carburizing**",
+              "Diffuses **carbon** into **low-carbon steel** at **$\\approx 850^\\circ\\text{C}\\text{–}950^\\circ\\text{C}$** (inside hot austenite zone).",
+              "**YES — requires quenching** (and usually tempering) afterward to harden the high-carbon skin into martensite. Gives a **deeper hard case**, but causes noticeable warping/distortion."
+            ],
+            [
+              "**Nitriding**",
+              "Diffuses **nitrogen** (typically from ammonia gas) into alloy steel at the **lowest temperature: $\\approx 500^\\circ\\text{C}\\text{–}590^\\circ\\text{C}$** (stays in ferrite range, below $727^\\circ\\text{C}$).",
+              "**NO quench required!** Produces an **ultra-hard wear-resistant nitride skin** with **minimal distortion**, ideal for finish-ground precision gears, shafts, and valve stems."
+            ]
+          ],
+          "note": "Contrast all 6 heat treatments cleanly: **Annealing** (softest, furnace cool), **Normalizing** (finer, air cool), **Quenching** (hardest/brittle martensite), **Tempering** (reheat below $727^\\circ\\text{C}$ for toughness), **Carburizing** (carbon + hot quench, deep case), **Nitriding** (nitrogen, lowest temp, **no quench**, lowest distortion).",
+          "problem": "A precision-ground turbine shaft must keep tight micron tolerances with **minimal warping** while gaining an ultra-hard wear-resistant surface. Between **Carburizing** and **Nitriding**, which surface-hardening process fits best—and why?",
+          "answer": "**Nitriding** — operates at the **lowest temperature** ($500\\text{–}590^\\circ\\text{C}$, below $727^\\circ\\text{C}$) and requires **NO quenching**, minimizing distortion.",
+          "walkthrough": "Compare how heat and phase transformation affect dimensional warping: **Carburizing** heats low-carbon steel all the way into the austenite zone ($850\\text{–}950^\\circ\\text{C}$) to diffuse **carbon**, then demands a rapid **quench** to turn the outer skin into hard martensite—that phase jump and thermal shock warp tight micron tolerances. **Nitriding** diffuses **nitrogen** into suitable alloy steel at the **lowest surface-hardening temperature** ($500\\text{–}590^\\circ\\text{C}$, staying safely below the $727^\\circ\\text{C}$ eutectoid transformation) and needs **NO quench** at all. Because no austenite-to-martensite shock occurs, a finish-ground precision shaft receives an ultra-hard nitride skin while keeping its exact dimensions."
+        },
+        {
           "type": "concept",
           "title": "The Lever Rule (Calculating Phase Weight Fractions)",
           "body": "Inside any two-phase region of a phase diagram (such as ferrite $\\alpha$ plus cementite $\\text{Fe}_3\\text{C}$ in steel), you compute the mass fraction of each phase using the **Inverse Lever Rule**—as an everyday analogy (not a literal mechanical beam), picture a horizontal tie-line balanced like a seesaw at the overall alloy composition $C_0$, where the weight fraction of the left phase equals the **opposite** right lever arm divided by the total tie-line length:",
@@ -1702,6 +1875,35 @@ window.REE_STUDY_GUIDES.push({
           "problem": "Why can **thermoplastics** (PE, PVC, Nylon) be melted and recycled while cured **thermosets** (epoxy, Bakelite) char instead of melting?",
           "answer": "Thermoplastics have separate linear chains held by weak secondary bonds; thermosets have a rigid **3D covalent cross-linked network** that decomposes before melting.",
           "walkthrough": "Compare the molecular bonds holding polymer chains together:\n1. **Thermoplastics** consist of individual linear or branched chains attracted only by weak secondary (van der Waals or hydrogen) bonds. Heating easily breaks those weak attractions so chains slide past one another into a melt, and cooling locks them solid again—allowing repeated remolding and recycling.\n2. **Thermosets** are permanently tied together by dense, strong **3D covalent cross-links** formed during curing. Heat cannot let the chains flow independently; instead, high temperature breaks the covalent backbones themselves, causing charring and chemical decomposition. (Elastomers sit in between: light **sulfur vulcanization** cross-links let rubber stretch and snap back without melting.)"
+        },
+        {
+          "type": "table",
+          "caption": "Polymer Shaping Processes: Extrusion vs. Injection Molding",
+          "headers": [
+            "Process",
+            "How It Works",
+            "Product Shape & Electrical Examples"
+          ],
+          "rows": [
+            [
+              "**Extrusion**",
+              "Melts thermoplastic pellets and pushes them **continuously** through a fixed shaped opening (**die**), then cools in water/air. Analogy only: squeezing toothpaste steadily out of a shaped nozzle.",
+              "**Continuous, uniform cross-section** profiles cut to length: **PVC** (*Polyvinyl Chloride*) electrical conduit pipes, **cable/wire insulation jacketing**, rods, sheets, and film."
+            ],
+            [
+              "**Injection Molding**",
+              "Shoots molten polymer under high pressure into a **closed 3D metal mold cavity**, cools briefly, opens the mold, and ejects a finished discrete part.",
+              "**Discrete, complex 3D parts** made in huge quantities with tight tolerances: miniature **circuit-breaker housings**, outlet faceplates, terminal blocks, plug connectors, and small gears."
+            ],
+            [
+              "**Blow Molding & Compression Molding**",
+              "**Blow:** inflates a molten hollow tube inside a mold cavity. **Compression:** presses heat-cured **thermoset** resin directly inside a heated mold.",
+              "**Blow:** hollow bottles/containers. **Compression:** rigid **thermoset** parts (e.g., Bakelite / phenolic switchgear insulators)."
+            ]
+          ],
+          "problem": "Match two high-volume electrical plastics to their right manufacturing process: (a) continuous $3\\text{ m}$ lengths of uniform **PVC electrical conduit** and copper-cable jacketing, versus (b) intricate **miniature circuit-breaker housings** with snap clips and screw bosses.",
+          "answer": "(a) **Extrusion** (continuous uniform cross-section); (b) **Injection Molding** (complex discrete 3D parts).",
+          "walkthrough": "Use the single geometric clue separating both thermoplastic processes: **constant 2D cross-section vs. complex 3D discrete shape**. (a) **Polyvinyl Chloride (PVC)** conduit pipes and wire/cable jacketing have the exact same circular cross-section running continuously for meters or kilometers—so manufacturers push molten resin nonstop through a fixed shaped die via **Extrusion** (and pull bare copper wire straight through a crosshead die to jacket cables). (b) Miniature circuit-breaker housings contain ribs, internal chambers, snap-fit clips, and screw bosses that vary across all three dimensions—impossible to push through a single flat die—so molten resin must be fired under high pressure into a closed 3D cavity via **Injection Molding**."
         },
         {
           "type": "concept",

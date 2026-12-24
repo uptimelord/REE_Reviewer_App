@@ -3973,7 +3973,12 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   .gp-vars dt, .gp-vars dd, .gp-note, .gp-body, .gp-prob-prompt, .gp-dc-val, .gp-steps, .gp-list,
   .gp-sol-answer, .gp-sol-walk, .gp-prob-topic {
     min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .guide-paper .katex-display {
+    max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
   }
 
   /* One divider between entries, no nested frames. */
@@ -4040,6 +4045,9 @@ textarea { font-family: var(--font-mono); font-size: 0.82rem; resize: vertical; 
   .gp-vars dt { white-space: normal; }
   .gp-vars dt:not(:first-child) { margin-top: .55rem; }
   .gp-table th, .gp-table td { padding: .55rem; }
+  .gp-table-wrap { -webkit-overflow-scrolling: touch; }
+  .gp-table tbody th { min-width: 6.5rem; }
+  .gp-table td { min-width: 7.5rem; }
   .gp-prob-meta { flex-direction: column; }
   .gp-note, .gp-alert, .gp-sol-band { padding-inline-start: .85rem; }
   .guide-paper summary { padding-block: .55rem; }
